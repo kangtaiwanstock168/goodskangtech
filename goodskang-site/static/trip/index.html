@@ -1535,7 +1535,7 @@ const WISH={
 (()=>{const T5=['09:00','11:00','12:30','14:30','傍晚'],T4=['09:00','11:30','14:00','傍晚'],T3=['09:00','13:00','17:00'];
  const tOf=p=>p.t||(p.spots.length>=5?T5:p.spots.length===4?T4:p.park||['disney','disneysea','puroland','railway'].includes(p.id)?['早上','上午','下午']:T3);
  const TK=CT['東京'];if(TK&&!TK.pool.adult.some(p=>p.id==='disneyland')){const src=TK.pool.family.find(p=>p.id==='disney');
-   if(src){TK.pool.adult.push({...src,id:'disneyland',name:'東京迪士尼樂園一整天',park:1,t:['開園前','上午','中午','下午','晚上'],spots:[
+   if(src){TK.pool.adult.push({...src,id:'disneyland',name:'東京迪士尼樂園一整天',sc:'disney',park:1,t:['開園前','上午','中午','下午','晚上'],spots:[
      ['開園前 30～60 分鐘到門口','門票只能事先上網買指定日期，出發日前兩個月的同一天下午 2 點（日本時間）開賣，熱門日子會賣完。早到的差別很大，開門後前兩個小時排隊最短。','零食和瓶裝水可以帶進園，自拍棒和腳架不行。'],
      ['先衝最熱門的設施','一進園先打開官方 App 看等待時間，最想玩的熱門設施排第一個；App 裡可以加買付費的快速通關（Disney Premier Access），一項一項買，省下的時間拿去玩別的。','熱門設施的快速通關名額有限，進園後越早買越好。'],
      ['午餐用 App 行動點餐','中午用官方 App 行動點餐，選好取餐時間，到餐廳出示畫面就能拿，不用排點餐的隊。','想吃要預約的餐廳，出發前先上官網訂。'],
@@ -1730,7 +1730,8 @@ function estimate(tier){
   const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days;
   return {tier,air:picked||air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local,rooms:rooms2,roomP,stayName:st.name,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
 }
-function build(){
+function build(){build0();try{const k=plan;build0();plan.days=k.days;plan.spare=k.spare;plan.cur=k.cur}catch(e){}}
+function build0(){
   useCity();
   const fam=S.who==='family';
   const real=S.real&&S.real.key===tripKey()?S.real:null;

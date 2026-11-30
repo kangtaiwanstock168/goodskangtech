@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿康的旅遊 App｜一鍵排好日本親子・獨旅行程</title>
+<meta name="description" content="選城市、日期、預算、旅伴，一鍵排好東京、大阪、京都、福岡、沖繩、北海道、名古屋每天的行程：直飛班機、住哪區、怎麼搭車、必吃必買、行前清單和記帳。">
+<meta property="og:title" content="阿康的旅遊 App｜一鍵排好日本行程">
+<meta property="og:description" content="東京、大阪、京都、福岡、沖繩、北海道、名古屋。選預算和旅伴，直飛班機、住宿區域、每天怎麼玩一次排好。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://goodskang.tw/trip/">
+<meta name="theme-color" content="#1E2A4A">
+<link rel="canonical" href="https://goodskang.tw/trip/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 出國前一晚的興奮感，但按起來像 iPhone 一樣安靜好用
+   IDEA: 一張登機證。上方藍色機艙條是航線進度，答完題目「開出」登機證
+   PICTURE: 東京明信片插畫（富士山、紅日、鐵塔天際線、飛過的飛機），結果頁是登機證
+   COLOUR and TYPE: 藍染靛 #1E2A4A 主色、日之丸紅 #D7263D 強調、白卡；Noto Sans TC 900 標題、Inter Tight 機場代碼
+   LAYOUT: 頂部靛藍條（青海波紋＋航線進度），下方 560px 單欄卡片；結果頁 760px */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F8,#0C0F17);--card:light-dark(#FFFFFF,#171B26);--ink:light-dark(#141A2B,#EEF0F6);--sub:light-dark(#646B80,#9BA2B6);--line:light-dark(#E3E6EE,#272D3C);--ai:#1E2A4A;--ai2:#2C3C66;--red:#D7263D;--soft:light-dark(#FCEBED,#3A1A22);--pill:light-dark(#F0F2F7,#20263A);--seg2:light-dark(#9AA3BC,#5D6785);--seg3:light-dark(#F2B3BC,#8A3442)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",-apple-system,"PingFang TC",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+.code{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-weight:800;letter-spacing:.02em}
+/* 頂部靛藍條 */
+.band{position:relative;background:var(--ai);color:#fff;padding:max(14px,env(safe-area-inset-top)) 16px 22px;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.4'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='12'/%3E%3Ccircle cx='20' cy='20' r='6'/%3E%3Ccircle cx='0' cy='10' r='18'/%3E%3Ccircle cx='40' cy='10' r='18'/%3E%3C/g%3E%3C/svg%3E")}
+.band>*{position:relative;max-width:560px;margin:0 auto}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--red);display:inline-block}
+.back{border:0;background:none;color:#fff;opacity:.85;font-size:15px;min-height:44px;padding:0 2px;cursor:pointer}
+.again{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--ai);font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.again:active{transform:scale(.96)}
+.againBig{display:block;width:100%;min-height:54px;margin-top:14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:17px;font-weight:700;cursor:pointer}
+.need .qh{color:var(--red)}
+.from4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.from4 .opt{flex-direction:column;justify-content:center;text-align:center;min-height:68px;padding:8px 4px;font-size:15px;gap:2px}
+.from4 .opt[aria-pressed=true]{padding:7px 3px}
+.from4 .code{font-size:20px;display:block}
+.eb{margin:6px 0 10px;background:var(--pill);border-radius:14px;padding:12px}.eb h3{margin:0 0 8px;font-size:15px}.ebl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.ebc{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-decoration:none;color:var(--ink)}.ebc b{display:block;font-size:14px}.ebc small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.ebr{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:52px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.ebr b{display:block;font-size:15px}.ebr small{display:block;font-size:12.5px;color:var(--sub)}.ebcard summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.stylebar .chips{margin-top:0}
+.tg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;margin-right:6px;vertical-align:1px}.te{background:var(--red)}.tb{background:var(--ai2)}.ebr .tg{margin:0}
+.fls{display:grid;gap:10px}.flrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:start}.fls-t{font-size:13px;color:var(--sub);padding-top:12px}
+.flbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.flb{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;min-height:64px}.flb b{display:block;font-size:15px}.flb .ft{display:block;font-family:'Inter Tight','Noto Sans TC',sans-serif;font-weight:700;font-size:14.5px}.flb small{display:block;color:var(--sub);font-size:12px}.flb.on{border:2px solid var(--red);padding:9px 11px;background:var(--soft)}
+.rough{margin-top:8px}.rough summary{cursor:pointer;color:var(--sub);font-size:14px;min-height:36px;display:flex;align-items:center}
+.facts .fl1{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:2px}
+.goInline{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;margin-top:22px;border:0;border-radius:16px;background:var(--red);color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(215,38,61,.3)}.goInline svg{width:22px;height:22px}
+.from4 .off{opacity:.4;cursor:not-allowed;border-style:dashed}.from4 .off small{font-size:12px}
+.back[hidden]{visibility:hidden;display:block}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:10px}
+.route .code{font-size:26px;line-height:1}
+.route small{display:block;font-size:12px;opacity:.7;font-family:"Noto Sans TC",sans-serif;font-weight:500;letter-spacing:0}
+.track{position:relative;height:28px;margin:0 16px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(255,255,255,.35)}
+.track .done{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:#fff;transition:width .6s cubic-bezier(.3,.8,.3,1)}
+.track svg{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;transition:left .6s cubic-bezier(.3,.8,.3,1)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;font-size:12px;opacity:.6}
+.steps span{text-align:center}.steps span.on{opacity:1;font-weight:700}
+.steps{opacity:1}.steps span{opacity:.55}.steps span.on{opacity:1}
+/* 內容 */
+.wrap{max-width:560px;margin:0 auto;padding:22px 16px 110px}
+.wide{max-width:760px}
+h1{font-size:clamp(28px,7.4vw,38px);font-weight:900;line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.hint{color:var(--sub);margin:0 0 20px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.list{display:grid;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:68px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;cursor:pointer;font-size:18px;font-weight:700;transition:transform .15s,border-color .15s,box-shadow .15s}
+.opt small{display:block;font-size:13.5px;font-weight:400;color:var(--sub);margin-top:2px}
+.opt:hover{border-color:var(--seg2)}
+.opt:active{transform:scale(.98)}
+.opt[aria-pressed=true]{border:2px solid var(--red);padding:13px 15px;box-shadow:0 6px 18px rgba(215,38,61,.12)}
+.chev{color:var(--sub);font-weight:400;flex:none}
+a.opt{text-decoration:none;color:var(--ink)}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--pill);display:grid;place-items:center;color:var(--ai2)}
+:root[data-theme=dark] .ico{color:#AFC0EA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ico{color:#AFC0EA}}
+.ico svg{width:24px;height:24px}
+.row{display:flex;align-items:center;gap:12px}
+/* 明信片 */
+.post{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(20,26,43,.14);transition:transform .2s}
+.post:active{transform:scale(.985)}
+.post svg{display:block;width:100%;height:auto}
+.postfoot{display:grid;gap:14px;background:var(--card);padding:14px 18px;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}
+.postfoot b{font-size:26px;font-weight:900;line-height:1.2}
+.postfoot small{display:block;color:var(--sub);font-size:15px;margin-top:2px}
+.go1{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;background:var(--red);color:#fff;border-radius:16px;font-weight:700;font-size:19px;box-shadow:0 10px 24px rgba(215,38,61,.3)}
+.go1 svg{width:24px;height:24px}
+.soonT{margin:26px 0 10px;font-size:14px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.soonT::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:380px){.stamps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stamp{border:1.5px dashed var(--line);border-radius:12px;padding:10px 6px;text-align:center;color:var(--sub);background:var(--card)}
+.stamp .code{display:block;font-size:12px;letter-spacing:.06em}
+.stamp b{display:block;font-size:15px;color:var(--ink);opacity:.55}
+/* 天數、預算 */
+.field{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 16px;min-height:64px;margin-top:10px}
+.field>span{color:var(--sub);white-space:nowrap;font-size:15px}
+.field input{flex:1;border:0;background:none;font:inherit;font-size:20px;font-weight:700;color:var(--ink);min-height:60px;outline:none;width:100%}
+.money{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px;min-height:56px;margin-top:10px}
+.money span{color:var(--sub);white-space:nowrap;font-size:15px}
+.money input{flex:1;border:0;background:none;font:inherit;font-size:18px;font-weight:700;color:var(--ink);min-height:52px;outline:none;width:100%}
+.nights{display:flex;gap:3px;margin-top:6px}
+.nights i{width:9px;height:9px;border-radius:50%;background:#F2B544}
+.nights i.m{background:var(--seg2)}
+.coins{display:flex;align-items:flex-end;gap:3px;height:28px;margin-top:6px}
+.coins i{width:12px;border-radius:3px;background:linear-gradient(#F5C84C,#E3A21A)}
+/* 旅伴 */
+.cnt{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:8px 8px 8px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin-top:10px;font-size:17px;font-weight:700}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pill);font-size:22px;cursor:pointer}
+.stp b{min-width:32px;text-align:center;font-size:18px}
+.ages{display:grid;gap:8px;margin-top:10px}
+.age{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--pill);flex-wrap:wrap}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:10px;min-height:40px;padding:0 10px;font-size:14px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ai);color:#fff}
+.qh{font-size:16px;margin:22px 0 8px}
+.dbox{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dfield{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:62px;padding:8px 14px;text-align:left;cursor:pointer}
+.dfield small{display:block;color:var(--sub);font-size:12.5px}.dfield b{font-size:18px}
+.dfield.on{border:2px solid var(--red);padding:7px 13px}
+.cal{position:relative;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.calnav{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none}
+.calnav button{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--pill);font-size:20px;cursor:pointer}
+.calnav button:disabled{opacity:.3}
+.mons{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:700px){.mons{grid-template-columns:1fr 1fr}}
+.mon h4{text-align:center;margin:8px 0 8px;font-size:16px}
+.wk,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.wk i{font-style:normal;font-size:12px;color:var(--sub);padding-bottom:4px}
+.grid .c{position:relative;height:42px;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;border-radius:0}
+.grid .c.we{color:var(--red)}
+.grid .c.past{color:var(--sub);opacity:.35;display:grid;place-items:center}
+.grid .c.in{background:var(--soft)}
+.grid .c.s,.grid .c.e{background:var(--ai);color:#fff;font-weight:700;border-radius:12px}
+.grid .c.s{border-radius:12px 0 0 12px}.grid .c.e{border-radius:0 12px 12px 0}
+.grid .c.s:not(.in)+.c:not(.in){}
+.grid .c.pk::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#E3A21A}
+.legendc{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.pkdot,.wedot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}.pkdot{background:#E3A21A}.wedot{background:var(--red)}
+.scene{display:block;width:calc(100% + 36px);height:110px;margin:-18px -18px 14px;border-radius:16px 16px 0 0}
+.route{}
+.stays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:640px){.stays{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.opt.st{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:62px;padding:8px 4px;font-size:15px;text-align:center}
+.opt.st[aria-pressed=true]{padding:7px 3px}
+.opt.st b{font-size:15px;line-height:1.25}
+.opt.st .rec{position:absolute;top:-8px;right:-4px}
+.stayd{margin-top:12px;background:var(--pill);border-radius:14px;padding:12px 14px}
+.stayd b{font-size:17px;margin-right:8px}.stayd p{margin:4px 0 0;font-size:14.5px}.stayd .bad{color:var(--sub)}.stayd .fit{color:#5B85C8;font-weight:600}
+.sth{display:flex;align-items:center;gap:8px}.sth b{font-size:17px}
+.pr{font-family:'Inter Tight',sans-serif;color:#E3A21A;font-weight:800}
+.rec{font-size:12px;background:var(--red);color:#fff;border-radius:999px;padding:1px 8px}
+.opt.st small{margin-top:3px;line-height:1.5}.opt.st .bad{color:var(--sub)}.opt.st .fit{color:#5B85C8;font-weight:600}
+.stay{margin-top:14px}
+.ride{margin:12px 0 4px;background:var(--pill);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.ride b{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.ride a,.maplink{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+.maplink{font-size:13px;display:inline-block;margin-top:4px}
+.tmap{margin-top:14px}
+.tmap svg{display:block;width:100%;height:auto}
+.tmap .pin{cursor:pointer}
+
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt.sm{min-height:58px;padding:10px 12px;font-size:16px;justify-content:center;text-align:center}
+.opt.sm[aria-pressed=true]{padding:9px 11px}
+.opt.sm small{font-size:12.5px}
+.airs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.airs .opt{min-height:0;padding:12px 14px;font-size:15px;display:block;text-align:left}
+.airs .opt[aria-pressed=true]{padding:11px 13px}
+.airs b{display:block;font-size:20px;font-family:'Inter Tight','Noto Sans TC',sans-serif}
+.gobar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
+.gobar button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:528px;margin:0 auto;min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(215,38,61,.3)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* 登機證 */
+.pass{position:relative;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 36px rgba(20,26,43,.12)}
+.passTop{background:var(--ai);color:#fff;padding:16px 20px 18px;position:relative}
+.passTop::before{content:"";position:absolute;inset:0;opacity:.08;background:inherit}
+.passLbl{display:flex;justify-content:space-between;font-size:12px;opacity:.75;letter-spacing:.08em}
+.fly{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:8px}
+.fly .code{font-size:clamp(34px,10vw,48px);line-height:1}
+.fly small{display:block;font-size:13px;opacity:.75}
+.fly .mid{position:relative;height:30px}
+.fly .mid::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(255,255,255,.4)}
+.fly .mid svg{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 20px;border-bottom:2px dashed var(--line);position:relative}
+.facts div{font-size:12px;color:var(--sub)}.facts b{display:block;font-size:15px;color:var(--ink);font-weight:700;white-space:nowrap}
+@media(max-width:420px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notch{position:relative}
+.notch::before,.notch::after{content:"";position:absolute;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.notch::before{left:-13px}.notch::after{right:-13px}
+.money0{padding:16px 20px 20px}
+.tier{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--red);border-radius:999px;padding:2px 10px}
+.total{font-size:clamp(38px,11vw,54px);font-weight:900;line-height:1.05;margin:8px 0 2px;font-family:"Inter Tight","Noto Sans TC",sans-serif}
+.under{color:var(--sub);font-size:15px}
+.stack{position:relative;display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--pill);margin:16px 0 8px}
+.stack i{height:100%;transform-origin:left;animation:grow .8s cubic-bezier(.3,.8,.3,1) both}
+.stack i:nth-child(2){animation-delay:.1s}.stack i:nth-child(3){animation-delay:.2s}
+@keyframes grow{from{transform:scaleX(0)}}
+.mark{position:absolute;top:0;bottom:0;width:3px;background:var(--red)}
+.legend{display:grid;gap:6px;font-size:15px}
+.legend div{display:flex;justify-content:space-between;gap:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.warn{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--sub);font-size:14px;min-height:32px}
+details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
+.note{font-size:14px;color:var(--sub);margin:10px 0 0}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sum button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;cursor:pointer}
+.sec{font-size:20px;font-weight:900;margin:0 0 4px}
+.book,.share{margin-top:14px}
+.real{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.real h3{font-size:16px;margin:0 0 6px}
+.real.hl{background:var(--soft);border:0;border-radius:14px;padding:14px;margin-top:14px}
+.redo{margin-top:10px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--ai);color:#fff;font-weight:700;cursor:pointer}
+/* 每日 */
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:22px 0 12px;padding-bottom:4px;scrollbar-width:none}
+.tabs button{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:58px;padding:6px 14px 6px 8px;text-align:left;cursor:pointer;line-height:1.25}
+.tabs .ti{width:36px;height:36px;border-radius:10px;background:var(--pill);display:grid;place-items:center}
+.tabs .ti svg{width:20px;height:20px}
+.tabs b{display:block;font-size:14px}.tabs small{font-size:12.5px;color:var(--sub)}
+.tabs button[aria-pressed=true]{background:var(--ai);color:#fff;border-color:var(--ai)}
+.tabs button[aria-pressed=true] .ti{background:rgba(255,255,255,.14)}
+.tabs button[aria-pressed=true] small{color:#fff;opacity:.75}
+.dayhead{display:flex;gap:14px;align-items:center;margin-bottom:4px}
+.dayhead .ico{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--red)}
+.dayhead .ico svg{width:28px;height:28px}
+.day h2{font-size:21px;margin:0;line-height:1.3}
+.area{font-size:14px;color:var(--sub);margin:0}
+.slots{position:relative;margin-top:10px}
+.slot{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);gap:14px;padding:14px 0}
+.slot::before{content:"";position:absolute;left:74px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--soft)}
+.slot::after{content:"";position:absolute;left:78px;top:36px;bottom:-14px;border-left:2px dotted var(--line)}
+.slot:last-child::after{display:none}
+.slot>div:last-child{padding-left:20px}
+.time{font-weight:800;font-size:16px;white-space:nowrap;font-family:"Inter Tight","Noto Sans TC",sans-serif}
+.slot h3{margin:0;font-size:17px}
+.slot p{margin:3px 0 0;font-size:15px}
+.rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
+.rest .time,.rest h3{color:var(--sub)}
+.tip{margin-top:8px;font-size:14px;background:var(--pill);border-radius:10px;padding:8px 12px}
+.tip b{color:var(--red);font-weight:700;margin-right:6px}
+.alt{margin-top:8px;width:100%;min-height:48px;border:1.5px dashed var(--line);background:none;border-radius:12px;cursor:pointer;color:var(--sub);font-size:15px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-top:14px;background:linear-gradient(135deg,#06C755,#04A847);color:#fff;border:0}
+.cta b{font-weight:900}
+.cta .chev{color:#fff}
+.foot{font-size:13px;color:var(--sub);margin-top:24px;text-align:center}
+.cloud{animation:drift 26s linear infinite}
+.cloud.c2{animation-duration:38s;animation-delay:-12s}
+@keyframes drift{from{transform:translateX(-160px)}to{transform:translateX(760px)}}
+.plane{animation:flyby 9s ease-in-out infinite}
+@keyframes flyby{0%{transform:translate(-80px,40px)}60%,100%{transform:translate(680px,-30px)}}
+.sun{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.screen{animation:in .32s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.pass{animation:print .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes print{from{opacity:0;transform:translateY(-18px) scale(.98)}}
+
+.cdw{max-width:560px;margin:10px auto 0}
+.cd{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;padding:8px 14px;text-align:left;cursor:pointer;font:inherit;font-size:15px;font-weight:700;line-height:1.3;min-height:56px}
+.cd small{display:block;font-weight:400;opacity:.8;font-size:13px}
+.cd .cdn{font-family:"Inter Tight",sans-serif;font-size:14px;opacity:.9;white-space:nowrap}.cd .cdn b{font-size:30px;margin-right:2px}
+.cd.on{background:var(--red)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-bottom))}
+.tabbar[hidden]{display:none}
+.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--sub);font:inherit;font-size:12.5px;min-height:54px;cursor:pointer}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-pressed=true]{color:var(--red);font-weight:700}
+.tabbar em{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+@media(min-width:760px){.tabbar{left:50%;right:auto;transform:translateX(-50%);width:520px;bottom:14px;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(20,26,43,.14)}}
+.sec2{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin:22px 4px 8px}.sec2 span{font-size:13px;color:var(--sub);font-weight:500}
+.prog .pgtop{display:flex;justify-content:space-between;align-items:baseline}.prog .pgtop b{font-size:26px;font-family:"Inter Tight","Noto Sans TC",sans-serif}.prog .pgtop span{color:var(--sub);font-size:14px}
+.pbar{height:10px;border-radius:6px;background:var(--pill);margin-top:10px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--red);border-radius:6px;transition:width .5s}
+.pbar.over i{background:repeating-linear-gradient(45deg,var(--red) 0 8px,#a51b2e 8px 16px)}
+.chk-list{padding:4px 14px}
+.ci{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--line)}.ci:first-child{border-top:0}
+.ci p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.ct{border:0;background:none;padding:0;font:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
+.ci.ok .ct{text-decoration:line-through;color:var(--sub)}
+.cbox{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:var(--card);cursor:pointer;margin-top:-2px}
+.cbox[aria-pressed=true]{background:var(--red);border-color:var(--red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");background-size:20px;background-position:center;background-repeat:no-repeat}
+.lk{border:0;background:none;padding:0;margin-top:4px;color:var(--red);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.dchk{float:right;margin:-2px 0 4px 8px;border:1.5px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;min-height:34px;padding:0 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dchk[aria-pressed=true]{background:#2E8B57;border-color:#2E8B57;color:#fff}
+.slot.did h3{color:var(--sub)}.slot.did::before{background:#2E8B57;box-shadow:0 0 0 4px light-dark(#DFF1E6,#173326)}
+.tabs em.today{font-style:normal;background:var(--red);color:#fff;border-radius:6px;padding:0 5px;margin-right:4px;font-size:11.5px}
+.tabs button[aria-pressed=true] em.today{background:#fff;color:var(--red)}
+.stays .pm{display:block;font-size:11.5px;color:var(--sub);font-weight:500}
+.stayd .price{margin:6px 0 4px}
+.addsp .amt,.amt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 8px;background:var(--card)}
+.amt input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:24px;font-weight:800;color:var(--ink);outline:none;min-height:48px}
+.amt input.need{background:var(--soft);border-radius:8px}
+.amt .yen{font-size:24px;font-weight:800;color:var(--sub);padding-left:6px}
+.seg.cur{flex:none;display:flex;background:var(--pill);border-radius:10px;padding:3px}.seg.cur button{border:0;background:none;border-radius:8px;min-height:40px;padding:0 10px;font:inherit;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer}.seg.cur button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+.note-in{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;min-height:46px;padding:0 12px;box-sizing:border-box}
+.addbtn{display:block;width:100%;margin-top:12px;min-height:54px;border:0;border-radius:14px;background:var(--red);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(215,38,61,.25)}
+.addbtn:active{transform:scale(.98)}
+.rate{width:70px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:4px 6px}
+.cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13.5px;color:var(--sub)}.cats i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.splist{padding:2px 14px}.spi{display:grid;grid-template-columns:10px minmax(0,1fr) auto 44px;align-items:center;gap:10px;min-height:54px;border-top:1px solid var(--line)}.spi:first-child{border-top:0}
+.spi>i{width:10px;height:10px;border-radius:3px}.spi b{text-align:right;font-size:16px}.spi b small{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.del{border:0;background:none;color:var(--sub);font:inherit;font-size:15px;min-height:44px;cursor:pointer}.del.arm{color:var(--red);font-weight:700;font-size:13px}
+.say{display:grid;gap:8px;padding:12px}.sayb{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--pill);border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.sayb b{display:block;font-size:17px}.sayb small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
+.bigsay{position:fixed;inset:0;z-index:99;background:#fff;color:#141A2B;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;animation:fadein .2s}
+.bigsay b{font-size:clamp(30px,8vw,56px);line-height:1.35;pointer-events:none}.bigsay small{font-size:18px;color:#646B80;margin-top:18px;pointer-events:none}.bigsay .hintx{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));font-size:14px;color:#9BA2B6;pointer-events:none}
+.bsx{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#F0F2F7;font-size:20px;cursor:pointer}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.convout{font-size:28px;font-weight:800;margin:10px 4px 6px;font-family:"Inter Tight","Noto Sans TC",sans-serif}
+.emer{display:grid;gap:4px}.emer a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;text-decoration:none;color:var(--ink);min-height:52px;border-bottom:1px solid var(--line);padding:6px 0}
+.emer a b{color:var(--red);font-size:18px;font-family:"Inter Tight",sans-serif}.emer a span{font-size:14px;color:var(--sub)}
+@media(max-width:400px){.emer a{grid-template-columns:1fr}}
+.taxc ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+
+.tix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:640px){.tix{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr);border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;text-align:left;font:inherit;color:var(--ink);min-height:118px;transition:transform .15s}
+.tk:active{transform:scale(.97)}
+.tkl{background:var(--tc);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 10px;border-right:2px dashed rgba(255,255,255,.6);min-width:70px}
+.tkl .code{font-size:22px}.tkl small{font-size:10px;opacity:.75;letter-spacing:.08em}
+.tkr{padding:10px 12px;display:flex;flex-direction:column;gap:3px}.tkr b{font-size:19px}.tkr small{font-size:12.5px;color:var(--sub);line-height:1.35}.tkr em{font-style:normal;font-size:12px;color:var(--red);font-weight:700;margin-top:auto}
+.storyBtn{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:12px 14px;min-height:72px;cursor:pointer;text-align:left;font:inherit;color:#fff;background:linear-gradient(135deg,#D7263D,#B0413E 55%,#6B4E71)}
+.storyBtn b{display:block;font-size:18px}.storyBtn small{display:block;opacity:.85;font-size:13px}.storyBtn .chev{color:#fff}
+.sbx{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center}.sbx svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.opt.sm2{min-height:50px;justify-content:center;text-align:center;font-size:15px;padding:8px;text-decoration:none;color:var(--ink)}
+.storyov{position:fixed;inset:0;z-index:99;background:rgba(10,14,25,.85);display:grid;place-items:center;padding:20px}
+.sbox{max-width:360px;width:100%;text-align:center;color:#fff}.sbox img{width:100%;max-height:68vh;object-fit:contain;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}.sbox p{font-size:14px;opacity:.85}
+.sharedbar{background:var(--soft);border:1px solid var(--red);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:15px}
+.sharedbar button{margin-top:8px;border:0;border-radius:10px;background:var(--red);color:#fff;font:inherit;font-weight:700;min-height:44px;padding:0 16px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" id="band"></header>
+<main class="wrap" id="app"></main>
+<nav class="tabbar" id="tabbar" hidden aria-label="主選單"></nav>
+<div class="gobar" id="go" hidden><button type="button" id="goBtn">下一步</button></div>
+<script>
+{
+const CITIES=[
+  {c:'日本',list:[['東京',1],['大阪',1],['京都',1],['福岡',1],['沖繩',1],['北海道',1],['名古屋',1]]},
+  {c:'韓國',list:[['首爾',0],['釜山',0]]},
+  {c:'泰國',list:[['曼谷',0]]}
+];
+const DAYS=[3,4,5,6,7];
+const BUDGETS=[30000,50000,100000,200000];
+const WHO=[['solo','個人獨旅'],['friends','親友出遊'],['family','帶小孩']];
+const AGES=[['baby','0–2 歲'],['small','3–5 歲'],['big','6–12 歲']];
+
+/* 估算基準（新台幣，2026-11，非旺季） */
+const COST={
+  seat:{save:12000,std:14000,lux:14000},      // 每人來回機票（Google 航班 2027/1/10–14 實查）：廉航最低約 10,807 不含行李→抓 12,000；華航 13,009、長榮 13,702、星宇 12,745 起、日航 16,257→抓 14,000
+  air:{lcc:12000,fsc:14000},
+  // 各出發機場每人來回（Google 航班 2027/1/10–14 實查，含行李估算）
+  from:{
+    TPE:{name:'桃園',lcc:12000,fsc:14000,note:'桃園選擇最多：廉航酷航、樂桃來回最低約 NT$10,800（不含行李），華航約 13,000、長榮約 13,700、星宇 12,700 起。'},
+    TSA:{name:'松山',lcc:0,fsc:16500,note:'松山只飛羽田，而且只有傳統航空：華航／日航約 NT$16,100 起、長榮／全日空約 17,100 起。貴一點，但到市區最近。'},
+    RMQ:{name:'台中',lcc:0,fsc:23000,note:'台中直飛東京只有星宇（約 NT$22,600），沒有廉航直飛。'},
+    KHH:{name:'高雄',lcc:15000,fsc:16000,note:'高雄有直飛：捷星日本約 NT$13,500、虎航約 14,400（不含行李），長榮／全日空約 15,000。廉航和傳統航空差不多價，直接選傳統的划算。'}
+  },
+  lap:2000,                                    // 0–2 歲不佔位嬰兒票（估）
+  room:{save:2600,std:5000,lux:12000},         // 每間房每晚
+  day:{save:2500,std:3500,lux:7000}            // 每人每天吃喝交通門票（小孩算 6 成）
+};
+const TIER={save:'省錢玩法',std:'舒服玩法',lux:'享受玩法'};
+const TIER_NOTE={
+  save:'廉航＋車站旁連鎖商務旅館，行程多排免費景點。',
+  std:'傳統航空（含託運行李和餐），住市中心交通方便的中階飯店。',
+  lux:'傳統航空＋高級飯店，錢花在體驗：樂園快速通關、好餐廳、多一點計程車。'
+};
+
+/* 東京：每一天＝同一個生活圈，避免來回跑 */
+let POOL={
+ family:[
+  {id:'disney',area:'舞濱',name:'東京迪士尼樂園一整天',spots:[
+    ['開園前 30 分鐘到門口','樂園準時開門，前兩個小時人最少，先衝最想玩的。門票只能事先上網買指定日期，出發日前兩個月的同一天下午 2 點（日本時間）開賣，熱門日子會賣完。','3 歲以下免門票。零食和瓶裝水可以帶進園，自拍棒和腳架不行。'],
+    ['挑排隊短的設施連續玩','打開官方 App 看等待時間，專挑 5～20 分鐘的：小小世界、咖啡杯、城堡裡的展覽都很適合小小孩。動輒排 80 分鐘、只玩 4～5 分鐘的設施，帶小孩不划算。下小雨反而人少。','幽靈公館這類比較暗的設施會嚇到小小孩；4D 電影有噴水和風，膽小的先說好。'],
+    ['午餐行動點餐＋遊行卡位','中午用官方 App 行動點餐，到餐廳出示畫面就能入座，不用排。下午小孩在推車睡，大人輪流玩；遊行和城堡投影一天大多只有一場，提早 30～60 分鐘鋪墊子卡位。','用墊子卡位一定要留一個人在現場；熱門自助餐廳（例如水晶宮）要提早預約。']]},
+  {id:'ueno',area:'上野',name:'上野動物園＋上野公園',spots:[
+    ['上野動物園','9:30 開門就進去。一進門先拍下動物餵食時間表，用 Google 翻譯的相機功能看，跟著餵食時間走最好玩。小學以下免門票。','每週一休園（遇到國定假日改成隔天），16:00 停止入園。'],
+    ['兒童動物園＋公園放電','園內的兒童動物園可以近距離摸天竺鼠這類小動物；出來到上野公園空地讓小孩跑，常常會跟日本小朋友玩在一起。下雨就改去隔壁的國立科學博物館看恐龍和藍鯨，高中以下免費。','動物園和科學博物館都是週一休館，這天不要排在週一。'],
+    ['推車午睡，大人逛阿美橫町','小孩在推車上睡著就是大人的購物時間，零食、藥妝一次買齊，白天逛就好，晚上不一定要再來。附近有吃到飽餐廳，有冰淇淋和讓小孩自己做棉花糖的那種，小孩很買單。','上野站「不忍口」出去就是阿美橫町，但那邊只有手扶梯沒有電梯，推車要繞一下。']]},
+  {id:'asakusa',area:'淺草・晴空塔',name:'淺草寺＋晴空塔水族館',spots:[
+    ['淺草寺・雷門','早上 9 點前到，拍照不用跟人擠。淺草寺後面就是日本最老的遊樂園「花屋敷」，小小孩能玩的設施不少。','仲見世通人很多，小孩牽好或坐推車；風很大的日子就別往河邊跑。'],
+    ['墨田水族館（晴空塔 5～6 樓）','企鵝池是開放式的，沒有玻璃擋，可以從上面看，也能到樓下從水裡看。還有花園鰻、金魚區和鏡子做的萬花筒隧道，規模不大，剛好適合小小孩。','室內不怕下雨；晴空塔展望台看天氣，陰天就把錢省下來。'],
+    ['晴空街道商場或搭水上巴士','吃飯、買伴手禮、躲雨都在晴空街道一次解決。想換個玩法，可以從淺草搭全玻璃的水上巴士一路開到台場，小孩看河景看到不想下船。','水上巴士要先上官網訂位，訂錯班次通常不能退；有的船沒有開放甲板，訂之前看清楚。']]},
+  {id:'odaiba',area:'豐洲・台場',name:'豐洲 teamLab＋台場 DECKS',spots:[
+    ['teamLab Planets（豐洲）','一定要先上網買票，現場幾乎買不到。2025 年 7 月起多開了新展區，全部玩完要抓 2～3 小時。森林區有彈跳床和會變色的大球，小孩畫的魚還會游進牆上的海裡。','會赤腳走在水裡，帶一套換洗衣服，買早上的時段；中午到旁邊的 LaLaport 豐洲換衣服、吃飯。'],
+    ['樂高探索中心（台場 DECKS）','從豐洲搭百合海鷗號大約 18 分鐘到台場，用走的要 40 分鐘左右，帶小孩一定搭車。室內樂高樂園，3～10 歲最適合；先上網買電子票，比現場便宜也不用排隊。','大人一定要跟小孩一起才能進場。'],
+    ['台場一丁目商店街','同一棟 DECKS 裡的昭和懷舊街，免費逛，有柑仔店零食和復古玩具；章魚燒博物館也在這棟，晚餐一起解決。','台場海風很強，要到海濱公園的話推車加防風罩。']]},
+  {id:'ikebukuro',area:'池袋',name:'池袋陽光城一日（雨天也行）',spots:[
+    ['陽光水族館','招牌是頭頂上的「天空企鵝」，企鵝看起來像在大樓之間飛。戶外區明亮、動線平緩，推嬰兒車也好走。','假日下午排隊長，早上先來。'],
+    ['陽光 60 展望台','展望台做成室內草皮公園，小孩可以在草地上爬、跑、滾，大人坐著喝咖啡看東京全景。比起頂樓吹大風的露天展望台，帶小孩輕鬆很多。','整個都在室內，冬天和下雨天也舒服。'],
+    ['寶可夢中心＋扭蛋＋路面電車','陽光城有寶可夢中心、各種卡通角色店和超大扭蛋區，寶可夢咖啡廳旁還有軟墊區讓小小孩爬。回程可以搭東京僅存的路面電車「都電荒川線」，小孩會覺得很新鮮。','限定商品常常一早就賣完，進去前先講好預算。']]},
+  {id:'kichijoji',area:'吉祥寺・三鷹',name:'井之頭公園＋吉卜力美術館',spots:[
+    ['井之頭公園散步過去','在吉祥寺站下車，穿過井之頭公園走到美術館，一路都是大樹，像在森林裡散步；公園裡還能租天鵝船。','池邊有些地方沒有圍欄，小孩要看緊。'],
+    ['吉卜力美術館','只賣指定日期、時段的票，每月 10 號開賣下個月的票，搶最早的時段人最少。室內不能拍照，戶外可以。','館內咖啡廳的熱門餐點下午常賣完，想吃就先去咖啡廳；東西多可以先放置物櫃。'],
+    ['吉祥寺商店街','午餐和甜點選擇多，步調比市中心慢，很適合帶小孩慢慢逛。','週末中午人多，提早用餐。']]},
+  {id:'shinjuku',area:'新宿',name:'新宿御苑野餐＋新宿逛街',spots:[
+    ['新宿御苑','從新宿站南口走到新宿門大約 10 分鐘。買便當進去野餐，草地很大，讓小孩跑。','園內不能喝酒、不能玩球；公休日出發前確認。'],
+    ['都廳展望台看夕陽','東京都廳 45 樓展望室免費，傍晚上去看夕陽接夜景，小孩看到整片東京會很興奮。','新宿站很大：東口和西口之間走地下一樓的「東西自由通路」，不用刷卡進站；在地下迷路就先回地面找地標。'],
+    ['哥吉拉頭像','傍晚去拍照，小孩都很興奮。','歌舞伎町晚上不適合帶小孩久留，拍完就走。']]}
+ ,
+  {id:'disneysea',area:'舞濱',name:'東京迪士尼海洋一整天',spots:[
+    ['開園前排隊','旺季要提早排，熱門設施一開園就會排到 100 多分鐘，進去先衝最想玩的那一項，其他用官方 App 看等待時間挑短的。','門票一樣是出發前兩個月開賣，3 歲以下免費。'],
+    ['水上碰碰船＋夢幻泉鄉','水上碰碰船小小孩也能坐，夏天會噴水，全身濕透很好玩；夢幻泉鄉區有長髮公主、小飛俠這些小孩熟悉的故事。','夏天玩水的設施準備一套換洗衣服。'],
+    ['行動點餐吃午餐','用官方 App 行動點餐，常常點完 2 分鐘後就有位子，不用在餐廳門口排隊。','行動障礙的家庭可以向工作人員申請無障礙協助（DAS），用 App 預約時段，不用在隊伍裡久站。']]},
+  {id:'puroland',area:'多摩',name:'三麗鷗彩虹樂園（全室內）',spots:[
+    ['搭京王線出發','從新宿搭京王線大約 40 分鐘。全室內，下雨、太冷太熱都不怕，最適合 6 歲以下。','要先上網買票、預約入場時段；不是每天都開，出發前看官網行事曆。'],
+    ['大樹下的遊行','大廳那棵大樹下的遊行是重頭戲，歌舞加燈光，很多人提早 1 小時坐位子。','室內有暖氣，厚外套可以先寄放，小孩比較不會熱到哭。'],
+    ['角色餐廳','午餐不用出園，角色造型的咖哩、便當，碗盤和圍兜可以帶回家當紀念；也有低過敏原的兒童咖哩。','排遊行和吃飯時間重疊，先吃完再去卡位。']]},
+  {id:'railway',area:'大宮',name:'鐵道博物館（愛火車的小孩）',spots:[
+    ['東京車站月台看新幹線','早上先到東京車站，買月台入場券就能進去看各種新幹線和電車，喜歡火車的小孩會看到不想走。','入場券有時間限制，看完就出站。'],
+    ['鐵道博物館（埼玉大宮）','10 點開門就進去。進館前先下載館內 App 和抽籤 App，駕駛模擬器這類熱門體驗要抽。','中間的轉車台有固定時間會轉，進館先看時間表，別錯過。'],
+    ['展示大廳＋戶外區','大廳的舊車廂可以走進去看，往後面走才有小孩熟悉的新幹線。','從東京過去要一點時間，這天不要再排別的地方。']]}
+ ],
+ adult:[
+  {id:'asakusa',area:'淺草・晴空塔',name:'淺草寺＋晴空塔',spots:[
+    ['淺草寺・雷門','早上 9 點前到，拍照最乾淨，順便抽個籤。','雷門前人潮 10 點後就多了，想拍空景要早。'],
+    ['仲見世通・淺草老街','人形燒、炸肉餅、仙貝一路吃過去，巷子裡的老店比主街好逛。','邊走邊吃要看店家規定，多數店希望在店門口吃完。'],
+    ['午餐：天丼或蕎麥麵','淺草老店多，天丼和蕎麥麵是招牌。','熱門店中午一定排隊，11 點前到或錯開到 13:30 以後。'],
+    ['晴空塔＋晴空街道','下午逛晴空街道商場，天氣好就在傍晚上展望台，看夕陽接夜景。','陰天看不到景就別上去，錢省下來。'],
+    ['吾妻橋看晴空塔亮燈','晚餐在淺草解決，飯後走到吾妻橋拍晴空塔亮燈和金色雲朵大樓。','回飯店前查好末班車。']]},
+  {id:'shibuya',area:'澀谷・原宿',name:'明治神宮＋原宿＋澀谷',t:['09:00','11:00','12:30','14:00','日落前'],spots:[
+    ['明治神宮','早上去，安靜又涼，參道走完大約 20 分鐘。','參道是碎石路，穿好走的鞋。'],
+    ['原宿竹下通・表參道','年輕人的街和精品街一次逛完，表參道建築本身就很好拍。','竹下通假日人超多，平日去。'],
+    ['午餐：宮下公園・澀谷橫丁','宮下公園樓下的澀谷橫丁是美食街，各地小吃一次吃，頂樓是公園可以休息。','從澀谷站走地下 B1 出口過馬路最快。'],
+    ['貓街或奧澀谷散步','下午挑一條：貓街小店多，奧澀谷咖啡店多，走累了坐下來喝杯咖啡。','兩條選一條就好，留體力看夜景。'],
+    ['SHIBUYA SKY 看日落','先網路預約日落前的時段，頂樓拍玻璃轉角「Sky Edge」，躺網床看天空，最後到 46 樓室內再看一次夜景。','澀谷站很複雜：去 Sakura Stage 走 JR「新南改札」接空橋，看十字路口走八公口。']]},
+  {id:'akiba',area:'秋葉原・上野',name:'秋葉原＋上野',spots:[
+    ['秋葉原電器街','電器、動漫、扭蛋一次滿足，第一次來走「電器街口」出站準沒錯。','記憶卡這類配件在秋葉原小店不一定便宜，大型電器行先比價。'],
+    ['動漫、模型、扭蛋','往樓上走才有更多東西，很多店是一層一層的小店面。','小店幾乎都只有手扶梯或樓梯。'],
+    ['午餐：秋葉原拉麵','秋葉原拉麵店密度很高，中午吃一碗再出發。',''],
+    ['上野公園・博物館','下午到上野公園，喜歡歷史的去東京國立博物館，喜歡恐龍的去國立科學博物館。','兩間博物館都是週一休館。'],
+    ['阿美橫町晚餐','晚上在阿美橫町吃居酒屋、海鮮丼，順便買藥妝零食。','現金備一點，有些小店不收卡。']]},
+  {id:'ginza',area:'築地・銀座',name:'築地場外＋銀座＋東京車站',spots:[
+    ['築地場外市場早餐','一早去吃海鮮丼、玉子燒，下午很多店就收了。','不要邊走邊吃，在店家旁邊吃完。'],
+    ['銀座逛街','精品、百貨、大型旗艦店集中，週末下午中央通會封街變成行人徒步區。','免稅記得帶護照。'],
+    ['午餐：百貨地下美食街','銀座百貨地下樓層有便當、甜點，買了找地方坐。',''],
+    ['東京車站丸之內','下午走到東京車站拍紅磚站房，站內一番街有限定伴手禮和拉麵街。','站體很大，先查好要走丸之內口還是八重洲口。'],
+    ['有樂町高架橋下居酒屋','晚上在鐵道橋下的居酒屋喝一杯，在地上班族的氣氛。','']]},
+  {id:'odaiba',area:'豐洲・台場',name:'豐洲 teamLab＋台場',spots:[
+    ['teamLab Planets（豐洲）','一定要先網路預約，會赤腳走在水裡，全部看完抓 2～3 小時。','穿可以捲到膝蓋的褲子。'],
+    ['午餐：豐洲','teamLab 旁邊的 LaLaport 豐洲吃飯最順。',''],
+    ['百合海鷗號到台場','搭百合海鷗號大約 18 分鐘到台場，沿途看海景。','用走的要 40 分鐘左右，不划算。'],
+    ['台場一丁目商店街','DECKS 裡的昭和懷舊街免費逛，章魚燒博物館也在同一棟。','獨角獸鋼彈立像 2026 年 8 月底已經結束展示，不用特地去找。'],
+    ['彩虹橋夜景','傍晚到台場海濱公園看彩虹橋夜景收尾。','回市區的末班車先查好。']]},
+  {id:'shinjuku',area:'新宿',name:'新宿一日＋夜生活',spots:[
+    ['新宿御苑','從新宿站南口走到新宿門大約 10 分鐘，買杯咖啡進去散步。','公休日出發前確認。'],
+    ['百貨、電器、藥妝','新宿車站周邊百貨、電器行、藥妝店都集中，一次買齊。','東口和西口之間走地下一樓的「東西自由通路」，不用刷卡進站。'],
+    ['午餐：沾麵或拉麵','新宿是拉麵激戰區，中午挑一間排。',''],
+    ['花園神社・3D 大貓','下午到花園神社散步，再到東口看 3D 大貓看板。',''],
+    ['都廳夕陽或歌舞伎町霓虹','高空夜景去西邊東京都廳 45 樓免費展望室；街景就留東口，看哥吉拉頭，最後到歌舞伎町 TOWER 2 樓祭典美食街吃一輪。','兩邊選一條就好，不用來回跑。']]},
+  {id:'kamakura',area:'鎌倉（一日遊）',name:'江之島＋鎌倉一日遊',t:['08:30','12:00','13:30','14:30','16:30'],spots:[
+    ['先去江之島','到大船站轉懸吊式的湘南單軌電車到江之島，先走到最裡面的稚兒之淵，天氣好就搭小船「弁天丸」回來，省一半體力。','怕爬坡可以付費搭手扶梯上山；天氣好看得到富士山。'],
+    ['午餐：魩仔魚丼','江之島最有名的就是魩仔魚丼，配海景吃。',''],
+    ['江之電・鎌倉高校前','坐江之電沿著海岸線走，經過灌籃高手平交道。','人太多時會管制，在旁邊拍就好，不要擋路。'],
+    ['長谷：大佛或長谷寺','長谷站下車，鎌倉大佛和長谷寺都在附近，初夏長谷寺的繡球花最漂亮。',''],
+    ['鎌倉・鶴岡八幡宮','最後到鎌倉站，小町通人多到走不動的話，改走旁邊的段葛參道到鶴岡八幡宮。','這樣繞一圈不走回頭路，回大船站就結束。']]},
+  {id:'disney',area:'舞濱',name:'迪士尼海洋一整天',t:['開園前','上午','中午','下午','晚上'],spots:[
+    ['開園前到門口','開園前 30～40 分鐘排隊，進去先衝最熱門的設施。','門票出發前兩個月開賣，熱門日會賣完。'],
+    ['尊享卡少排隊','熱門設施用官方 App 買尊享卡（DPA）指定時段，可以少排很久。',''],
+    ['行動點餐吃午餐','用 App 行動點餐，到餐廳出示畫面就能入座。','海洋的餐點和酒比較成熟。'],
+    ['下午挑短的玩','用 App 看等待時間，專挑 20 分鐘內的設施連著玩。',''],
+    ['夜間表演','看完直接回飯店。','散場電車很擠，晚 20 分鐘再走。']]}
+ ]
+};
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'NT$ '+Math.round(n).toLocaleString('zh-TW');
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return iso(d)};
+const TODAY=iso(new Date());
+let S={city:'東京',days:5,budget:100000,who:'family',adults:2,kids:['small','big'],date:addDays(TODAY,45),arr:'pm',dep:'pm',port:'tbd',air:'auto',from:null,ret:null};
+try{const s=JSON.parse(localStorage.getItem('akangTrip')||'null');if(s)S={...S,...s}}catch(e){}
+if(!S.date||(S.date<=TODAY&&!(S.from&&S.ret&&S.ret>=addDays(TODAY,-2)))){S.date=addDays(TODAY,45);S.ret=null}
+const dDiff=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
+if(!S.ret||S.ret<=S.date)S.ret=addDays(S.date,(S.days||5)-1);
+S.days=dDiff(S.date,S.ret)+1;
+const WD='日一二三四五六';const wd=x=>WD[new Date(x+'T00:00:00Z').getUTCDay()];
+const isPeak=x=>{const m=x.slice(5);return m>='12-28'||m<='01-03'||(m>='04-29'&&m<='05-05')||(m>='08-11'&&m<='08-16')};
+let calM=S.date.slice(0,7),pickEnd=false,calMsg='';
+const MAXD=10;
+let step=0,plan=null,wentOut=false,returned=false,fromShare=false;
+const APP_URL=/goodskang\.tw$/.test(location.hostname)?'https://goodskang.tw/trip/':'https://claude.ai/artifact/CgBnxwxdeWnD1k6pLLtdnC';
+const tripKey=()=>JSON.stringify([S.city,S.date,S.days,S.who,S.who==='solo'?1:S.adults,S.who==='family'?S.kids:[]]);
+let saved=null;try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){}
+const save=()=>{try{localStorage.setItem('akangTrip',JSON.stringify(S))}catch(e){}};
+const md=x=>x.slice(5).replace('-','/');
+const ROMA={'大阪':'OSAKA','京都':'KYOTO','福岡':'FUKUOKA','沖繩':'OKINAWA','北海道':'HOKKAIDO','首爾':'SEOUL','釜山':'BUSAN','曼谷':'BANGKOK'};
+
+/* 線條圖示（自繪、通用造型） */
+const P={
+ plane:'<path d="M2 13l8-2 5-8h2l-2 8 5 1 2-2h2l-1.5 4L24 16h-2l-2-2-5 1 2 8h-2l-5-8-8-2z" fill="currentColor" stroke="none"/>',
+ land:'<path d="M3 20h18M5 14l3 1 2-5 2 .5-1 5 6 1.5c1 .3 1.5 1.2 1.2 2"/>',
+ take:'<path d="M3 20h18M4 15l3-1 3 2 9-6c.8-.5 2-.3 2.4.6"/><path d="M9 9l3 2"/>',
+ burst:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="1.6"/>',
+ paw:'<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15.5" cy="6.5" r="1.8"/><circle cx="18" cy="10.5" r="1.8"/><path d="M8 17c0-3 2.5-5 4.5-5s4.5 2 4.5 5c0 2-2 2.5-4.5 2.5S8 19 8 17z"/>',
+ lantern:'<path d="M12 2v2M9 4h6M9 20h6M12 20v2"/><path d="M8 6h8c1.5 2 1.5 10 0 12H8C6.5 16 6.5 8 8 6z"/><path d="M7 10h10M7 14h10"/>',
+ wheel:'<circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="1.5"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5L7 15M8 21l4-9 4 9"/>',
+ fish:'<path d="M3 12c3-5 10-6 14-2l4-3v10l-4-3c-4 4-11 3-14-2z"/><circle cx="8" cy="11" r=".8" fill="currentColor"/>',
+ tree:'<path d="M12 22v-6M12 2l6 8h-3l4 6H5l4-6H6z"/>',
+ city:'<path d="M3 21h18M5 21V9l5-3v15M10 21V4l6 3v14M16 21v-9l4 2v7"/><path d="M7 11h1M7 14h1M12 9h2M12 12h2M12 15h2"/>',
+ cross:'<path d="M3 7h18M3 17h18M6 7v10M10 7v10M14 7v10M18 7v10"/>',
+ game:'<path d="M7 8h10a4 4 0 014 4v2a3 3 0 01-5.5 1.6L14 14h-4l-1.5 1.6A3 3 0 013 14v-2a4 4 0 014-4z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="16" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".9" fill="currentColor"/>',
+ bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/>',
+ wave:'<path d="M2 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3"/><path d="M5 11c0-4 4-7 8-6-3 1-4 3-3 5"/>',
+ ship:'<path d="M3 15h18l-2.5 5h-13z"/><path d="M6 15V9h10l2 6M9 9V5h4v4"/><path d="M2 21c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/>',
+ heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>',
+ train:'<rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14M8 20l2-4M16 20l-2-4"/><circle cx="8.5" cy="13" r=".9" fill="currentColor"/><circle cx="15.5" cy="13" r=".9" fill="currentColor"/>',
+ pin:'<path d="M12 22s7-7 7-12a7 7 0 10-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+ solo:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',
+ pair:'<circle cx="8.5" cy="7.5" r="3"/><circle cx="16" cy="7.5" r="3"/><path d="M2.5 20c0-3.5 2.5-6 6-6s6 2.5 6 6M13 14.3c.9-.2 1.9-.3 3-.3 3.5 0 5.5 2.5 5.5 6"/>',
+ fam:'<circle cx="7" cy="6" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="12" cy="12" r="2"/><path d="M2.5 20c0-4 2-7 4.5-7s4.5 3 4.5 7M12.5 20c0-4 2-7 4.5-7s4.5 3 4.5 7M9.5 20c0-2 1-3.5 2.5-3.5s2.5 1.5 2.5 3.5"/>'
+};
+const ic=(k,fill)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]||P.pin}</svg>`;
+let AREA_IC={disney:'burst',ueno:'paw',asakusa:'lantern',odaiba:'wheel',ikebukuro:'fish',kichijoji:'tree',shinjuku:'city',shibuya:'cross',akiba:'game',ginza:'bag',kamakura:'wave',disneysea:'ship',puroland:'heart',railway:'train'};
+
+/* 東京明信片插畫 */
+const POSTCARD=`<svg viewBox="0 0 600 300" role="img" aria-label="東京：富士山、紅日與城市天際線">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C3C66"/><stop offset=".55" stop-color="#7D6FA0"/><stop offset="1" stop-color="#F3B3A6"/></linearGradient>
+<linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A5A8C"/><stop offset="1" stop-color="#2A3760"/></linearGradient>
+<linearGradient id="city" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2A4A"/><stop offset="1" stop-color="#141C33"/></linearGradient></defs>
+<rect width="600" height="300" fill="url(#sky)"/>
+<g opacity=".18" fill="#fff"><circle cx="70" cy="40" r="1.4"/><circle cx="160" cy="24" r="1"/><circle cx="420" cy="30" r="1.2"/><circle cx="520" cy="56" r="1"/><circle cx="300" cy="18" r="1"/></g>
+<circle class="sun" cx="420" cy="140" r="58" fill="#D7263D"/>
+<g class="cloud"><ellipse cx="80" cy="80" rx="46" ry="12" fill="#fff" opacity=".55"/><ellipse cx="110" cy="72" rx="26" ry="10" fill="#fff" opacity=".55"/></g>
+<g class="cloud c2"><ellipse cx="40" cy="120" rx="60" ry="10" fill="#fff" opacity=".35"/></g>
+<path d="M150 250L268 118c8-9 20-9 28 0l118 132z" fill="url(#fuji)"/>
+<path d="M268 118c8-9 20-9 28 0l26 29-14-6-10 9-12-10-12 10-10-9-14 6z" fill="#F4F6FB"/>
+<g class="plane"><g transform="translate(60 120) rotate(-8)"><path d="M0 6l18-3 10-12h4l-4 12 11 2 4-4h4l-3 7 3 7h-4l-4-4-11 2 4 12h-4L28 13 0 10z" fill="#fff"/><path d="M-70 9h60" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" opacity=".6"/></g></g>
+<path d="M0 300V236h30v-18h22v26h18v-40h26v40h14v-22h20v22h20v-30h16v30h18v-14h24v14h16v-48h10v-10h8v10h10v48h20v-26h22v26h16v-34h24v34h14v-18h20v18h22v-28h18v28h14v-30h20v30h20v-22h24v22h18v-36h22v36h20v-16h26v16H600V300z" fill="url(#city)"/>
+<g><path d="M462 96v30" stroke="#D7263D" stroke-width="2"/><path d="M446 244L459 126h6l13 118h-8l-8-78-8 78z" fill="#D7263D"/><rect x="451" y="168" width="22" height="6" rx="1" fill="#F4F6FB"/><rect x="447" y="204" width="30" height="6" rx="1" fill="#F4F6FB"/><path d="M452 220h20" stroke="#D7263D" stroke-width="3"/></g>
+<g fill="#F7D26A" opacity=".85"><rect x="34" y="250" width="3" height="3"/><rect x="58" y="262" width="3" height="3"/><rect x="100" y="246" width="3" height="3"/><rect x="134" y="256" width="3" height="3"/><rect x="206" y="240" width="3" height="3"/><rect x="232" y="252" width="3" height="3"/><rect x="300" y="248" width="3" height="3"/><rect x="342" y="260" width="3" height="3"/><rect x="380" y="244" width="3" height="3"/><rect x="520" y="256" width="3" height="3"/><rect x="560" y="268" width="3" height="3"/></g>
+<text x="24" y="54" fill="#fff" font-family="Inter Tight,sans-serif" font-weight="800" font-size="44" letter-spacing="2">TOKYO</text>
+<text x="27" y="82" fill="#fff" opacity=".85" font-family="Noto Sans TC,sans-serif" font-size="20">日本・東京</text>
+<g transform="translate(486 20)"><rect width="96" height="84" rx="6" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 4" opacity=".75"/><text x="48" y="40" text-anchor="middle" fill="#fff" font-family="Inter Tight,sans-serif" font-weight="800" font-size="28">TYO</text><text x="48" y="66" text-anchor="middle" fill="#fff" opacity=".85" font-family="Noto Sans TC,sans-serif" font-size="16">直飛 3 小時</text></g>
+</svg>`;
+
+/* 交通：從住宿據點到各區（大約時間，實際以 Google 地圖為準） */
+let BASES={ueno:'上野站',nippori:'日暮里站',asakusa:'淺草站',kinshicho:'錦糸町站',tokyo:'東京站',shinjuku:'新宿站',ikebukuro:'池袋站',hama:'濱松町站',maihama:'舞濱站'};
+/* 住宿區域：優點、注意、房價（相對）、適合誰 */
+let STAYS=[
+ {id:'ueno',name:'上野',price:'$$',lo:5100,hi:8300,med:6900,good:'成田搭 Skyliner 直達；動物園、公園、博物館走路就到；阿美橫町吃買方便',bad:'車站周邊人多、晚上比較吵',fit:'親子、成田進出'},
+ {id:'nippori',name:'日暮里',price:'$',lo:4700,hi:6500,med:5700,good:'Skyliner 從成田過來的第一站、約 40 分鐘；房價比上野便宜一點，旁邊有谷中銀座老街',bad:'晚上店比較少',fit:'省預算、成田進出'},
+ {id:'asakusa',name:'淺草',price:'$',lo:4700,hi:7100,med:5100,good:'下町氣氛、晚上安靜；都營淺草線有部分班次直通成田、羽田',bad:'去新宿、澀谷比較遠',fit:'第一次來、喜歡老街'},
+ {id:'kinshicho',name:'錦糸町',price:'$',lo:2900,hi:7900,med:4300,good:'阿卡將、西松屋、大型商場都在站邊，奶粉尿布好補；晴空塔就在旁邊，房價親民',bad:'離西邊的新宿、澀谷遠',fit:'帶嬰幼兒、省預算'},
+ {id:'tokyo',name:'東京車站・銀座',price:'$$$',lo:8700,hi:0,med:9900,good:'京葉線直達迪士尼大約 15 分鐘；新幹線、機場巴士都在這裡',bad:'房價最高；東京站很大，轉京葉線要走很久',fit:'要去迪士尼、要搭新幹線'},
+ {id:'shinjuku',name:'新宿',price:'$$',lo:4700,hi:11300,med:7400,good:'交通樞紐，往箱根、河口湖也從這裡出發；吃逛最多、夜生活熱鬧',bad:'車站像迷宮；歌舞伎町一帶晚上不適合帶小孩',fit:'獨旅、朋友出遊'},
+ {id:'ikebukuro',name:'池袋',price:'$',lo:2500,hi:7300,med:4700,good:'很多路線交會；陽光城水族館、寶可夢中心都在；房價比新宿、澀谷親民',bad:'東口西口容易搞混',fit:'第一次來、親子'},
+ {id:'hama',name:'濱松町・品川',price:'$$',lo:6300,hi:9500,med:7500,good:'羽田最近：單軌電車或京急十幾分鐘；品川有新幹線',bad:'晚上比較商業區、安靜',fit:'羽田進出'},
+ {id:'maihama',name:'舞濱（迪士尼周邊）',price:'$$',lo:5500,hi:7600,med:5800,good:'迪士尼玩兩天最省力，回飯店午休超方便',bad:'去市區要 30 分鐘以上；迪士尼官方飯店不在訂房網站上，要到官網訂、價格更高',fit:'樂園排兩天以上'}
+];
+let RKEY={ueno:'ueno',nippori:'ueno',asakusa:'asakusa',kinshicho:'kinshicho',maihama:'maihama',shinjuku:'shinjuku',hama:'hama',tokyo:'tokyo',ikebukuro:'ikebukuro'};
+let DEST={disney:'舞濱站',disneysea:'東京迪士尼海洋站',ueno:'上野動物園',asakusa:'淺草寺',odaiba:'teamLab Planets TOKYO',ikebukuro:'池袋 陽光城',kichijoji:'吉祥寺站',shinjuku:'新宿御苑',puroland:'三麗鷗彩虹樂園',railway:'鐵道博物館 大宮',shibuya:'明治神宮',akiba:'秋葉原站',ginza:'築地場外市場',kamakura:'大船站'};
+let ROUTE={
+ disney:{asakusa:'都營淺草線到日本橋，轉地鐵東西線到茅場町、走到八丁堀轉 JR 京葉線到舞濱，約 45 分鐘',kinshicho:'JR 總武線快速到東京站，轉 JR 京葉線到舞濱，約 40 分鐘（也可以搭總武線到西船橋轉武藏野線，不用走東京站的長通道）',maihama:'從飯店走路，或搭迪士尼度假區線到東京迪士尼樂園站',tokyo:'JR 京葉線直達舞濱，約 15 分鐘',ikebukuro:'地鐵丸之內線到東京站，轉 JR 京葉線到舞濱，約 45 分鐘',ueno:'JR 山手線或京濱東北線到東京站，轉 JR 京葉線到舞濱，約 35 分鐘',shinjuku:'JR 中央線快速到東京站，轉 JR 京葉線到舞濱，約 40 分鐘',hama:'JR 山手線到東京站，轉 JR 京葉線到舞濱，約 30 分鐘',tip:'東京站轉京葉線要在站內走 10 分鐘以上，帶小孩再多抓一點時間。'},
+ disneysea:{asakusa:'都營淺草線到日本橋，轉東西線到茅場町、走到八丁堀轉京葉線到舞濱，再轉迪士尼度假區線，約 55 分鐘',kinshicho:'JR 總武線快速到東京站轉京葉線到舞濱，再轉迪士尼度假區線到海洋站，約 50 分鐘',maihama:'迪士尼度假區線兩站，或沿著園區外走約 20 分鐘',tokyo:'JR 京葉線到舞濱，轉迪士尼度假區線到海洋站，約 25 分鐘',ikebukuro:'丸之內線到東京站轉京葉線到舞濱，再轉迪士尼度假區線，約 55 分鐘',ueno:'JR 到東京站轉京葉線到舞濱，再轉迪士尼度假區線到海洋站，約 45 分鐘',shinjuku:'JR 中央線快速到東京站轉京葉線到舞濱，再轉迪士尼度假區線，約 50 分鐘',hama:'JR 到東京站轉京葉線到舞濱，再轉迪士尼度假區線，約 40 分鐘',tip:'東京站轉京葉線的通道很長；度假區線要另外買票，交通卡可以刷。'},
+ ueno:{asakusa:'地鐵銀座線到上野，約 5 分鐘',kinshicho:'JR 總武線到秋葉原，轉山手線或京濱東北線到上野，約 20 分鐘',maihama:'JR 京葉線到東京站，轉山手線或京濱東北線到上野，約 35 分鐘',tokyo:'JR 山手線或京濱東北線到上野，約 8 分鐘',ikebukuro:'JR 山手線到上野，約 20 分鐘',ueno:'住上野就走路過去',shinjuku:'JR 山手線到上野，約 25 分鐘',hama:'JR 山手線或京濱東北線到上野，約 15 分鐘'},
+ asakusa:{asakusa:'住淺草就走路過去',kinshicho:'地鐵半藏門線到押上，轉都營淺草線到淺草，約 15 分鐘',maihama:'JR 京葉線到八丁堀，轉日比谷線到人形町，再轉都營淺草線到淺草，約 45 分鐘',tokyo:'JR 到神田，轉地鐵銀座線到淺草，約 20 分鐘',ikebukuro:'JR 山手線到上野，轉地鐵銀座線到淺草，約 30 分鐘',ueno:'地鐵銀座線上野到淺草，約 5 分鐘',shinjuku:'JR 中央線到神田，轉地鐵銀座線到淺草，約 30 分鐘',hama:'走到大門站，搭都營淺草線直達淺草，約 20 分鐘'},
+ odaiba:{asakusa:'都營淺草線到新橋，轉百合海鷗號到新豐洲（沿途經過台場），約 40 分鐘',kinshicho:'地鐵半藏門線到永田町，轉有樂町線到豐洲，約 40 分鐘',maihama:'JR 京葉線到新木場，轉地鐵有樂町線到豐洲，約 20 分鐘',tokyo:'JR 到有樂町，轉地鐵有樂町線到豐洲，約 20 分鐘',ikebukuro:'地鐵有樂町線直達豐洲，約 30 分鐘',ueno:'JR 山手線到有樂町，轉地鐵有樂町線到豐洲，約 30 分鐘',shinjuku:'JR 中央・總武線到市谷，轉地鐵有樂町線到豐洲，約 35 分鐘',hama:'JR 到新橋，轉百合海鷗號到豐洲（沿途經過台場），約 35 分鐘'},
+ ikebukuro:{asakusa:'地鐵銀座線到上野，轉 JR 山手線到池袋，約 30 分鐘',kinshicho:'JR 總武線到御茶之水，轉地鐵丸之內線直達池袋，約 35 分鐘',maihama:'JR 京葉線到東京站，轉地鐵丸之內線到池袋，約 50 分鐘',tokyo:'地鐵丸之內線直達池袋，約 20 分鐘',ikebukuro:'住池袋就走路過去',ueno:'JR 山手線到池袋，約 20 分鐘',shinjuku:'JR 山手線或埼京線到池袋，約 7 分鐘',hama:'JR 山手線到池袋，約 35 分鐘'},
+ kichijoji:{asakusa:'地鐵銀座線到神田，轉 JR 中央線快速到吉祥寺，約 45 分鐘',kinshicho:'JR 中央・總武線（各站停車）直達吉祥寺，不用轉車，約 50 分鐘',maihama:'JR 京葉線到東京站，轉中央線快速到吉祥寺，約 55 分鐘',tokyo:'JR 中央線快速直達吉祥寺，約 30 分鐘',ikebukuro:'JR 山手線到新宿，轉 JR 中央線快速到吉祥寺，約 30 分鐘',ueno:'JR 到神田，轉 JR 中央線快速到吉祥寺，約 40 分鐘',shinjuku:'JR 中央線快速到吉祥寺，約 15 分鐘',hama:'JR 到東京站，轉 JR 中央線快速到吉祥寺，約 40 分鐘'},
+ shinjuku:{asakusa:'地鐵銀座線到赤坂見附，轉丸之內線到新宿御苑前，約 35 分鐘',kinshicho:'JR 中央・總武線（各站停車）直達千駄谷，出站就是新宿御苑千駄谷門，約 30 分鐘',maihama:'JR 京葉線到東京站，轉中央線快速到新宿，再走到御苑，約 45 分鐘',tokyo:'JR 中央線快速到新宿，約 15 分鐘',ikebukuro:'JR 山手線或埼京線到新宿，約 7 分鐘',ueno:'JR 山手線到新宿，約 25 分鐘',shinjuku:'住新宿就走路過去',hama:'JR 山手線到新宿，約 25 分鐘'},
+ puroland:{asakusa:'銀座線到神田，轉 JR 中央線快速到新宿，再轉京王線到京王多摩中心，約 75 分鐘',kinshicho:'地鐵半藏門線到住吉，轉都營新宿線（部分班次直通京王線）到京王多摩中心，約 70 分鐘',maihama:'JR 京葉線到東京站，轉中央線快速到新宿，再轉京王線到京王多摩中心，約 90 分鐘',tokyo:'JR 中央線到新宿，轉京王線到京王多摩中心，約 60 分鐘',ikebukuro:'JR 到新宿，轉京王線到京王多摩中心，約 55 分鐘',ueno:'JR 山手線到新宿，轉京王線到京王多摩中心，約 70 分鐘',shinjuku:'京王線到京王多摩中心，約 40 分鐘',hama:'JR 山手線到新宿，轉京王線到京王多摩中心，約 65 分鐘'},
+ railway:{asakusa:'地鐵銀座線到上野，轉 JR 京濱東北線或宇都宮線到大宮，再轉 New Shuttle 一站，約 50 分鐘',kinshicho:'JR 總武線到秋葉原，轉京濱東北線到大宮，再轉 New Shuttle 一站，約 65 分鐘',maihama:'JR 京葉線到東京站，轉上野東京線到大宮，再轉 New Shuttle 一站，約 70 分鐘',tokyo:'JR 上野東京線或京濱東北線到大宮，轉 New Shuttle 一站，約 45 分鐘',ikebukuro:'JR 埼京線或湘南新宿線到大宮，轉 New Shuttle 一站，約 35 分鐘',ueno:'JR 京濱東北線或宇都宮線到大宮，轉 New Shuttle 一站到鐵道博物館，約 40 分鐘',shinjuku:'JR 埼京線或湘南新宿線到大宮，轉 New Shuttle 一站，約 40 分鐘',hama:'JR 京濱東北線直達大宮，轉 New Shuttle 一站，約 60 分鐘'},
+ shibuya:{asakusa:'地鐵銀座線到表參道，轉千代田線一站到明治神宮前（原宿），約 35 分鐘',kinshicho:'地鐵半藏門線直達表參道，轉千代田線一站到明治神宮前（原宿），約 35 分鐘',maihama:'JR 京葉線到東京站，轉山手線到原宿，約 50 分鐘',tokyo:'JR 山手線到原宿，約 30 分鐘',ikebukuro:'JR 山手線到原宿，約 13 分鐘',ueno:'地鐵銀座線直達澀谷（去明治神宮在原宿站下），約 30 分鐘',shinjuku:'JR 山手線到原宿，約 5 分鐘',hama:'JR 山手線到原宿，約 25 分鐘'},
+ akiba:{asakusa:'地鐵銀座線到末廣町，走 5 分鐘到秋葉原電器街，約 15 分鐘',kinshicho:'JR 總武線直達秋葉原，約 7 分鐘',maihama:'JR 京葉線到東京站，轉山手線或京濱東北線到秋葉原，約 30 分鐘',tokyo:'JR 山手線或京濱東北線到秋葉原，約 5 分鐘',ikebukuro:'JR 山手線到秋葉原，約 22 分鐘',ueno:'JR 山手線一站就到秋葉原，約 3 分鐘',shinjuku:'JR 中央・總武線到秋葉原，約 20 分鐘',hama:'JR 山手線或京濱東北線到秋葉原，約 10 分鐘'},
+ ginza:{asakusa:'都營淺草線到東銀座，轉日比谷線一站到築地，約 20 分鐘',kinshicho:'JR 總武線到秋葉原，轉日比谷線直達築地，約 25 分鐘',maihama:'JR 京葉線到八丁堀，轉日比谷線到築地，約 25 分鐘',tokyo:'地鐵丸之內線到銀座，轉日比谷線到築地，約 15 分鐘',ikebukuro:'地鐵有樂町線到銀座一丁目，再走到築地，約 30 分鐘',ueno:'地鐵日比谷線直達築地，約 15 分鐘',shinjuku:'都營大江戶線到築地市場站，約 20 分鐘',hama:'走到大門站，都營大江戶線到築地市場站，約 5 分鐘'},
+ kamakura:{asakusa:'都營淺草線到新橋，轉 JR 橫須賀線到大船，約 65 分鐘',kinshicho:'JR 總武線快速直通橫須賀線，直達大船不用轉車，約 65 分鐘',maihama:'JR 京葉線到東京站，轉橫須賀線到大船，約 80 分鐘',tokyo:'JR 東海道線到大船，約 45 分鐘',ikebukuro:'JR 湘南新宿線直達大船，約 55 分鐘',ueno:'JR 上野東京線（東海道線）到大船，約 60 分鐘',shinjuku:'JR 湘南新宿線到大船，約 50 分鐘',hama:'JR 到新橋，轉東海道線到大船，約 45 分鐘'}
+};
+/* 東京簡圖座標（示意，不是實際比例） */
+let MAPPOS={ueno:[205,92],asakusa:[252,78],akiba:[244,116],ginza:[232,150],shinjuku:[118,120],shibuya:[124,160],ikebukuro:[140,74],odaiba:[222,190],disney:[290,168],disneysea:[300,186],kichijoji:[44,124],puroland:[26,200],railway:[150,22],kamakura:[92,232]};
+let BASEPOS={ueno:[205,92],nippori:[196,76],asakusa:[252,78],kinshicho:[268,110],tokyo:[212,134],shinjuku:[118,120],ikebukuro:[140,74],hama:[182,170],maihama:[290,168]};
+
+/* ===== 多城市資料（機票：Google 航班 2027/1/10～1/14 實查；房價：Booking 同日期 2 大 2 小、據點附近實查） ===== */
+const ST=(id,name,price,lo,med,hi,good,bad,fit)=>({id,name,price,lo,med,hi,good,bad,fit});
+const NODIRECT=(p,city)=>({lcc:0,fsc:0,x:1,note:`沒有直飛${city}`});
+const CT={};
+CT['大阪']={code:'OSA',air:'KIX',roma:'OSAKA',tag:'環球影城・海遊館・道頓堀・奈良餵鹿',bk:'大阪',roomF:0.75,dayF:0.95,car:0,mode:'transit',
+ from:{TPE:{name:'桃園',lcc:11400,fsc:13000,note:'桃園飛關西最多選擇：樂桃來回約 NT$9,400、獅航、虎航約 10,000～10,200（不含行李）；華航約 12,900、長榮約 13,200、星宇約 13,400。'},
+  TSA:{name:'松山',...NODIRECT(20400,'大阪')},RMQ:{name:'台中',...NODIRECT(18100,'大阪')},
+  KHH:{name:'高雄',lcc:12100,fsc:15800,note:'高雄有直飛：樂桃來回約 NT$10,100（不含行李），長榮約 15,800。'}},
+ arrive:'關西機場搭南海電鐵「rapi:t」到難波大約 40 分鐘；要去梅田、京都就搭 JR 關空快速或 HARUKA',
+ early:'關西機場離市區有點遠，起飛前 3 小時半從市區出發',ic:'ICOCA',
+ firstFam:['難波 PARKS 或心齋橋散步','百貨裡有兒童遊戲區，吃飯、補尿布都方便，第一天不累。'],
+ firstAdult:['道頓堀暖身','先看固力果跑跑人招牌、吃章魚燒，熟悉難波站出口。'],
+ lastFam:['難波一帶最後採買','藥妝、零食集中在心齋橋筋一次買齊，搭 rapi:t 直接到機場。'],
+ lastAdult:['黑門市場吃早午餐','現烤海鮮、和牛串，吃完回飯店拿行李去機場。'],
+ rec:fam=>'namba',
+ stays:[ST('namba','難波','$',2800,3600,5100,'南海 rapi:t 直達關西機場；道頓堀、心齋橋、黑門市場走路就到，吃飯選擇最多','晚上人潮多、比較吵','第一次來、親子、愛吃'),
+  ST('umeda','梅田','$$',2900,4700,5900,'JR、阪急、阪神都在這；去京都、神戶、環球影城最方便','梅田站很大像迷宮，第一次來容易走錯','要去京都神戶、交通優先'),
+  ST('tennoji','天王寺','$',2000,2600,3400,'房價最便宜；天王寺動物園、阿倍野 HARUKAS 都在旁邊，JR 關空快速直達機場','新世界一帶晚上比較雜','省預算、帶小孩'),
+  ST('usj','環球影城周邊','$$',3900,4700,5600,'走路進環球影城，玩到晚上直接回房間；飯店常有角色主題房','去市區要轉車，晚上周邊吃的少','環球影城排兩天、帶小孩')],
+ bases:{namba:'難波站',umeda:'大阪梅田站',tennoji:'天王寺站',usj:'環球城站'},
+ dest:{usj:'日本環球影城',kaiyukan:'海遊館',castle:'大阪城天守閣',dotonbori:'道頓堀',tennoji:'天王寺動物園',shinsekai:'通天閣',expo:'萬博紀念公園',kobe:'神戶港',nara:'奈良公園',umeda:'梅田藍天大廈',kyoto:'伏見稻荷大社'},
+ route:{
+  usj:{namba:'阪神難波線到西九條，轉 JR 夢咲線到環球城，約 25 分鐘',umeda:'JR 大阪環狀線到西九條，轉夢咲線（部分班次直通），約 15 分鐘',tennoji:'JR 大阪環狀線到西九條，轉夢咲線到環球城，約 30 分鐘',usj:'飯店走路就到',tip:'開園前 30 分鐘夢咲線很擠，帶推車早一班出門。'},
+  kaiyukan:{namba:'地鐵御堂筋線到本町，轉中央線到大阪港，約 25 分鐘',umeda:'地鐵御堂筋線到本町，轉中央線到大阪港，約 30 分鐘',tennoji:'JR 大阪環狀線到弁天町，轉地鐵中央線到大阪港，約 30 分鐘',usj:'環球城港搭渡輪「Captain Line」到海遊館西碼頭，約 10 分鐘'},
+  castle:{namba:'地鐵御堂筋線到本町，轉中央線到谷町四丁目，約 20 分鐘',umeda:'地鐵谷町線從東梅田直達谷町四丁目，約 10 分鐘',tennoji:'JR 大阪環狀線到大阪城公園，約 15 分鐘',usj:'JR 夢咲線到西九條，轉環狀線到大阪城公園，約 35 分鐘'},
+  dotonbori:{namba:'走路就到',umeda:'地鐵御堂筋線到難波，約 10 分鐘',tennoji:'地鐵御堂筋線到難波，約 10 分鐘',usj:'JR 夢咲線到西九條，轉阪神難波線到大阪難波，約 25 分鐘'},
+  tennoji:{namba:'地鐵御堂筋線到動物園前，約 5 分鐘',umeda:'地鐵御堂筋線直達天王寺，約 15 分鐘',tennoji:'走路就到',usj:'JR 夢咲線到西九條，轉環狀線到天王寺，約 35 分鐘'},
+  shinsekai:{namba:'地鐵御堂筋線到動物園前，約 5 分鐘',umeda:'地鐵御堂筋線到動物園前，約 15 分鐘',tennoji:'走路約 10 分鐘',usj:'JR 夢咲線轉環狀線到新今宮，約 30 分鐘'},
+  expo:{namba:'地鐵御堂筋線（直通北大阪急行）到千里中央，轉大阪單軌到萬博紀念公園，約 45 分鐘',umeda:'地鐵御堂筋線到千里中央，轉大阪單軌，約 35 分鐘',tennoji:'地鐵御堂筋線到千里中央，轉大阪單軌，約 50 分鐘',usj:'JR 到大阪站，走到梅田搭御堂筋線到千里中央再轉單軌，約 60 分鐘'},
+  kobe:{namba:'阪神難波線直通到神戶三宮，約 45 分鐘',umeda:'JR 神戶線新快速到三之宮，約 21 分鐘',tennoji:'JR 環狀線到大阪站，轉 JR 神戶線新快速到三之宮，約 45 分鐘',usj:'JR 夢咲線到西九條，轉阪神線到神戶三宮，約 45 分鐘'},
+  nara:{namba:'近鐵奈良線從大阪難波直達近鐵奈良，快速急行約 40 分鐘',umeda:'地鐵御堂筋線到難波，轉近鐵到近鐵奈良，約 55 分鐘',tennoji:'JR 大和路快速直達奈良，約 35 分鐘（JR 奈良站走到公園約 20 分鐘）',usj:'JR 夢咲線到西九條，轉阪神線（直通近鐵）到近鐵奈良，約 65 分鐘',tip:'近鐵奈良站出來走 5 分鐘就有鹿，比 JR 奈良站近。'},
+  umeda:{namba:'地鐵御堂筋線到梅田，約 10 分鐘',umeda:'走路就到',tennoji:'地鐵御堂筋線直達梅田，約 15 分鐘',usj:'JR 夢咲線（部分直通）到大阪站，約 15 分鐘'},
+  kyoto:{namba:'地鐵御堂筋線到淀屋橋，轉京阪本線到伏見稻荷，約 55 分鐘',umeda:'JR 京都線新快速到京都，轉 JR 奈良線一站到稻荷，約 40 分鐘',tennoji:'JR 環狀線到大阪站，轉新快速到京都再轉奈良線，約 60 分鐘',usj:'JR 到大阪站，轉新快速到京都再轉奈良線到稻荷，約 60 分鐘'}},
+ pool:{family:[
+  {id:'usj',area:'此花',name:'日本環球影城一整天',sc:'disney',ic:'burst',park:1,spots:[
+   ['開園前 30 分鐘到門口','門票要指定日期，熱門日子會賣完，先上官網買。進門先衝最想玩的，前兩個小時人最少。','3 歲以下免門票。'],
+   ['超級任天堂世界','區域人多時要「區域入場保證券」（事先買）或當天用官方 App 抽號碼券，一進園就先打開 App 搶。','Power-Up 手環可以在區域裡敲問號磚收集，小孩會玩很久。'],
+   ['下午到環球奇境','史努比、Hello Kitty、芝麻街都在這區，設施短、身高限制低，適合小小孩；推車午睡也在這區最好找位子。','冬天傍晚很冷，帽子手套帶著。']]},
+  {id:'kaiyukan',area:'天保山',name:'海遊館＋天保山',sc:'ikebukuro',ic:'fish',spots:[
+   ['海遊館','從最上層螺旋往下走，鯨鯊大水槽一路看好幾層。票價依日期浮動，網路先買可以不用排售票口。','2 歲以下免費；當天可以再入館。'],
+   ['樂高樂園探索中心','就在旁邊的天保山購物中心裡，室內玩一兩個小時，下雨天也不怕。','適合 3～10 歲；大人不能單獨入場。'],
+   ['天保山大摩天輪','傍晚上去看大阪港夕陽，選透明車廂會很刺激。','怕高的小孩選一般車廂。']]},
+  {id:'castle',area:'大阪城',name:'大阪城公園',sc:'asakusa',ic:'lantern',spots:[
+   ['大阪城天守閣','搭電梯到 5 樓再走上 8 樓展望台，可以看整個大阪。','推車要停在天守閣外面。'],
+   ['公園大草地放電','護城河邊的大草地讓小孩跑，櫻花季、秋天銀杏都很漂亮。','冬天風大，外套要夠暖。'],
+   ['JO-TERRACE OSAKA 吃飯','大阪城公園站旁邊的餐廳區，有兒童椅、廁所乾淨，吃完直接搭 JR 回去。','']]},
+  {id:'tennoji',area:'天王寺',name:'天王寺動物園＋HARUKAS',sc:'ueno',ic:'paw',cl:'mon',spots:[
+   ['天王寺動物園','園區不大，推車半天剛好逛完；大人門票 500 日圓。','每週一休園（遇到國定假日改隔天），16:00 停止入園。'],
+   ['天王寺公園「天芝」','動物園出口旁的大草地和遊具，旁邊就有咖啡店和兒童餐。',''],
+   ['阿倍野 HARUKAS 300','日本最高樓之一，傍晚上去看夜景；樓下百貨有兒童樓層。','展望台門票傍晚最熱門，可以先上網買。']]},
+  {id:'nara',area:'奈良',name:'奈良公園餵鹿一日遊',sc:'kichijoji',ic:'paw',spots:[
+   ['奈良公園餵鹿','買鹿仙貝（約 200 日圓）餵鹿，鹿會鞠躬要吃的。手上沒仙貝了就把雙手攤開讓牠看。','小小孩會怕，鹿很多時大人抱著比較安全；仙貝不要拿高逗鹿。'],
+   ['東大寺大佛殿','世界最大的木造建築之一，裡面的大佛很震撼；柱子下面有個洞，小孩可以鑽過去。','大佛殿要門票，旁邊的參道免費。'],
+   ['中谷堂麻糬','看師傅高速搗麻糬，熱的艾草麻糬當下午點心。','']]},
+  {id:'expo',area:'萬博公園',name:'萬博紀念公園＋EXPOCITY',sc:'kichijoji',ic:'tree',spots:[
+   ['萬博紀念公園','太陽之塔前面拍照，園區很大，兒童樂園區有大型溜滑梯和遊具。',''],
+   ['NIFREL','「會動的博物館」，白老虎、河馬、鳥會從頭上飛過，小孩可以近距離看。','在 EXPOCITY 裡面，下雨也可以去。'],
+   ['EXPOCITY 吃飯購物','LaLaport 商場一次搞定晚餐、玩具、童裝。','']]},
+  {id:'dotonbori',area:'難波',name:'道頓堀＋黑門市場',sc:'shinjuku',ic:'city',spots:[
+   ['黑門市場早午餐','現烤干貝、和牛串、草莓大福，邊走邊吃。','10 點左右店家才大多開，週日部分店休。'],
+   ['道頓堀拍照＋章魚燒','固力果跑跑人招牌前面拍照，章魚燒、大阪燒當午餐。','人很多，推車注意不要卡在橋上。'],
+   ['心齋橋筋商店街','有屋頂的商店街，藥妝、玩具店一路排，下雨也能逛。','']]},
+  {id:'kobe',area:'神戶',name:'神戶港一日遊',sc:'odaiba',ic:'ship',spots:[
+   ['神戶麵包超人博物館','在神戶港 Harborland，有表演、遊戲區和麵包超人造型麵包。','營業時間和休館日會調整，出發前先看官網。'],
+   ['神戶港 Harborland 摩天輪','傍晚看神戶港、紅色神戶塔，拍照很美。',''],
+   ['南京町中華街','小籠包、豚饅邊走邊吃，晚餐輕鬆解決。','']]}],
+ adult:[
+  {id:'dotonbori',area:'難波',name:'難波・道頓堀・心齋橋',sc:'shinjuku',ic:'city',t:['10:00','12:00','15:00','晚上'],spots:[
+   ['黑門市場','現烤海鮮、和牛串當早午餐。','10 點左右店家才大多開。'],
+   ['道頓堀','固力果招牌、章魚燒、大阪燒，人氣店排隊看當下。',''],
+   ['心齋橋筋＋美國村','藥妝、古著、潮店一路逛。','美國村的小店比較晚開。'],
+   ['法善寺橫丁＋居酒屋','石板巷裡的小酒館，晚上很有氣氛。','']]},
+  {id:'umeda',area:'梅田',name:'梅田一日',sc:'shinjuku',ic:'city',t:['10:00','12:30','15:00','傍晚'],spots:[
+   ['天神橋筋商店街','日本最長的商店街，從天神橋一路吃到天六。',''],
+   ['阪急百貨地下美食','伴手禮、甜點、熟食一次看完。',''],
+   ['茶屋町、Grand Front 逛街','百貨和選物店集中在站邊。',''],
+   ['梅田藍天大廈空中庭園','日落前上去，看夕陽轉夜景。','門票可以先上網買，傍晚排隊最多。']]},
+  {id:'usj',area:'此花',name:'日本環球影城一整天',sc:'disney',ic:'burst',park:1,t:['開園前','上午','下午','晚上'],spots:[
+   ['開園前到門口','門票要指定日期，熱門日子會賣完；預算夠就加買快速通關。',''],
+   ['超級任天堂世界','人多時要區域入場保證券，或當天在 App 抽號碼券，進園就先搶。',''],
+   ['哈利波特魔法世界','活米村、奶油啤酒、禁忌之旅，晚上城堡點燈更有感覺。',''],
+   ['夜間表演與遊行','季節活動的夜間演出看官網時間，最後衝一次人氣設施。','']]},
+  {id:'castle',area:'大阪城',name:'大阪城＋中之島',sc:'asakusa',ic:'lantern',t:['09:00','11:30','14:00','晚上'],spots:[
+   ['大阪城天守閣','早上人少，8 樓展望台看整個大阪。',''],
+   ['大阪城公園散步','護城河、西之丸庭園，春天賞櫻熱門。',''],
+   ['中之島','中之島美術館、河岸步道、中央公會堂，紅磚建築很好拍。',''],
+   ['北新地或福島吃晚餐','福島一帶小酒館多，價格比北新地親民。','']]},
+  {id:'shinsekai',area:'新世界',name:'新世界＋天王寺',sc:'shinjuku',ic:'city',t:['10:00','12:00','14:30','傍晚'],spots:[
+   ['通天閣','昭和風街景，上去摸幸運之神比利肯的腳底。',''],
+   ['新世界炸串','「醬汁不能沾第二次」是規矩。',''],
+   ['四天王寺','日本最古老的官寺之一，人少很安靜。',''],
+   ['阿倍野 HARUKAS 300','日落前上去看夕陽和夜景。','']]},
+  {id:'kyoto',area:'京都',name:'京都一日：伏見稻荷＋清水寺',sc:'asakusa',ic:'lantern',t:['08:00','11:00','13:30','傍晚'],spots:[
+   ['伏見稻荷大社','早上 8 點前去，千本鳥居才拍得到沒人的畫面。','24 小時開放、免門票。'],
+   ['清水寺','搭巴士或計程車過去，清水舞台看京都。','京都市巴士很擠，3～4 人搭計程車差不多錢。'],
+   ['二年坂、三年坂','石板坡道的老街，抹茶甜點、和菓子。',''],
+   ['祇園花見小路','傍晚散步，有機會遇到藝伎。','禁止拍私人巷弄和追拍藝伎。']]},
+  {id:'nara',area:'奈良',name:'奈良一日',sc:'kichijoji',ic:'paw',t:['09:30','11:30','14:00','16:00'],spots:[
+   ['奈良公園餵鹿','鹿仙貝約 200 日圓，鹿會鞠躬。',''],
+   ['東大寺','大佛殿非常壯觀。',''],
+   ['春日大社','整排石燈籠的參道。',''],
+   ['奈良町','老街咖啡、柿葉壽司。','']]},
+  {id:'kobe',area:'神戶',name:'神戶一日',sc:'odaiba',ic:'ship',t:['10:00','12:30','15:00','晚上'],spots:[
+   ['北野異人館','山坡上的洋館群，咖啡店很多。',''],
+   ['神戶牛午餐','午間套餐比晚餐划算很多。','熱門店先預約。'],
+   ['南京町','中華街小吃。',''],
+   ['神戶港夜景','Harborland 看紅色神戶塔和海面倒影。','']]}]}
+};
+
+CT['京都']={code:'KYO',air:'KIX',roma:'KYOTO',tag:'伏見稻荷・嵐山・鐵道博物館・奈良',bk:'京都',roomF:0.8,dayF:1,car:0,mode:'transit',
+ from:CT['大阪'].from,
+ arrive:'關西機場搭 JR「HARUKA」直達京都站大約 75～80 分鐘',early:'京都到關西機場要 75 分鐘以上，起飛前 4 小時從京都出發',ic:'ICOCA',
+ firstFam:['京都站周邊散步','京都塔、京都站大階梯、伊勢丹樓上，晚餐和補給都在站內解決。'],
+ firstAdult:['錦市場＋河原町暖身','先吃錦市場、逛河原町，熟悉巴士和地鐵站。'],
+ lastFam:['京都站最後採買','站內的伴手禮街一次買齊，直接搭 HARUKA 去機場。'],
+ lastAdult:['東寺或京都站伴手禮','東寺五重塔就在京都站南邊，走路可以到；回來買伴手禮搭 HARUKA。'],
+ rec:fam=>'kyotost',
+ stays:[ST('kyotost','京都站','$',2900,3200,3700,'HARUKA 直達機場；JR、地鐵、巴士總站都在這，去奈良、大阪最方便','晚上周邊比較商業，沒那麼有京都味','帶小孩、第一次來、行李多'),
+  ST('kawara','四條河原町','$',2500,2900,4800,'錦市場、祇園、鴨川走路就到，晚上最熱鬧','去機場要先到京都站轉車','愛吃愛逛、想住有京都感'),
+  ST('karasuma','烏丸御池','$$',2600,4000,6300,'地鐵烏丸線、東西線交會，往哪都順；比河原町安靜','觀光景點都要搭車','想要安靜又方便')],
+ bases:{kyotost:'京都站',kawara:'京都河原町站',karasuma:'烏丸御池站'},
+ dest:{fushimi:'伏見稻荷大社',kiyomizu:'清水寺',arashiyama:'嵐山 渡月橋',railway:'京都鐵道博物館',kinkaku:'金閣寺',eigamura:'東映太秦映畫村',nara:'奈良公園',nishiki:'錦市場',uji:'宇治 平等院',ginkaku:'銀閣寺'},
+ route:{
+  fushimi:{kyotost:'JR 奈良線一站到稻荷，約 5 分鐘',kawara:'走到祇園四條站，搭京阪本線到伏見稻荷，約 15 分鐘',karasuma:'地鐵烏丸線到京都站，轉 JR 奈良線到稻荷，約 20 分鐘'},
+  kiyomizu:{kyotost:'市巴士 206 或 86 到五條坂，再走上坡約 10 分鐘，共約 30 分鐘',kawara:'市巴士 207 到清水道，再走上坡，約 20 分鐘',karasuma:'地鐵東西線到東山站，走八坂神社、二年坂上去，約 35 分鐘',tip:'京都巴士常常擠到上不去，3～4 人搭計程車差不多錢又省時間。'},
+  arashiyama:{kyotost:'JR 嵯峨野線到嵯峨嵐山，約 15 分鐘',kawara:'阪急京都線到桂，轉嵐山線到阪急嵐山，約 25 分鐘',karasuma:'地鐵東西線到太秦天神川，轉嵐電到嵐山，約 30 分鐘'},
+  railway:{kyotost:'JR 嵯峨野線一站到梅小路京都西，出站走 2 分鐘；或從京都站走 20 分鐘',kawara:'市巴士 207 到七條大宮・京都水族館前，約 25 分鐘',karasuma:'地鐵烏丸線到京都站，轉 JR 嵯峨野線一站，約 15 分鐘'},
+  kinkaku:{kyotost:'市巴士 205 到金閣寺道，約 40 分鐘',kawara:'市巴士 205 到金閣寺道，約 40 分鐘',karasuma:'地鐵烏丸線到北大路，轉市巴士 204 或 205 到金閣寺道，約 30 分鐘'},
+  eigamura:{kyotost:'JR 嵯峨野線到太秦，走 5 分鐘，約 15 分鐘',kawara:'阪急京都線到大宮，轉嵐電到太秦廣隆寺，約 30 分鐘',karasuma:'地鐵東西線到太秦天神川，走 15 分鐘，約 25 分鐘'},
+  nara:{kyotost:'近鐵京都線急行到近鐵奈良，約 45 分鐘（特急約 35 分鐘）',kawara:'京阪本線到丹波橋，轉近鐵到近鐵奈良，約 50 分鐘',karasuma:'地鐵烏丸線到竹田，轉近鐵到近鐵奈良，約 50 分鐘'},
+  nishiki:{kyotost:'地鐵烏丸線到四條，走 5 分鐘，約 12 分鐘',kawara:'走路就到',karasuma:'走路約 10 分鐘'},
+  uji:{kyotost:'JR 奈良線到宇治，約 20 分鐘',kawara:'京阪本線到中書島，轉宇治線到京阪宇治，約 35 分鐘',karasuma:'地鐵烏丸線到京都站，轉 JR 奈良線到宇治，約 35 分鐘'},
+  ginkaku:{kyotost:'市巴士 5 或 17 到銀閣寺道，約 40 分鐘',kawara:'市巴士 5、17、203 到銀閣寺道，約 25 分鐘',karasuma:'地鐵東西線到三條京阪，轉市巴士 5 到銀閣寺道，約 30 分鐘'}},
+ pool:{family:[
+  {id:'railway',area:'梅小路',name:'京都鐵道博物館＋京都水族館',sc:'railway',ic:'train',cl:'wed',spots:[
+   ['京都鐵道博物館','新幹線、蒸汽火車都能近看，還能搭真的蒸汽火車 SL 短程體驗。駕駛模擬器館內不賣，要前一天晚上 8 點上網搶。','每週三休館（國定假日照開），入館不用預約。'],
+   ['梅小路公園午餐＋放電','兩館中間的公園有草地和遊具。',''],
+   ['京都水族館','走路 5 分鐘，海豚表演和大山椒魚是重點，室內不怕雨。','']]},
+  {id:'fushimi',area:'伏見',name:'伏見稻荷大社',sc:'asakusa',ic:'lantern',spots:[
+   ['千本鳥居','早上 8 點前到人最少，走到「四辻」看京都市景，來回約 1 小時半。','24 小時開放、免門票；推車只能推到前段，後面都是階梯。'],
+   ['參道小吃','稻荷壽司、狐狸造型仙貝，小孩會很喜歡。',''],
+   ['下午回京都站','京都塔或伊勢丹樓上的屋頂花園休息。','']]},
+  {id:'arashiyama',area:'嵐山',name:'嵐山一日',sc:'kichijoji',ic:'tree',spots:[
+   ['竹林小徑','早上去人少，竹林很涼。','推車可以走，但週末很擠。'],
+   ['渡月橋＋河邊','橋邊的河灘可以讓小孩丟石頭、看鴨子。',''],
+   ['嵐電足湯或小火車','嵐山站月台有足湯；嵯峨野觀光小火車 1～2 月停駛，平常週三也大多不開，出發前看官網。','']]},
+  {id:'eigamura',area:'太秦',name:'東映太秦映畫村',sc:'asakusa',ic:'heart',park:1,spots:[
+   ['江戶街景拍照','真的拍古裝劇的場景，可以換忍者、武士服。',''],
+   ['忍者表演＋機關屋','忍者秀、迷宮和機關屋，小學生最愛。','部分設施有身高限制。'],
+   ['下午到嵐山或回飯店','搭嵐電兩站就到嵐山。','']]},
+  {id:'kiyomizu',area:'東山',name:'清水寺＋祇園',sc:'asakusa',ic:'lantern',spots:[
+   ['清水寺','早一點去，從清水舞台看京都。','坡道很多，推車辛苦，背巾比較好走。'],
+   ['二年坂、三年坂','抹茶冰淇淋、和菓子，走走停停。',''],
+   ['八坂神社＋祇園','下坡走到八坂神社，晚餐在河原町解決。','']]},
+  {id:'nara',area:'奈良',name:'奈良公園餵鹿一日遊',sc:'kichijoji',ic:'paw',spots:[
+   ['奈良公園餵鹿','鹿仙貝約 200 日圓，鹿會鞠躬要吃的。','小小孩會怕，大人抱著比較安全。'],
+   ['東大寺大佛殿','大佛很震撼，柱子下面的洞小孩可以鑽過去。',''],
+   ['中谷堂麻糬','看高速搗麻糬，熱麻糬當點心。','']]},
+  {id:'kinkaku',area:'北區',name:'金閣寺＋北野天滿宮',sc:'asakusa',ic:'lantern',spots:[
+   ['金閣寺','金色的舍利殿倒映在池子裡，晴天最美。','只能沿固定路線走，約 40 分鐘逛完。'],
+   ['北野天滿宮','祈求學業的神社，每月 25 日有市集。',''],
+   ['回市區吃晚餐','巴士回四條河原町吃晚餐。','']]}],
+ adult:[
+  {id:'fushimi',area:'伏見',name:'伏見稻荷＋東福寺',sc:'asakusa',ic:'lantern',t:['07:30','10:30','13:00','傍晚'],spots:[
+   ['伏見稻荷千本鳥居','一早去才拍得到沒人的鳥居，爬到四辻看市景。','24 小時開放、免門票。'],
+   ['東福寺','JR 一站，秋天紅葉是京都數一數二。',''],
+   ['宇治或京都站午餐','',''],
+   ['河原町晚餐＋鴨川散步','先斗町的小巷子很有氣氛。','']]},
+  {id:'kiyomizu',area:'東山',name:'清水寺＋祇園',sc:'asakusa',ic:'lantern',t:['08:00','10:30','13:00','傍晚'],spots:[
+   ['清水寺','早上 8 點前後人少。',''],
+   ['二年坂、三年坂','老街咖啡、和菓子。',''],
+   ['八坂神社、建仁寺','建仁寺的雙龍圖值得看。',''],
+   ['祇園花見小路','傍晚散步，禁止拍私人巷弄和追拍藝伎。','']]},
+  {id:'arashiyama',area:'嵐山',name:'嵐山一日',sc:'kichijoji',ic:'tree',t:['08:00','10:00','12:30','15:00'],spots:[
+   ['竹林小徑','8 點前去才有安靜的竹林。',''],
+   ['天龍寺','世界遺產庭園。',''],
+   ['渡月橋午餐','湯豆腐或鰻魚飯。',''],
+   ['嵐山小火車或保津川遊船','小火車 1～2 月停駛、平常週三大多不開。','']]},
+  {id:'kinkaku',area:'北區',name:'金閣寺＋龍安寺',sc:'asakusa',ic:'lantern',t:['09:00','10:30','13:00','傍晚'],spots:[
+   ['金閣寺','開門就去，晴天倒影最美。',''],
+   ['龍安寺石庭','坐下來靜靜看 15 顆石頭。',''],
+   ['仁和寺','三座寺走路串得起來。',''],
+   ['錦市場＋河原町','回市區吃逛。','錦市場 17 點後很多店收了。']]},
+  {id:'uji',area:'宇治',name:'宇治抹茶一日',sc:'kichijoji',ic:'tree',t:['10:00','12:00','14:00','16:00'],spots:[
+   ['平等院','十圓硬幣上的鳳凰堂。',''],
+   ['表參道抹茶','抹茶甜點、焙茶冰淇淋。',''],
+   ['宇治川散步','',''],
+   ['回程順路伏見稻荷','JR 奈良線回京都會經過稻荷站。','']]},
+  {id:'ginkaku',area:'左京',name:'銀閣寺＋哲學之道',sc:'kichijoji',ic:'tree',t:['09:00','10:30','12:30','15:00'],spots:[
+   ['銀閣寺','枯山水和銀沙灘。',''],
+   ['哲學之道','沿水道散步到南禪寺，春天櫻花步道。',''],
+   ['南禪寺水路閣','紅磚拱橋很好拍。',''],
+   ['蹴上傾斜鐵道','春天櫻花鐵道。','']]},
+  {id:'nara',area:'奈良',name:'奈良一日',sc:'kichijoji',ic:'paw',t:['09:30','11:30','14:00','16:00'],spots:[
+   ['奈良公園餵鹿','',''],['東大寺','',''],['春日大社','石燈籠參道。',''],['奈良町','老街咖啡。','']]},
+  {id:'nishiki',area:'河原町',name:'錦市場＋四條河原町',sc:'shinjuku',ic:'bag',t:['10:00','12:00','15:00','晚上'],spots:[
+   ['錦市場','玉子燒、豆乳甜甜圈、醃漬物，邊走邊吃。','市場內禁止邊走邊吃的店家越來越多，在店門口吃完再走。'],
+   ['寺町、新京極商店街','藥妝、伴手禮。',''],
+   ['高島屋、大丸','百貨地下街。',''],
+   ['先斗町晚餐','鴨川邊的小巷子。','']]}]}
+};
+
+CT['福岡']={code:'FUK',air:'FUK',roma:'FUKUOKA',tag:'麵包超人館・海之中道・太宰府・屋台',bk:'福岡',roomF:0.8,dayF:0.9,car:0,mode:'transit',
+ from:{TPE:{name:'桃園',lcc:11700,fsc:14100,note:'桃園飛福岡只要 2 小時：虎航來回約 NT$9,700（不含行李），華航約 14,100。'},
+  TSA:{name:'松山',...NODIRECT(21600,'福岡')},RMQ:{name:'台中',...NODIRECT(17900,'福岡')},
+  KHH:{name:'高雄',lcc:0,fsc:18200,note:'高雄直飛福岡只有長榮（約 NT$18,200），沒有廉航直飛。'}},
+ arrive:'福岡機場離市區超近，國際線搭巴士到博多站約 15 分鐘；也可以搭接駁巴士到國內線再轉地鐵',
+ early:'福岡機場就在市區旁，起飛前 2 個半小時出發就夠',ic:'Suica 或 ICOCA（福岡的 はやかけん 也能刷）',
+ firstFam:['博多站屋頂廣場','博多站 JR 博多城屋頂有小火車和遊樂區，吃飯補貨都在站內。'],
+ firstAdult:['博多拉麵＋中洲屋台','先吃一碗豚骨拉麵，晚上到中洲屋台喝一杯。'],
+ lastFam:['天神地下街最後採買','有屋頂的地下街，伴手禮一次買齊，地鐵直達機場。'],
+ lastAdult:['櫛田神社＋博多伴手禮','早上逛櫛田神社，明太子伴手禮在博多站買。'],
+ rec:fam=>fam?'hakata':'tenjin',
+ stays:[ST('hakata','博多站','$',3600,4600,5500,'地鐵 5 分鐘到機場；新幹線、往太宰府的巴士都在這','晚上不如天神熱鬧','帶小孩、要搭新幹線'),
+  ST('tenjin','天神','$$',4400,5100,5700,'百貨、地下街、屋台最集中；去太宰府、柳川的西鐵電車在這','飯店價格比博多高一點','愛逛街、朋友出遊'),
+  ST('nakasu','中洲川端','$$',4300,5300,8400,'麵包超人博物館、運河城、屋台都走路就到','晚上酒吧區比較吵','想住正中間')],
+ bases:{hakata:'博多站',tenjin:'天神站',nakasu:'中洲川端站'},
+ dest:{marine:'海之中道海洋世界',anpanman:'福岡麵包超人兒童博物館',ohori:'大濠公園',zoo:'福岡市動物園',dazaifu:'太宰府天滿宮',momochi:'福岡塔',canal:'博多運河城',tenjinshop:'天神地下街',mojiko:'門司港站',yanagawa:'西鐵柳川站',itoshima:'二見浦 夫婦岩'},
+ route:{
+  marine:{hakata:'JR 鹿兒島本線到香椎，轉香椎線到海之中道，約 45 分鐘',tenjin:'搭巴士到博多碼頭，再搭渡輪到海之中道，共約 45 分鐘',nakasu:'搭巴士或計程車到博多碼頭，再搭渡輪，共約 40 分鐘',tip:'渡輪本身就是小孩的遊樂設施，去程搭船、回程搭 JR 很推薦。'},
+  anpanman:{hakata:'地鐵空港線到中洲川端，約 3 分鐘',tenjin:'地鐵空港線一站到中洲川端，約 2 分鐘',nakasu:'走路就到（博多河畔商城裡）'},
+  ohori:{hakata:'地鐵空港線直達大濠公園，約 10 分鐘',tenjin:'地鐵空港線兩站，約 5 分鐘',nakasu:'地鐵空港線直達大濠公園，約 7 分鐘'},
+  zoo:{hakata:'西鐵巴士 58 號到動物園前，約 30 分鐘',tenjin:'西鐵巴士 56 或 58 號到動物園前，約 20 分鐘',nakasu:'走到天神搭西鐵巴士 56 或 58 號，約 30 分鐘'},
+  dazaifu:{hakata:'西鐵巴士「旅人」從博多巴士總站直達太宰府，約 40 分鐘',tenjin:'西鐵天神大牟田線到二日市，轉太宰府線，約 30 分鐘',nakasu:'走到天神搭西鐵電車，約 40 分鐘'},
+  momochi:{hakata:'西鐵巴士 306 號直達福岡塔，約 25 分鐘',tenjin:'西鐵巴士 W1 或 302 號到福岡塔，約 20 分鐘',nakasu:'地鐵空港線到西新，走 20 分鐘，約 30 分鐘'},
+  canal:{hakata:'走路約 10 分鐘',tenjin:'地鐵到祇園，走 5 分鐘，約 10 分鐘',nakasu:'走路約 5 分鐘'},
+  tenjinshop:{hakata:'地鐵空港線到天神，約 5 分鐘',tenjin:'走路就到',nakasu:'走路約 10 分鐘'},
+  mojiko:{hakata:'JR 鹿兒島本線快速到小倉轉門司港，約 90 分鐘；搭新幹線到小倉只要 15 分鐘',tenjin:'地鐵到博多，再同上，約 100 分鐘',nakasu:'地鐵到博多，再同上，約 95 分鐘'},
+  yanagawa:{hakata:'地鐵到天神，轉西鐵特急到西鐵柳川，約 60 分鐘',tenjin:'西鐵天神大牟田線特急直達西鐵柳川，約 50 分鐘',nakasu:'走到天神搭西鐵特急，約 60 分鐘'},
+  itoshima:{hakata:'地鐵空港線直通 JR 筑肥線到筑前前原，約 40 分鐘，海邊要再轉巴士',tenjin:'同空港線直通到筑前前原，約 35 分鐘，再轉巴士',nakasu:'同空港線直通，約 37 分鐘，再轉巴士',tip:'糸島景點很分散，一天的話租車最省時間。'}},
+ pool:{family:[
+  {id:'anpanman',area:'中洲',name:'麵包超人博物館＋運河城',sc:'puroland',ic:'heart',spots:[
+   ['福岡麵包超人兒童博物館','在博多河畔商城裡，有表演、遊戲區、造型麵包，1 歲以上就收門票。','建議早上開門就進去，表演時間進門先看。'],
+   ['博多運河城','走路 5 分鐘，噴水秀每 30 分鐘一場，午餐選擇多。',''],
+   ['中洲屋台（早點去）','傍晚 6 點左右剛開，人少比較好帶小孩坐。','屋台位子小，推車要收起來。']]},
+  {id:'marine',area:'海之中道',name:'海之中道海洋世界',sc:'sea',ic:'fish',spots:[
+   ['搭渡輪過去','從博多碼頭搭船約 20 分鐘，小孩最開心的一段。',''],
+   ['海洋世界','九州的海為主題，海豚秀背景是博多灣，海獺、企鵝都能近看。','大人 2,500、小學生 1,200、3 歲以上幼兒 700 日圓。'],
+   ['海之中道海濱公園','旁邊的大公園有動物區和大型遊具，天氣好可以玩到傍晚。','公園很大，可以租腳踏車。']]},
+  {id:'ohori',area:'中央區',name:'大濠公園＋福岡市動物園',sc:'ueno',ic:'paw',cl:'mon',spots:[
+   ['福岡市動物園','有小型遊樂園、兒童動物區；中學生以下免費。','每週一休園（遇到國定假日改隔天）。'],
+   ['大濠公園','湖邊散步、天鵝船、兒童遊具區。','動物園和大濠公園中間要搭巴士或計程車。'],
+   ['福岡城跡','大濠公園旁邊，城牆遺跡可以爬上去看市景。','']]},
+  {id:'dazaifu',area:'太宰府',name:'太宰府天滿宮',sc:'asakusa',ic:'lantern',spots:[
+   ['太宰府天滿宮','祈求學業的神社，摸牛的頭會變聰明。',''],
+   ['參道梅枝餅','現烤的紅豆餅，一個 150 日圓左右。',''],
+   ['九州國立博物館','走手扶梯通道過去，一樓的體驗區「あじっぱ」免費，小孩可以玩樂器、穿衣服。','週一休館。']]},
+  {id:'momochi',area:'百道濱',name:'福岡塔＋百道海濱',sc:'sea',ic:'wave',spots:[
+   ['百道海濱','人工沙灘，小孩可以玩沙。',''],
+   ['福岡塔','傍晚上去看夕陽和博多灣。',''],
+   ['MARK IS 福岡百道','購物中心裡有兒童遊戲區和餐廳。','']]},
+  {id:'mojiko',area:'北九州',name:'門司港懷舊一日遊',sc:'railway',ic:'train',spots:[
+   ['門司港站','大正時期的車站建築，旁邊的九州鐵道紀念館有火車可以爬上去。','鐵道紀念館每月固定休館日，出發前看官網。'],
+   ['門司港懷舊區','燒咖哩是在地名物。',''],
+   ['搭渡輪到唐戶市場','5 分鐘船程到下關，週末唐戶市場有平價壽司。','唐戶市場的壽司攤主要在週五到週日。']]}],
+ adult:[
+  {id:'canal',area:'博多',name:'博多老街＋運河城',sc:'shinjuku',ic:'city',t:['10:00','12:00','15:00','晚上'],spots:[
+   ['櫛田神社','博多祇園山笠的神社，裡面有一座山笠展示。',''],
+   ['博多拉麵','一蘭、一風堂的發源地都在附近。',''],
+   ['博多運河城','購物、噴水秀。',''],
+   ['中洲屋台','河邊的屋台，一人一攤點兩樣就好，多跑幾攤。','現金準備好，部分屋台不收卡。']]},
+  {id:'tenjinshop',area:'天神',name:'天神購物＋大濠公園',sc:'shinjuku',ic:'bag',t:['10:00','12:00','14:30','晚上'],spots:[
+   ['大濠公園','湖邊咖啡店吃早午餐。',''],
+   ['福岡城跡','城牆上看市景。',''],
+   ['天神地下街＋大名','百貨、古著、咖啡。',''],
+   ['長濱屋台或天神屋台','',''] ]},
+  {id:'dazaifu',area:'太宰府',name:'太宰府＋柳川',sc:'asakusa',ic:'lantern',t:['09:00','11:00','13:30','16:00'],spots:[
+   ['太宰府天滿宮','早上人少。',''],
+   ['參道梅枝餅、隈研吾星巴克','木條交錯的星巴克很好拍。',''],
+   ['柳川遊船','西鐵轉車到柳川，坐小船慢慢遊水道。','冬天船上有暖桌。'],
+   ['柳川鰻魚蒸籠飯','柳川名物。','']]},
+  {id:'momochi',area:'百道濱',name:'福岡塔＋百道濱',sc:'sea',ic:'wave',t:['10:00','12:00','15:00','傍晚'],spots:[
+   ['西新商店街','在地人逛的商店街。',''],
+   ['百道海濱','',''],
+   ['福岡 PayPay 巨蛋周邊','有比賽的話可以看棒球。',''],
+   ['福岡塔看夕陽','日落前 30 分鐘上去。','']]},
+  {id:'mojiko',area:'北九州',name:'門司港＋下關',sc:'railway',ic:'train',t:['09:00','11:30','13:30','16:00'],spots:[
+   ['門司港懷舊區','大正時期建築。',''],
+   ['燒咖哩午餐','',''],
+   ['渡輪到下關唐戶市場','週末有平價壽司攤。',''],
+   ['關門海峽步行隧道','走海底隧道從九州走到本州。','']]},
+  {id:'itoshima',area:'糸島',name:'糸島海邊',sc:'sea',ic:'wave',t:['10:00','12:00','14:00','傍晚'],spots:[
+   ['櫻井二見浦夫婦岩','白色鳥居站在海上，夕陽時最美。','景點分散，建議租車。'],
+   ['海邊咖啡店','沿海公路很多海景咖啡店。',''],
+   ['糸島牡蠣小屋','冬天限定的烤牡蠣。','大約 11 月到 3 月才有。'],
+   ['看夕陽','','']]}]}
+};
+
+CT['沖繩']={code:'OKA',air:'OKA',roma:'OKINAWA',tag:'美麗海水族館・古宇利島・美國村',bk:'沖繩',roomF:0.75,dayF:0.85,car:1500,mode:'driving',
+ from:{TPE:{name:'桃園',lcc:7000,fsc:10400,note:'沖繩最便宜：虎航來回約 NT$5,100（不含行李），華航約 10,400。'},
+  TSA:{name:'松山',...NODIRECT(20200,'沖繩')},
+  RMQ:{name:'台中',lcc:0,fsc:8500,note:'台中直飛沖繩查到星宇約 NT$8,500，比桃園的傳統航空還便宜。'},
+  KHH:{name:'高雄',lcc:9300,fsc:10300,note:'高雄有直飛：捷星日本約 NT$7,400（不含行李），星宇約 10,300。'}},
+ arrive:'那霸機場出來先去租車公司取車（多半有接駁車）；不租車的話搭單軌電車到縣廳前約 12 分鐘',
+ early:'還車要先回租車公司再搭接駁車到機場，起飛前 3 小時半開始還車',ic:'單軌電車可以刷 Suica 等交通卡，巴士部分路線不行',
+ firstFam:['國際通＋超市補貨','國際通走走，晚餐吃沖繩麵；大型超市補尿布、飲料。'],
+ firstAdult:['國際通＋居酒屋','第一晚在國際通喝 Orion 啤酒、吃苦瓜炒。'],
+ lastFam:['來客夢 AEON 最後採買','大型購物中心，有兒童遊戲區，伴手禮、零食一次買齊。'],
+ lastAdult:['瀨長島 Umikaji Terrace','機場旁邊的白色小島，看飛機起降、買伴手禮。'],
+ rec:fam=>'naha',
+ stays:[ST('naha','那霸（國際通）','$',2500,2800,3200,'離機場近、沒租車也能搭單軌電車；國際通吃逛最方便','去北部美麗海要開 1 個半小時以上','第一次來、前後晚住'),
+  ST('chatan','北谷（美國村）','$$',3500,5000,5900,'在本島中間，往南往北都順；美國村、海邊夕陽走路就到','停車場多半要另外付錢','親子、想住海邊又方便'),
+  ST('onna','恩納（海景度假村）','$$$',5000,7000,8900,'度假村有泳池、海灘，小孩可以待一整天','房價最高，附近吃的少','想放空、度假型'),
+  ST('motobu','本部（美麗海附近）','$',2600,3400,4700,'美麗海水族館、古宇利島都在 30 分鐘內','離機場最遠，晚上很安靜','要玩北部兩天')],
+ bases:{naha:'縣廳前站',chatan:'美國村',onna:'恩納村',motobu:'本部町'},
+ dest:{churaumi:'沖繩美麗海水族館',kouri:'古宇利大橋',american:'美國村',naharoute:'國際通',south:'沖繩世界',botanical:'東南植物樂園',rycom:'永旺夢樂城沖繩來客夢',manzamo:'萬座毛',kaichu:'海中道路',pineapple:'名護鳳梨園'},
+ route:{
+  churaumi:{naha:'開車約 1 小時 40 分（走沖繩自動車道到許田）',chatan:'開車約 1 小時 20 分',onna:'開車約 50 分鐘',motobu:'開車約 10 分鐘',tip:'停車場免費，最近水族館的是 P7。'},
+  kouri:{naha:'開車約 1 小時 30 分',chatan:'開車約 1 小時 15 分',onna:'開車約 50 分鐘',motobu:'開車約 25 分鐘'},
+  pineapple:{naha:'開車約 1 小時 20 分',chatan:'開車約 1 小時',onna:'開車約 40 分鐘',motobu:'開車約 15 分鐘'},
+  american:{naha:'開車約 30 分鐘',chatan:'走路就到',onna:'開車約 40 分鐘',motobu:'開車約 1 小時 20 分'},
+  naharoute:{naha:'走路就到',chatan:'開車約 35 分鐘',onna:'開車約 1 小時',motobu:'開車約 1 小時 40 分'},
+  south:{naha:'開車約 30 分鐘',chatan:'開車約 50 分鐘',onna:'開車約 1 小時 20 分',motobu:'開車約 2 小時'},
+  botanical:{naha:'開車約 40 分鐘',chatan:'開車約 25 分鐘',onna:'開車約 40 分鐘',motobu:'開車約 1 小時 10 分'},
+  rycom:{naha:'開車約 30 分鐘',chatan:'開車約 15 分鐘',onna:'開車約 45 分鐘',motobu:'開車約 1 小時 20 分'},
+  manzamo:{naha:'開車約 1 小時',chatan:'開車約 45 分鐘',onna:'開車約 10 分鐘',motobu:'開車約 45 分鐘'},
+  kaichu:{naha:'開車約 1 小時',chatan:'開車約 45 分鐘',onna:'開車約 50 分鐘',motobu:'開車約 1 小時 20 分'}},
+ pool:{family:[
+  {id:'churaumi',area:'本部',name:'美麗海水族館＋海洋博公園',sc:'ikebukuro',ic:'fish',spots:[
+   ['沖繩美麗海水族館','鯨鯊大水槽是重點，可以上 4 樓看餵食。冬天 8:30～18:30，17:30 停止入館。','6 歲以下免費；停車場免費，P7 最近。'],
+   ['海豚劇場（免費）','海洋博公園的海豚表演不用門票，看好場次時間。',''],
+   ['翡翠海灘','公園裡的白沙灘，夏天可以玩水，冬天散步拍照。','']]},
+  {id:'kouri',area:'今歸仁',name:'古宇利島＋鳳梨園',sc:'sea',ic:'wave',spots:[
+   ['名護鳳梨園','坐鳳梨造型的自動車逛園區，試吃鳳梨甜點。',''],
+   ['古宇利大橋','開車過海上大橋，橋頭停車場可以下來拍照。',''],
+   ['古宇利海灘','橋下的淺灘，水很清，小孩可以玩沙。','冬天風大，帶外套。']]},
+  {id:'american',area:'北谷',name:'美國村＋北谷海邊',sc:'sea',ic:'wheel',spots:[
+   ['美國村','摩天輪、美式小店、漢堡店。',''],
+   ['日落海灘','傍晚在海堤看夕陽，有遊具區。',''],
+   ['美國村晚餐','牛排、Taco Rice、Blue Seal 冰淇淋。','']]},
+  {id:'south',area:'南城',name:'沖繩世界＋南部海岸',sc:'sea',ic:'tree',spots:[
+   ['沖繩世界玉泉洞','鐘乳石洞走一圈約 30 分鐘，琉球王國村有太鼓表演。','洞裡有階梯，推車要停外面。'],
+   ['知念岬公園','開闊的海岬步道，看太平洋。',''],
+   ['新原海灘玻璃船','坐玻璃底船看熱帶魚。','風浪大會停航。']]},
+  {id:'botanical',area:'沖繩市',name:'東南植物樂園＋來客夢',sc:'kichijoji',ic:'tree',spots:[
+   ['東南植物樂園','熱帶植物、水豚、羊駝可以餵；冬天晚上有燈光活動。',''],
+   ['永旺夢樂城沖繩來客夢','沖繩最大的購物中心，下雨天的救星。',''],
+   ['來客夢樓上看海景','頂樓餐廳看得到海。','']]},
+  {id:'naharoute',area:'那霸',name:'那霸市區＋國際通',sc:'shinjuku',ic:'city',spots:[
+   ['首里城公園','正殿在重建，可以看修復過程，園區走一圈。','開放範圍會變動，出發前看官網。'],
+   ['第一牧志公設市場','一樓買海鮮，拿上二樓請餐廳代煮。',''],
+   ['國際通','伴手禮、紅芋塔、Blue Seal。','']]}],
+ adult:[
+  {id:'churaumi',area:'本部',name:'美麗海＋備瀨福木林道',sc:'ikebukuro',ic:'fish',t:['08:30','11:00','13:30','傍晚'],spots:[
+   ['美麗海水族館','開館就進去，鯨鯊大水槽。',''],
+   ['備瀨福木林道','騎腳踏車穿過福木林道，盡頭是海。',''],
+   ['海邊咖啡午餐','',''],
+   ['古宇利島夕陽','','']]},
+  {id:'manzamo',area:'恩納',name:'萬座毛＋青之洞窟',sc:'sea',ic:'wave',t:['08:00','11:00','13:30','傍晚'],spots:[
+   ['真榮田岬青之洞窟浮潛','早上浪小、光線好，跟團最安全。','冬天水溫低，業者會提供防寒衣。'],
+   ['萬座毛','象鼻岩斷崖。',''],
+   ['恩納海景咖啡','',''],
+   ['殘波岬看夕陽','','']]},
+  {id:'kaichu',area:'東海岸',name:'海中道路＋伊計島',sc:'sea',ic:'wave',t:['09:00','11:00','13:30','16:00'],spots:[
+   ['海中道路','開車穿過海上的直路。',''],
+   ['濱比嘉島','傳說中的神之島。',''],
+   ['伊計海灘','透明的淺灘。',''],
+   ['回程勝連城跡','世界遺產城跡，看海景。','']]},
+  {id:'south',area:'南城',name:'南部聖地巡禮',sc:'sea',ic:'tree',t:['09:00','11:00','13:30','16:00'],spots:[
+   ['齋場御嶽','琉球最重要的聖地。',''],
+   ['知念岬','',''],
+   ['海景咖啡（山之茶屋、浜邊の茶屋）','',''],
+   ['瀨長島看飛機','','']]},
+  {id:'american',area:'北谷',name:'美國村＋北谷',sc:'sea',ic:'wheel',t:['11:00','13:00','15:00','傍晚'],spots:[
+   ['港川外人住宅','美式平房改成的咖啡店、選物店。',''],
+   ['美國村','',''],
+   ['北谷海邊散步','',''],
+   ['日落海灘夕陽＋晚餐','','']]},
+  {id:'naharoute',area:'那霸',name:'那霸一日',sc:'shinjuku',ic:'city',t:['09:30','12:00','14:30','晚上'],spots:[
+   ['首里城公園','正殿重建中。',''],
+   ['第一牧志公設市場','',''],
+   ['壺屋陶器街','',''],
+   ['國際通、榮町市場居酒屋','','']]}]}
+};
+
+CT['北海道']={code:'SPK',air:'CTS',roma:'HOKKAIDO',tag:'旭山動物園・小樽・札幌雪祭・溫泉',bk:'札幌',roomF:0.9,dayF:1,car:0,mode:'transit',
+ from:{TPE:{name:'桃園',lcc:14600,fsc:19100,note:'桃園飛新千歲：酷航來回約 NT$12,600（不含行李），星宇約 19,100。'},
+  TSA:{name:'松山',...NODIRECT(21800,'札幌')},
+  RMQ:{name:'台中',lcc:0,fsc:27700,note:'台中直飛札幌只有星宇（約 NT$27,700），沒有廉航直飛。'},
+  KHH:{name:'高雄',...NODIRECT(0,'札幌')}},
+ arrive:'新千歲機場搭 JR 快速「Airport」到札幌站大約 37 分鐘，一進市區就很方便',
+ early:'新千歲機場到市區要 40 分鐘，冬天大雪可能延誤，起飛前 3 個半小時出發',ic:'Kitaca 或 Suica',
+ firstFam:['札幌站周邊','JR 塔、大丸百貨都在站邊，吃湯咖哩，補買手套、雪靴。'],
+ firstAdult:['薄野拉麵橫丁＋成吉思汗烤肉','第一晚吃札幌味噌拉麵或成吉思汗烤羊肉。'],
+ lastFam:['札幌站最後採買','白色戀人、六花亭、Royce 在站內和機場都買得到。'],
+ lastAdult:['二條市場海鮮丼','早上吃海鮮丼再去機場，新千歲機場本身也很好逛。'],
+ rec:fam=>'sapporo',
+ stays:[ST('sapporo','札幌站','$$',5100,6500,7500,'JR 直達機場；去小樽、旭川、登別都從這裡出發，地下街冬天不用走在雪裡','房價較高','帶小孩、要搭 JR 去外地'),
+  ST('susukino','薄野','$',4000,5100,7100,'吃喝最多，拉麵橫丁、居酒屋走路到；地鐵一站到札幌站','晚上酒吧區比較吵','愛吃、朋友出遊'),
+  ST('otaru','小樽','$$',4000,6400,6900,'晚上的運河燈光很美，人潮散了才好拍','每天進出札幌要 40 分鐘車程','想住一晚感受小樽')],
+ bases:{sapporo:'札幌站',susukino:'薄野站',otaru:'小樽站'},
+ dest:{asahiyama:'旭山動物園',otaru:'小樽運河',odori:'大通公園',moiwa:'藻岩山纜車',takino:'國營瀧野鈴蘭丘陵公園',noboribetsu:'登別溫泉',jozankei:'定山溪溫泉',beer:'札幌啤酒博物館',maruyama:'札幌市圓山動物園'},
+ route:{
+  asahiyama:{sapporo:'JR 特急「神威」或「丁香」到旭川約 85 分鐘，轉往旭山動物園的路線巴士約 40 分鐘',susukino:'地鐵南北線到札幌，再同上，約 2 小時 15 分',otaru:'JR 到札幌轉特急到旭川，再轉巴士，約 2 小時 40 分',tip:'特急車票可以先在 JR 北海道網站或站內機器買指定席。'},
+  otaru:{sapporo:'JR 快速或區間車到小樽，約 35～45 分鐘',susukino:'地鐵南北線到札幌，轉 JR 到小樽，約 50 分鐘',otaru:'走路就到',tip:'往小樽坐右邊的位子，沿途是海景。'},
+  odori:{sapporo:'走路約 10 分鐘，或地鐵南北線一站到大通',susukino:'走路約 10 分鐘',otaru:'JR 到札幌，再走到大通，約 50 分鐘'},
+  moiwa:{sapporo:'地鐵南北線到薄野，轉市電到「纜車入口」，再搭免費接駁巴士到山麓站，約 40 分鐘',susukino:'市電從薄野到纜車入口，再轉接駁巴士，約 25 分鐘',otaru:'JR 到札幌再同上，約 1 小時 20 分'},
+  takino:{sapporo:'地鐵南北線到真駒內，轉巴士到瀧野公園，約 1 小時',susukino:'地鐵南北線到真駒內，轉巴士，約 55 分鐘',otaru:'JR 到札幌再同上，約 1 小時 40 分'},
+  noboribetsu:{sapporo:'JR 特急「北斗」到登別約 70 分鐘，轉巴士到登別溫泉約 15 分鐘',susukino:'地鐵到札幌再同上，約 1 小時 40 分',otaru:'JR 到札幌再同上，約 2 小時 15 分'},
+  jozankei:{sapporo:'札幌站前搭定鐵巴士「河童 Liner 號」到定山溪，約 60 分鐘（要預約）',susukino:'地鐵一站到札幌站，再搭河童 Liner 號，約 75 分鐘',otaru:'JR 到札幌再同上，約 1 小時 50 分'},
+  beer:{sapporo:'搭中央巴士「札幌工廠線」約 10 分鐘，或走路 25 分鐘',susukino:'地鐵東豐線到東區役所前，走 10 分鐘，約 20 分鐘',otaru:'JR 到札幌再搭巴士，約 1 小時'},
+  maruyama:{sapporo:'地鐵南北線到大通，轉東西線到圓山公園，再搭巴士或走 15 分鐘，約 35 分鐘',susukino:'地鐵到大通轉東西線到圓山公園，再走 15 分鐘，約 35 分鐘',otaru:'JR 到札幌再同上，約 1 小時 15 分'}},
+ pool:{family:[
+  {id:'asahiyama',area:'旭川',name:'旭山動物園一日遊',sc:'ueno',ic:'paw',park:1,spots:[
+   ['搭特急到旭川','札幌出發約 85 分鐘，車窗外整片雪原。','早上 8 點左右的班次出發，才來得及 10:30 開園。'],
+   ['旭山動物園','北極熊跳水、海豹從圓柱水管游過去；冬天還有企鵝散步。冬季 10:30～15:30，15:00 停止入園。','中學生以下免費；12/30～1/1 休園。'],
+   ['回旭川站吃旭川拉麵','車站旁的 AEON 可以休息、買東西。','']]},
+  {id:'otaru',area:'小樽',name:'小樽運河＋音樂盒堂',sc:'snow',ic:'ship',spots:[
+   ['小樽運河','石造倉庫和運河，冬天下雪最有感覺。','坡道結冰很滑，鞋底要有防滑。'],
+   ['堺町通商店街','北一硝子、LeTAO、各種甜點，小孩會一路吃。',''],
+   ['小樽音樂盒堂','蒸汽時鐘每 15 分鐘響一次，可以 DIY 音樂盒。','易碎品多，小小孩牽好。']]},
+  {id:'odori',area:'大通',name:'大通公園＋電視塔＋狸小路',sc:'snow',ic:'city',spots:[
+   ['大通公園','冬天整片雪地可以堆雪人；2 月初是札幌雪祭。','2027 年雪祭是 2/4～2/11。'],
+   ['札幌電視塔','看整條大通公園。',''],
+   ['狸小路商店街','有屋頂的商店街，藥妝、玩具、扭蛋。','']]},
+  {id:'takino',area:'南區',name:'瀧野公園玩雪',sc:'snow',ic:'tree',spots:[
+   ['滑雪圈、雪盆','冬天的瀧野公園是大型雪地樂園，有雪盆、滑雪圈坡道。','冬季限定，出發前看官網的開放期間。'],
+   ['堆雪人、雪地健行','可以租雪鞋。',''],
+   ['回市區泡湯','玩雪後去錢湯或飯店大浴場暖身。','']]},
+  {id:'maruyama',area:'圓山',name:'圓山動物園＋北海道神宮',sc:'ueno',ic:'paw',spots:[
+   ['圓山動物園','北極熊水中隧道、雪豹、小貓熊，冬天動物特別有精神。冬季 9:30～16:00。','每月第 2、4 個週三休園（遇假日改隔天），12/29～31 休；中學生以下免費。'],
+   ['北海道神宮','雪中的神社很美，六花亭的判官燒在境內茶屋。',''],
+   ['圓山一帶咖啡店','','']]},
+  {id:'noboribetsu',area:'登別',name:'登別溫泉一日',sc:'onsen',ic:'wave',spots:[
+   ['地獄谷','冒煙的火山谷，步道約 20 分鐘。','冬天步道結冰，要穿防滑鞋。'],
+   ['登別熊牧場','搭纜車上山看棕熊，可以買餅乾餵。',''],
+   ['泡溫泉','溫泉旅館大多提供不住宿的日歸溫泉。','']]},
+  {id:'moiwa',area:'南區',name:'藻岩山夜景＋湯咖哩',sc:'shinjuku',ic:'city',spots:[
+   ['湯咖哩晚餐','札幌名物，可以選辣度，小孩選 0 辣。',''],
+   ['藻岩山纜車','纜車加迷你纜車到山頂，看札幌夜景。','山頂很冷，帽子手套要戴。'],
+   ['回飯店休息','','']]}],
+ adult:[
+  {id:'odori',area:'大通',name:'札幌市區一日',sc:'snow',ic:'city',t:['08:00','10:30','13:00','晚上'],spots:[
+   ['二條市場海鮮丼','早上吃最新鮮。',''],
+   ['大通公園＋電視塔','2 月初雪祭期間大雪像。',''],
+   ['狸小路、PARCO','',''],
+   ['薄野成吉思汗烤肉','','']]},
+  {id:'otaru',area:'小樽',name:'小樽一日',sc:'snow',ic:'ship',t:['10:00','12:00','14:30','傍晚'],spots:[
+   ['小樽運河','',''],
+   ['三角市場海鮮','',''],
+   ['堺町通、北一硝子、LeTAO','',''],
+   ['運河點燈','傍晚點燈後最美。','']]},
+  {id:'asahiyama',area:'旭川',name:'旭山動物園＋旭川',sc:'ueno',ic:'paw',park:1,t:['08:00','10:30','13:30','傍晚'],spots:[
+   ['搭特急到旭川','',''],
+   ['旭山動物園','冬季 10:30～15:30，企鵝散步。',''],
+   ['旭川拉麵','',''],
+   ['回札幌','','']]},
+  {id:'jozankei',area:'定山溪',name:'定山溪溫泉',sc:'onsen',ic:'wave',t:['10:00','12:00','14:00','傍晚'],spots:[
+   ['搭河童 Liner 號','',''],
+   ['日歸溫泉','',''],
+   ['二見吊橋','溪谷吊橋。',''],
+   ['回札幌','','']]},
+  {id:'beer',area:'東區',name:'札幌啤酒博物館＋藻岩山',sc:'shinjuku',ic:'city',t:['11:00','13:00','16:00','晚上'],spots:[
+   ['札幌啤酒博物館','付費導覽有試飲。',''],
+   ['啤酒園成吉思汗烤肉吃到飽','',''],
+   ['藻岩山夜景','',''],
+   ['薄野喝一杯','','']]},
+  {id:'noboribetsu',area:'登別',name:'登別溫泉',sc:'onsen',ic:'wave',t:['09:00','11:00','14:00','16:00'],spots:[
+   ['地獄谷','',''],
+   ['大湯沼','',''],
+   ['日歸溫泉','',''],
+   ['回札幌','','']]}]}
+};
+CT['東京']={code:'TYO',air:'TYO',roma:'TOKYO',tag:'迪士尼・上野・淺草・豐洲・三麗鷗樂園',bk:'東京',roomF:1,dayF:1,car:0,mode:'transit',tokyo:1,
+ from:COST.from,stays:STAYS,bases:BASES,rkey:RKEY,dest:DEST,route:ROUTE,pool:POOL,mappos:MAPPOS,basepos:BASEPOS,ic:'Suica 或 PASMO'};
+const CITY_ORDER=['東京','大阪','京都','福岡','沖繩','北海道','名古屋'];
+const CITY_COLOR={'東京':'#1E2A4A','大阪':'#B0413E','京都':'#6B4E71','福岡':'#2E6F8E','沖繩':'#1F8A85','北海道':'#3C5A8A','名古屋':'#8A6D1F'};
+let AIC0=null;
+const C=()=>CT[S.city]||CT['東京'];
+const isTYO=()=>!!C().tokyo;
+function useCity(){
+  const c=C();if(!AIC0)AIC0={...AREA_IC};
+  POOL=c.pool;STAYS=c.stays;BASES=c.bases;DEST=c.dest;ROUTE=c.route;COST.from=c.from;
+  RKEY=c.rkey||Object.fromEntries(c.stays.map(x=>[x.id,x.id]));MAPPOS=c.mappos||{};BASEPOS=c.basepos||{};
+  AREA_IC={...AIC0};[...c.pool.family,...c.pool.adult].forEach(p=>{if(p.ic)AREA_IC[p.id]=p.ic});
+  if(S.stay&&!STAYS.some(x=>x.id===S.stay))S.stay=null;
+  if(S.from&&COST.from[S.from]&&COST.from[S.from].x)S.from=null;
+}
+
+/* 直飛班表：Google 航班 2027/1/10 去、1/14 回 單程實查；每個時段挑最便宜的廉航與傳統航空各一班 */
+const FL={"TYO":{"TPE":{"o":[[0,"00:10","TPE","04:00","HND","台灣虎航",1,7999],[1,"02:30","TPE","06:35","NRT","捷星日本",1,7556],[2,"09:30","TPE","13:30","NRT","中華航空",0,9981],[3,"12:10","TPE","16:25","NRT","泰國獅航",1,7256],[3,"10:10","TPE","14:20","NRT","星宇航空",0,9372],[4,"14:25","TPE","18:30","NRT","酷航",1,7170],[4,"15:00","TPE","19:00","NRT","星宇航空",0,9108]],"b":[[1,"08:30","NRT","11:50","TPE","捷星日本",1,4210],[1,"09:20","NRT","12:30","TPE","中華航空",0,8007],[2,"12:10","NRT","15:10","TPE","酷航",1,3636],[2,"13:00","NRT","16:05","TPE","長榮航空",0,8420],[3,"16:35","NRT","20:00","TPE","樂桃航空",1,4522],[3,"14:00","NRT","17:05","TPE","長榮航空",0,8420],[4,"22:25","NRT","01:30+1","TPE","捷星日本",1,4308],[4,"20:20","NRT","23:25","TPE","長榮航空",0,8420]]},"TSA":{"o":[[2,"09:00","TSA","12:50","HND","中華航空",0,11458],[3,"13:30","TSA","17:25","HND","全日空",0,12639],[4,"18:25","TSA","22:15","HND","中華航空",0,9898]],"b":[[1,"10:25","HND","13:25","TSA","長榮航空",0,8645],[2,"12:15","HND","15:05","TSA","長榮航空",0,8645],[3,"14:15","HND","17:15","TSA","中華航空",0,14818],[4,"18:05","HND","21:00","TSA","日本航空",0,31911]]},"RMQ":{"o":[[2,"09:15","RMQ","13:25","NRT","星宇航空",0,22940]],"b":[[3,"14:25","NRT","17:55","RMQ","星宇航空",0,15990]]},"KHH":{"o":[[2,"08:00","KHH","12:10","NRT","台灣虎航",1,9499],[2,"07:00","KHH","11:25","NRT","長榮航空",0,10173],[3,"11:30","KHH","15:55","NRT","聯合航空",0,12108],[4,"15:10","KHH","19:40","NRT","捷星日本",1,8673]],"b":[[1,"09:25","NRT","13:00","KHH","捷星日本",1,4870],[2,"13:00","NRT","16:40","KHH","台灣虎航",1,5850],[2,"12:25","NRT","15:45","KHH","長榮航空",0,8420],[3,"17:55","NRT","21:30","KHH","聯合航空",0,10532],[4,"19:30","NRT","23:10","KHH","中華航空",0,14092]]}},"KIX":{"TPE":{"o":[[1,"02:30","TPE","06:00","KIX","捷星日本",1,6913],[1,"06:30","TPE","09:55","KIX","長榮航空",0,9633],[2,"07:30","TPE","11:00","KIX","泰越捷",1,5379],[2,"07:40","TPE","11:10","KIX","星宇航空",0,9532],[3,"13:40","TPE","17:10","KIX","樂桃航空",1,6710],[3,"14:20","TPE","17:50","KIX","中華航空",0,9087],[4,"15:40","TPE","19:30","KIX","亞洲航空",1,6879]],"b":[[1,"10:10","KIX","12:40","TPE","樂桃航空",1,3864],[1,"10:55","KIX","13:10","TPE","長榮航空",0,8682],[2,"13:40","KIX","15:40","TPE","泰國獅航",1,3859],[2,"12:45","KIX","15:00","TPE","中華航空",0,8145],[3,"14:55","KIX","17:15","TPE","捷星日本",1,3934],[3,"14:30","KIX","16:50","TPE","中華航空",0,8145],[4,"23:10","KIX","01:30+1","TPE","捷星日本",1,4532],[4,"18:10","KIX","20:25","TPE","長榮航空",0,8682]]},"KHH":{"o":[[1,"06:55","KHH","10:40","KIX","台灣虎航",1,6899],[1,"07:05","KHH","10:55","KIX","長榮航空",0,9633],[2,"09:00","KHH","13:10","KIX","亞洲航空",1,8540],[4,"14:20","KHH","18:05","KIX","樂桃航空",1,5940],[4,"15:25","KHH","19:10","KIX","中華航空",0,11802]],"b":[[1,"10:35","KIX","13:20","KHH","樂桃航空",1,4606],[2,"11:30","KIX","14:00","KHH","台灣虎航",1,4875],[2,"11:55","KIX","14:30","KHH","長榮航空",0,8682],[3,"14:10","KIX","16:30","KHH","亞洲航空",1,5353],[4,"20:10","KIX","22:45","KHH","中華航空",0,13838]]}},"FUK":{"TPE":{"o":[[1,"06:45","TPE","10:00","FUK","台灣虎航",1,4899],[1,"06:50","TPE","10:00","FUK","中華航空",0,8649],[2,"07:05","TPE","11:00","FUK","星宇航空",0,8582],[3,"12:00","TPE","15:20","FUK","亞洲航空",1,5925],[4,"14:45","TPE","18:00","FUK","星宇航空",0,8582]],"b":[[1,"10:55","FUK","12:40","TPE","台灣虎航",1,5081],[2,"11:00","FUK","12:35","TPE","中華航空",0,8269],[3,"16:40","FUK","18:30","TPE","亞洲航空",1,6159],[4,"20:55","FUK","22:40","TPE","長榮航空",0,8785]]},"KHH":{"o":[[4,"15:30","KHH","18:55","FUK","長榮航空",0,11671]],"b":[[2,"11:40","FUK","13:45","KHH","中華航空",0,8269],[4,"19:55","FUK","22:00","KHH","長榮航空",0,10249]]}},"OKA":{"TPE":{"o":[[1,"06:35","TPE","08:55","OKA","台灣虎航",1,3899],[1,"08:10","TPE","10:50","OKA","中華航空",0,7423],[2,"09:45","TPE","12:25","OKA","樂桃航空",1,3440],[2,"10:15","TPE","12:45","OKA","日本越洋航空",0,8601],[3,"14:45","TPE","17:10","OKA","泰越捷",1,2137],[3,"11:40","TPE","14:15","OKA","星宇航空",0,6708],[4,"18:20","TPE","20:40","OKA","台灣虎航",1,2499],[4,"19:40","TPE","22:10","OKA","日本越洋航空",0,5433]],"b":[[1,"09:45","OKA","10:20","TPE","台灣虎航",1,2771],[1,"08:30","OKA","09:15","TPE","日本越洋航空",0,4790],[2,"13:35","OKA","14:20","TPE","樂桃航空",1,3109],[2,"11:55","OKA","12:35","TPE","中華航空",0,6598],[3,"16:50","OKA","17:35","TPE","樂桃航空",1,3109],[3,"17:55","OKA","18:40","TPE","日本越洋航空",0,4790],[4,"18:10","OKA","18:50","TPE","泰越捷",1,3025],[4,"20:25","OKA","21:05","TPE","中華航空",0,6867]]},"RMQ":{"o":[[2,"09:45","RMQ","12:15","OKA","中華航空",0,6466],[3,"13:15","RMQ","15:45","OKA","星宇航空",0,6201],[4,"17:00","RMQ","19:30","OKA","星宇航空",0,5218]],"b":[[2,"13:15","OKA","14:00","RMQ","中華航空",0,6990],[4,"21:05","OKA","21:35","RMQ","台灣虎航",1,3204],[4,"18:50","OKA","19:40","RMQ","星宇航空",0,8475]]},"KHH":{"o":[[2,"11:10","KHH","13:50","OKA","泰國獅航",1,3811],[3,"14:35","KHH","17:15","OKA","捷星日本",1,3355],[4,"17:15","KHH","20:00","OKA","星宇航空",0,6404]],"b":[[3,"14:50","OKA","15:40","KHH","泰國獅航",1,3997],[4,"21:30","OKA","22:25","KHH","台灣虎航",1,4276],[4,"21:00","OKA","22:05","KHH","星宇航空",0,6908]]}},"CTS":{"TPE":{"o":[[1,"05:40","TPE","10:25","CTS","泰越捷",1,6071],[1,"05:00","TPE","09:40","CTS","中華航空",0,20056],[2,"06:15","TPE","11:00","CTS","長榮航空",0,13270],[3,"12:20","TPE","17:00","CTS","酷航",1,6305],[3,"09:15","TPE","14:05","CTS","星宇航空",0,12794]],"b":[[1,"10:40","CTS","14:15","TPE","中華航空",0,10810],[2,"11:55","CTS","15:35","TPE","台灣虎航",1,7230],[2,"12:10","CTS","16:05","TPE","長榮航空",0,11058],[3,"14:00","CTS","17:55","TPE","泰國亞航",1,6303],[3,"15:20","CTS","18:55","TPE","長榮航空",0,11429],[4,"18:15","CTS","22:05","TPE","酷航",1,6770]]},"RMQ":{"o":[[3,"10:20","RMQ","15:00","CTS","星宇航空",0,17386]],"b":[[3,"16:00","CTS","19:55","RMQ","星宇航空",0,12997]]}},"NGO":{"TPE":{"o":[[1,"02:55","TPE","06:25","NGO","樂桃航空",1,8220],[2,"07:40","TPE","11:10","NGO","中華航空",0,9212],[3,"12:00","TPE","15:35","NGO","國泰航空",0,12546],[4,"15:05","TPE","18:50","NGO","台灣虎航",1,6999],[4,"14:55","TPE","18:30","NGO","星宇航空",0,8939]],"b":[[1,"09:50","NGO","12:15","TPE","中華航空",0,10136],[2,"12:05","NGO","14:40","TPE","日本航空",0,10350],[3,"16:40","NGO","19:10","TPE","國泰航空",0,9628],[4,"22:50","NGO","01:30+1","TPE","樂桃航空",1,4608],[4,"19:40","NGO","22:15","TPE","星宇航空",0,12322]]}}};
+const APN={NRT:'成田',HND:'羽田',KIX:'關西',FUK:'福岡',OKA:'那霸',CTS:'新千歲',NGO:'中部',TPE:'桃園',TSA:'松山',RMQ:'台中',KHH:'高雄'};
+const SLOT_O=['凌晨抵達','早上抵達','中午抵達','下午抵達','晚上抵達'],SLOT_B=['凌晨起飛','早上起飛','中午起飛','下午起飛','晚上起飛'];
+
+/* ===== 名古屋 ===== */
+CT['名古屋']={code:'NGO',air:'NGO',roma:'NAGOYA',tag:'樂高樂園・吉卜力公園・鐵道館・犬山城',bk:'名古屋',roomF:0.9,dayF:0.9,car:0,mode:'transit',
+ from:{TPE:{name:'桃園',lcc:13100,fsc:13600,note:'桃園直飛名古屋：虎航來回約 NT$11,600、樂桃約 12,700（不含行李）；星宇約 13,500、華航約 13,800，跟廉航加行李差不多價。'},
+  TSA:{name:'松山',...NODIRECT(0,'名古屋')},RMQ:{name:'台中',...NODIRECT(0,'名古屋')},KHH:{name:'高雄',...NODIRECT(0,'名古屋')}},
+ arrive:'中部國際機場搭名鐵「μSKY」到名鐵名古屋站大約 28 分鐘',early:'中部機場離市區近，起飛前 3 小時從市區出發',ic:'Suica 或 manaca',
+ firstFam:['名古屋站周邊','JR 高島屋、Gate Tower 都在站上，晚餐吃鰻魚飯或味噌豬排，補貨方便。'],
+ firstAdult:['榮商圈＋第一餐','綠洲 21、中部電力 MIRAI TOWER 夜景，晚餐吃手羽先配啤酒。'],
+ lastFam:['名古屋站最後採買','站內伴手禮（蝦仙貝、小倉紅豆）一次買齊，搭 μSKY 去機場。'],
+ lastAdult:['常滑陶器散步道','名鐵往機場順路，老街走一圈再去機場；機場裡的「蝦仙貝之里」可以買伴手禮。'],
+ rec:fam=>'nagoya',
+ stays:[ST('nagoya','名古屋站','$$',5500,7400,9200,'μSKY 直達機場；去樂高、鐵道館的青波線、去犬山的名鐵都在這','站很大，JR 和名鐵出口要分清楚','帶小孩、第一次來'),
+  ST('sakae','榮','$$$',4900,10100,11000,'吃喝逛街最集中，名古屋城、大須商店街都近','去機場要先回名古屋站或金山轉車','愛吃愛逛、朋友出遊'),
+  ST('kanayama','金山','$',3500,4500,4500,'名鐵直達機場、地鐵直達名古屋港水族館；房價最親民','晚上周邊比較安靜、選擇少','省預算')],
+ bases:{nagoya:'名古屋站',sakae:'榮站',kanayama:'金山站'},
+ dest:{legoland:'樂高樂園 日本',railway:'磁浮鐵道館',aquarium:'名古屋港水族館',ghibli:'吉卜力公園',castle:'名古屋城',higashiyama:'東山動植物園',inuyama:'犬山城',sakae:'綠洲21',atsuta:'熱田神宮',shirakawa:'白川鄉',tokoname:'常滑 陶器散步道'},
+ route:{
+  legoland:{nagoya:'搭青波線（あおなみ線）到金城ふ頭，約 24 分鐘',sakae:'地鐵東山線到名古屋，轉青波線到金城ふ頭，約 40 分鐘',kanayama:'JR 一站到名古屋，轉青波線到金城ふ頭，約 35 分鐘',tip:'只去樂高的話不用買一日券；行李箱、便當和零食不能帶進園，水壺可以。'},
+  railway:{nagoya:'搭青波線到金城ふ頭，出站走 2 分鐘，約 26 分鐘',sakae:'地鐵東山線到名古屋，轉青波線，約 40 分鐘',kanayama:'JR 一站到名古屋，轉青波線，約 35 分鐘'},
+  aquarium:{nagoya:'地鐵東山線到榮，轉名城線到金山，再轉名港線到名古屋港，約 30 分鐘',sakae:'地鐵名城線到金山，轉名港線到名古屋港，約 25 分鐘',kanayama:'地鐵名港線直達名古屋港，約 15 分鐘'},
+  ghibli:{nagoya:'地鐵東山線到藤が丘，轉磁浮列車 Linimo 到愛・地球博記念公園，約 55 分鐘',sakae:'地鐵東山線到藤が丘，轉 Linimo，約 45 分鐘',kanayama:'地鐵名城線到榮，轉東山線再轉 Linimo，約 60 分鐘'},
+  castle:{nagoya:'地鐵東山線到榮，轉名城線到名古屋城站，約 15 分鐘',sakae:'地鐵名城線到名古屋城站，約 5 分鐘',kanayama:'地鐵名城線直達名古屋城站，約 15 分鐘'},
+  higashiyama:{nagoya:'地鐵東山線直達東山公園，約 20 分鐘',sakae:'地鐵東山線到東山公園，約 12 分鐘',kanayama:'地鐵名城線到榮，轉東山線，約 25 分鐘'},
+  inuyama:{nagoya:'名鐵犬山線從名鐵名古屋到犬山，約 30 分鐘',sakae:'地鐵東山線到名古屋，轉名鐵犬山線，約 45 分鐘',kanayama:'名鐵經名古屋直達犬山，約 40 分鐘'},
+  sakae:{nagoya:'地鐵東山線到榮，約 5 分鐘',sakae:'走路就到',kanayama:'地鐵名城線到榮，約 7 分鐘'},
+  atsuta:{nagoya:'名鐵到神宮前，約 6 分鐘',sakae:'地鐵名城線到神宮西，約 15 分鐘',kanayama:'名鐵一站到神宮前，約 3 分鐘'},
+  shirakawa:{nagoya:'名鐵巴士中心搭高速巴士到白川鄉約 3 小時，或參加名古屋出發的一日團',sakae:'先到名古屋站名鐵巴士中心，再同上',kanayama:'先到名古屋站名鐵巴士中心，再同上',tip:'冬天山路積雪，一日團最省心；點燈活動日要很早預約。'},
+  tokoname:{nagoya:'名鐵常滑線到常滑，約 35 分鐘',sakae:'到金山轉名鐵常滑線，約 45 分鐘',kanayama:'名鐵常滑線直達常滑，約 30 分鐘'}},
+ pool:{family:[
+  {id:'legoland',area:'金城ふ頭',name:'樂高樂園一整天',sc:'odaiba',ic:'burst',park:1,spots:[
+   ['開園就進去','最晚前一天上網買票，當天買每張貴 ¥500～700；冬天只有 2027/1/13、14、19、20、21 休園。','適合 2～12 歲；行李箱、便當和零食不能帶進園，水壺可以。'],
+   ['迷你樂園＋駕訓學校','用樂高積木蓋的日本各地縮小版街景；小孩可以考「樂高駕照」開小車。','部分設施有身高 90 公分以上的限制。'],
+   ['隔壁 SEA LIFE 水族館','買套票可以兩邊一起玩，室內不怕雨。','']]},
+  {id:'railway',area:'金城ふ頭',name:'磁浮鐵道館',sc:'railway',ic:'train',cl:'tue',spots:[
+   ['磁浮列車與新幹線','39 輛實體車廂，世界最高速紀錄的三台當主角，很多車可以進去看。','每週二休館（遇假日改隔天），12/28～1/1 休；寒暑假期間週二大多照開。'],
+   ['駕駛模擬器、大型鐵道模型','模擬器先到先抽、要另外付費；鐵道模型重現新幹線沿線一整天的風景。',''],
+   ['在新幹線車廂吃火車便當','館內買便當，拿到戶外展示的 N700 系車廂裡吃。','旁邊就是樂高樂園，兩個不要排同一天，玩不完。']]},
+  {id:'aquarium',area:'名古屋港',name:'名古屋港水族館',sc:'ikebukuro',ic:'fish',cl:'mon',spots:[
+   ['南館：企鵝與南極','虎鯨、白鯨、企鵝區是重點。','週一休館（遇假日改隔天），寒暑假、連假期間照開。'],
+   ['海豚表演','日本最大的表演池，前排會濺水。','場次時間進館先看。'],
+   ['名古屋港散步','旁邊的南極觀測船「富士號」可以上船參觀。','']]},
+  {id:'ghibli',area:'長久手',name:'吉卜力公園',sc:'kichijoji',ic:'tree',cl:'tue',spots:[
+   ['吉卜力大倉庫','室內展區，龍貓、神隱少女的場景都能拍照；要依票上的時段入場。','門票是預約制，官網在入園日前兩個月的 10 日 14:00 開賣，週末很快賣完；每週二休園。'],
+   ['咚咚森林（龍貓的家）','小月和小梅的家，在愛・地球博紀念公園裡要走一段。','園區很大，推車和好走的鞋要準備。'],
+   ['魔女之谷','《魔女宅急便》、《霍爾的移動城堡》的街景。','']]},
+  {id:'castle',area:'名古屋城',name:'名古屋城＋大須商店街',sc:'asakusa',ic:'lantern',spots:[
+   ['名古屋城本丸御殿','天守閣因耐震問題暫停開放，但重建的本丸御殿金碧輝煌，很值得看。',''],
+   ['大須商店街','有屋頂的商店街，小吃、扭蛋、古著一路逛，下雨也不怕。',''],
+   ['大須觀音','商店街盡頭的大寺，鴿子很多。','']]},
+  {id:'higashiyama',area:'東山',name:'東山動植物園',sc:'ueno',ic:'paw',cl:'mon',spots:[
+   ['東山動物園','無尾熊、帥氣大猩猩「夏巴尼」很有名；園區大，推車半天。','週一休園（遇假日改隔天）。'],
+   ['兒童動物園＋遊樂園','有小型遊樂設施，小孩放電。',''],
+   ['東山天空塔','傍晚看名古屋市景。','']]},
+  {id:'inuyama',area:'犬山',name:'犬山城下町一日',sc:'asakusa',ic:'lantern',spots:[
+   ['犬山城','日本現存最古老的天守之一，木造樓梯很陡，小小孩要背。',''],
+   ['城下町老街','邊走邊吃：五平餅、飛驒牛串、糰子。',''],
+   ['三光稻荷神社','粉紅愛心繪馬、可以「洗錢」祈福。','']]}],
+ adult:[
+  {id:'castle',area:'名古屋城',name:'名古屋城＋大須',sc:'asakusa',ic:'lantern',t:['09:00','11:30','14:00','傍晚'],spots:[
+   ['名古屋城本丸御殿','天守閣暫停開放，本丸御殿一定要看。',''],['大須觀音','',''],['大須商店街','古著、扭蛋、在地小吃。',''],['大須的台灣拉麵或味噌煮込','','']]},
+  {id:'sakae',area:'榮',name:'榮商圈＋名古屋美食夜',sc:'shinjuku',ic:'city',t:['11:00','13:00','16:00','晚上'],spots:[
+   ['矢場とん 味噌豬排','名古屋必吃，排隊看當下。',''],['松坂屋、PARCO 逛街','',''],['綠洲 21＋中部電力 MIRAI TOWER','傍晚上去看夜景，「水之宇宙船」頂樓免費。',''],['世界の山ちゃん 手羽先','胡椒炸雞翅配啤酒。','']]},
+  {id:'inuyama',area:'犬山',name:'犬山城一日',sc:'asakusa',ic:'lantern',t:['09:30','11:30','13:30','16:00'],spots:[
+   ['犬山城','國寶天守。',''],['城下町','',''],['三光稻荷神社','',''],['有樂苑或木曾川散步','','']]},
+  {id:'shirakawa',area:'白川鄉',name:'白川鄉＋高山一日團',sc:'snow',ic:'tree',t:['08:00','11:00','14:00','傍晚'],spots:[
+   ['高山老街','飛驒牛壽司、宮川朝市。',''],['白川鄉合掌村','先上展望台看全村。',''],['合掌屋內部參觀','',''],['回名古屋','','']]},
+  {id:'atsuta',area:'熱田',name:'熱田神宮＋鰻魚飯三吃',sc:'asakusa',ic:'lantern',t:['10:00','12:00','14:30','傍晚'],spots:[
+   ['熱田神宮','供奉草薙劍的神宮。',''],['鰻魚飯三吃','第一碗直接吃、第二碗加佐料、第三碗倒高湯。','名店要排隊，開店前到。'],['名古屋站 JR 高島屋','',''],['名古屋站周邊居酒屋','','']]},
+  {id:'ghibli',area:'長久手',name:'吉卜力公園',sc:'kichijoji',ic:'tree',t:['09:00','11:00','13:30','16:00'],spots:[
+   ['吉卜力大倉庫','預約制門票，入園日前兩個月的 10 日 14:00 開賣；週二休園。',''],['咚咚森林','',''],['魔女之谷','',''],['回市區','','']]},
+  {id:'tokoname',area:'常滑',name:'常滑陶器散步道＋機場',sc:'sea',ic:'bag',t:['10:00','12:00','14:00','16:00'],spots:[
+   ['常滑陶器散步道','招財貓、土管坂。',''],['招財貓通','',''],['常滑 AEON','',''],['中部機場 Sky Deck 看飛機','','']]}]}
+};
+
+/* ===== 各城市補充的經典行程（蒸餾自近半年台灣 vlog） ===== */
+POOL.family.push(
+ {id:'hp',area:'練馬',name:'哈利波特影城',sc:'disney',ic:'burst',spots:[
+  ['按預約時段入場','門票分日期和入場時段，大人 ¥6,600～7,300 依日期浮動；平日 15:00 就停止入場。','3 歲以下免費；冬季活動 2026/11/13～2027/1/11。'],
+  ['大廳、斜角巷、9¾ 月台','官方建議 3～4 小時，第一次去抓 5～6 小時才逛得完。','推車可以推進去。'],
+  ['回池袋晚餐','西武池袋線回池袋，順路逛陽光城。','']]},
+ {id:'fuji',area:'河口湖',name:'富士山河口湖一日遊',sc:'fuji',ic:'tree',spots:[
+  ['搭巴士或一日團到河口湖','新宿高速巴士約 2 小時；帶小孩參加一日團最省力。','冬天晴天比較容易看到富士山，雲多就看不到，出發前看天氣。'],
+  ['大石公園','湖邊看富士山，有冰淇淋和步道。',''],
+  ['忍野八海','湧泉池清到見底，小孩喜歡看魚。','']]}
+);
+POOL.adult.push(
+ {id:'toyosu',area:'豐洲',name:'豐洲千客萬來＋月島文字燒',sc:'odaiba',ic:'fish',t:['09:00','11:00','14:00','傍晚'],spots:[
+  ['豐洲千客萬來','江戶街景美食街，海鮮丼、壽司當早午餐，屋頂有免費足湯看海。',''],
+  ['teamLab Planets','光著腳走進水裡的展覽，要先買時段票。',''],
+  ['月島文字燒街','一整條街都是文字燒和大阪燒。',''],
+  ['勝鬨橋看夜景','','']]},
+ {id:'fuji',area:'河口湖',name:'富士山河口湖一日遊',sc:'fuji',ic:'tree',t:['07:30','10:30','13:00','16:00'],spots:[
+  ['新宿搭高速巴士','約 2 小時；熱門班次要先訂。',''],
+  ['大石公園＋河口湖','冬天晴天看富士山的機會最大。',''],
+  ['忍野八海','',''],
+  ['新倉山淺間公園五重塔','爬約 400 階，五重塔加富士山是經典構圖。','']]},
+ {id:'hp',area:'練馬',name:'哈利波特影城＋池袋',sc:'disney',ic:'burst',t:['10:00','13:00','16:00','晚上'],spots:[
+  ['哈利波特影城','時段票，大人 ¥6,600～7,300。',''],['影城餐廳奶油啤酒','',''],['池袋扭蛋百貨','整層扭蛋機。',''],['池袋拉麵或燒肉','','']]},
+ {id:'koenji',area:'中央線',name:'中央線散策：高圓寺＋吉祥寺',sc:'kichijoji',ic:'bag',t:['11:00','13:00','15:30','晚上'],spots:[
+  ['高圓寺古著街','純情商店街、PAL 商店街，古著店密度最高。',''],['錢湯體驗','',''],['吉祥寺井之頭公園','',''],['口琴橫丁居酒屋','小巷子裡的立飲小店。','']]}
+);
+ROUTE.hp={ueno:'JR 山手線到池袋，轉西武池袋線到豐島園，約 50 分鐘',shinjuku:'都營大江戶線直達豐島園，約 30 分鐘',tokyo:'丸之內線到池袋，轉西武池袋線到豐島園，約 50 分鐘',ikebukuro:'西武池袋線直達豐島園，約 20 分鐘',hama:'都營大江戶線（大門）直達豐島園，約 50 分鐘',asakusa:'銀座線到上野，轉山手線到池袋再轉西武線，約 55 分鐘',kinshicho:'總武線到代代木，轉大江戶線到豐島園，約 55 分鐘',maihama:'京葉線到東京站，轉丸之內線到池袋再轉西武線，約 75 分鐘'};
+ROUTE.fuji={ueno:'先到新宿高速巴士總站（JR 山手線約 25 分鐘），搭高速巴士到河口湖約 2 小時',shinjuku:'新宿高速巴士總站（Busta 新宿）搭巴士到河口湖，約 2 小時',tokyo:'東京站八重洲也有高速巴士到河口湖，約 2 小時 20 分',ikebukuro:'JR 到新宿 Busta 搭高速巴士，共約 2 小時 20 分',hama:'JR 到新宿 Busta 搭高速巴士，共約 2 小時 30 分',asakusa:'到新宿 Busta 搭高速巴士，共約 2 小時 40 分',kinshicho:'總武線到新宿 Busta 搭高速巴士，共約 2 小時 30 分',maihama:'到新宿 Busta 搭高速巴士，共約 3 小時',tip:'高速巴士要先上網訂位，回程班次也一起訂。'};
+ROUTE.toyosu={ueno:'JR 到新橋，轉百合海鷗號到市場前，約 35 分鐘',shinjuku:'大江戶線到月島，轉有樂町線到豐洲，再轉百合海鷗號一站，約 35 分鐘',tokyo:'JR 到新橋，轉百合海鷗號到市場前，約 25 分鐘',ikebukuro:'有樂町線直達豐洲，轉百合海鷗號一站，約 35 分鐘',hama:'走到汐留搭百合海鷗號到市場前，約 25 分鐘',asakusa:'淺草線到新橋，轉百合海鷗號，約 40 分鐘',kinshicho:'半藏門線到永田町轉有樂町線到豐洲，約 40 分鐘',maihama:'京葉線到新木場轉有樂町線到豐洲，約 25 分鐘'};
+ROUTE.koenji={ueno:'JR 到神田，轉中央線快速到高圓寺（週末快速不停，搭各停），約 35 分鐘',shinjuku:'JR 中央線到高圓寺，約 6 分鐘',tokyo:'JR 中央線到高圓寺，約 25 分鐘',ikebukuro:'JR 到新宿轉中央線，約 20 分鐘',hama:'JR 到東京站轉中央線，約 35 分鐘',asakusa:'銀座線到神田轉中央線，約 40 分鐘',kinshicho:'JR 中央・總武線各站停車直達高圓寺，約 40 分鐘',maihama:'京葉線到東京站轉中央線，約 50 分鐘',tip:'中央線快速週末不停高圓寺，搭黃色的各站停車。'};
+DEST.hp='華納兄弟 東京 哈利波特影城';DEST.fuji='河口湖站';DEST.toyosu='豐洲 千客萬來';DEST.koenji='高圓寺站';
+MAPPOS.hp=[92,52];MAPPOS.fuji=[20,236];MAPPOS.toyosu=[236,178];MAPPOS.koenji=[78,118];
+AREA_IC.hp='burst';AREA_IC.fuji='tree';AREA_IC.toyosu='fish';AREA_IC.koenji='bag';
+
+CT['大阪'].pool.adult.push({id:'katsuoji',area:'箕面',name:'勝尾寺達摩＋箕面',sc:'asakusa',ic:'lantern',t:['09:00','11:30','14:00','傍晚'],spots:[
+  ['勝尾寺','整座寺滿滿的勝運達摩，秋天紅葉很美；從箕面萱野站轉巴士上山。','巴士班次少，先查回程時間。'],['箕面瀑布步道','',''],['箕面 炸紅葉天婦羅','',''],['回梅田','','']]});
+CT['大阪'].route.katsuoji={namba:'御堂筋線（直通北大阪急行）到箕面萱野，轉巴士到勝尾寺，約 70 分鐘',umeda:'御堂筋線到箕面萱野，轉巴士，約 60 分鐘',tennoji:'御堂筋線到箕面萱野，轉巴士，約 80 分鐘',usj:'到梅田轉御堂筋線再轉巴士，約 90 分鐘'};CT['大阪'].dest.katsuoji='勝尾寺';
+CT['京都'].pool.adult.push({id:'kibune',area:'貴船',name:'貴船＋鞍馬',sc:'kichijoji',ic:'tree',t:['09:00','11:30','14:00','16:00'],spots:[
+  ['叡山電鐵到鞍馬','車窗外的楓葉隧道、冬天雪景很有名。',''],['鞍馬寺健行到貴船','山路約 1.5 小時，要穿好走的鞋。',''],['貴船神社','紅燈籠石階是經典畫面，水占卜籤丟進水裡才會浮出字。',''],['川床料理或回出町柳','夏天才有川床。','']]});
+CT['京都'].route.kibune={kyotost:'京阪到出町柳，轉叡山電鐵到鞍馬，約 60 分鐘',kawara:'走到祇園四條搭京阪到出町柳，轉叡山電鐵，約 45 分鐘',karasuma:''};
+CT['京都'].route.kibune.karasuma='地鐵東西線到三條京阪，轉京阪到出町柳，再轉叡山電鐵到鞍馬，約 50 分鐘';CT['京都'].dest.kibune='貴船神社';
+const JUN={id:'junglia',area:'今歸仁',name:'JUNGLIA 叢林樂園',sc:'kichijoji',ic:'burst',park:1,spots:[
+  ['恐龍探險設施','2025 年開幕的大型樂園，坐車被暴龍追的 Dinosaur Safari 最熱門；大人 1 日券 ¥8,800、4～11 歲 ¥5,940。','3 歲以下免費；營業時間依日期變動，先看官網。'],
+  ['熱氣球、溜索','直徑 23 公尺的大氣球、280 公尺的高空溜索，有身高限制。','人多時加買豪華通行證可以少排隊。'],
+  ['傍晚去古宇利島','就在旁邊，開車 15 分鐘。','']]};
+CT['沖繩'].pool.family.splice(1,0,JUN);CT['沖繩'].pool.adult.push({...JUN,t:['09:00','12:00','14:30','傍晚']});
+CT['沖繩'].route.junglia={naha:'開車約 1 小時 30 分',chatan:'開車約 1 小時 10 分',onna:'開車約 45 分鐘',motobu:'開車約 20 分鐘'};CT['沖繩'].dest.junglia='JUNGLIA OKINAWA';
+CT['福岡'].pool.family.push({id:'lalaport',area:'那珂川',name:'LaLaport 福岡＋等身大鋼彈',sc:'shinjuku',ic:'bag',spots:[
+  ['等身大 ν 鋼彈立像','購物中心門口的巨大鋼彈，晚上有燈光演出。',''],['購物中心兒童區','室內遊樂區、玩具店、童裝一次買。',''],['美食街晚餐','','']]});
+CT['福岡'].route.lalaport={hakata:'從博多站搭西鐵巴士約 20 分鐘，或 JR 到竹下站走 10 分鐘',tenjin:'搭西鐵巴士約 30 分鐘',nakasu:'到博多站轉巴士或 JR，約 30 分鐘'};CT['福岡'].dest.lalaport='三井購物公園 LaLaport 福岡';
+CT['福岡'].pool.family.find(p=>p.id==='momochi').spots[2]=['teamLab 森林（BOSS E・ZO）','福岡 PayPay 巨蛋旁的室內數位展，用手機「捕捉」動物，雨天也能玩。','要先上網買票。'];
+CT['北海道'].pool.adult.push({id:'biei',area:'美瑛',name:'美瑛・青池・白鬚瀑布一日團',sc:'snow',ic:'tree',t:['08:00','11:00','14:00','傍晚'],spots:[
+  ['白金青池','冬天點燈的藍色池子，夏天是夢幻藍。','冬天路況差，跟團最安全。'],['白鬚瀑布','',''],['四季彩之丘、聖誕樹之木','',''],['旭川拉麵晚餐','','']]},
+ {id:'teine',area:'手稻',name:'手稻滑雪一日',sc:'snow',ic:'tree',t:['08:30','10:00','13:00','16:00'],spots:[
+  ['手稻滑雪場','札幌市區出發 1 小時內的滑雪場，可以看到石狩灣。','雪具、雪衣都能租；初學者先上半天課。'],['滑雪課','',''],['山上午餐','',''],['回札幌泡湯','','']]});
+CT['北海道'].route.biei={sapporo:'參加札幌站出發的一日團，或搭 JR 特急到旭川再轉車',susukino:'先到札幌站集合，再同上',otaru:'JR 到札幌站集合，再同上'};
+CT['北海道'].route.teine={sapporo:'札幌站前搭滑雪巴士，約 50 分鐘',susukino:'到札幌站轉滑雪巴士，約 60 分鐘',otaru:'JR 到手稻站轉巴士，約 50 分鐘'};
+CT['北海道'].dest.biei='白金青池';CT['北海道'].dest.teine='札幌手稻滑雪場';
+CT['北海道'].pool.family.push({id:'shiroi',area:'宮之澤',name:'白色戀人公園＋圓山',sc:'snow',ic:'heart',spots:[
+  ['白色戀人公園','餅乾工廠參觀、DIY 畫餅乾，冬天整個園區像童話。','DIY 要先預約。'],['北海道神宮','',''],['湯咖哩晚餐','小孩選 0 辣。','']]});
+CT['北海道'].route.shiroi={sapporo:'地鐵東西線（從大通轉）到宮之澤，走 7 分鐘，約 30 分鐘',susukino:'地鐵到大通轉東西線到宮之澤，約 30 分鐘',otaru:'JR 到琴似轉地鐵東西線到宮之澤，約 45 分鐘'};CT['北海道'].dest.shiroi='白色戀人公園';
+
+/* ===== 必吃・必買（area＝對應的那天） ===== */
+const EATBUY={
+ '東京':{eat:[['豐洲千客萬來','toyosu','海鮮丼、壽司早午餐'],['築地場外市場','ginza','玉子燒、海鮮串邊走邊吃'],['梅丘壽司美登利','ginza','銀座 CP 值很高的壽司，排隊名店'],['月島文字燒','toyosu','一整條街的文字燒'],['淺草今半壽喜燒','asakusa','老字號壽喜燒，午間套餐划算'],['淺草炸肉餅、人形燒','asakusa','仲見世通邊走邊吃'],['阿美橫町','ueno','水果串、海鮮丼、平價小吃'],['思い出橫丁','shinjuku','新宿站旁的烤串小巷'],['AFURI 柚子鹽拉麵','shibuya','清爽的柚子鹽湯頭'],['吉祥寺 SATOU 炸肉餅','kichijoji','排隊的和牛炸肉餅'],['池袋牛舌','ikebukuro','厚切牛舌定食'],['東京車站拉麵街','ginza','一次集合 8 家名店']],
+  buy:[['唐吉訶德','shinjuku','藥妝零食最便宜，24 小時'],['池袋扭蛋百貨','ikebukuro','整層樓 3,000 台扭蛋機'],['寶可夢中心','ikebukuro','陽光城裡，限定周邊'],['Bic Camera／友都八喜','akiba','家電、相機、玩具'],['銀座松本清','ginza','藥妝、保健品'],['銀座 Loft、伊東屋','ginza','文具雜貨'],['東京車站一番街','ginza','角色街、零食樂園'],['晴空街道','asakusa','伴手禮、吉卜力、寶可夢'],['高圓寺古著','koenji','古著店最密集'],['阿美橫町','ueno','零食、藥妝、乾貨']]},
+ '大阪':{eat:[['黑門市場','dotonbori','現烤海鮮、和牛串'],['章魚燒（道頓堀）','dotonbori','わなか、甲賀流都在附近'],['大阪燒 美津の','dotonbori','道頓堀排隊大阪燒'],['達摩串炸','shinsekai','醬汁不能沾第二次'],['千成屋綜合果汁','shinsekai','新世界昭和味果汁'],['551 蓬萊肉包','umeda','大阪人的伴手禮，熱的最好吃'],['阪急百貨地下','umeda','甜點熟食一次逛'],['天神橋筋商店街','umeda','日本最長商店街吃到底'],['北新地／福島居酒屋','castle','福島的小酒館比較親民']],
+  buy:[['心齋橋筋商店街','dotonbori','藥妝、服飾一條街'],['道頓堀唐吉訶德','dotonbori','有摩天輪的那間'],['梅田 Yodobashi','umeda','家電、相機、玩具'],['Grand Front、LUCUA','umeda','站邊百貨'],['環球影城周邊商店','usj','瑪利歐、小小兵'],['臨空城 Outlet','','在關西機場對岸，回程順路']]},
+ '京都':{eat:[['錦市場','nishiki','玉子燒、豆乳甜甜圈'],['麵屋猪一','nishiki','河原町排隊拉麵'],['伊藤久右衛門','fushimi','宇治抹茶甜點'],['中村藤吉','uji','宇治本店抹茶'],['嵐山 Ozuru 烏龍麵','arashiyama','嵐山午餐'],['古都芋本舖','arashiyama','地瓜甜點'],['湯豆腐','arashiyama','嵐山名物'],['二寧坂星巴克','kiyomizu','榻榻米座位的星巴克'],['稻荷壽司','fushimi','參道小吃']],
+  buy:[['寺町、新京極','nishiki','藥妝、伴手禮'],['京都 BAL','nishiki','選物百貨'],['京都站伊勢丹','railway','伴手禮一次買'],['友都八喜京都','railway','京都站旁家電'],['嵐山 Snoopy、Miffy 商店','arashiyama','角色限定商品']]},
+ '沖繩':{eat:[['第一牧志公設市場','naharoute','一樓買海鮮、二樓代煮'],['沖繩麵','naharoute','三層肉軟骨排骨湯麵'],['Jack’s Steak House','naharoute','老字號平價牛排'],['Taco Rice キジムナー','american','塔可飯'],['Blue Seal 冰淇淋','american','紅芋、鹽金楚糕口味'],['港川外人住宅','american','可麗露、水果塔、咖啡'],['古宇利島蝦蝦飯','kouri','蒜香蝦飯餐車'],['美麗海水族館周邊海景餐廳','churaumi','']],
+  buy:[['國際通','naharoute','紅芋塔、金楚糕、泡盛'],['美國村 Depot Island','american','古著、美軍風雜貨'],['永旺夢樂城來客夢','rycom','下雨天一次逛完'],['瀨長島 Umikaji Terrace','','機場旁邊，回程順路'],['DFS T 廣場','naharoute','免稅精品']]},
+ '福岡':{eat:[['一蘭總本店','canal','發源地本店'],['博多一双','canal','濃厚豚骨，常排隊'],['元祖博多明太重','canal','整條明太子蓋飯'],['牛腸鍋 前田屋','tenjinshop','博多名物'],['かわ屋 雞皮串','tenjinshop','捲起來烤的雞皮'],['中洲屋台','canal','河邊攤販'],['博多一番街牛舌早餐','canal','博多站早餐'],['梅枝餅','dazaifu','參道現烤'],['柳川鰻魚蒸籠飯','dazaifu','柳川名物'],['門司港燒咖哩','mojiko','門司港名物']],
+  buy:[['天神地下街','tenjinshop','有屋頂的地下街'],['博多運河城','canal','購物、噴水秀'],['Yodobashi 博多','canal','家電玩具'],['LaLaport 福岡','lalaport','購物中心＋鋼彈'],['明太子伴手禮','canal','博多站買最方便']]},
+ '北海道':{eat:[['二條市場海鮮丼','odori','早上吃最新鮮'],['湯咖哩（奧芝商店、SHO-RIN）','moiwa','札幌名物，辣度可選'],['成吉思汗烤羊肉','beer','啤酒園吃到飽'],['札幌味噌拉麵','odori','薄野拉麵橫丁'],['はちきょう 鮭魚卵','odori','鮭魚卵滿出來'],['六花亭 判官燒','maruyama','北海道神宮茶屋'],['LeTAO 起司蛋糕','otaru','小樽本店'],['旭川拉麵','asahiyama','醬油口味'],['夜芭菲','odori','札幌流行的晚餐後甜點']],
+  buy:[['狸小路商店街','odori','藥妝、伴手禮'],['白色戀人、Royce、六花亭','','新千歲機場全部買得到'],['北一硝子','otaru','玻璃工藝'],['小樽音樂盒堂','otaru','音樂盒'],['札幌站 JR Tower','odori','百貨一次逛']]},
+ '名古屋':{eat:[['鰻魚飯三吃','atsuta','熱田的名店最有名'],['矢場とん 味噌豬排','sakae','名古屋代表'],['世界の山ちゃん 手羽先','sakae','胡椒炸雞翅'],['山本屋 味噌煮込烏龍','castle','紅味噌鍋燒'],['味仙 台灣拉麵','castle','名古屋才有的辣拉麵'],['Komeda 咖啡早餐','sakae','點飲料送早餐'],['犬山城下町小吃','inuyama','五平餅、飛驒牛串'],['火車便當','railway','鐵道館裡買']],
+  buy:[['大須商店街','castle','扭蛋、古著、電器'],['JR 高島屋','sakae','名古屋站上的百貨'],['MEGA 唐吉訶德','sakae','藥妝零食'],['蝦仙貝之里','tokoname','中部機場、常滑都有'],['常滑 AEON','tokoname','回機場順路']]}
+};
+/* 經典排法：ids 依序優先排入 */
+const PRESETS={
+ '東京':[['first','第一次來',['disney','asakusa','ueno','odaiba','shibuya','shinjuku','akiba','ginza']],['park','樂園控',['disney','disneysea','puroland','hp']],['food','吃貨購物',['ginza','toyosu','asakusa','ikebukuro','kichijoji','akiba','shinjuku']],['out','郊外一日遊',['fuji','kamakura','railway']]],
+ '大阪':[['first','第一次來',['usj','dotonbori','castle','tennoji','nara','kyoto','umeda']],['park','樂園控',['usj','kaiyukan','expo']],['food','吃貨購物',['dotonbori','umeda','shinsekai','kobe']],['out','郊外一日遊',['nara','kobe','kyoto','katsuoji']]],
+ '京都':[['first','第一次來',['fushimi','kiyomizu','arashiyama','kinkaku','nara']],['park','親子玩樂',['railway','eigamura','nara']],['food','吃貨購物',['nishiki','uji','kiyomizu']],['out','郊外一日遊',['nara','uji','kibune']]],
+ '沖繩':[['first','第一次來',['churaumi','kouri','american','naharoute','south']],['park','樂園控',['junglia','churaumi','botanical']],['food','吃貨購物',['naharoute','american','rycom']],['out','海邊放空',['manzamo','kaichu','kouri']]],
+ '福岡':[['first','第一次來',['canal','dazaifu','ohori','momochi','anpanman']],['park','親子玩樂',['anpanman','marine','lalaport','ohori']],['food','吃貨購物',['canal','tenjinshop','dazaifu']],['out','郊外一日遊',['mojiko','itoshima','dazaifu']]],
+ '北海道':[['first','第一次來',['odori','otaru','asahiyama','noboribetsu']],['park','玩雪',['takino','teine','asahiyama','shiroi']],['food','吃貨購物',['odori','otaru','beer']],['out','溫泉放鬆',['noboribetsu','jozankei']]],
+ '名古屋':[['first','第一次來',['castle','legoland','ghibli','inuyama','sakae']],['park','樂園控',['legoland','ghibli','railway','aquarium']],['food','吃貨購物',['sakae','castle','atsuta']],['out','郊外一日遊',['inuyama','shirakawa','tokoname']]]
+};
+
+/* 每一區的小插圖（自繪通用造型） */
+const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
+function scene(id){
+  const g=(a,b)=>`<defs><linearGradient id="s${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="110" fill="url(#s${id})"/>`;
+  const city='<path d="M0 110V86h18V74h16v12h12V66h20v20h10V78h18v8h14V70h14v16h16V60h8v26h16V76h20v10h14V72h18v14h16V64h16v22h18V80h18v30z" fill="#1E2A4A" opacity=".85"/>';
+  const S={
+   disney:g(...SKY.night)+'<g stroke="#F7D26A" stroke-width="2" stroke-linecap="round"><path d="M80 34v-14M80 34l10-9M80 34l-10-9M80 34l12 2M80 34l-12 2"/></g><g stroke="#F2B3BC" stroke-width="2" stroke-linecap="round"><path d="M200 26v-12M200 26l9-8M200 26l-9-8M200 26l11 2M200 26l-11 2"/></g><g stroke="#AFC0EA" stroke-width="2" stroke-linecap="round"><path d="M250 46v-9M250 46l7-6M250 46l-7-6"/></g>'+city+'<circle cx="150" cy="70" r="4" fill="#F7D26A"/>',
+   disneysea:g(...SKY.dusk)+'<path d="M190 90l34-46 34 46z" fill="#7A3B3B"/><path d="M214 58l10-14 10 14-6-2-4 4-4-4z" fill="#D7263D"/><path d="M0 92h300v18H0z" fill="#2C5A8C"/><path d="M40 86h60l-8 8H48z" fill="#fff"/><path d="M68 86V62l18 18H68z" fill="#F4F6FB"/>',
+   ueno:g(...SKY.day)+'<path d="M0 90h300v20H0z" fill="#7FB069"/><g fill="#4E8A3E"><circle cx="40" cy="70" r="22"/><circle cx="270" cy="66" r="26"/><circle cx="235" cy="76" r="16"/></g><path d="M120 90v-30h6v-22c0-4 8-4 8 0v18h20c4 0 6 3 6 6v28h-6V74h-22v16z" fill="#C8963E"/><circle cx="132" cy="36" r="5" fill="#C8963E"/><g fill="#6B6F78"><path d="M180 90v-14c0-10 10-16 22-16s20 6 20 14v16h-6v-8h-28v8z"/><path d="M180 74c-6 2-10 8-8 16" stroke="#6B6F78" stroke-width="4" fill="none"/></g>',
+   asakusa:g(...SKY.day)+'<path d="M232 108l6-96h4l6 96z" fill="#D9E3F0"/><rect x="230" y="40" width="20" height="6" rx="2" fill="#AFC0EA"/><path d="M60 52h120l-10 12H70z" fill="#3A2C2C"/><rect x="74" y="64" width="10" height="46" fill="#B22234"/><rect x="156" y="64" width="10" height="46" fill="#B22234"/><rect x="70" y="64" width="100" height="8" fill="#B22234"/><ellipse cx="120" cy="88" rx="16" ry="18" fill="#D7263D"/><path d="M106 88h28M108 80h24M108 96h24" stroke="#3A2C2C" stroke-width="1.5"/>',
+   odaiba:g(...SKY.dusk)+'<path d="M0 92h300v18H0z" fill="#1E3A66"/><path d="M0 70h300" stroke="#E9EEF7" stroke-width="3"/><path d="M60 70V34M150 70V34" stroke="#E9EEF7" stroke-width="5"/><path d="M0 70Q60 30 60 34T150 34Q210 70 300 66" stroke="#E9EEF7" stroke-width="2" fill="none"/><circle cx="240" cy="54" r="30" fill="none" stroke="#F7D26A" stroke-width="2.5"/><path d="M240 24v60M210 54h60M219 33l42 42M261 33l-42 42" stroke="#F7D26A" stroke-width="1.2"/><path d="M232 92l8-38 8 38" stroke="#F7D26A" stroke-width="2.5" fill="none"/>',
+   ikebukuro:g(...SKY.day)+'<rect x="196" y="12" width="44" height="98" fill="#556087"/><g fill="#BFD9F2" opacity=".7"><rect x="202" y="20" width="8" height="5"/><rect x="216" y="20" width="8" height="5"/><rect x="202" y="34" width="8" height="5"/><rect x="216" y="34" width="8" height="5"/></g><path d="M20 60c40-22 120-22 160 0" stroke="#7FC8F8" stroke-width="10" fill="none" opacity=".7"/><g fill="#1E2A4A"><ellipse cx="70" cy="48" rx="7" ry="10"/><ellipse cx="110" cy="42" rx="7" ry="10"/><ellipse cx="150" cy="48" rx="7" ry="10"/></g><g fill="#fff"><ellipse cx="72" cy="50" rx="3.5" ry="6"/><ellipse cx="112" cy="44" rx="3.5" ry="6"/><ellipse cx="152" cy="50" rx="3.5" ry="6"/></g>'+city.replace('opacity=".85"','opacity=".35"'),
+   kichijoji:g(...SKY.day)+'<path d="M0 80h300v30H0z" fill="#6FA8C8"/><g fill="#4E8A3E"><circle cx="30" cy="62" r="30"/><circle cx="80" cy="56" r="26"/><circle cx="250" cy="58" r="30"/><circle cx="290" cy="64" r="22"/></g><path d="M140 92c0-10 8-16 18-16h18l6-12c2-4 8-2 6 2l-6 12c8 2 10 8 10 14z" fill="#fff"/><path d="M182 64c4-8 2-14-2-16" stroke="#fff" stroke-width="4" fill="none"/>',
+   shinjuku:g(...SKY.dusk)+'<g fill="#1E2A4A"><rect x="40" y="30" width="34" height="80"/><path d="M110 110V22l14-10 14 10v88z"/><rect x="180" y="40" width="30" height="70"/><path d="M226 110V50h12V34h12v16h12v60z"/></g><g fill="#F7D26A" opacity=".85"><rect x="48" y="40" width="4" height="4"/><rect x="60" y="54" width="4" height="4"/><rect x="118" y="40" width="4" height="4"/><rect x="128" y="62" width="4" height="4"/><rect x="188" y="52" width="4" height="4"/><rect x="236" y="70" width="4" height="4"/></g><path d="M0 104h300v6H0z" fill="#4E8A3E"/>',
+   puroland:g('#F9D4E0','#FDEFF4')+'<path d="M40 110V50c0-20 220-20 220 0v60z" fill="#fff"/><g fill="none" stroke-width="6"><path d="M70 110c0-50 160-50 160 0" stroke="#F2A0B4"/><path d="M82 110c0-40 136-40 136 0" stroke="#F7D26A"/><path d="M94 110c0-30 112-30 112 0" stroke="#9FD7C8"/><path d="M106 110c0-20 88-20 88 0" stroke="#AFC0EA"/></g><path d="M150 46s-14-8-14-18a7 7 0 0114-3 7 7 0 0114 3c0 10-14 18-14 18z" fill="#D7263D"/>',
+   railway:g(...SKY.day)+'<path d="M0 96h300" stroke="#6B6F78" stroke-width="4"/><path d="M0 102h300" stroke="#6B6F78" stroke-width="2"/><path d="M30 92V66c0-8 6-12 14-12h150c26 0 52 14 64 38z" fill="#F4F6FB"/><path d="M30 80h220" stroke="#2E8B57" stroke-width="5"/><g fill="#5B85C8"><rect x="54" y="62" width="18" height="10" rx="2"/><rect x="82" y="62" width="18" height="10" rx="2"/><rect x="110" y="62" width="18" height="10" rx="2"/><rect x="138" y="62" width="18" height="10" rx="2"/><path d="M200 62h18c10 2 18 6 24 12h-42z"/></g>',
+   shibuya:g(...SKY.dusk)+'<rect x="20" y="20" width="40" height="76" fill="#1E2A4A"/><rect x="240" y="30" width="44" height="66" fill="#1E2A4A"/><rect x="26" y="30" width="28" height="16" fill="#F2B3BC" opacity=".8"/><rect x="246" y="40" width="32" height="14" fill="#AFC0EA" opacity=".8"/><path d="M0 96h300v14H0z" fill="#3A3F52"/><g fill="#E9EEF7"><path d="M90 98h12l-6 12h-12z"/><path d="M120 98h12l-6 12h-12z"/><path d="M150 98h12l-6 12h-12z"/><path d="M180 98h12l-6 12h-12z"/><path d="M210 98h12l-6 12h-12z"/></g><path d="M80 14h130v8H80z" fill="#E9EEF7" opacity=".5"/>',
+   akiba:g(...SKY.night)+'<g><rect x="20" y="24" width="56" height="86" fill="#26304F"/><rect x="90" y="10" width="60" height="100" fill="#2C3758"/><rect x="164" y="30" width="50" height="80" fill="#26304F"/><rect x="226" y="18" width="60" height="92" fill="#2C3758"/></g><g><rect x="28" y="34" width="40" height="12" fill="#D7263D"/><rect x="98" y="22" width="44" height="12" fill="#F7D26A"/><rect x="98" y="44" width="44" height="12" fill="#9FD7C8"/><rect x="172" y="40" width="34" height="12" fill="#F2B3BC"/><rect x="234" y="30" width="44" height="12" fill="#AFC0EA"/><rect x="234" y="52" width="44" height="12" fill="#D7263D"/></g>',
+   ginza:g(...SKY.day)+'<path d="M30 110V58h60V44h120v14h60v52z" fill="#B5543C"/><path d="M130 44l20-16 20 16z" fill="#3A4A6B"/><g fill="#F4F6FB"><rect x="40" y="70" width="8" height="12"/><rect x="58" y="70" width="8" height="12"/><rect x="76" y="70" width="8" height="12"/><rect x="216" y="70" width="8" height="12"/><rect x="234" y="70" width="8" height="12"/><rect x="252" y="70" width="8" height="12"/><rect x="110" y="56" width="8" height="12"/><rect x="146" y="56" width="8" height="12"/><rect x="182" y="56" width="8" height="12"/></g><path d="M30 92h240" stroke="#F4F6FB" stroke-width="2"/>',
+   kamakura:g(...SKY.day)+'<path d="M0 92c20-6 30 6 50 0s30-6 50 0 30 6 50 0 30-6 50 0 30 6 50 0 30-6 50 0v18H0z" fill="#3E7CB1"/><path d="M200 92c10-30 50-40 80-30l20 30z" fill="#5E8A4E"/><path d="M60 92c0-16 6-26 14-30-4-4-4-14 6-16 10 2 10 12 6 16 8 4 14 14 14 30z" fill="#6E8B8A"/><circle cx="80" cy="40" r="7" fill="#6E8B8A"/>',
+   land:g(...SKY.day)+'<path d="M0 100h300v10H0z" fill="#9AA3BC"/><path d="M30 100h240" stroke="#fff" stroke-width="2" stroke-dasharray="12 10"/><g transform="translate(150 50) rotate(12)" fill="#1E2A4A"><path d="M-50 4l30-4 16-22h6l-6 22 18 2 6-6h6l-4 10 4 10h-6l-6-6-18 2 6 22h-6L-20 10l-30-2z"/></g>',
+   fuji:g('#BFD9F2','#EAF3FB')+'<path d="M60 96l90-74 90 74z" fill="#5A6E8C"/><path d="M126 42l24-20 24 20-8 4-8-6-8 8-8-6-8 6z" fill="#fff"/><path d="M0 92c60-6 120-6 180-2s90 6 120 2v18H0z" fill="#2BA3C4"/><circle cx="250" cy="28" r="12" fill="#F7D26A"/>',
+   sea:g('#9FD3F0','#E8F6FC')+'<circle cx="245" cy="30" r="14" fill="#F7D26A"/><path d="M0 70c40-6 80 6 120 0s80-6 120 0 40 4 60 2v40H0z" fill="#2BA3C4"/><path d="M0 78c50-4 100 4 150 0s100-4 150 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><path d="M0 92c60-8 120 6 180 2s90-6 120-2v18H0z" fill="#F3E3B8"/><path d="M58 92c2-24 6-40 14-52" stroke="#7A5A3A" stroke-width="4" fill="none"/><g fill="#3E8E5A"><path d="M72 40c-14-6-26-2-32 6 12-4 22-2 32-6z"/><path d="M72 40c12-10 26-10 34-4-12-2-22 0-34 4z"/><path d="M72 40c-4-12-14-18-24-16 10 4 16 8 24 16z"/><path d="M72 40c6-12 16-16 26-12-10 2-18 6-26 12z"/></g>',
+   snow:g('#C9D8EA','#F2F6FB')+'<path d="M0 80c40-20 80-24 120-12s90 6 120-6 50-4 60 2v46H0z" fill="#fff"/><path d="M0 94c60-10 120-6 180 0s90 4 120-2v18H0z" fill="#E6EEF7"/><g fill="#5A6E8C"><path d="M200 72h34v22h-34z"/><path d="M194 74l23-16 23 16z" fill="#fff"/></g><rect x="210" y="80" width="8" height="8" fill="#F7D26A"/><g fill="#fff">'+[[30,20],[70,40],[110,16],[150,34],[260,24],[180,12],[40,56],[280,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4"/>`).join('')+'</g>',
+   onsen:g(...SKY.dusk)+'<path d="M0 74l50-30 40 22 50-34 60 40 40-20 60 30v28H0z" fill="#3A4A6B"/><path d="M40 96c0-10 220-10 220 0v14H40z" fill="#7FB3C9"/><g stroke="#fff" stroke-width="2.5" fill="none" opacity=".8" stroke-linecap="round"><path d="M110 88c-6-8 6-12 0-20"/><path d="M150 86c-6-8 6-12 0-20"/><path d="M190 88c-6-8 6-12 0-20"/></g>',
+   take:g(...SKY.dusk)+'<path d="M0 100h300v10H0z" fill="#3A3F52"/><g transform="translate(160 54) rotate(-14)" fill="#F4F6FB"><path d="M-50 4l30-4 16-22h6l-6 22 18 2 6-6h6l-4 10 4 10h-6l-6-6-18 2 6 22h-6L-20 10l-30-2z"/></g><circle cx="250" cy="40" r="14" fill="#F7D26A" opacity=".85"/>'
+  };
+  return `<svg class="scene" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[id]||S.land}</svg>`;
+}
+
+function estimate(tier){
+  useCity();const cc=C();
+  const adults=S.who==='solo'?1:S.adults;
+  const kids=S.who==='family'?S.kids:[];
+  const seats=adults+kids.filter(k=>k!=='baby').length;
+  const laps=kids.filter(k=>k==='baby').length;
+  const beds=adults+kids.filter(k=>k==='big').length;
+  const fam=S.who==='family';
+  const rooms=fam?Math.max(1,Math.ceil(beds/4)):Math.max(1,Math.ceil(beds/2));
+  const roomFactor=fam&&beds>=3?1.4:beds===1?0.75:1;
+  const nights=S.days-1;
+  const air=S.air==='lcc'||S.air==='fsc'?S.air:(tier==='save'?'lcc':'fsc');
+  const F=COST.from[S.from]||COST.from.TPE;
+  const air2=air==='lcc'&&!F.lcc?'fsc':air==='fsc'&&!F.fsc?'lcc':air;
+  const seatP=F[air2];
+  const flight=seats*seatP+laps*COST.lap;
+  const hotel=rooms*nights*COST.room[tier]*roomFactor*cc.roomF;
+  const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days;
+  return {tier,air:air2,seatP,F,flight,hotel,local,total:flight+hotel+local,rooms,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
+}
+function build(){
+  useCity();
+  const fam=S.who==='family';
+  const real=S.real&&S.real.key===tripKey()?S.real:null;
+  const est=['lux','std','save'].map(estimate).map(e=>{if(!real)return e;if(real.f>0){e.flight=real.f;e.realF=1}if(real.h>0){e.hotel=real.h;e.realH=1}e.total=e.flight+e.hotel+e.local;return e});
+  const fit=est.find(e=>e.total<=S.budget);
+  const pick=fit||est[2];
+  let pool=(fam?POOL.family:POOL.adult).slice();
+  const pr=(PRESETS[S.city]||[]).find(x=>x[0]===S.style);if(pr){const ids=pr[2];pool=[...ids.map(id=>pool.find(p=>p.id===id)).filter(Boolean),...pool.filter(p=>!ids.includes(p.id))]}
+  const mid=Math.max(0,S.days-2);
+  plan={est:pick,short:fit?0:pick.total-S.budget,small:fam&&S.kids.some(k=>k!=='big'),fam,days:[{kind:'arrive'}],spare:pool.slice(mid),cur:0};
+  pool.slice(0,mid).forEach(p=>plan.days.push({kind:'play',p}));
+  while(plan.days.length<mid+1)plan.days.push({kind:'free'});
+  plan.days.push({kind:'leave'});
+  if(saved&&saved.key===tripKey()){
+    const byId=Object.fromEntries(pool.map(p=>[p.id,p]));
+    const ids=saved.days||[];
+    if(ids.length===mid&&ids.every(i=>byId[i])){
+      ids.forEach((id,i)=>plan.days[i+1].p=byId[id]);
+      plan.spare=pool.filter(p=>!ids.includes(p.id));
+      plan.cur=Math.min(saved.cur||0,plan.days.length-1);
+    }
+  }
+}
+function savePlan(){try{localStorage.setItem('akangPlan',JSON.stringify({key:tripKey(),days:plan.days.filter(d=>d.p).map(d=>d.p.id),cur:plan.cur}))}catch(e){}}
+
+
+
+const LABELS=['目的地','日期','預算','旅伴'];
+function band(){
+  const el=$('#band');
+  if(step===4){el.innerHTML=`<div class="bar"><span class="brand"><i></i>阿康的旅遊 App</span><button type="button" class="again" data-go="0">↻ 重新排</button></div><div class="cdw">${countdown()}</div>`;return}
+  const pct=(step/3*100);
+  el.innerHTML=`<div class="bar"><button type="button" class="back" data-act="back" ${step===0?'hidden':''}>‹ 上一步</button><span class="brand"><i></i>阿康的旅遊 App</span><span style="width:64px"></span></div>
+  <div class="route"><span class="code">${S.from||'???'}<small>${S.from?COST.from[S.from].name:'出發地'}</small></span><div class="track"><span class="done" style="width:${pct}%"></span><svg viewBox="0 0 24 24" style="left:${pct}%" aria-hidden="true">${P.plane}</svg></div><span class="code" style="text-align:right">${step===0?'???':C().code}<small>${step===0?'選目的地':S.city}</small></span></div>
+  <div class="steps">${LABELS.map((l,i)=>`<span class="${i===step?'on':''}">${l}</span>`).join('')}</div>`;
+}
+
+function calendar(){
+  const [y,m]=calM.split('-').map(Number);
+  const months=[0,1].map(k=>{const d=new Date(Date.UTC(y,m-1+k,1));return [d.getUTCFullYear(),d.getUTCMonth()]});
+  const minM=TODAY.slice(0,7);
+  const one=([yy,mm])=>{
+    const first=new Date(Date.UTC(yy,mm,1)).getUTCDay(),n=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();
+    let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+    for(let dd=1;dd<=n;dd++){const x=`${yy}-${String(mm+1).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;const past=x<=TODAY;
+      const cls=[x===S.date?'s':'',x===S.ret?'e':'',S.ret&&x>S.date&&x<S.ret?'in':'',isPeak(x)?'pk':'',[0,6].includes(new Date(x+'T00:00:00Z').getUTCDay())?'we':''].join(' ');
+      cells+=past?`<span class="c past">${dd}</span>`:`<button type="button" class="c ${cls}" data-cal="${x}" aria-label="${x}">${dd}</button>`}
+    return `<div class="mon"><h4>${yy} 年 ${mm+1} 月</h4><div class="wk">${[...WD].map(w=>`<i>${w}</i>`).join('')}</div><div class="grid">${cells}</div></div>`};
+  return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>日本連假（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
+}
+function screen(){
+  useCity();
+  const app=$('#app');app.classList.toggle('wide',step===4);
+  const go=$('#go'),gb=$('#goBtn');go.hidden=true;
+  band();
+  let h='';
+  if(step===0){
+    const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
+    h=`<h1>這次想飛去哪？</h1><p class="hint">日本 6 個熱門地點都能排，點一張車票開始。</p>
+    <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
+    <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk" data-city="${n}" style="--tc:${CITY_COLOR[n]}"><span class="tkl"><span class="code">${CT[n].code}</span><small>${CT[n].roma}</small></span><span class="tkr"><b>${n}</b><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
+    <div class="soonT">即將開航</div>
+    <div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`;
+  }else if(step===1){
+    const seg=(attr,cur,arr)=>`<div class="pick">${arr.map(([v,l,sub])=>`<button type="button" class="opt sm" data-${attr}="${v}" aria-pressed="${v===cur}"><span>${l}${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}</div>`;
+    h=`<h1>從哪裡飛、玩幾天？</h1><p class="hint">出發機場和航班時間，會決定機票價格和第一天、最後一天能玩多少。</p>
+    <div id="fromQ"><h3 class="qh" style="margin-top:0">從哪個機場出發？</h3><div class="from4">${['TPE','TSA','RMQ','KHH'].map(c=>COST.from[c].x?`<div class="opt off" aria-disabled="true"><span class="code">${c}</span>${COST.from[c].name}<small>沒直飛</small></div>`:`<button type="button" class="opt" data-from="${c}" aria-pressed="${S.from===c}"><span class="code">${c}</span>${COST.from[c].name}</button>`).join('')}</div>${['TPE','TSA','RMQ','KHH'].some(c=>COST.from[c].x)?`<p class="note" style="margin:8px 0 0">只列直飛${S.city}的機場，灰色的沒有直飛航班。</p>`:''}</div>
+    <h3 class="qh">去程、回程哪一天？</h3>
+    <div class="dbox"><button type="button" class="dfield ${!pickEnd?'on':''}" data-pick="start"><small>去程</small><b>${md(S.date)}（${wd(S.date)}）</b></button><button type="button" class="dfield ${pickEnd?'on':''}" data-pick="end"><small>回程</small><b>${S.ret?`${md(S.ret)}（${wd(S.ret)}）`:'選回程'}</b></button></div>
+    <p class="note" style="margin:8px 0 0">${pickEnd?'再點一下回程那天':'先點去程，再點回程'}${S.ret?`・<b style="color:var(--ink)">${S.days} 天 ${S.days-1} 夜</b>`:''}${calMsg?`・<span style="color:var(--red)">${calMsg}</span>`:''}</p>
+    ${calendar()}
+    <h3 class="qh">去程班機（直飛）</h3>${flBox('o')}<details class="rough" ${S.fo?'':'open'}><summary>還沒訂機票？選大概幾點到${S.city}</summary>${seg('arr',S.arr,[['am','早上到','12 點前'],['pm','下午到','12～17 點'],['night','晚上到','17 點後']])}</details>
+    <h3 class="qh">回程班機（直飛）</h3>${flBox('b')}<details class="rough" ${S.fb?'':'open'}><summary>還沒訂機票？選大概幾點起飛</summary>${seg('dep',S.dep,[['am','早上飛','12 點前'],['pm','下午飛','12～17 點'],['night','晚上飛','17 點後']])}</details>
+    <p class="note" style="margin-top:8px">班表是 2027/1/10 去、1/14 回在 Google 航班查到的直飛班機，每個時段列最便宜的廉航和傳統航空各一班；實際班次與價格以航空公司為準。</p>
+    ${!isTYO()?'':S.from==='TSA'?'<p class="note">松山只飛羽田，降落機場已經幫你設成羽田。</p>':`<h3 class="qh">降落哪個機場？</h3>${seg('port',S.port,[['nrt','成田',''],['hnd','羽田',''],['tbd','還沒決定','']])}`}`;
+    go.hidden=false;gb.textContent='下一步';
+  }else if(step===2){
+    const max=BUDGETS[BUDGETS.length-1];
+    h=`<h1>預算抓多少？</h1><p class="hint">全部人加起來，機票、住宿、吃喝都算在裡面。</p>
+    <div class="grid2">${BUDGETS.map((b,i)=>`<button type="button" class="opt" data-budget="${b}" aria-pressed="${b===S.budget}"><span><span class="code" style="font-size:22px">${b/10000}</span> 萬<span class="coins">${Array.from({length:i+1},(_,j)=>`<i style="height:${10+j*6}px"></i>`).join('')}</span></span><span class="chev">›</span></button>`).join('')}</div>
+    <label class="field"><span>其他金額</span><input id="budgetIn" type="number" inputmode="numeric" min="5000" step="1000" value="${S.budget}" aria-label="自己輸入預算"><span>元</span></label>`;
+    go.hidden=false;gb.textContent='下一步';
+  }else if(step===3){
+    const W={solo:['solo','一個人，想去哪就去哪'],friends:['pair','朋友、家人，沒有小孩'],family:['fam','自動排午睡和休息時間']};
+    h=`<h1>這趟跟誰去？</h1><p class="hint">會依照人數和小孩年齡調整步調和住宿。</p>
+    <div class="list">${WHO.map(([v,l])=>`<button type="button" class="opt" data-who="${v}" aria-pressed="${v===S.who}"><span class="row"><span class="ico">${ic(W[v][0])}</span><span>${esc(l)}<small>${W[v][1]}</small></span></span><span class="chev">›</span></button>`).join('')}</div>
+    <div id="cntBox"></div>${S.who!=='solo'?`<div class="cnt">大人<div class="stp"><button type="button" data-a="-1" aria-label="大人減一">−</button><b>${S.adults}</b><button type="button" data-a="1" aria-label="大人加一">＋</button></div></div>`:''}
+    ${S.who==='family'?`<div class="cnt">小孩<div class="stp"><button type="button" data-k="-1" aria-label="小孩減一">−</button><b>${S.kids.length}</b><button type="button" data-k="1" aria-label="小孩加一">＋</button></div></div>
+      <div class="ages">${S.kids.map((a,i)=>`<div class="age"><span>第 ${i+1} 個</span><div class="seg">${AGES.map(([v,l])=>`<button type="button" data-kid="${i}" data-age="${v}" aria-pressed="${a===v}">${l}</button>`).join('')}</div></div>`).join('')}</div>`:''}
+    <button type="button" class="goInline" id="goBtn2">${ic('plane')}<span>開出我的行程</span></button>`;
+    go.hidden=true;gb.innerHTML=`${ic('plane')}<span>開出我的行程</span>`;gb.querySelector('svg').style.cssText='width:22px;height:22px';
+  }else{h=view==='prep'?prepView():view==='spend'?spendView():view==='card'?cardView():result()}
+  app.innerHTML=`<div class="screen">${h}</div>`;tabbar();
+  window.scrollTo({top:0});
+}
+
+function dayBody(i){
+  const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
+  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${tip?`<div class="tip"><b>阿康提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+  const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
+  const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
+  const STAY=STAYS.find(x=>x.id===baseOf()).name;
+  if(d.kind==='free'){return head('city','自由安排・慢活一天',`${S.city}・行程排滿了，這天給自己`)+`<div class="slots">`+slot('上午','睡飽、飯店附近吃早餐','前幾天走很多，今天不設鬧鐘。','')+slot('下午',plan.fam?'商場或公園放電':'回頭去最喜歡的那一區',plan.fam?'找有兒童遊戲區的購物中心，大人順便買東西。':'前幾天沒逛完的店、想再吃一次的餐廳。','')+slot('晚上','整理行李、伴手禮','把要退稅的東西放隨身行李。','')+`</div>`}
+  if(!isTYO()&&d.kind==='arrive'){const c=C(),F1=plan.fam?c.firstFam:c.firstAdult;
+    const go=slot(S.fo?S.fo[3].replace('+1',''):S.arr==='am'?'上午':S.arr==='pm'?'下午':'晚上',S.fo?`${S.fo[5]} 抵達${APN[S.fo[4]]||''}機場`:'落地、進市區',`${c.arrive}。這趟住${STAY}（想換區域，看下面的「住哪裡？」）。`,plan.fam?`交通卡用 ${c.ic}；小孩的兒童票規則各家不同，學齡前大多免費。`:'');
+    if(S.arr==='am')return head('land',`抵達${S.city}・下午先玩半天`,'早上就到，下午排一個輕鬆的點')+`<div class="slots">`+go+slot('中午','飯店寄放行李、吃第一餐','大多飯店入住前可以先寄放行李。','')+slot('14:00',F1[0],F1[1],'第一天別排要預約的景點，航班延誤也不影響。')+slot('18:00','入住、早點休息','明天開始才是重頭戲。','')+`</div>`;
+    if(S.arr==='night')return head('land',`抵達${S.city}`,'晚上才到，進飯店就好')+`<div class="slots">`+go+slot('入住','直接進飯店休息','便利商店買好明天的早餐，早點睡。','')+`</div>`;
+    return head('land',`抵達${S.city}`,'下午才到，第一天輕鬆走')+`<div class="slots">`+go+slot('傍晚',F1[0],F1[1],'')+`</div>`;}
+  if(!isTYO()&&d.kind==='leave'){const c=C(),L=plan.fam?c.lastFam:c.lastAdult;
+    if(S.dep==='am')return head('take','回家','早上的飛機，這天不排行程')+`<div class="slots">`+slot('前一晚','打包、伴手禮買完','前一天晚上把行李整理好。','')+slot('出發',`直接去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,c.early+(plan.fam?'；帶小孩再多抓半小時。':'。'),plan.fam?'推車可以一路推到登機門再托運。':'')+`</div>`;
+    if(S.dep==='night')return head('take','回家・白天還能玩半天','晚上的飛機，白天別浪費')+`<div class="slots">`+slot('上午','退房、行李寄放櫃台','大多飯店退房後可以免費寄放行李。','')+slot('10:00',L[0],L[1],'')+slot('出發',`回飯店拿行李去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,c.early+'。','')+`</div>`;
+    return head('take','回家','下午的飛機，上午在飯店附近就好')+`<div class="slots">`+slot('上午',L[0],L[1],'')+slot('出發',`前往機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,c.early+(plan.fam?'；帶小孩再多抓半小時。':'。'),'')+`</div>`;}
+  if(d.kind==='arrive'){
+    const go=slot(S.fo?S.fo[3].replace('+1',''):S.arr==='am'?'上午':S.arr==='pm'?'下午':'晚上',S.fo?`${S.fo[5]} 抵達${APN[S.fo[4]]||''}機場`:'落地、進市區',`${PORT[S.port]}。這趟住${STAY}（想換區域，看下面的「住哪裡？」）。`,plan.fam?'交通卡用 PASMO 或 Suica 就夠；學齡前的小孩搭電車，一個大人可以帶兩個免費。':'');
+    if(S.arr==='am')return head('land','抵達東京・下午先玩半天','早上就到，下午排一個輕鬆的點')+`<div class="slots">`+go+
+      slot('中午','飯店寄放行李、吃第一餐','大多飯店入住前可以先寄放行李，輕裝出門。','')+
+      (plan.fam?slot('14:00','上野公園放電＋補貨','到上野公園讓小孩跑一跑，順路去阿卡將或西松屋補奶粉、尿布。','第一天不要排門票景點，小孩坐完飛機很容易累。'):slot('14:00','飯店周邊暖身','先逛飯店附近的百貨、藥妝，熟悉車站出口。','第一天先別排要預約的景點，航班延誤也不影響。'))+
+      slot('18:00',plan.fam?'回飯店入住、早點睡':'入住、吃第一頓居酒屋',plan.fam?'明天開始才是重頭戲。':'辦好入住再出門吃晚餐，明天開始排滿。','')+`</div>`;
+    if(S.arr==='night')return head('land','抵達東京','晚上才到，進飯店就好')+`<div class="slots">`+go+
+      slot('入住','直接進飯店休息',plan.fam?'便利商店買好牛奶、尿布和明天的早餐，小孩早點睡。':'便利商店買宵夜和明天的早餐，早點睡。','')+`</div>`;
+    return head('land','抵達東京','下午才到，第一天不排景點')+`<div class="slots">`+go+
+      slot('傍晚','入住、飯店附近吃晚餐',plan.fam?'小孩第一天容易累，吃完就回房間。':'附近逛逛，熟悉一下車站出口。',plan.fam?'奶粉、尿布不夠，錦糸町、上野一帶的阿卡將和西松屋都買得到。':'')+`</div>`;
+  }
+  if(d.kind==='leave'){
+    const early=S.port==='nrt'?'成田比較遠，起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發';
+    if(S.dep==='am')return head('take','回家','早上的飛機，這天不排行程')+`<div class="slots">`+
+      slot('前一晚','打包、伴手禮買完','前一天晚上就把行李整理好，伴手禮也先買齊。','')+
+      slot('出發',`直接去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,`${early}${plan.fam?'；帶小孩再多抓半小時。':'。'}`,plan.fam?'推車可以一路推到登機門再托運。':'')+`</div>`;
+    if(S.dep==='night')return head('take','回家・白天還能玩半天','晚上的飛機，白天別浪費')+`<div class="slots">`+
+      slot('上午','退房、行李寄放櫃台','大多飯店退房後可以免費寄放行李。','')+
+      (plan.fam?slot('10:00',S.port==='hnd'?'品川水族館（往羽田順路）':'晴空街道或錦糸町',S.port==='hnd'?'品川站附近有室內水族館，玩完搭京急到羽田很順。':'買伴手禮、玩具，室內好逛，小孩也有地方放電。',''):slot('10:00','東京車站一番街','限定伴手禮、拉麵街都在站內，買完直接搭車去機場。',''))+
+      slot('12:00','午餐＋最後採買','吃最後一頓日本料理，藥妝、零食在這時候補齊。','')+
+      slot('出發',`回飯店拿行李去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,early+'。','')+`</div>`;
+    return head('take','回家','下午的飛機，上午在飯店附近就好')+`<div class="slots">`+
+      slot('上午','退房、行李寄放櫃台','藥妝和伴手禮集中在飯店附近買完。','')+
+      slot('出發',`前往機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,early+(plan.fam?'；帶小孩再多抓半小時。':'。'),plan.fam?'推車可以一路推到登機門再托運。':'')+`</div>`;
+  }
+  const p=d.p,park=!!p.park||['disney','disneysea','puroland','railway'].includes(p.id),times=p.t?p.t.slice():!plan.fam?['09:00','11:00','12:30','14:30','傍晚']:['disney','disneysea'].includes(p.id)?['開園前','上午','午後']:park?['早上','上午','下午']:plan.small?['09:00','15:00','17:00']:['09:00','13:00','17:00'];if(p.id==='ueno')times[0]='09:30';
+  const base=baseOf(),R=ROUTE[p.id]||{};
+  const dayISO=addDays(S.date,i),dow=new Date(dayISO+'T00:00:00Z').getUTCDay();
+  const JPH=['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'];
+  const hol=x=>JPH.includes(x),md2=dayISO.slice(5);
+  const closed=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1)))||md2>='12-29'||md2==='01-01';
+  const clMon=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1))),clWed=dow===3&&!hol(dayISO);const clTue=(dow===2&&!hol(dayISO))||(dow===3&&hol(addDays(dayISO,-1))),clDate=(p.id==='legoland'&&['2027-01-13','2027-01-14','2027-01-19','2027-01-20','2027-01-21'].includes(dayISO))||(p.id==='railway'&&S.city==='名古屋'&&dayISO==='2027-01-19');
+  const warn=(p.cl==='mon'&&clMon)||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${p.name.split('＋')[0]}的休館日，建議按下面「這天換別的玩法」換掉。</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館，建議按下面「這天換別的玩法」換掉。</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?'日本國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
+  const gm=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const noMap=t=>/^搭|^回|過去$|看夕陽|開園前|夜間表演|超級任天堂|^下午到|午餐|開園前|挑排隊|行動點餐|卡位|搭京王|出發|月台|大樹下|角色餐廳|展示大廳|尊享卡|下午挑|夜間表演|水上碰碰船|推車午睡|散步過去|兒童動物園/.test(t);
+  let s=p.spots.map((x,j)=>{const h=slot(times[j],x[0],x[1],x[2]&&x[2]!=='—'?x[2]:'','',p.id+':'+j);return noMap(x[0])?h:h.replace('</p>',`</p><a class="maplink" href="${esc(gm(x[0].replace(/^午餐：/,'')+' '+p.area.split('（')[0]))}" target="_blank" rel="noopener">在地圖上看 ›</a>`)});
+  const dir=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(BASES[base])}&destination=${encodeURIComponent(DEST[p.id]||p.area)}&travelmode=${C().mode}`;
+  const rk=RKEY[base],stayName=STAYS.find(x=>x.id===base).name;
+  const ride=R[rk]?`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b>${isTYO()&&base==='nippori'?'日暮里到上野 JR 一站，接下來：':''}${esc(R[rk])}${R.tip&&base!=='maihama'?`<br><span style="color:var(--sub)">${esc(R.tip)}</span>`:''}<br><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看${C().mode==='driving'?'開車':'搭車'}路線 ›</a></div>`:`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看從${esc(stayName)}出發的搭車路線 ›</a></div>`;
+  if(plan.small&&!park){s.splice(1,0,slot('11:30','午餐＋午睡','回飯店睡，或讓小孩在推車上睡、大人慢慢散步。','',1));s=s.slice(0,3)}
+  return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+warn+ride+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
+}
+
+function links(){
+  const back=addDays(S.date,S.days-1);
+  const adults=S.who==='solo'?1:S.adults,kids=S.who==='family'?S.kids:[];
+  const AGE={baby:1,small:4,big:8};
+  const area=STAYS.find(x=>x.id===baseOf()).name.replace(/（.*）/,'').split('・')[0];
+  const fq=encodeURIComponent(`Flights to ${!isTYO()?C().air:S.port==='nrt'?'NRT':S.port==='hnd'?'HND':'TYO'} from ${S.from||'TPE'} on ${S.date} through ${back}`);
+  const flight=`https://www.google.com/travel/flights?q=${fq}&hl=zh-TW&curr=TWD`;
+  const hp=new URLSearchParams({ss:`${area}, ${C().bk}`,checkin:S.date,checkout:back,group_adults:adults,group_children:kids.length,no_rooms:1,selected_currency:'TWD'});
+  const hotel=`https://www.booking.com/searchresults.zh-tw.html?${hp}`+kids.map(k=>`&age=${AGE[k]}`).join('');
+  const ppl=`${adults} 大${kids.length?` ${kids.length} 小`:''}`;
+  const md=x=>x.slice(5).replace('-','/');
+  return `<div class="card book"><h2 style="font-size:20px;margin:0 0 4px">查真實價格</h2><p class="note" style="margin:0 0 12px">日期和人數都幫你帶好了，按下去直接看今天的票價和房價。</p>
+  <a class="opt" href="${esc(flight)}" target="_blank" rel="noopener"><span>查機票（Google 航班）<small>${COST.from[S.from||'TPE'].name} → ${S.city}　${md(S.date)} 去・${md(back)} 回　進去後把人數改成 ${ppl}</small></span><span class="chev">›</span></a>
+  <a class="opt" href="${esc(hotel)}" target="_blank" rel="noopener" style="margin-top:10px"><span>查飯店（${area}一帶）<small>${md(S.date)} 入住・${S.days-1} 晚・${ppl}${kids.length?'（已帶入小孩年齡）':''}</small></span><span class="chev">›</span></a>
+  <div id="realBox" class="real ${returned?'hl':''}"><h3>查到價格了嗎？填進來幫你重算</h3>${returned?'<p class="note" style="margin:0 0 8px">歡迎回來！把剛剛看到的總價填進來，預算條會換成真實數字。</p>':''}
+  <label class="money"><span>機票總價</span><input id="realF" type="number" inputmode="numeric" min="0" step="100" placeholder="全部人加起來" value="${S.real&&S.real.key===tripKey()&&S.real.f||''}"><span>元</span></label>
+  <label class="money"><span>飯店總價</span><input id="realH" type="number" inputmode="numeric" min="0" step="100" placeholder="${S.days-1} 晚加起來" value="${S.real&&S.real.key===tripKey()&&S.real.h||''}"><span>元</span></label>
+  <button type="button" class="redo" data-act="real">用這個價格重算</button></div></div>`;
+}
+
+function shareText(){
+  const e=plan.est,who=S.who==='solo'?'一個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
+  const lines=plan.days.map((d,i)=>`Day ${i+1}　${d.p?d.p.name:d.kind==='free'?'自由安排':i===0?`抵達${S.city}`:'回家'}`);
+  return `${S.city} ${S.days} 天 ${S.days-1} 夜｜${S.date.slice(5).replace('-','/')} 出發｜${who}\n${TIER[e.tier]}，預估 ${money(e.total)}\n\n${lines.join('\n')}\n\n用阿康的旅遊 App 排的：${APP_URL}`;
+}
+
+
+function recStay(){if(!isTYO())return C().rec(plan&&plan.fam);return S.from==='TSA'||S.port==='hnd'?'hama':S.port==='nrt'?(plan&&plan.fam?'ueno':'nippori'):(plan&&plan.fam?'ueno':'shinjuku')}
+function baseOf(){return S.stay&&STAYS.some(x=>x.id===S.stay)?S.stay:recStay()}
+function stayCard(){
+  const cur=baseOf(),rec=recStay();
+  return `<div class="card stay"><h2 class="sec">住哪裡？</h2><p class="note" style="margin:0 0 12px">每一區都能住，選了之後每天的「怎麼去」、地圖上的星星、訂房連結都會跟著換。房價是 Booking 實查（2 大 2 小、2027/1/10～1/14 平日、車站 1.2 公里內），人數和日期不同會變，訂房前按下面「查飯店」看當天價格。</p>
+  <div class="stays">${STAYS.map(x=>`<button type="button" class="opt st" data-stay="${x.id}" aria-pressed="${x.id===cur}"><b>${x.name.replace('（迪士尼周邊）','').replace('東京車站・銀座','東京站')}</b><span class="pr">${x.price}</span><span class="pm">${(x.med/1000).toFixed(1)}k/晚</span>${x.id===rec?'<span class="rec">推薦</span>':''}</button>`).join('')}</div>
+  ${(x=>`<div class="stayd"><b>${x.name}</b><span class="pr">${x.price}</span><p class="price">一晚大約 <b>${x.hi?`NT$ ${x.lo.toLocaleString()}～${x.hi.toLocaleString()}`:`NT$ ${x.lo.toLocaleString()} 起`}</b>・中間價 NT$ ${x.med.toLocaleString()}</p><p>✔ ${x.good}</p><p class="bad">✕ ${x.bad}</p><p class="fit">適合：${x.fit}</p></div>`)(STAYS.find(x=>x.id===cur))}</div></div>`;
+}
+function tmap(){
+  if(!isTYO()){const ds=plan.days.map((d,i)=>d.p?{i,d}:null).filter(Boolean);return `<div class="card tmap"><h2 class="sec">這趟會去哪些地方</h2><p class="note" style="margin:0 0 10px">點了跳到那一天；每天都整天在同一區，不用來回跑。</p><div class="sum" style="margin:0">${ds.map(({i,d})=>`<button type="button" data-day="${i}" ${i===plan.cur?'style="border-color:var(--red);color:var(--red)"':''}>Day ${i+1}・${esc(d.p.area)}</button>`).join('')}</div><a class="maplink" style="display:inline-block;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.city)}" target="_blank" rel="noopener">在 Google 地圖看${S.city} ›</a></div>`}
+  const base=baseOf(),[bx0,by0]=BASEPOS[base],bx=bx0-16,by=by0+16;
+  const LBL={ueno:'上野',asakusa:'淺草',akiba:'秋葉原',ginza:'銀座・築地',shinjuku:'新宿',shibuya:'澀谷',ikebukuro:'池袋',odaiba:'豐洲・台場',disney:'舞濱',disneysea:'舞濱',kichijoji:'吉祥寺',puroland:'多摩',railway:'大宮',kamakura:'鎌倉'};
+  const pins=plan.days.map((d,i)=>d.p&&MAPPOS[d.p.id]?{i,id:d.p.id,xy:MAPPOS[d.p.id]}:null).filter(Boolean);
+  return `<div class="card tmap"><h2 class="sec">這趟會去哪些地方</h2><p class="note" style="margin:0 0 6px">紅點是每天去的區域（點了跳到那天），星星是建議住的地方。綠色圈是 JR 山手線。這是示意圖，不是實際比例。</p>
+  <svg viewBox="0 0 330 250" role="img" aria-label="東京行程示意圖">
+   <rect width="330" height="250" rx="14" fill="var(--pill)"/>
+   <path d="M210 250c20-40 60-60 120-70v70z" fill="#AFC8E6" opacity=".55"/><text x="300" y="238" font-size="10" fill="var(--sub)" text-anchor="end">東京灣</text>
+   <ellipse cx="165" cy="128" rx="56" ry="58" fill="none" stroke="#7FB069" stroke-width="5" opacity=".9"/>
+   ${[['上野',205,92],['東京',212,134],['濱松町',190,170],['品川',168,186],['澀谷',124,160],['新宿',112,120],['池袋',140,74],['秋葉原',214,112]].map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--card)" stroke="#7FB069" stroke-width="2"/><text x="${x+(x>165?7:-7)}" y="${y+4}" font-size="10" fill="var(--sub)" text-anchor="${x>165?'start':'end'}">${n}</text>`).join('')}
+   <path d="M${bx} ${by-9}l2.6 5.4 6 .8-4.3 4.2 1 5.9-5.3-2.8-5.3 2.8 1-5.9-4.3-4.2 6-.8z" fill="#E3A21A"/>
+   ${pins.map(p=>`<g class="pin" data-day="${p.i}"><circle cx="${p.xy[0]}" cy="${p.xy[1]}" r="11" fill="${p.i===plan.cur?'var(--red)':'var(--ai2)'}"/><text x="${p.xy[0]}" y="${p.xy[1]+4}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${p.i+1}</text></g>`).join('')}
+  </svg><div class="sum" style="margin:10px 0 0">${pins.map(p=>`<button type="button" data-day="${p.i}" ${p.i===plan.cur?'style="border-color:var(--red);color:var(--red)"':''}>Day ${p.i+1}・${LBL[p.id]}</button>`).join('')}</div></div>`;
+}
+function result(){
+  const e=plan.est,max=Math.max(e.total,S.budget),pc=v=>(v/max*100).toFixed(2)+'%';
+  const back=saved&&saved.key===tripKey()&&!plan.fresh;
+  const who=S.who==='solo'?'1 大人':S.who==='friends'?`${S.adults} 大人`:`${S.adults} 大 ${S.kids.length} 小`;
+  const CL=['var(--ai2)','var(--seg2)','var(--seg3)'];
+  const roomLabel=`${e.rooms} 間${e.fam&&e.beds>=3?'家庭房':'房'}`;
+  const ret=addDays(S.date,S.days-1);
+  return `${fromShare?`<div class="sharedbar">這是朋友分享給你的 <b>${esc(S.city)} ${S.days} 天</b>行程。想用自己的日期、人數重排？<br><button type="button" data-go="1">改成我的條件</button></div>`:back?'<p class="note" style="margin:0 0 12px">這是你上次排好的行程，日期和人數都還在。</p>':''}
+  <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[`預算 ${S.budget/10000} 萬`,2],[who,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}</div>
+  <article class="pass">
+    <div class="passTop"><div class="passLbl"><span>BOARDING PASS・登機證</span><span>${esc(TIER[e.tier])}</span></div>
+      <div class="fly"><span class="code">${S.from||'TPE'}<small>${e.F.name}</small></span><span class="mid"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg></span><span class="code" style="text-align:right">${C().code}<small>${S.city}</small></span></div></div>
+    <div class="facts"><div>去程<b>${md(S.date)}（${wd(S.date)}）</b>${S.fo?`<small class="fl1">${esc(flLine(S.fo))}</small>`:''}</div><div>回程<b>${md(ret)}（${wd(ret)}）</b>${S.fb?`<small class="fl1">${esc(flLine(S.fb))}</small>`:''}</div><div>天數<b>${S.days} 天 ${S.days-1} 夜</b></div><div>旅客<b>${who}</b></div></div>
+    <div class="money0 notch">
+      <span class="tier">${esc(TIER[e.tier])}</span>
+      <div class="total">${money(e.total)}</div>
+      <div class="under">${plan.short?`超過預算 ${money(plan.short)}`:`預算內，還剩 ${money(S.budget-e.total)}`}</div>
+      <div class="stack" role="img" aria-label="預算分配">${[e.flight,e.hotel,e.local].map((v,i)=>`<i style="width:${pc(v)};background:${CL[i]}"></i>`).join('')}<span class="mark" style="left:calc(${pc(S.budget)} - 1px)"></span></div>
+      <div class="legend">
+        <div><span><span class="dot" style="background:${CL[0]}"></span>機票${e.realF?'（你查到的）':''}</span><span>${money(e.flight)}</span></div>
+        <div><span><span class="dot" style="background:${CL[1]}"></span>住宿 ${e.nights} 晚${e.realH?'（你查到的）':'・'+roomLabel}</span><span>${money(e.hotel)}</span></div>
+        <div><span><span class="dot" style="background:${CL[2]}"></span>吃喝、交通、門票${C().car?'、租車':''}</span><span>${money(e.local)}</span></div>
+        <div><span><span class="dot" style="background:var(--red);width:3px"></span>你的預算</span><span>${money(S.budget)}</span></div>
+      </div>
+      <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${e.air===v}">${l}<b>${money(e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">廉航<b>沒有</b><small>${e.F.name}沒有廉航直飛${S.city}</small></div>`).join('')}</div>
+      <p class="note">${e.F.lcc?`${e.seats} 個座位，選傳統航空總共多 ${money(e.seats*(e.F.fsc-e.F.lcc))}。`:''}${esc(e.F.note)}（以 2027/1/10～1/14 實查為例）</p>
+      <p class="note">${esc(e.air==="fsc"?TIER_NOTE[e.tier].replace("廉航＋","傳統航空＋"):TIER_NOTE[e.tier])}</p>
+      ${plan.short?`<div class="warn">${e.realF||e.realH?`用你查到的價格算，總共大約 <b>${money(e.total)}</b>。可以換便宜一點的航班或飯店、少玩一天，或預算再加一點。`:`最省的玩法也要大約 <b>${money(e.total)}</b>。可以少玩一天、避開連假和旺季，或預算再加一點。`}</div>`:''}
+      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${roomLabel} × ${e.nights} 晚 × ${money(Math.round(COST.room[e.tier]*e.roomFactor*C().roomF))}<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}<br>單價是一般行情，出發日的實際票價和房價，按下面「查真實價格」看。</p></details>
+    </div>
+  </article>
+  ${stayCard()}
+  ${links()}
+  ${tmap()}
+  ${styleBar()}
+  <div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(d.p.area):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
+  <div class="card day">${dayBody(plan.cur)}</div>
+  ${cityEatBuy()}
+  ${shareCard()}
+  <a class="card cta" href="https://line.me/ti/g2/-pss-Qh7VBGsfn6_6CI6BK9xipk3wl8MPifxOQ" target="_blank" rel="noopener"><span>排好了還有問題？<br><b>加入阿康的 LINE 社群</b>，大家一起幫你看</span><span class="chev">›</span></a>
+  <button type="button" class="againBig" data-go="0">↻ 換個條件，重新排一次</button>
+  <p class="foot">機票、房價、門票與營業時間請以官方公告為準。</p>`;
+}
+
+/* ===== 黏著度：倒數、旅途中模式、行前清單、記帳、指指卡 ===== */
+const RATE0=0.2101,RATE_NOTE='台銀 2026/11/30 現金賣出價';
+let view='plan';try{view=localStorage.getItem('akangView')||'plan'}catch(e){}
+const ld=(k)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&v.key===tripKey()?v:null}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify({...v,key:tripKey()}))}catch(e){}};
+const getDone=()=>ld('akangDone')||{m:{}};
+const getPrep=()=>ld('akangPrep')||{m:{}};
+const getSpend=()=>{const v=ld('akangSpend')||{items:[]};if(!v.rate)v.rate=RATE0;return v};
+let spCur='JPY',spCat='food',spDay=null;
+const retDate=()=>addDays(S.date,S.days-1);
+function phase(){const r=retDate();if(TODAY<S.date)return{k:'before',n:dDiff(TODAY,S.date)};if(TODAY<=r)return{k:'on',i:dDiff(S.date,TODAY)};return{k:'after'}}
+const yen=n=>'¥'+Math.round(n).toLocaleString('zh-TW');
+
+function countdown(){
+  const ph=phase();
+  if(ph.k==='before'){const p=getPrep(),it=prepItems().flatMap(g=>g.items),left=it.filter(x=>!p.m[x.id]).length;
+    return `<button type="button" class="cd" data-view="prep"><span class="cdn"><b>${ph.n}</b>天</span><span>後出發・${md(S.date)}（${wd(S.date)}）<small>${left?`行前清單還有 ${left} 件沒做 ›`:'行前清單都完成了 ✓'}</small></span></button>`}
+  if(ph.k==='on')return `<button type="button" class="cd on" data-today="1"><span class="cdn"><b>${ph.i+1}</b>/${S.days}</span><span>旅途中・今天 ${md(TODAY)}（${wd(TODAY)}）<small>看今天的行程 ›</small></span></button>`;
+  return `<button type="button" class="cd" data-view="spend"><span class="cdn"><b>✓</b></span><span>這趟玩完了<small>看這趟總共花了多少 ›</small></span></button>`;
+}
+
+/* ---------- 行前清單 ---------- */
+function prepItems(){
+  const fam=S.who==='family',kids=fam?S.kids:[],ids=plan?plan.days.filter(d=>d.p).map(d=>d.p.id):[];
+  const g1=[],g2=[],g3=[],g4=[];
+  g1.push({id:'flight',t:'訂機票',sub:'按「行程」頁的查機票，日期幫你帶好了',go:'book'});
+  g1.push({id:'hotel',t:`訂飯店（${STAYS.find(x=>x.id===baseOf()).name}）`,sub:'按「行程」頁的查飯店，人數和小孩年齡都帶好了',go:'book'});
+  g1.push({id:'pass',t:'檢查護照效期',sub:'至少要涵蓋整趟旅程；還有 6 個月以上最保險'+(fam?'，小孩的也要看':'')});
+  plan&&plan.days.forEach((d,i)=>{if(!d.p||!['disney','disneysea'].includes(d.p.id))return;const day=addDays(S.date,i),o=new Date(day+'T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-2);const od=iso(o);
+    g1.push({id:'tk_'+d.p.id,t:`買${d.p.id==='disney'?'迪士尼樂園':'迪士尼海洋'}門票（Day ${i+1}）`,sub:od>TODAY?`${od.replace(/-/g,'/')} 日本時間 14:00（台灣 13:00）開賣，熱門日子很快賣完；3 歲以下免費`:'已經開賣了，官網或官方 App 現在就能買；3 歲以下免費',link:'https://www.tokyodisneyresort.jp/tc/index.html'})});
+  if(ids.includes('usj'))g1.push({id:'usj',t:'買日本環球影城門票',sub:'門票要指定日期，熱門日子會賣完；3 歲以下免費。超級任天堂世界人多時要區域入場保證券，或當天用官方 App 抽號碼券',link:'https://www.usj.co.jp/tw/'});
+  if(C().car){g1.push({id:'car',t:'訂租車＋兒童安全座椅',sub:'6 歲以下在日本坐車一定要用安全座椅，訂車時一起加訂；旺季車子會租完，越早訂越好'});g1.push({id:'lic',t:'申請駕照日文譯本',sub:'台灣駕照不能直接開，要帶「駕照正本＋日文譯本＋護照」；譯本可以在台灣監理站辦'});}
+  if(S.city==='北海道'&&[11,12,1,2,3].includes(+S.date.slice(5,7))){g2.push({id:'snow',t:'雪地裝備：防滑雪靴、發熱衣、手套帽子',sub:'人行道結冰很滑，鞋底一定要防滑；當地藥妝店也買得到冰爪'});}
+  if(ids.includes('hp'))g1.push({id:'hp',t:'買哈利波特影城門票',sub:'門票要指定日期和入場時段，熱門週末和上午時段會先賣完；3 歲以下免費'});
+  if(ids.includes('ghibli'))(()=>{const di=plan.days.findIndex(d=>d.p&&d.p.id==='ghibli'),day=addDays(S.date,di),o=new Date(day+'T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-2);o.setUTCDate(10);const od=iso(o);g1.push({id:'ghibli',t:'搶吉卜力公園門票',sub:od>TODAY?`預約制：${od.replace(/-/g,'/')} 日本時間 14:00（台灣 13:00）開賣，週末很快賣完；每週二休園`:'已經開賣了，官網 Boo-Woo 票務或便利商店 Loppi 購買；每週二休園',link:'https://ghibli-park.jp/'})})();
+  if(ids.includes('legoland'))g1.push({id:'lego',t:'買樂高樂園門票',sub:'最晚前一天上網買，當天買每張貴 ¥500～700；票價依日期浮動',link:'https://www.legoland.jp/'});
+  if(ids.includes('junglia'))g1.push({id:'jun',t:'買 JUNGLIA 門票',sub:'大人 1 日券 ¥8,800、4～11 歲 ¥5,940，3 歲以下免費；人多時加買豪華通行證',link:'https://junglia.jp/'});
+  if(ids.includes('fuji'))g1.push({id:'fuji',t:'訂新宿往河口湖的高速巴士',sub:'熱門班次會滿，回程一起訂；帶小孩參加一日團更省力'});
+  if(S.city==='京都')g2.push({id:'kyotax',t:'京都住宿稅',sub:'2026/3/1 起依房價每人每晚 ¥200～10,000，入住時另外收，訂房時看清楚有沒有含'});
+  if(ids.includes('puroland'))g1.push({id:'puro',t:'預約三麗鷗彩虹樂園入場',sub:'要先在官網預約入場，假日容易滿',link:'https://www.puroland.jp/'});
+  g1.push({id:'ins',t:'買旅遊平安險、不便險',sub:'刷卡買機票送的保險通常不包含海外突發疾病，要看清楚'});
+  g2.push({id:'vjw',t:'填 Visit Japan Web',sub:'入境和海關資料先填好，落地掃 QR Code 比較快'+(fam?'；小孩可以登記在大人的帳號下':''),link:'https://www.vjw.digital.go.jp/'});
+  g2.push({id:'net',t:'網路：買 eSIM 或開漫遊',sub:'出發前裝好 eSIM，落地開機就能用 Google 地圖'});
+  g2.push({id:'ic',t:isTYO()?'交通卡：iPhone 錢包加 Suica 或 PASMO':C().car?'交通：租車為主':'交通卡：iPhone 錢包加 Suica（全日本通用）',sub:C().car?'那霸市區的單軌電車可以刷 Suica；其他地方都靠開車':fam?'大人用手機刷；小孩用的兒童卡要在車站窗口辦，記得帶護照':'Android 和實體卡也可以，便利商店都能儲值'});
+  g2.push({id:'cash',t:'換一些日圓現金',sub:`今天 1 日圓約 NT$ ${RATE0}（${RATE_NOTE}）；小店、神社、投幣置物櫃還是要現金`});
+  g2.push({id:'map',t:'Google 地圖把飯店存成「住家」',sub:'迷路時按一下就能導航回飯店'});
+  if(fam){
+    g3.push({id:'med',t:'小孩常備藥：退燒、腸胃、過敏、防蚊',sub:'就醫記得留收據和診斷書，回台可以申請健保核退'});
+    if(kids.some(k=>k!=='big'))g3.push({id:'stroller',t:'推車',sub:'可以推到登機門再托運；大站都有電梯，但要找一下'});
+    if(kids.includes('baby'))g3.push({id:'milk',t:'奶粉、尿布帶前兩天的量',sub:'剩下到阿卡將、西松屋、藥妝店買就好'});
+    g3.push({id:'snack',t:'飛機上的零食、平板和耳機',sub:'起降時讓小孩喝水或吃東西，耳朵比較不會痛'});
+  }
+  g4.push({id:'pb',t:'行動電源放隨身行李',sub:'不能托運；日本插座跟台灣一樣 100V 雙平腳，充電器直接插'});
+  g4.push({id:'tax',t:'回程：要退稅的東西先別托運',sub:'2026/11/1 起日本改成先付含稅價、出境時在機場確認後再退款，要在托運前去海關機台掃護照',go:'card'});
+  g4.push({id:'early',t:`回程提早到機場`,sub:(!isTYO()?C().early:S.port==='nrt'?'成田起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發')+'；退稅新制剛上路，機場確認可能要排隊'});
+  return [{t:'現在就做',items:g1},{t:'出發前一週',items:g2},...(g3.length?[{t:'帶小孩',items:g3}]:[]),{t:'出發前一天・回程',items:g4}];
+}
+function prepView(){
+  const p=getPrep(),G=prepItems(),all=G.flatMap(g=>g.items),n=all.filter(x=>p.m[x.id]).length,pct=Math.round(n/all.length*100);
+  return `<h1 style="margin-bottom:4px">行前準備</h1><p class="hint">依照你的日期、行程和小孩年齡產生，做完就點一下打勾，這台手機會記住。</p>
+  <div class="card prog"><div class="pgtop"><b>${n} / ${all.length}</b><span>${pct===100?'全部準備好了，出發吧！':`完成 ${pct}%`}</span></div><div class="pbar"><i style="width:${pct}%"></i></div></div>
+  ${G.map(g=>`<h2 class="sec2">${g.t}<span>${g.items.filter(x=>p.m[x.id]).length}/${g.items.length}</span></h2><div class="card chk-list">${g.items.map(x=>`<div class="ci ${p.m[x.id]?'ok':''}"><button type="button" class="cbox" data-prep="${x.id}" aria-pressed="${!!p.m[x.id]}" aria-label="完成：${esc(x.t)}"></button><div><button type="button" class="ct" data-prep="${x.id}">${esc(x.t)}</button><p>${esc(x.sub)}</p>${x.link?`<a class="maplink" href="${esc(x.link)}" target="_blank" rel="noopener">打開官網 ›</a>`:''}${x.go==='book'?`<button type="button" class="lk" data-jump="book">去查價格 ›</button>`:''}${x.go==='card'?`<button type="button" class="lk" data-view="card">看退稅怎麼退 ›</button>`:''}</div></div>`).join('')}</div>`).join('')}
+  <p class="foot">規定以官方公告為準。</p>`;
+}
+
+/* ---------- 記帳 ---------- */
+const CATS=[['food','吃喝'],['move','交通'],['ticket','門票'],['shop','購物'],['stay','住宿'],['other','其他']];
+const CATC={food:'#D7263D',move:'#2C3C66',ticket:'#E3A21A',shop:'#7FB069',stay:'#9AA3BC',other:'#B07AA1'};
+function spendView(){
+  const sp=getSpend(),tw=x=>x.cur==='JPY'?x.amt*sp.rate:x.amt,tot=sp.items.reduce((a,x)=>a+tw(x),0);
+  const bud=plan.est.local,left=bud-tot,ph=phase(),dleft=ph.k==='on'?S.days-ph.i:ph.k==='before'?S.days:0;
+  if(spDay===null)spDay=ph.k==='on'?ph.i:0;
+  const byCat=CATS.map(([k,l])=>[k,l,sp.items.filter(x=>x.cat===k).reduce((a,x)=>a+tw(x),0)]).filter(x=>x[2]>0);
+  const days=[...Array(S.days).keys()].map(i=>[i,sp.items.map((x,j)=>({...x,j})).filter(x=>x.d===i)]).filter(x=>x[1].length).reverse();
+  const pct=Math.min(100,tot/bud*100);
+  return `<h1 style="margin-bottom:4px">旅費記帳</h1><p class="hint">在日本花的每一筆隨手記，自動換成台幣，跟你排行程時的預算比。</p>
+  <div class="card prog"><div class="pgtop"><b>${money(tot)}</b><span>預算 ${money(bud)}</span></div><div class="pbar ${tot>bud?'over':''}"><i style="width:${pct}%"></i></div>
+   <p class="note" style="margin:8px 0 0">${tot>bud?`超過 ${money(-left)}，後面幾天可以收一點。`:dleft?`還剩 ${money(left)}，平均一天可以花 ${money(left/dleft)}。`:`還剩 ${money(left)}。`}這裡的預算是「吃喝、交通、門票」那一塊，不含機票和住宿。</p>
+   ${byCat.length?`<div class="stack" style="margin-top:12px">${byCat.map(([k,,v])=>`<i style="width:${v/tot*100}%;background:${CATC[k]}"></i>`).join('')}</div><div class="cats">${byCat.map(([k,l,v])=>`<span><i style="background:${CATC[k]}"></i>${l} ${money(v)}</span>`).join('')}</div>`:''}</div>
+  <div class="card addsp"><h2 class="sec" style="margin-top:0">記一筆</h2>
+   <div class="amt"><div class="seg cur">${[['JPY','¥ 日圓'],['TWD','NT$ 台幣']].map(([v,l])=>`<button type="button" data-cur="${v}" aria-pressed="${spCur===v}">${l}</button>`).join('')}</div>
+   <input id="spAmt" inputmode="decimal" placeholder="${spCur==='JPY'?'例如 1200':'例如 300'}" aria-label="金額"></div>
+   <p class="note" id="spConv" style="margin:6px 2px 0;min-height:1.4em"></p>
+   <div class="chips">${CATS.map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${spCat===k}">${l}</button>`).join('')}</div>
+   <div class="chips">${[...Array(S.days).keys()].map(i=>`<button type="button" data-spday="${i}" aria-pressed="${spDay===i}">Day ${i+1}</button>`).join('')}</div>
+   <input id="spNote" class="note-in" placeholder="備註（可不填），例如：一蘭拉麵" maxlength="30">
+   <button type="button" class="addbtn" data-act="spAdd">＋ 記下來</button>
+   <p class="note" style="margin:10px 0 0">匯率 1 日圓 = NT$ <input id="rateIn" class="rate" inputmode="decimal" value="${sp.rate}">（預設是${RATE_NOTE}，可以改成你實際換到的）</p></div>
+  ${days.length?days.map(([i,list])=>`<h2 class="sec2">Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）<span>${money(list.reduce((a,x)=>a+tw(x),0))}</span></h2><div class="card splist">${list.map(x=>`<div class="spi"><i style="background:${CATC[x.cat]}"></i><span>${esc(CATS.find(c=>c[0]===x.cat)[1])}${x.note?`・${esc(x.note)}`:''}</span><b>${x.cur==='JPY'?yen(x.amt):money(x.amt)}${x.cur==='JPY'?`<small>${money(x.amt*sp.rate)}</small>`:''}</b><button type="button" class="del" data-spdel="${x.j}" aria-label="刪除這筆">✕</button></div>`).join('')}</div>`).join(''):`<p class="note" style="text-align:center;margin:20px 0">還沒有記帳。出發後每花一筆就記一下，回來就知道錢花去哪。</p>`}`;
+}
+
+/* ---------- 小卡：指指日文、緊急、退稅、換算 ---------- */
+function phrases(){
+  const fam=S.who==='family',a=S.who==='solo'?1:S.adults,k=fam?S.kids.length:0;
+  const L=[[`${a} 大${k?` ${k} 小`:''}，有位子嗎？`,`大人${a}人${k?`、子ども${k}人`:''}です。席はありますか？`]];
+  if(fam)L.push(['有兒童座椅嗎？','子ども用の椅子はありますか？'],['有換尿布的地方嗎？','おむつ交換台はありますか？'],['可以推嬰兒車進去嗎？','ベビーカーのまま入れますか？'],['小孩發燒了，附近有醫院嗎？','子どもが熱を出しました。近くに病院はありますか？']);
+  L.push(['廁所在哪裡？','トイレはどこですか？'],['可以刷卡嗎？','カードで払えますか？'],['麻煩結帳','お会計をお願いします'],['可以辦退稅嗎？（要出示護照）','免税（タックスリファンド）の手続きはできますか？'],['請幫我叫計程車','タクシーを呼んでください'],['我要去這裡（指著地圖）','ここに行きたいです']);
+  if(!fam)L.push(['可以只點一份嗎？','一人前だけ注文できますか？']);
+  return L;
+}
+function cardView(){
+  const sp=getSpend();
+  return `<h1 style="margin-bottom:4px">隨身小卡</h1><p class="hint">在日本會用到的，點一下就放大。</p>
+  <h2 class="sec2">指指日文<span>點了放大給店員看</span></h2><div class="card say">${phrases().map(([zh,ja],i)=>`<button type="button" class="sayb" data-say="${i}"><b>${esc(ja)}</b><small>${esc(zh)}</small></button>`).join('')}</div>
+  <h2 class="sec2">日圓換台幣</h2><div class="card"><div class="amt"><span class="yen">¥</span><input id="convIn" inputmode="decimal" placeholder="輸入日圓，例如 3980" aria-label="日圓金額"></div><p id="convOut" class="convout">＝ NT$ 0</p><p class="note" style="margin:0">匯率 ${sp.rate}（${sp.rate===RATE0?RATE_NOTE:'你在記帳頁設定的'}）。</p></div>
+  <h2 class="sec2">緊急電話</h2><div class="card emer">
+   <a href="tel:110"><b>110</b><span>警察（被偷、遺失、車禍）</span></a>
+   <a href="tel:119"><b>119</b><span>救護車、火災</span></a>
+   <a href="tel:+886800085095"><b>+886-800-085-095</b><span>外交部旅外國人急難救助專線（護照遺失、重大意外）</span></a>
+   <a href="tel:0354490906"><b>03-5449-0906</b><span>訪日觀光客消費者熱線（平日 10:00～16:00，消費糾紛）</span></a>
+   <p class="note" style="margin:8px 0 0">護照掉了：先到「警察署」（不是派出所）拿 A4 遺失證明，再帶照片到台北駐日經濟文化代表處辦返台用的入國證明。</p></div>
+  <h2 class="sec2">退稅新制（2026/11/1 起）</h2><div class="card taxc"><ol>
+   <li>買東西先付<b>含稅價</b>：同一家店、同一天，未稅滿 ¥5,000 才能辦。</li>
+   <li>結帳時出示<b>護照</b>，店家幫你登記。</li>
+   <li>回程到機場，<b>托運行李前</b>先去海關機台（税関 KIOSK）掃護照，綠色就完成；紅色要給海關看東西。</li>
+   <li>之後依照店家說的方式拿回稅金（退回信用卡、現金等），每家不一樣。</li></ol>
+   <p class="note" style="margin:6px 0 0">要退稅的東西別先托運，買了之後 90 天內要帶出境。</p></div>
+  <p class="foot">電話與規定以官方公告為準。</p>`;
+}
+function bigSay(i){const [zh,ja]=phrases()[i];const o=document.createElement('div');o.className='bigsay';o.innerHTML=`<button type="button" class="bsx" data-act="bigclose" aria-label="關閉">✕</button><b>${esc(ja)}</b><small>${esc(zh)}</small><span class="hintx">點任何地方關閉</span>`;o.dataset.act='bigclose';document.body.appendChild(o)}
+
+function tabbar(){
+  const nb=$('#tabbar');if(!nb)return;
+  if(step!==4){nb.hidden=true;return}nb.hidden=false;
+  const p=getPrep(),left=prepItems().flatMap(g=>g.items).filter(x=>!p.m[x.id]).length,ph=phase();
+  const T=[['plan','行程','<path d="M4 5h16v15H4z"/><path d="M4 10h16M9 3v4M15 3v4"/>'],['prep','準備','<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>'],['spend','記帳','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'],['card','小卡','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>']];
+  nb.innerHTML=T.map(([v,l,ico])=>`<button type="button" data-view="${v}" aria-pressed="${view===v}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg><span>${l}</span>${v==='prep'&&left&&ph.k==='before'?`<em>${left}</em>`:''}</button>`).join('');
+}
+const reKeep=()=>{const a=$('#spAmt'),n=$('#spNote'),av=a&&a.value,nv=n&&n.value,y=window.scrollY;screen();window.scrollTo({top:y});if(a&&$('#spAmt')){$('#spAmt').value=av;$('#spNote').value=nv;convSp()}};
+function convSp(){const a=$('#spAmt'),o=$('#spConv');if(!a||!o)return;const v=parseFloat(a.value),r=getSpend().rate;o.textContent=v>0?(spCur==='JPY'?`≈ ${money(v*r)}`:`≈ ${yen(v/r)}`):''}
+function stickClick(b,d){
+  if(d.view){view=d.view;try{localStorage.setItem('akangView',view)}catch(e){}screen();return true}
+  if(d.today){view='plan';plan.cur=Math.min(phase().i,plan.days.length-1);savePlan();screen();const x=$('.tabs');if(x)x.scrollIntoView({block:'start'});return true}
+  if(d.jump){view='plan';screen();const x=$('.book');if(x)x.scrollIntoView({block:'center'});return true}
+  if(d.prep){const p=getPrep();p.m[d.prep]=!p.m[d.prep];sv('akangPrep',p);reKeep();return true}
+  if(d.done){const p=getDone();p.m[d.done]=!p.m[d.done];sv('akangDone',p);reKeep();return true}
+  if(d.cur){spCur=d.cur;reKeep();return true}
+  if(d.cat){spCat=d.cat;reKeep();return true}
+  if(d.spday!==undefined){spDay=+d.spday;reKeep();return true}
+  if(d.act==='spAdd'){const a=$('#spAmt'),v=parseFloat((a.value||'').replace(/,/g,''));if(!(v>0)){a.focus();a.classList.add('need');return true}
+    const sp=getSpend();sp.items.push({d:spDay||0,amt:v,cur:spCur,cat:spCat,note:($('#spNote').value||'').trim().slice(0,30)});sv('akangSpend',sp);a.value='';$('#spNote').value='';const y=window.scrollY;screen();window.scrollTo({top:y});return true}
+  if(d.spdel!==undefined){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='刪除？';b.classList.add('arm');setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='✕';b.classList.remove('arm')}},3000);return true}
+    const sp=getSpend();sp.items.splice(+d.spdel,1);sv('akangSpend',sp);const y=window.scrollY;screen();window.scrollTo({top:y});return true}
+  if(d.say!==undefined){bigSay(+d.say);return true}
+  if(d.act==='bigclose'){document.querySelectorAll('.bigsay').forEach(x=>x.remove());return true}
+  return false;
+}
+document.addEventListener('click',ev=>{if(ev.target.classList&&ev.target.classList.contains('bigsay'))ev.target.remove()});
+document.addEventListener('input',ev=>{
+  if(ev.target.id==='convIn'){const v=parseFloat(ev.target.value.replace(/,/g,'')),o=$('#convOut');o.textContent='＝ '+money(v>0?v*getSpend().rate:0)}
+  if(ev.target.id==='spAmt'){ev.target.classList.remove('need');convSp()}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='rateIn'){const v=parseFloat(ev.target.value);if(v>0.05&&v<1){const sp=getSpend();sp.rate=v;sv('akangSpend',sp)}const y=window.scrollY;screen();window.scrollTo({top:y})}});
+/* ---------- 分享：IG 限動圖、行程連結 ---------- */
+function tripCode(){const o={c:S.city,d:S.date,r:retDate(),w:S.who,a:S.adults,k:S.kids,f:S.from,b:S.budget,ar:S.arr,dp:S.dep,pt:S.port,st:S.stay||null,ai:S.air,i:plan.days.filter(d=>d.p).map(d=>d.p.id)};
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function tripLink(){return APP_URL+'#t='+tripCode()}
+function readShared(){try{const m=(location.hash||'').match(/[#&]t=([\w-]+)/);if(!m)return null;let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||!CT[o.c]||!o.d||!o.r)return null;return o}catch(e){return null}}
+function shareCard(){
+  const e=plan.est;
+  return `<div class="card share"><h2 class="sec">分享這趟行程</h2><p class="note" style="margin:0 0 12px">做成限動圖丟 IG，或把連結傳給一起去的人，對方打開就是同一份行程。</p>
+  <button type="button" class="storyBtn" data-act="story"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+money(S.budget-e.total):'超過 '+money(e.total-S.budget)}</small></span><span class="chev">›</span></button>
+  <div class="grid3"><a class="opt sm2" href="https://line.me/R/share?text=${encodeURIComponent(shareText().replace(APP_URL,tripLink()))}" target="_blank" rel="noopener">傳到 LINE</a><button type="button" class="opt sm2" data-act="copylink"><span id="linkLbl">複製連結</span></button><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
+  <p class="note" style="margin:10px 0 0">這台手機也會自動記住，下次打開直接回到這裡。</p></div>`;
+}
+function wrapText(ctx,t,max){const out=[];let line='';for(const ch of t){if(ctx.measureText(line+ch).width>max){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
+function storyImage(){
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');const e=plan.est,col=CITY_COLOR[S.city]||'#1E2A4A';
+  const F=(w,s)=>`${w} ${s}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
+  x.fillStyle=col;x.fillRect(0,0,W,H);
+  x.globalAlpha=.08;x.strokeStyle='#fff';x.lineWidth=3;for(let yy=0;yy<H+60;yy+=60)for(let xx=-60;xx<W+120;xx+=120){const ox=(yy/60)%2?60:0;for(const r of [56,38,20]){x.beginPath();x.arc(xx+ox,yy,r,Math.PI,2*Math.PI);x.stroke()}}x.globalAlpha=1;
+  x.fillStyle=/^#[AB]/.test(col)?'#F7D26A':'#D7263D';x.beginPath();x.arc(W-170,250,120,0,Math.PI*2);x.fill();
+  x.fillStyle='#fff';x.font=F(700,38);x.fillText('阿康的旅遊 App 幫我排的',80,130);
+  x.font=F(900,150);x.fillText(S.city,80,330);x.font=F(800,46);x.globalAlpha=.7;x.fillText(C().roma+`  ·  ${S.days} 天 ${S.days-1} 夜`,84,410);x.globalAlpha=1;
+  const who=S.who==='solo'?'一個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
+  x.fillStyle='#fff';const bx=80,by=480,bw=W-160,bh=330;x.beginPath();x.roundRect(bx,by,bw,bh,40);x.fill();
+  x.fillStyle='#646B80';x.font=F(700,40);x.fillText(`預算 ${S.budget/10000} 萬・${who}・${COST.from[S.from||'TPE'].name}出發`,bx+50,by+80);
+  x.fillStyle='#141A2B';x.font=F(900,110);x.fillText(money(e.total).replace('NT$ ','NT$'),bx+50,by+210);
+  const ok=e.total<=S.budget;x.fillStyle=ok?'#2E8B57':'#D7263D';x.font=F(800,46);x.fillText(ok?`預算內，還剩 ${money(S.budget-e.total)}`:`超過預算 ${money(e.total-S.budget)}`,bx+50,by+285);
+  let y=920;x.fillStyle='#fff';x.font=F(800,44);x.fillText('每天去哪',80,y);y+=30;
+  const rows=plan.days.map((d,i)=>[`Day ${i+1}`,d.p?d.p.name:d.kind==='free'?'自由安排':i===0?`抵達${S.city}`:'回家']);
+  const lh=rows.length>8?72:88;
+  rows.forEach(([a,b])=>{y+=lh;x.globalAlpha=.6;x.font=F(800,38);x.fillText(a,80,y);x.globalAlpha=1;x.font=F(700,44);const t=wrapText(x,b,W-330)[0];x.fillText(t,280,y)});
+  const tips=plan.days.flatMap(d=>d.p?d.p.spots.map(s=>s[2]||''):[]).filter(t=>t.length>12&&t.length<70).sort((a,b)=>b.length-a.length);const tip=tips[0]||'';
+  if(tip&&y<H-520){y+=70;x.font=F(700,40);const ls=wrapText(x,tip,W-240).slice(0,3);const th=110+ls.length*56;x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect(80,y,W-160,th,30);x.fill();x.fillStyle='#F7D26A';x.font=F(900,38);x.fillText('阿康提醒',120,y+62);x.fillStyle='#fff';x.font=F(700,40);ls.forEach((l,k)=>x.fillText(l,120,y+122+k*56))}
+  x.globalAlpha=.85;x.font=F(700,38);x.fillText('你也排一個 → IG 搜尋 @goodskang',80,H-150);x.globalAlpha=.55;x.font=F(500,32);x.fillText('機票房價為 2027/1 實查行情估算，實際以訂購時為準',80,H-90);x.globalAlpha=1;
+  return cv;
+}
+async function shareStory(){
+  const cv=storyImage(),name=`阿康旅遊_${S.city}_${S.days}天.png`;
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(window.claude&&claude.use){let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+    if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){if(e&&e.code==='declined')return}}}
+  try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:`${S.city} ${S.days} 天行程`});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const url=cv.toDataURL('image/png');const o=document.createElement('div');o.className='storyov';
+  o.innerHTML=`<div class="sbox"><img src="${url}" alt="${esc(S.city)} 行程限動圖"><p>手機：長按圖片 → 儲存，再到 IG 限動選這張</p><div class="grid2">${window.claude?'':`<a class="opt sm2" href="${url}" download="${esc(name)}">下載圖片</a>`}<button type="button" class="opt sm2" data-act="storyclose" ${window.claude?'style="grid-column:1/-1"':''}>關閉</button></div></div>`;
+  document.body.appendChild(o);
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='story'){shareStory()}
+  if(b.dataset.act==='storyclose'||ev.target.classList.contains('storyov')){document.querySelectorAll('.storyov').forEach(x=>x.remove())}
+  if(b.dataset.act==='copylink'){const ok=()=>{const l=$('#linkLbl');if(l)l.textContent='已複製 ✓'};try{navigator.clipboard.writeText(tripLink()).then(ok,()=>{})}catch(e){}}
+});
+/* ---------- 直飛班機挑選 ---------- */
+function flList(d){const c=C(),f=FL[c.air]&&FL[c.air][S.from];return f?(f[d]||[]):[]}
+function flBox(d){
+  const L=flList(d),cur=d==='o'?S.fo:S.fb,SL=d==='o'?SLOT_O:SLOT_B;
+  if(!S.from)return `<p class="note">先選上面的出發機場，這裡會列出直飛班機。</p>`;
+  if(!L.length)return `<p class="note">這個機場目前查不到直飛班表，用下面的大概時間就好。</p>`;
+  const rows=[0,1,2,3,4].map(s=>[s,L.filter(x=>x[0]===s)]).filter(x=>x[1].length);
+  return `<div class="fls">${rows.map(([s,fs])=>`<div class="flrow"><span class="fls-t">${SL[s]}</span><div class="flbtns">${fs.map(x=>{const on=cur&&cur.join()===x.join();return `<button type="button" class="flb ${on?'on':''}" data-fl="${d}|${encodeURIComponent(JSON.stringify(x))}" aria-pressed="${on}"><b>${x[5]}</b><span class="ft">${x[1]} ${APN[x[2]]||x[2]} → ${x[3]} ${APN[x[4]]||x[4]}</span><small>${x[6]?'廉航':'傳統航空'}・單程約 NT$${x[7].toLocaleString()}</small></button>`}).join('')}</div></div>`).join('')}</div>`;
+}
+function pickFlight(d,x){
+  const h=+(d==='o'?x[3]:x[1]).slice(0,2);
+  if(d==='o'){S.fo=x;S.arr=h<12||x[3].includes('+1')?'am':h<17?'pm':'night';S.air=x[6]?'lcc':'fsc';if(isTYO())S.port=x[4]==='HND'?'hnd':'nrt'}
+  else{S.fb=x;S.dep=h<12?'am':h<17?'pm':'night'}
+}
+function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
+/* ---------- 排法、必吃必買 ---------- */
+function styleBar(){const P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>(plan.fam?POOL.family:POOL.adult).some(p=>p.id===id)));if(!P.length)return'';
+  return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">換一種排法</h2><div class="chips">${[['','阿康推薦'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">點了會重排每一天，日期、人數、住宿都不變。</p></div>`}
+const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
+function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id);if(!e.length&&!b.length)return'';
+  const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</a>`).join('');
+  return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
+function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">整理自近半年台灣旅遊 YouTuber 最常推薦的店，點了開 Google 地圖。</p><details open><summary>必吃 ${E.eat.length} 家</summary>${E.eat.map(x=>row(x,'吃')).join('')}</details><details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details></div>`}
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button,.pin');if(!b)return;const d=b.dataset;let x2;
+  if(stickClick(b,d))return;
+  if(d.city){if(S.city!==d.city){S.stay=null;S.real=null;S.fo=null;S.fb=null;S.style=null}S.city=d.city;useCity();if(!isTYO())S.port='tbd';step=1}
+  else if(d.days){S.days=+d.days}
+  else if(d.style!==undefined){S.style=d.style||null;saved=null;build();plan.fresh=true;savePlan();save();screen();const t=$('.tabs');if(t)t.scrollIntoView({block:'start'});return}
+  else if(d.fl){const [dd,js]=d.fl.split('|');pickFlight(dd,JSON.parse(decodeURIComponent(js)));save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.arr){S.arr=d.arr;S.fo=null}
+  else if(d.dep){S.dep=d.dep;S.fb=null}
+  else if(d.port){S.port=d.port}
+  else if(d.from){if(S.from!==d.from){S.fo=null;S.fb=null}if(S.from==='TSA'&&d.from!=='TSA')S.port='tbd';S.from=d.from;if(d.from==='TSA'&&isTYO())S.port='hnd'}
+  else if(d.air){S.air=d.air;const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.budget){S.budget=+d.budget;step=3}
+  else if(d.who){S.who=d.who;if(S.who==='family'&&!S.kids.length)S.kids=['small'];if(S.who!=='solo'&&S.adults<1)S.adults=2;
+    if(S.who==='solo'){saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};build();plan.fresh=true;savePlan();step=4;save();screen();return}
+    save();screen();const t=$('#cntBox');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
+  else if(d.a)S.adults=Math.min(10,Math.max(1,S.adults+ +d.a))
+  else if(d.k){if(+d.k>0&&S.kids.length<6)S.kids.push('small');if(+d.k<0&&S.kids.length>1)S.kids.pop()}
+  else if(d.age){S.kids[+d.kid]=d.age}
+  else if(d.cal){const x=d.cal;calMsg='';
+    if(!pickEnd||x<=S.date){S.date=x;S.ret=null;pickEnd=true}
+    else{let n=dDiff(S.date,x)+1;if(n>MAXD){calMsg=`最多排 ${MAXD} 天，回程先設成第 ${MAXD} 天`;x2=addDays(S.date,MAXD-1);S.ret=x2}else S.ret=x;pickEnd=false;S.days=dDiff(S.date,S.ret)+1}
+    save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.calnav){const [yy,mm]=calM.split('-').map(Number);const nd=new Date(Date.UTC(yy,mm-1+ +d.calnav,1));const nm=`${nd.getUTCFullYear()}-${String(nd.getUTCMonth()+1).padStart(2,'0')}`;if(nm>=TODAY.slice(0,7))calM=nm;const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.pick){pickEnd=d.pick==='end'&&!!S.date;const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.stay){S.stay=d.stay;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.go!==undefined){step=+d.go;fromShare=false}
+  else if(d.act==='back'){step=Math.max(0,step-1)}
+  else if(d.day!==undefined){plan.cur=+d.day;savePlan();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.act==='swap'){const day=plan.days[plan.cur],n=plan.spare.shift();plan.spare.push(day.p);day.p=n;savePlan();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.act==='real'){const f=+$('#realF').value||0,h=+$('#realH').value||0;S.real={key:tripKey(),f,h};const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;returned=false;save();screen();return}
+  else if(d.act==='copy'){const t=shareText();const ok=()=>{$('#copyLbl').textContent='已複製 ✓'};try{navigator.clipboard.writeText(t).then(ok,()=>{$('#copyLbl').textContent='無法複製'})}catch(e){$('#copyLbl').textContent='無法複製'}return}
+  else if(b.id==='goBtn'||b.id==='goBtn2'){
+    if(step===1){if(!S.ret){calMsg='請點回程日期';screen();return}if(!S.from){const q=$('#fromQ');if(q){q.scrollIntoView({block:'center'});q.classList.add('need')}return}step=2}
+    else if(step===2){const v=+$('#budgetIn').value;if(v>=5000)S.budget=v;step=3}
+    else if(step===3){saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};build();plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}step=4}
+  }else return;
+  save();screen();
+});
+document.addEventListener('click',ev=>{if(ev.target.closest('.book a.opt'))wentOut=true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wentOut&&step===4){wentOut=false;returned=true;screen();const r=$('#realBox');if(r)r.scrollIntoView({block:'center'})}});
+document.addEventListener('change',ev=>{if(ev.target.id==='dateIn'&&ev.target.value>TODAY){S.date=ev.target.value;save()}});
+const SH=readShared();
+if(SH){S={...S,city:SH.c,date:SH.d,ret:SH.r,days:dDiff(SH.d,SH.r)+1,who:SH.w,adults:SH.a,kids:SH.k||[],from:SH.f||'TPE',budget:SH.b||S.budget,arr:SH.ar||'pm',dep:SH.dp||'pm',port:SH.pt||'tbd',stay:SH.st||null,air:SH.ai||'auto'};useCity();
+  saved={key:tripKey(),days:SH.i||[],cur:0};build();step=4;fromShare=true;view='plan';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}save();savePlan()}
+else if(S.from&&saved&&saved.key&&addDays(JSON.parse(saved.key)[1],JSON.parse(saved.key)[2]+2)>TODAY&&saved.key===tripKey()){build();step=4;if(phase().k==='on'){view='plan';plan.cur=Math.min(phase().i,plan.days.length-1)}}
+screen();
+}
+
+</script>
+<script>if(/goodskang\.tw$/.test(location.hostname)){var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=G-VRYNJKWZ22';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-VRYNJKWZ22',{page_path:'/trip/'})}</script>
+</body>
+</html>

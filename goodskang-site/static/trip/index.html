@@ -213,6 +213,11 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.quick button{border:1px dashed var(--red);background:#fff;color:var(--red);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer}
 .lmcard{border:2px solid var(--red)}.lmrow{margin:10px 0 0}.lmrow p{margin:4px 0;font-size:15px;line-height:1.6}.lmrow .up{color:var(--red);font-weight:700}
+.card.quick{width:100%;border:1px solid var(--line);cursor:pointer;font:inherit;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:14px 16px}.card.quick b{font-size:18px;margin:0 6px}.card.quick em{font-style:normal;font-size:13px;color:var(--sub)}.card.quick em.up{color:var(--red);font-weight:700}
+.mini.lnk{border:0;background:none;padding:0;font:inherit;cursor:pointer}.flcur{border:2px solid var(--red);background:#fdeef0;border-radius:14px;padding:10px 14px;margin:0 0 8px}.flcur b{display:block}.flcur small{display:block;color:var(--sub)}.flmore summary{cursor:pointer;color:var(--red);font-weight:700;margin:4px 0 8px}
+.mini{margin-left:6px;color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+.stays .st .tg2{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}.stays .st .tg2 i{font-style:normal;font-size:11px;line-height:1.3;padding:2px 6px;border-radius:999px;background:var(--pill);color:var(--sub)}.stays .st .tg2 i.r{background:var(--red);color:#fff}
+.opt .bv{display:block;font-size:20px;margin:2px 0}
 .sum .redo{background:var(--red);color:#fff;border-color:var(--red);font-weight:700;padding:0 16px;box-shadow:0 4px 12px rgba(200,40,50,.25)}.sum .redo:active{transform:scale(.96)}
 .sum button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;cursor:pointer}
 .sec{font-size:20px;font-weight:900;margin:0 0 4px}
@@ -1537,11 +1542,11 @@ function estimate(tier){
   const air=S.air==='lcc'||S.air==='fsc'?S.air:(tier==='save'?'lcc':'fsc');
   const F=COST.from[S.from]||COST.from.TPE;
   const air2=air==='lcc'&&!F.lcc?'fsc':air==='fsc'&&!F.fsc?'lcc':air;
-  const LMx=lastMin();const seatP=LMx?(air2==='lcc'?LMx.cheap[1]:LMx.fsc[1]):F[air2];
+  const LMx=lastMin(),picked=S.fo&&S.fb&&S.fo[7]&&S.fb[7]?S.fo[7]+S.fb[7]:0;const seatP=picked||(LMx?(air2==='lcc'?LMx.cheap[1]:LMx.fsc[1]):F[air2]);
   const flight=seats*seatP+laps*COST.lap;
   const hotel=rooms*nights*COST.room[tier]*roomFactor*cc.roomF;
   const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days;
-  return {tier,air:air2,seatP,F,flight,hotel,local,total:flight+hotel+local,rooms,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
+  return {tier,air:air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local,rooms,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
 }
 function build(){
   useCity();
@@ -1572,7 +1577,7 @@ function savePlan(){try{localStorage.setItem('akangPlan',JSON.stringify({key:tri
 
 
 
-const LABELS=['目的地','日期','預算','旅伴'];
+const LABELS=['目的地','日期','旅伴','預算'];
 function band(){
   const el=$('#band');
   if(step===4){el.innerHTML=`<div class="bar"><span class="brand"><i></i>阿康的旅遊 App</span></div><div class="cdw">${countdown()}</div>`;return}
@@ -1610,32 +1615,31 @@ function screen(){
     <div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`;
   }else if(step===1){
     const seg=(attr,cur,arr)=>`<div class="pick">${arr.map(([v,l,sub])=>`<button type="button" class="opt sm" data-${attr}="${v}" aria-pressed="${v===cur}"><span>${l}${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}</div>`;
-    h=`<h1>從哪裡飛、玩幾天？</h1><p class="hint">出發機場和航班時間，會決定機票價格和第一天、最後一天能玩多少。</p>
+    h=`<h1>從哪裡飛、玩幾天？</h1><p class="hint">出發機場決定能搭哪些直飛；日期點去程、再點回程。</p>
     <div id="fromQ"><h3 class="qh" style="margin-top:0">從哪個機場出發？</h3><div class="from4">${['TPE','TSA','RMQ','KHH'].map(c=>COST.from[c].x?`<div class="opt off" aria-disabled="true"><span class="code">${c}</span>${COST.from[c].name}<small>沒直飛</small></div>`:`<button type="button" class="opt" data-from="${c}" aria-pressed="${S.from===c}"><span class="code">${c}</span>${COST.from[c].name}</button>`).join('')}</div>${['TPE','TSA','RMQ','KHH'].some(c=>COST.from[c].x)?`<p class="note" style="margin:8px 0 0">只列直飛${S.city}的機場，灰色的沒有直飛航班。</p>`:''}</div>
     <h3 class="qh">去程、回程哪一天？</h3>
     <div class="dbox"><button type="button" class="dfield ${!pickEnd?'on':''}" data-pick="start"><small>去程</small><b>${md(S.date)}（${wd(S.date)}）</b></button><button type="button" class="dfield ${pickEnd?'on':''}" data-pick="end"><small>回程</small><b>${S.ret?`${md(S.ret)}（${wd(S.ret)}）`:'選回程'}</b></button></div>
     <p class="note" style="margin:8px 0 0">${pickEnd?'再點一下回程那天':'先點去程，再點回程'}${S.ret?`・<b style="color:var(--ink)">${S.days} 天 ${S.days-1} 夜</b>`:''}${calMsg?`・<span style="color:var(--red)">${calMsg}</span>`:''}</p>
     ${calendar()}
-    <h3 class="qh">去程班機（直飛）</h3>${flBox('o')}<details class="rough" ${S.fo?'':'open'}><summary>還沒訂機票？選大概幾點到${S.city}</summary>${seg('arr',S.arr,[['am','早上到','12 點前'],['pm','下午到','12～17 點'],['night','晚上到','17 點後']])}</details>
-    <h3 class="qh">回程班機（直飛）</h3>${flBox('b')}<details class="rough" ${S.fb?'':'open'}><summary>還沒訂機票？選大概幾點起飛</summary>${seg('dep',S.dep,[['am','早上飛','12 點前'],['pm','下午飛','12～17 點'],['night','晚上飛','17 點後']])}</details>
-    <p class="note" style="margin-top:8px">班表是 2027/1/10 去、1/14 回在 Google 航班查到的直飛班機，每個時段列最便宜的廉航和傳統航空各一班；實際班次與價格以航空公司為準。</p>
-    ${!isTYO()?'':S.from==='TSA'?'<p class="note">松山只飛羽田，降落機場已經幫你設成羽田。</p>':`<h3 class="qh">降落哪個機場？</h3>${seg('port',S.port,[['nrt','成田',''],['hnd','羽田',''],['tbd','還沒決定','']])}`}`;
+    <p class="note" style="margin-top:12px">班機時間不用現在選：排好行程後，會先幫你帶入同一家航空的去回程直飛，想換再點。</p>`;
     go.hidden=false;gb.textContent='下一步';
   }else if(step===2){
-    const max=BUDGETS[BUDGETS.length-1];
-    h=`<h1>預算抓多少？</h1><p class="hint">全部人加起來，機票、住宿、吃喝都算在裡面。</p>
-    <div class="grid2">${BUDGETS.map((b,i)=>`<button type="button" class="opt" data-budget="${b}" aria-pressed="${b===S.budget}"><span><span class="code" style="font-size:22px">${b/10000}</span> 萬<span class="coins">${Array.from({length:i+1},(_,j)=>`<i style="height:${10+j*6}px"></i>`).join('')}</span></span><span class="chev">›</span></button>`).join('')}</div>
-    <label class="field"><span>其他金額</span><input id="budgetIn" type="number" inputmode="numeric" min="5000" step="1000" value="${S.budget}" aria-label="自己輸入預算"><span>元</span></label>`;
-    go.hidden=false;gb.textContent='下一步';
-  }else if(step===3){
     const W={solo:['solo','一個人，想去哪就去哪'],friends:['pair','朋友、家人，沒有小孩'],family:['fam','自動排午睡和休息時間']};
     h=`<h1>這趟跟誰去？</h1><p class="hint">會依照人數和小孩年齡調整步調和住宿。</p>
     <div class="list">${WHO.map(([v,l])=>`<button type="button" class="opt" data-who="${v}" aria-pressed="${v===S.who}"><span class="row"><span class="ico">${ic(W[v][0])}</span><span>${esc(l)}<small>${W[v][1]}</small></span></span><span class="chev">›</span></button>`).join('')}</div>
     <div id="cntBox"></div>${S.who!=='solo'?`<div class="cnt">大人<div class="stp"><button type="button" data-a="-1" aria-label="大人減一">−</button><b>${S.adults}</b><button type="button" data-a="1" aria-label="大人加一">＋</button></div></div>`:''}
     ${S.who==='family'?`<div class="cnt">小孩<div class="stp"><button type="button" data-k="-1" aria-label="小孩減一">−</button><b>${S.kids.length}</b><button type="button" data-k="1" aria-label="小孩加一">＋</button></div></div>
       <div class="ages">${S.kids.map((a,i)=>`<div class="age"><span>第 ${i+1} 個</span><div class="seg">${AGES.map(([v,l])=>`<button type="button" data-kid="${i}" data-age="${v}" aria-pressed="${a===v}">${l}</button>`).join('')}</div></div>`).join('')}</div>`:''}
-    <button type="button" class="goInline" id="goBtn2">${ic('plane')}<span>開出我的行程</span></button>`;
-    go.hidden=true;gb.innerHTML=`${ic('plane')}<span>開出我的行程</span>`;gb.querySelector('svg').style.cssText='width:22px;height:22px';
+    <button type="button" class="goInline" id="goBtn2"><span>下一步：抓預算</span></button>`;
+    go.hidden=true;gb.textContent='下一步';
+  }else if(step===3){
+    const ppl=S.who==='solo'?'1 個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
+    const R=v=>Math.ceil(v/5000)*5000,opts=['save','std','lux'].map(t=>{const e=estimate(t);return [t,R(e.total)]});
+    h=`<h1>預算抓多少？</h1><p class="hint">${ppl}、${S.days} 天 ${S.days-1} 夜去${S.city}，機票、住宿、吃喝交通都算進去，大概要這樣：</p>
+    <div class="list">${opts.map(([t,v])=>`<button type="button" class="opt" data-budget="${v}" aria-pressed="${v===S.budget}"><span>${TIER[t]}<b class="bv">約 ${(v/10000).toFixed(1).replace('.0','')} 萬</b><small>${esc(TIER_NOTE[t])}</small></span><span class="chev">›</span></button>`).join('')}</div>
+    <label class="field"><span>自己填</span><input id="budgetIn" type="number" inputmode="numeric" min="5000" step="1000" placeholder="例如 80000" aria-label="自己輸入預算"><span>元</span></label>
+    <p class="note">點一個就直接排行程；預算抓緊一點也沒關係，會照預算挑省錢的玩法。</p>`;
+    go.hidden=false;gb.innerHTML=`${ic('plane')}<span>用這個預算排行程</span>`;gb.querySelector('svg').style.cssText='width:22px;height:22px';
   }else{h=view==='prep'?prepView():view==='spend'?spendView():view==='card'?cardView():result()}
   app.innerHTML=`<div class="screen">${h}</div>`;tabbar();
   window.scrollTo({top:0});
@@ -1700,24 +1704,24 @@ function dayBody(i){
   return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+warn+ride+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
 }
 
-function links(){
+function qlinks(){
   const back=addDays(S.date,S.days-1);
   const adults=S.who==='solo'?1:S.adults,kids=S.who==='family'?S.kids:[];
   const AGE={baby:1,small:4,big:8};
   const area=STAYS.find(x=>x.id===baseOf()).name.replace(/（.*）/,'').split('・')[0];
   const fq=encodeURIComponent(`Flights to ${!isTYO()?C().air:S.port==='nrt'?'NRT':S.port==='hnd'?'HND':'TYO'} from ${S.from||'TPE'} on ${S.date} through ${back}`);
-  const flight=`https://www.google.com/travel/flights?q=${fq}&hl=zh-TW&curr=TWD`;
   const hp=new URLSearchParams({ss:`${area}, ${C().bk}`,checkin:S.date,checkout:back,group_adults:adults,group_children:kids.length,no_rooms:1,selected_currency:'TWD'});
-  const hotel=`https://www.booking.com/searchresults.zh-tw.html?${hp}`+kids.map(k=>`&age=${AGE[k]}`).join('');
-  const ppl=`${adults} 大${kids.length?` ${kids.length} 小`:''}`;
-  const md=x=>x.slice(5).replace('-','/');
-  return `<div class="card book"><h2 style="font-size:20px;margin:0 0 4px">查真實價格</h2><p class="note" style="margin:0 0 12px">日期和人數都幫你帶好了，按下去直接看今天的票價和房價。</p>
-  <a class="opt" href="${esc(flight)}" target="_blank" rel="noopener"><span>查機票（Google 航班）<small>${COST.from[S.from||'TPE'].name} → ${S.city}　${md(S.date)} 去・${md(back)} 回　進去後把人數改成 ${ppl}</small></span><span class="chev">›</span></a>
-  <a class="opt" href="${esc(hotel)}" target="_blank" rel="noopener" style="margin-top:10px"><span>查飯店（${area}一帶）<small>${md(S.date)} 入住・${S.days-1} 晚・${ppl}${kids.length?'（已帶入小孩年齡）':''}</small></span><span class="chev">›</span></a>
-  <div id="realBox" class="real ${returned?'hl':''}"><h3>查到價格了嗎？填進來幫你重算</h3>${returned?'<p class="note" style="margin:0 0 8px">歡迎回來！把剛剛看到的總價填進來，預算條會換成真實數字。</p>':''}
-  <label class="money"><span>機票總價</span><input id="realF" type="number" inputmode="numeric" min="0" step="100" placeholder="全部人加起來" value="${S.real&&S.real.key===tripKey()&&S.real.f||''}"><span>元</span></label>
-  <label class="money"><span>飯店總價</span><input id="realH" type="number" inputmode="numeric" min="0" step="100" placeholder="${S.days-1} 晚加起來" value="${S.real&&S.real.key===tripKey()&&S.real.h||''}"><span>元</span></label>
-  <button type="button" class="redo" data-act="real">用這個價格重算</button></div></div>`;
+  return {flight:`https://www.google.com/travel/flights?q=${fq}&hl=zh-TW&curr=TWD`,hotel:`https://www.booking.com/searchresults.zh-tw.html?${hp}`+kids.map(k=>`&age=${AGE[k]}`).join(''),area};
+}
+function flightCard(){
+  const L=qlinks(),seg=(attr,cur,arr)=>`<div class="pick">${arr.map(([v,l,sub])=>`<button type="button" class="opt sm" data-${attr}="${v}" aria-pressed="${v===cur}"><span>${l}${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}</div>`;
+  const same=S.fo&&S.fb&&S.fo[5]===S.fb[5];
+  return `<div class="card flc" id="flc"><h2 class="sec">機票時間</h2>
+  <p class="note" style="margin:0 0 10px">${S.autoO||S.autoB?`先幫你帶入${same?`同一家航空（${esc(S.fo[5])}）`:''}的去回程直飛，`:''}想換就點別班，第一天、最後一天的行程會跟著改。<a class="mini" href="${esc(L.flight)}" target="_blank" rel="noopener">看今天票價 ›</a></p>
+  ${!isTYO()?'':S.from==='TSA'?'<p class="note">松山只飛羽田。</p>':`<h3 class="qh" style="margin-top:0">降落哪個機場？</h3>${seg('port',S.port,[['nrt','成田',''],['hnd','羽田',''],['tbd','都可以','']])}`}
+  <h3 class="qh">去程</h3>${flBox('o')}<details class="rough"><summary>還沒決定班機？選大概幾點到</summary>${seg('arr',S.arr,[['am','早上到','12 點前'],['pm','下午到','12～17 點'],['night','晚上到','17 點後']])}</details>
+  <h3 class="qh">回程</h3>${flBox('b')}<details class="rough"><summary>還沒決定班機？選大概幾點起飛</summary>${seg('dep',S.dep,[['am','早上飛','12 點前'],['pm','下午飛','12～17 點'],['night','晚上飛','17 點後']])}</details>
+  <p class="note" style="margin-top:8px">班表是 2027/1 在 Google 航班查到的直飛班機，實際班次、價格以航空公司為準。</p></div>`;
 }
 
 function shareText(){
@@ -1729,11 +1733,16 @@ function shareText(){
 
 function recStay(){if(!isTYO())return C().rec(plan&&plan.fam);return S.from==='TSA'||S.port==='hnd'?'hama':S.port==='nrt'?(plan&&plan.fam?'ueno':'nippori'):(plan&&plan.fam?'ueno':'shinjuku')}
 function baseOf(){return S.stay&&STAYS.some(x=>x.id===S.stay)?S.stay:recStay()}
+function recWhy(){const r=STAYS.find(x=>x.id===recStay());if(!r)return'';
+  const who=S.who==='family'?'帶小孩':S.who==='solo'?'一個人':'朋友出遊';
+  const port=isTYO()?(S.from==='TSA'||S.port==='hnd'?'、羽田進出':S.port==='nrt'?'、成田進出':''):'';
+  return `阿康推薦住<b>${esc(r.name.replace(/（.*）/,''))}</b>：${who}${port}最順，${esc(r.good.split('；')[0])}。`}
 function stayCard(){
-  const cur=baseOf(),rec=recStay();
-  return `<div class="card stay"><h2 class="sec">住哪裡？</h2><p class="note" style="margin:0 0 12px">每一區都能住，選了之後每天的「怎麼去」、地圖上的星星、訂房連結都會跟著換。房價是 Booking 實查（2 大 2 小、2027/1/10～1/14 平日、車站 1.2 公里內），人數和日期不同會變，訂房前按下面「查飯店」看當天價格。</p>
-  <div class="stays">${STAYS.map(x=>`<button type="button" class="opt st" data-stay="${x.id}" aria-pressed="${x.id===cur}"><b>${x.name.replace('（迪士尼周邊）','').replace('東京車站・銀座','東京站')}</b><span class="pr">${x.price}</span><span class="pm">${(x.med/1000).toFixed(1)}k/晚</span>${x.id===rec?'<span class="rec">推薦</span>':''}</button>`).join('')}</div>
-  ${(x=>`<div class="stayd"><b>${x.name}</b><span class="pr">${x.price}</span><p class="price">一晚大約 <b>${x.hi?`NT$ ${x.lo.toLocaleString()}～${x.hi.toLocaleString()}`:`NT$ ${x.lo.toLocaleString()} 起`}</b>・中間價 NT$ ${x.med.toLocaleString()}</p><p>✔ ${x.good}</p><p class="bad">✕ ${x.bad}</p><p class="fit">適合：${x.fit}</p></div>`)(STAYS.find(x=>x.id===cur))}</div></div>`;
+  const cur=baseOf(),rec=recStay(),L=qlinks(),meds=STAYS.map(x=>x.med),lo=Math.min(...meds);
+  const tags=x=>[x.id===rec?'推薦':'',x.med===lo?'最便宜':'',...x.fit.split('、').slice(0,2)].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+  return `<div class="card stay"><h2 class="sec">住哪裡？</h2><p class="note" style="margin:0 0 6px">${recWhy()}</p><p class="note" style="margin:0 0 12px">每區下面寫了適合誰，選了之後每天的「怎麼去」會跟著換。價格是 Booking 實查的一晚中間價（2 大 2 小、2027/1 平日）。<a class="mini" href="${esc(L.hotel)}" target="_blank" rel="noopener">看${esc(L.area)}這幾晚的房價 ›</a></p>
+  <div class="stays">${STAYS.map(x=>`<button type="button" class="opt st" data-stay="${x.id}" aria-pressed="${x.id===cur}"><b>${x.name.replace('（迪士尼周邊）','').replace('東京車站・銀座','東京站')}</b><span class="pm">${x.price}・${(x.med/1000).toFixed(1)}k/晚</span><span class="tg2">${tags(x).map(g=>`<i class="${g==='推薦'?'r':''}">${g}</i>`).join('')}</span></button>`).join('')}</div>
+  ${(x=>`<div class="stayd"><b>${x.name}</b><span class="pr">${x.price}</span><p class="price">一晚大約 <b>${x.hi?`NT$ ${x.lo.toLocaleString()}～${x.hi.toLocaleString()}`:`NT$ ${x.lo.toLocaleString()} 起`}</b>・中間價 NT$ ${x.med.toLocaleString()}</p><p>✔ ${x.good}</p><p class="bad">✕ ${x.bad}</p><p class="fit">適合：${x.fit}</p></div>`)(STAYS.find(x=>x.id===cur))}</div>`;
 }
 function tmap(){
   if(!isTYO()){const ds=plan.days.map((d,i)=>d.p?{i,d}:null).filter(Boolean);return `<div class="card tmap"><h2 class="sec">這趟會去哪些地方</h2><p class="note" style="margin:0 0 10px">點了跳到那一天；每天都整天在同一區，不用來回跑。</p><div class="sum" style="margin:0">${ds.map(({i,d})=>`<button type="button" data-day="${i}" ${i===plan.cur?'style="border-color:var(--red);color:var(--red)"':''}>Day ${i+1}・${esc(d.p.area)}</button>`).join('')}</div><a class="maplink" style="display:inline-block;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.city)}" target="_blank" rel="noopener">在 Google 地圖看${S.city} ›</a></div>`}
@@ -1758,8 +1767,15 @@ function result(){
   const roomLabel=`${e.rooms} 間${e.fam&&e.beds>=3?'家庭房':'房'}`;
   const ret=addDays(S.date,S.days-1);
   return `${fromShare?`<div class="sharedbar">這是朋友分享給你的 <b>${esc(S.city)} ${S.days} 天</b>行程。想用自己的日期、人數重排？<br><button type="button" data-go="1">改成我的條件</button></div>`:back?'<p class="note" style="margin:0 0 12px">這是你上次排好的行程，日期和人數都還在。</p>':''}
-  <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[`預算 ${S.budget/10000} 萬`,2],[who,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}<button type="button" class="redo" data-go="0">↻ 重新排</button></div>
-  <article class="pass">
+  <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[who,2],[`預算 ${S.budget/10000} 萬`,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}<button type="button" class="redo" data-go="0">↻ 重新排</button></div>
+  <button type="button" class="card quick" data-jump="passCard"><span>預估總花費 <b>${money(e.total)}</b>${plan.short?`<em class="up">超過預算 ${money(plan.short)}</em>`:`<em>預算內</em>`}</span><span class="chev">看明細 ›</span></button>
+  ${styleBar()}
+  <div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(d.p.area):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
+  <div class="card day">${dayBody(plan.cur)}</div>
+  ${tmap()}
+  ${stayCard()}
+  ${flightCard()}
+  <article class="pass" id="passCard">
     <div class="passTop"><div class="passLbl"><span>BOARDING PASS・登機證</span><span>${esc(TIER[e.tier])}</span></div>
       <div class="fly"><span class="code">${S.from||'TPE'}<small>${e.F.name}</small></span><span class="mid"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg></span><span class="code" style="text-align:right">${C().code}<small>${S.city}</small></span></div></div>
     <div class="facts"><div>去程<b>${md(S.date)}（${wd(S.date)}）</b>${S.fo?`<small class="fl1">${esc(flLine(S.fo))}</small>`:''}</div><div>回程<b>${md(ret)}（${wd(ret)}）</b>${S.fb?`<small class="fl1">${esc(flLine(S.fb))}</small>`:''}</div><div>天數<b>${S.days} 天 ${S.days-1} 夜</b></div><div>旅客<b>${who}</b></div></div>
@@ -1774,19 +1790,15 @@ function result(){
         <div><span><span class="dot" style="background:${CL[2]}"></span>吃喝、交通、門票${C().car?'、租車':''}</span><span>${money(e.local)}</span></div>
         <div><span><span class="dot" style="background:var(--red);width:3px"></span>你的預算</span><span>${money(S.budget)}</span></div>
       </div>
+      ${e.picked?`<p class="note">機票照你選的班機算：去程${esc(S.fo[5])} NT$${S.fo[7].toLocaleString()}＋回程${esc(S.fb[5])} NT$${S.fb[7].toLocaleString()}，每人來回 ${money(e.picked)} × ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></p>`:`
       <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${e.air===v}">${l}<b>${money(e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">廉航<b>沒有</b><small>${e.F.name}沒有廉航直飛${S.city}</small></div>`).join('')}</div>
       <p class="note">${e.F.lcc?`${e.seats} 個座位，選傳統航空總共多 ${money(e.seats*(e.F.fsc-e.F.lcc))}。`:''}${esc(e.F.note)}（以 2027/1/10～1/14 實查為例）</p>
+      `}
       <p class="note">${esc(e.air==="fsc"?TIER_NOTE[e.tier].replace("廉航＋","傳統航空＋"):TIER_NOTE[e.tier])}</p>
       ${plan.short?`<div class="warn">${e.realF||e.realH?`用你查到的價格算，總共大約 <b>${money(e.total)}</b>。可以換便宜一點的航班或飯店、少玩一天，或預算再加一點。`:`最省的玩法也要大約 <b>${money(e.total)}</b>。可以少玩一天、避開連假和旺季，或預算再加一點。`}</div>`:''}
-      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${roomLabel} × ${e.nights} 晚 × ${money(Math.round(COST.room[e.tier]*e.roomFactor*C().roomF))}<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}<br>單價是一般行情，出發日的實際票價和房價，按下面「查真實價格」看。</p></details>
+      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${roomLabel} × ${e.nights} 晚 × ${money(Math.round(COST.room[e.tier]*e.roomFactor*C().roomF))}<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
     </div>
   </article>
-  ${stayCard()}
-  ${links()}
-  ${tmap()}
-  ${styleBar()}
-  <div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(d.p.area):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
-  <div class="card day">${dayBody(plan.cur)}</div>
   ${cityEatBuy()}
   ${shareCard()}
   <a class="card cta" href="https://line.me/ti/g2/-pss-Qh7VBGsfn6_6CI6BK9xipk3wl8MPifxOQ" target="_blank" rel="noopener"><span>排好了還有問題？<br><b>加入阿康的 LINE 社群</b>，大家一起幫你看</span><span class="chev">›</span></a>
@@ -1927,7 +1939,7 @@ function convSp(){const a=$('#spAmt'),o=$('#spConv');if(!a||!o)return;const v=pa
 function stickClick(b,d){
   if(d.view){view=d.view;try{localStorage.setItem('akangView',view)}catch(e){}screen();return true}
   if(d.today){view='plan';plan.cur=Math.min(phase().i,plan.days.length-1);savePlan();screen();const x=$('.tabs');if(x)x.scrollIntoView({block:'start'});return true}
-  if(d.jump){view='plan';screen();const x=$('.book');if(x)x.scrollIntoView({block:'center'});return true}
+  if(d.jump){view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};screen();const x=document.getElementById(d.jump==='1'?'flc':d.jump)||$('#flc');if(x)x.scrollIntoView({block:'start'});return true}
   if(d.prep){const p=getPrep();p.m[d.prep]=!p.m[d.prep];sv('akangPrep',p);reKeep();return true}
   if(d.done){const p=getDone();p.m[d.done]=!p.m[d.done];sv('akangDone',p);reKeep();return true}
   if(d.cur){spCur=d.cur;reKeep();return true}
@@ -2004,34 +2016,40 @@ function flBox(d){
   if(!S.from)return `<p class="note">先選上面的出發機場，這裡會列出直飛班機。</p>`;
   if(!L.length)return `<p class="note">這個機場目前查不到直飛班表，用下面的大概時間就好。</p>`;
   const rows=[0,1,2,3,4].map(s=>[s,L.filter(x=>x[0]===s)]).filter(x=>x[1].length);
-  const auto=d==='o'?S.autoO:S.autoB;return `${auto&&cur?`<p class="note flauto">已先幫你帶入${d==='o'?'不用搭紅眼、白天落地':'最後一天還能玩半天'}的班機，行程照這班排；想換就點別班。</p>`:''}<div class="fls">${rows.map(([s,fs])=>`<div class="flrow"><span class="fls-t">${SL[s]}</span><div class="flbtns">${fs.map(x=>{const on=cur&&cur.join()===x.join();return `<button type="button" class="flb ${on?'on':''}" data-fl="${d}|${encodeURIComponent(JSON.stringify(x))}" aria-pressed="${on}"><b>${x[5]}</b><span class="ft">${x[1]} ${APN[x[2]]||x[2]} → ${x[3]} ${APN[x[4]]||x[4]}</span><small>${x[6]?'廉航':'傳統航空'}・單程約 NT$${x[7].toLocaleString()}</small></button>`}).join('')}</div></div>`).join('')}</div>`;
+  return `${cur?`<div class="flcur"><b>${esc(cur[5])}</b> ${esc(d==='o'?`${cur[1]} ${APN[cur[2]]||cur[2]} → ${cur[3]} ${APN[cur[4]]||cur[4]}`:`${cur[1]} ${APN[cur[2]]||cur[2]} → ${cur[3]} ${APN[cur[4]]||cur[4]}`)}<small>${cur[6]?'廉航':'傳統航空'}・單程約 NT$${cur[7].toLocaleString()}</small></div>`:''}<details class="flmore" ${cur?'':'open'}><summary>${cur?'換班機':'選班機'}（共 ${L.length} 班直飛）</summary><div class="fls">${rows.map(([s,fs])=>`<div class="flrow"><span class="fls-t">${SL[s]}</span><div class="flbtns">${fs.map(x=>{const on=cur&&cur.join()===x.join();return `<button type="button" class="flb ${on?'on':''}" data-fl="${d}|${encodeURIComponent(JSON.stringify(x))}" aria-pressed="${on}"><b>${x[5]}</b><span class="ft">${x[1]} ${APN[x[2]]||x[2]} → ${x[3]} ${APN[x[4]]||x[4]}</span><small>${x[6]?'廉航':'傳統航空'}・單程約 NT$${x[7].toLocaleString()}</small></button>`}).join('')}</div></div>`).join('')}</div></details>`;
 }
 function pickFlight(d,x){
   const h=+(d==='o'?x[3]:x[1]).slice(0,2);
   if(d==='o'){S.fo=x;S.arr=h<12||x[3].includes('+1')?'am':h<17?'pm':'night';S.air=x[6]?'lcc':'fsc';if(isTYO())S.port=x[4]==='HND'?'hnd':'nrt'}
   else{S.fb=x;S.dep=h<12?'am':h<17?'pm':'night'}
 }
-/* 沒選班機時先帶入預設：去程早上到優先、回程下午飛優先，同時段挑跟預算相符的廉航／傳統航空 */
+/* 沒選班機時先帶入預設：去回程同一家航空優先；去程不搭紅眼、白天落地，回程下午起飛 */
 function autoFlight(){
   if(!S.from)return;
-  const want=S.air==='fsc'?0:1,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
-  const pick=(d,good,score)=>{let L=flList(d);if(ap){const f=L.filter(x=>(d==='o'?x[4]:x[2])===ap);if(f.length)L=f}if(!L.length)return null;
-    const G=L.filter(good),P=G.length?G:L;return P.slice().sort((x,y)=>(x[6]!==want)-(y[6]!==want)||score(x)-score(y))[0]};
-  /* 去程：不搭紅眼（06:00 後起飛），08～14 點落地最好排，越早到越好 */
-  if(!S.fo&&!S.roughO){const x=pick('o',x=>hh(x[1])>=6&&hh(x[3])>=8&&hh(x[3])<14,x=>hh(x[1])<6?99:hh(x[3]));if(x){pickFlight('o',x);S.autoO=1}}
-  /* 回程：14～20 點起飛，最後一天還能玩半天，越接近 16 點越好 */
-  if(!S.fb&&!S.roughB){const x=pick('b',x=>hh(x[1])>=14&&hh(x[1])<20,x=>Math.abs(hh(x[1])-16));if(x){pickFlight('b',x);S.autoB=1}}
+  const want=S.air==='fsc'?0:S.air==='lcc'?1:-1,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
+  const lst=d=>{let L=flList(d);if(ap){const f=L.filter(x=>(d==='o'?x[4]:x[2])===ap);if(f.length)L=f}return L};
+  const sO=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=6&&hh(x[3])>=8&&hh(x[3])<14?0:80)+hh(x[3])/10+(want>=0&&x[6]!==want?3:0);
+  const sB=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=14&&hh(x[1])<20?0:80)+Math.abs(hh(x[1])-16)/10+(want>=0&&x[6]!==want?3:0);
+  const air=x=>x[5].replace(/日本航空|全日空航空/g,'').trim()||x[5];
+  if(S.autoB&&S.fo&&!S.autoO&&S.fb&&air(S.fb)!==air(S.fo)){S.fb=null}   /* 去程手動換了，回程跟著換同家 */
+  if(S.autoO&&S.fb&&!S.autoB&&S.fo&&air(S.fo)!==air(S.fb)){S.fo=null}
+  const O=lst('o'),B=lst('b');
+  const needO=!S.fo&&!S.roughO,needB=!S.fb&&!S.roughB;
+  if(needO&&needB){let best=null,bs=1e9;for(const o of O)for(const r of B){const sc=sO(o)+sB(r)+(air(o)===air(r)?0:150)+(o[4]===r[2]?0:20);if(sc<bs){bs=sc;best=[o,r]}}
+    if(best){pickFlight('o',best[0]);pickFlight('b',best[1]);S.autoO=1;S.autoB=1}return}
+  if(needO&&O.length){const ref=S.fb?air(S.fb):null;const x=O.slice().sort((p,q)=>sO(p)+(ref&&air(p)!==ref?150:0)-(sO(q)+(ref&&air(q)!==ref?150:0)))[0];pickFlight('o',x);S.autoO=1}
+  if(needB&&B.length){const ref=S.fo?air(S.fo):null;const x=B.slice().sort((p,q)=>sB(p)+(ref&&air(p)!==ref?150:0)-(sB(q)+(ref&&air(q)!==ref?150:0)))[0];pickFlight('b',x);S.autoB=1}
 }
 function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
 /* ---------- 排法、必吃必買 ---------- */
 function styleBar(){const P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>(plan.fam?POOL.family:POOL.adult).some(p=>p.id===id)));if(!P.length)return'';
-  return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">換一種排法</h2><div class="chips">${[['','阿康推薦'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">點了會重排每一天，日期、人數、住宿都不變。</p></div>`}
+  return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">想怎麼玩？</h2><div class="chips">${[['','阿康推薦'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">先選玩法，下面每天的行程會跟著重排；住宿、機票在行程後面再挑。</p></div>`}
 const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
 function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id);if(!e.length&&!b.length)return'';
   const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">整理自近半年台灣旅遊 YouTuber 最常推薦的店，點了開 Google 地圖。</p><details open><summary>必吃 ${E.eat.length} 家</summary>${E.eat.map(x=>row(x,'吃')).join('')}</details><details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details></div>`}
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">整理自近一年台灣旅遊 YouTuber 最常推薦的店，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-11-30 實查：Google 航班 桃園出發、12/1 去 12/5 回、直飛、1 位成人來回含稅；Booking 同日期 2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-01',LM_CHECKED='11/30';
@@ -2065,21 +2083,24 @@ function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LM[C().air
     ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>'}
    </div>${where==='step'?'':''}</div>`}
 
+const GEN=()=>{saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};build();plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}step=4};
+const REKEEP=()=>{if(step!==4||!plan){save();return}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;savePlan();save()};
+const STAY=()=>{const y=window.scrollY;screen();window.scrollTo({top:y})};
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,.pin');if(!b)return;const d=b.dataset;let x2;
   if(stickClick(b,d))return;
   if(d.city){if(S.city!==d.city){S.stay=null;S.real=null;S.fo=null;S.fb=null;S.style=null;S.roughO=S.roughB=0}S.city=d.city;useCity();if(!isTYO())S.port='tbd';step=1}
   else if(d.days){S.days=+d.days}
   else if(d.style!==undefined){S.style=d.style||null;saved=null;build();plan.fresh=true;savePlan();save();screen();const t=$('.tabs');if(t)t.scrollIntoView({block:'start'});return}
-  else if(d.fl){const [dd,js]=d.fl.split('|');if(dd==='o'){S.autoO=0;S.roughO=0}else{S.autoB=0;S.roughB=0}pickFlight(dd,JSON.parse(decodeURIComponent(js)));save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
-  else if(d.arr){S.arr=d.arr;S.fo=null;S.roughO=1;S.autoO=0}
-  else if(d.dep){S.dep=d.dep;S.fb=null;S.roughB=1;S.autoB=0}
-  else if(d.port){S.port=d.port;if(S.autoO)S.fo=null;if(S.autoB)S.fb=null}
+  else if(d.fl){const [dd,js]=d.fl.split('|');if(dd==='o'){S.autoO=0;S.roughO=0}else{S.autoB=0;S.roughB=0}pickFlight(dd,JSON.parse(decodeURIComponent(js)));try{autoFlight()}catch(e){}REKEEP();STAY();return}
+  else if(d.arr){S.arr=d.arr;S.fo=null;S.roughO=1;S.autoO=0;REKEEP();STAY();return}
+  else if(d.dep){S.dep=d.dep;S.fb=null;S.roughB=1;S.autoB=0;REKEEP();STAY();return}
+  else if(d.port){S.port=d.port;if(S.autoO)S.fo=null;if(S.autoB)S.fb=null;useCity();REKEEP();STAY();return}
   else if(d.from){if(S.from!==d.from){S.fo=null;S.fb=null;S.roughO=S.roughB=0}if(S.from==='TSA'&&d.from!=='TSA')S.port='tbd';S.from=d.from;if(d.from==='TSA'&&isTYO())S.port='hnd'}
   else if(d.air){S.air=d.air;const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
-  else if(d.budget){S.budget=+d.budget;step=3}
+  else if(d.budget){S.budget=+d.budget;GEN()}
   else if(d.who){S.who=d.who;if(S.who==='family'&&!S.kids.length)S.kids=['small'];if(S.who!=='solo'&&S.adults<1)S.adults=2;
-    if(S.who==='solo'){saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};build();plan.fresh=true;savePlan();step=4;save();screen();return}
+    if(S.who==='solo'){step=3;save();screen();return}
     save();screen();const t=$('#cntBox');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
   else if(d.a)S.adults=Math.min(10,Math.max(1,S.adults+ +d.a))
   else if(d.k){if(+d.k>0&&S.kids.length<6)S.kids.push('small');if(+d.k<0&&S.kids.length>1)S.kids.pop()}
@@ -2091,7 +2112,7 @@ document.addEventListener('click',ev=>{
     save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.calnav){const [yy,mm]=calM.split('-').map(Number);const nd=new Date(Date.UTC(yy,mm-1+ +d.calnav,1));const nm=`${nd.getUTCFullYear()}-${String(nd.getUTCMonth()+1).padStart(2,'0')}`;if(nm>=TODAY.slice(0,7))calM=nm;const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.pick){pickEnd=d.pick==='end'&&!!S.date;const y=window.scrollY;screen();window.scrollTo({top:y});return}
-  else if(d.stay){S.stay=d.stay;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.stay){S.stay=d.stay;REKEEP();STAY();return}
   else if(d.go!==undefined){step=+d.go;fromShare=false}
   else if(d.act==='back'){step=Math.max(0,step-1)}
   else if(d.day!==undefined){plan.cur=+d.day;savePlan();const y=window.scrollY;screen();window.scrollTo({top:y});return}
@@ -2100,8 +2121,8 @@ document.addEventListener('click',ev=>{
   else if(d.act==='copy'){const t=shareText();const ok=()=>{$('#copyLbl').textContent='已複製 ✓'};try{navigator.clipboard.writeText(t).then(ok,()=>{$('#copyLbl').textContent='無法複製'})}catch(e){$('#copyLbl').textContent='無法複製'}return}
   else if(b.id==='goBtn'||b.id==='goBtn2'){
     if(step===1){if(!S.ret){calMsg='請點回程日期';screen();return}if(!S.from){const q=$('#fromQ');if(q){q.scrollIntoView({block:'center'});q.classList.add('need')}return}step=2}
-    else if(step===2){const v=+$('#budgetIn').value;if(v>=5000)S.budget=v;step=3}
-    else if(step===3){saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};build();plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}step=4}
+    else if(step===2){step=3}
+    else if(step===3){const v=+$('#budgetIn').value;if(v>=5000)S.budget=v;GEN()}
   }else return;
   save();screen();
 });

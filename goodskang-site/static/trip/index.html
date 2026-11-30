@@ -2073,13 +2073,15 @@ function flBox(d){
 }
 function pickFlight(d,x){
   const h=+(d==='o'?x[3]:x[1]).slice(0,2);
-  if(d==='o'){S.fo=x;S.arr=h<12||x[3].includes('+1')?'am':h<17?'pm':'night';S.air=x[6]?'lcc':'fsc';if(isTYO())S.port=x[4]==='HND'?'hnd':'nrt'}
+  if(d==='o'){S.fo=x;S.arr=h<12||x[3].includes('+1')?'am':h<17?'pm':'night';if(!pickFlight.auto){S.air=x[6]?'lcc':'fsc';S.airU=1}if(isTYO())S.port=x[4]==='HND'?'hnd':'nrt'}
   else{S.fb=x;S.dep=h<12?'am':h<17?'pm':'night'}
 }
 /* 沒選班機時先帶入預設：去回程同一家航空優先；去程不搭紅眼、白天落地，回程下午起飛 */
 function autoFlight(){
   if(!S.from)return;
-  const want=S.air==='fsc'?0:S.air==='lcc'?1:-1,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
+  pickFlight.auto=1;try{autoFlight0()}finally{pickFlight.auto=0}}
+function autoFlight0(){
+  const tierAir=plan&&plan.est&&step===4?(plan.est.tier==='save'?1:0):-1;const want=S.air==='fsc'?0:S.air==='lcc'?1:tierAir,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
   const lst=d=>{let L=flList(d);if(ap){const f=L.filter(x=>(d==='o'?x[4]:x[2])===ap);if(f.length)L=f}return L};
   const sO=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=6&&hh(x[3])>=8&&hh(x[3])<14?0:80)+hh(x[3])/10+(want>=0&&x[6]!==want?200:0);
   const sB=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=14&&hh(x[1])<20?0:80)+Math.abs(hh(x[1])-16)/10+(want>=0&&x[6]!==want?200:0);
@@ -2140,7 +2142,7 @@ function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LM[C().air
     ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>'}
    </div>${where==='step'?'':''}</div>`}
 
-const GEN=()=>{saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};build();plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}step=4};
+const GEN=()=>{saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};step=4;if(!S.airU)S.air=null;if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}build();if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}try{autoFlight()}catch(e){};const k=plan;build();plan.days=k.days;plan.spare=k.spare;plan.cur=0;plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}};
 const REKEEP=()=>{if(step!==4||!plan){save();return}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;savePlan();save()};
 const STAY=()=>{const y=window.scrollY;screen();window.scrollTo({top:y})};
 document.addEventListener('click',ev=>{
@@ -2154,7 +2156,7 @@ document.addEventListener('click',ev=>{
   else if(d.dep){S.dep=d.dep;S.fb=null;S.roughB=1;S.autoB=0;REKEEP();STAY();return}
   else if(d.port){S.port=d.port;if(S.autoO)S.fo=null;if(S.autoB)S.fb=null;useCity();REKEEP();STAY();return}
   else if(d.from){if(S.from!==d.from){S.fo=null;S.fb=null;S.roughO=S.roughB=0}if(S.from==='TSA'&&d.from!=='TSA')S.port='tbd';S.from=d.from;if(d.from==='TSA'&&isTYO())S.port='hnd'}
-  else if(d.air){S.air=d.air;if(S.fo&&(S.fo[6]?'lcc':'fsc')!==d.air){S.fo=null;S.fb=null;S.autoO=S.autoB=0;S.roughO=S.roughB=0}try{autoFlight()}catch(e){}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.air){S.air=d.air;S.airU=1;if(S.fo&&(S.fo[6]?'lcc':'fsc')!==d.air){S.fo=null;S.fb=null;S.autoO=S.autoB=0;S.roughO=S.roughB=0}try{autoFlight()}catch(e){}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.budget){S.budget=+d.budget;GEN()}
   else if(d.who){S.who=d.who;if(S.who==='family'&&!S.kids.length)S.kids=['small'];if(S.who!=='solo'&&S.adults<1)S.adults=2;
     if(S.who==='solo'){step=3;save();screen();return}

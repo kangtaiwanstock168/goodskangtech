@@ -1726,7 +1726,7 @@ function arrOf(c){const p=S.fo&&c.ports&&c.ports[S.fo[4]],b=S.city==='福岡'?da
 function earlyOf(c){const p=S.fb&&c.ports&&c.ports[S.fb[2]];if(p)return p.early+(S.city==='福岡'&&plan&&dayBase(plan.days.length-1)!=='kumamoto'?'；人在福岡的話還要先搭新幹線到熊本，回程建議改選福岡機場起飛':'');return c.early}
 function splitNote(){if(!splitOn())return'';const k=ksDays(),m=STAYS.find(x=>x.id===mainBase()),ku=STAYS.find(x=>x.id==='kumamoto'),p=stayP(ku),n=k.length,first=k[0],cont=k.every((v,i)=>i===0||v===k[i-1]+1);
   const out=S.fb&&S.fb[2]==='KMJ';
-  return `<div class="why" style="margin:0 0 12px"><b>這趟有 ${n} 天在熊本那一側（${k.map(i=>'Day '+(i+1)).join('、')}）</b><ul><li>福岡到熊本搭九州新幹線約 35 分鐘，但阿蘇、黑川溫泉從熊本出發才順，每天從福岡來回太累。</li><li>建議分兩段住：前面住<b>${esc(m.name)}</b>，Day ${first} 玩完${cont?'':'（熊本那幾天排在一起）'}搭新幹線到<b>熊本市區住 ${out?n:n-1||1} 晚</b>；行程裡這幾天的「怎麼去」已經改成從熊本出發。</li><li>熊本市區${p.lab}一晚大約 NT$ ${p.lo.toLocaleString()}～${p.hi.toLocaleString()}，通常比博多便宜。</li><li>${out?'你的回程是熊本機場起飛，最後一天從熊本市區搭機場巴士就好，不用折回福岡。':'回程想省掉折回福岡，可以到下面「機票時間」把回程換成<b>熊本起飛</b>的班機（有飛的日子才會列出來）。'}</li></ul></div>`}
+  return `<div class="why" style="margin:0 0 12px"><b>這趟有 ${n} 天在熊本那一側（${k.map(i=>'Day '+(i+1)).join('、')}）</b><ul><li>福岡到熊本搭九州新幹線約 35 分鐘，但阿蘇要從熊本出發才順，每天從福岡來回太累。</li><li>建議分兩段住：前面住<b>${esc(m.name)}</b>，Day ${first} 玩完${cont?'':'（熊本那幾天排在一起）'}搭新幹線到<b>熊本市區住 ${out?n:n-1||1} 晚</b>；行程裡這幾天的「怎麼去」已經改成從熊本出發。</li><li>熊本市區${p.lab}一晚大約 NT$ ${p.lo.toLocaleString()}～${p.hi.toLocaleString()}，通常比博多便宜。</li><li>${out?'你的回程是熊本機場起飛，最後一天從熊本市區搭機場巴士就好，不用折回福岡。':'回程想省掉折回福岡，可以到下面「機票時間」把回程換成<b>熊本起飛</b>的班機（有飛的日子才會列出來）。'}</li></ul></div>`}
 
 /* ===== 深度補強（2026-12）：使用者點名的白川鄉、名古屋、沖繩、大阪、東京重點行程，把一句話的說明寫成「怎麼走、看什麼、要注意什麼」 ===== */
 const DEEP={
@@ -1761,6 +1761,18 @@ const DEEP={
 '東京|夜間表演':['海洋的夜間水上表演在地中海港灣，沿岸都看得到，正面的位置要提早一小時佔。看完再去玩一兩項，閉園前排隊最短；出園後舞濱站會擠一波。','天氣不好（風大）表演會取消，當天看 App 公告。'],
 '東京|新倉山淺間公園五重塔':['搭富士急行線到下吉田站，走 10 分鐘到神社，再爬大約 400 階樓梯到展望台。紅色五重塔在前、富士山在後，是最經典的構圖；春天櫻花季會管制排隊上去。','富士山早上最清楚、下午常被雲遮住，想拍這個角度就把這站排在一早。']};
 for(const [c,cc] of Object.entries(CT))for(const g of ['family','adult'])for(const d of cc.pool[g])for(const x of d.spots){const v=DEEP[c+'|'+x[0]];if(v&&x[1].length<v[0].length){x[1]=v[0];if(v[1]&&(!x[2]||x[2]==='—'))x[2]=v[1]}}
+/* 2026-12 第四輪蒸餾：6 個主題各 28 支近一年影片說明欄，把有出現、App 還沒寫到的點補進對應行程 */
+const APPEND={
+'沖繩|國際通':'從國際通走 15 分鐘可以到蓋在海邊懸崖上的波上宮，神社下面就是那霸市區唯一的沙灘。',
+'沖繩|國際通、榮町市場居酒屋':'白天有空可以先去波上宮：蓋在海邊懸崖上的神社，下面就是沙灘。',
+'沖繩|古宇利海灘':'島上的古宇利海洋塔可以搭自動車上山，從展望台看整座大橋。',
+'沖繩|古宇利島夕陽':'島上的古宇利海洋塔可以搭自動車上山，從展望台看整座大橋。',
+'沖繩|港川外人住宅':'每一棟用美國州名當門牌，老屋裡有塔、可麗露、選物店和古著店，停車位少，平日去比較好停。',
+'大阪|茶屋町、Grand Front 逛街':'大阪站北邊新開的 Grand Green Osaka 有一大片草地公園，逛累了可以坐下來休息。',
+'大阪|阪急百貨地下美食':'大阪站西口的 KITTE 大阪集合了日本各地的名產和伴手禮；HEP FIVE 頂樓有紅色摩天輪。',
+'福岡|熊本城天守閣':'城旁邊的加藤神社是拍天守閣最近的角度；對面熊本市役所 14 樓有免費展望台，可以從高處看整座城。',
+'福岡|上通、下通商店街':'旁邊的櫻町熊本購物中心樓下就是巴士總站，去機場、阿蘇的巴士都從這裡出發；新市街有炸豬排名店勝烈亭。'};
+for(const [c,cc] of Object.entries(CT))for(const g of ['family','adult'])for(const d of cc.pool[g])for(const x of d.spots){const v=APPEND[c+'|'+x[0]];if(v&&!x[1].includes(v.slice(0,8)))x[1]=x[1]+(/[。！]$/.test(x[1])?'':'。')+v}
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};

@@ -1739,7 +1739,7 @@ function flightCard(){
   ${!isTYO()?'':S.from==='TSA'?'<p class="note">松山只飛羽田。</p>':`<h3 class="qh" style="margin-top:0">降落哪個機場？</h3>${seg('port',S.port,[['nrt','成田',''],['hnd','羽田',''],['tbd','都可以','']])}`}
   <h3 class="qh">去程</h3>${flBox('o')}<details class="rough"><summary>還沒決定班機？選大概幾點到</summary>${seg('arr',S.arr,[['am','早上到','12 點前'],['pm','下午到','12～17 點'],['night','晚上到','17 點後']])}</details>
   <h3 class="qh">回程</h3>${flBox('b')}<details class="rough"><summary>還沒決定班機？選大概幾點起飛</summary>${seg('dep',S.dep,[['am','早上飛','12 點前'],['pm','下午飛','12～17 點'],['night','晚上飛','17 點後']])}</details>
-  <p class="note" style="margin-top:8px">班表是在 Google 航班把 2026/12、2027/1、2027/4 各抓一整週的所有直飛班次，依你出發那天是星期幾、冬季或夏季班表，只列當天有飛的班機。實際班次以航空公司為準。</p></div>`;
+  <p class="note" style="margin-top:8px">班表是在 Google 航班把 2026/12/14～12/20 一整週的所有直飛班次都抓下來，依你出發那天是星期幾，只列當天有飛的班機。這是冬季班表（到 2027/3/27），3/28 起換夏季班表可能會變；實際班次以航空公司為準。</p></div>`;
 }
 
 function shareText(){

@@ -492,7 +492,7 @@ if(!S.ret||S.ret<=S.date)S.ret=addDays(S.date,(S.days||5)-1);
 S.days=dDiff(S.date,S.ret)+1;
 const WD='日一二三四五六';const wd=x=>WD[new Date(x+'T00:00:00Z').getUTCDay()];
 const isPeak=x=>{const m=x.slice(5);return m>='12-28'||m<='01-03'||(m>='04-29'&&m<='05-05')||(m>='08-11'&&m<='08-16')};
-let calM=S.date.slice(0,7),pickEnd=false,calMsg='';
+let calM=TODAY.slice(0,7),pickEnd=false,calMsg='';
 const MAXD=10;
 let step=0,plan=null,wentOut=false,returned=false,fromShare=false;
 const APP_URL=/goodskang\.tw$/.test(location.hostname)?'https://goodskang.tw/trip/':'https://claude.ai/artifact/CgBnxwxdeWnD1k6pLLtdnC';
@@ -1365,6 +1365,134 @@ add('名古屋','buy',[['爵士夢長島 Outlet','anpanman','中部最大 Outlet
 (()=>{const P={'東京':['azabudai','tachikawa','kawagoe','kiyosumi','togoshi','toyosu','koenji'],'大阪':['hirakata','tsuruhashi','katsuoji','rinku'],'沖繩':['junglia','busena','minatogawa','senaga'],'福岡':['yufuin','tosu','lalaport'],'北海道':['jogai','shiroi','biei','teine'],'名古屋':['anpanman','toyota','railway']};
 for(const c in P)PRESETS[c].push(['new','近一年新玩法',P[c]]);})();
 
+/* ===== 2026-11-30 第三輪蒸餾：388 支一年內 YouTube 說明欄跨片統計＋官方資訊查證 ===== */
+(()=>{const TP=CT['東京'].pool;
+TP.adult.push(
+ {id:'karuizawa',area:'輕井澤',name:'輕井澤一日（雲場池＋舊銀座＋Outlet）',sc:'kichijoji',ic:'tree',t:['09:00','11:00','14:00','16:30'],spots:[
+  ['北陸新幹線到輕井澤','東京站出發約 1 小時，車站一出來就是王子 Outlet。','冬天很冷，鞋子要防滑。'],
+  ['雲場池散步','池邊步道走一圈約 20 分鐘，秋天楓葉最有名。','租腳踏車最方便。'],
+  ['舊輕井澤銀座通＋石之教堂','老街小店、果醬和咖啡，再去森林裡的石之教堂、高原教堂。',''],
+  ['王子購物廣場 Outlet','搭新幹線前把要買的買齊。','']]},
+ {id:'shibamata',area:'柴又',name:'柴又帝釋天＋寅次郎老街',sc:'asakusa',ic:'lantern',t:['10:00','12:00','14:00','傍晚'],spots:[
+  ['帝釋天參道','電影《男人真命苦》寅次郎的老街，現做草糰子是招牌。',''],
+  ['柴又帝釋天（題經寺）','木雕迴廊很精緻。',''],['山本亭＋寅次郎紀念館','日式庭園和電影紀念館，就在旁邊。',''],
+  ['回程去龜戶吃天丼、燉菜','','']]},
+ {id:'gotokuji',area:'世田谷',name:'豪德寺招福貓＋三軒茶屋',sc:'kichijoji',ic:'heart',t:['10:00','12:00','14:30','傍晚'],spots:[
+  ['東急世田谷線','只有兩節車廂的路面電車，有招福貓彩繪車。',''],
+  ['豪德寺','招財貓的發源地之一，整面牆滿滿的白色招福貓；可以買一隻帶回家許願。',''],
+  ['三軒茶屋巷弄','小酒館、咖啡店密集，在地人生活感。',''],['下北澤古著、選物','','']]},
+ {id:'atami',area:'熱海',name:'熱海溫泉一日',sc:'onsen',ic:'tree',t:['09:30','12:00','14:00','16:00'],spots:[
+  ['新幹線到熱海','東京站出發約 45 分鐘。',''],['熱海站前商店街','熱海布丁、溫泉饅頭、魚漿炸物邊走邊吃。',''],
+  ['來宮神社','樹齡兩千年以上的大樟樹。',''],['純泡湯或海邊散步','冬天有熱海海上花火大會的場次，出發前查日期。','']]},
+ {id:'misaki',area:'三浦',name:'三浦三崎鮪魚一日',sc:'sea',ic:'fish',t:['09:00','11:30','13:30','傍晚'],spots:[
+  ['京急「三崎鮪魚票」','品川出發，含京急來回、當地巴士、一餐鮪魚料理和一張體驗券；紙本票 2026/9 起品川出發 ¥5,000，數位票依日期浮動。','數位票比較便宜，可在出發前 14 天買。'],
+  ['三崎漁港鮪魚料理','用票換一份鮪魚定食或丼飯。',''],['城之島散步','海蝕洞「馬背洞門」、海岸步道。',''],['回程順路逛橫濱','','']]});
+Object.assign(ROUTE,{
+ karuizawa:{ueno:'北陸新幹線（上野停）到輕井澤，約 60 分鐘',shinjuku:'JR 到東京站轉北陸新幹線，約 80 分鐘',tokyo:'北陸新幹線直達輕井澤，約 65 分鐘',ikebukuro:'JR 到上野或東京站轉新幹線，約 80 分鐘',hama:'JR 到東京站轉新幹線，約 75 分鐘',asakusa:'銀座線到上野轉新幹線，約 70 分鐘',kinshicho:'JR 到東京站轉新幹線，約 80 分鐘',maihama:'京葉線到東京站轉新幹線，約 85 分鐘',tip:'新幹線指定席先上網訂，週末常客滿。'},
+ shibamata:{ueno:'京成線到青砥，轉金町線到柴又，約 30 分鐘',shinjuku:'JR 到日暮里轉京成線，約 55 分鐘',tokyo:'JR 到日暮里轉京成線，約 45 分鐘',ikebukuro:'JR 到日暮里轉京成線，約 45 分鐘',hama:'都營淺草線直通京成到青砥，轉金町線，約 45 分鐘',asakusa:'都營淺草線直通京成到青砥，轉金町線，約 30 分鐘',kinshicho:'JR 到新小岩轉巴士，或到日暮里轉京成，約 40 分鐘',maihama:'京葉線到東京站轉 JR，約 60 分鐘'},
+ gotokuji:{ueno:'銀座線到澀谷，轉田園都市線到三軒茶屋，再轉世田谷線到宮之坂，約 50 分鐘',shinjuku:'小田急線到豪德寺站走 10 分鐘，約 20 分鐘',tokyo:'丸之內線到新宿轉小田急線，約 35 分鐘',ikebukuro:'JR 到新宿轉小田急線，約 35 分鐘',hama:'JR 到澀谷轉田園都市線再轉世田谷線，約 45 分鐘',asakusa:'銀座線到澀谷再轉車，約 55 分鐘',kinshicho:'半藏門線直通田園都市線到三軒茶屋，轉世田谷線，約 45 分鐘',maihama:'京葉線到東京站轉車，約 70 分鐘'},
+ atami:{ueno:'東海道新幹線（從東京站）到熱海，連轉車約 60 分鐘',shinjuku:'JR 到東京或品川轉新幹線，約 70 分鐘',tokyo:'東海道新幹線直達熱海，約 45 分鐘',ikebukuro:'JR 到東京站轉新幹線，約 70 分鐘',hama:'JR 到品川轉新幹線，約 55 分鐘',asakusa:'到東京站轉新幹線，約 70 分鐘',kinshicho:'JR 到東京站轉新幹線，約 65 分鐘',maihama:'京葉線到東京站轉新幹線，約 70 分鐘',tip:'不趕時間可以搭 JR 東海道線，便宜很多但要 1 小時 40 分。'},
+ misaki:{ueno:'JR 到品川，轉京急快特到三崎口，再轉巴士，約 2 小時',shinjuku:'JR 到品川轉京急，約 2 小時',tokyo:'JR 到品川轉京急，約 1 小時 50 分',ikebukuro:'JR 到品川轉京急，約 2 小時',hama:'JR 一站到品川轉京急，約 1 小時 40 分',asakusa:'都營淺草線直通京急，約 2 小時',kinshicho:'到品川轉京急，約 2 小時',maihama:'到東京站轉 JR 到品川，再轉京急，約 2 小時 10 分'}});
+Object.assign(DEST,{karuizawa:'雲場池',shibamata:'柴又帝釈天',gotokuji:'豪徳寺',atami:'熱海駅',misaki:'三崎港'});
+Object.assign(MAPPOS,{karuizawa:[30,10],shibamata:[262,62],gotokuji:[96,186],atami:[40,248],misaki:[190,250]});
+Object.assign(AREA_IC,{karuizawa:'tree',shibamata:'lantern',gotokuji:'heart',atami:'tree',misaki:'fish'});
+
+/* 大阪 */
+const O=CT['大阪'];
+O.pool.family.push({id:'kidsplaza',area:'扇町',name:'Kids Plaza 大阪＋天神橋筋商店街（雨天也行）',sc:'ikebukuro',ic:'heart',spots:[
+  ['Kids Plaza 大阪','日本第一間正式的兒童博物館，「兒童街」、科學實驗、手作教室一次玩；9:30～17:00。大人 ¥1,500、小學生到國中 ¥800、3～5 歲 ¥500。','第 2、3 個週一休館（遇假日改隔天）、12/28～1/2 休；館內有哺乳室、尿布台，推車 OK。'],
+  ['天神橋筋商店街午餐','日本最長的商店街就在旁邊，餐廳選擇多。',''],['梅田逛街回飯店','','']]},
+ {id:'nakanoshima',area:'中之島',name:'中之島科學館＋美術館＋河畔散步',sc:'ikebukuro',ic:'burst',spots:[
+  ['大阪市立科學館','2024 年全館翻新，200 多項動手玩的展示，還有大型天象儀；展示場大人 ¥400、國中以下免費，天象儀大人 ¥600、3 歲到國中 ¥300。','週一休館（遇假日改隔天）。天象儀約 45 分鐘，開演後不能進場。'],
+  ['中之島美術館外的「船長貓」','美術館前的巨大貓咪雕像，小孩很愛。',''],['中央公會堂、中之島公園','紅磚建築和河畔草地。','']]});
+O.pool.adult.push({id:'nakanoshima',area:'中之島',name:'中之島美術館＋中央公會堂＋北濱咖啡',sc:'asakusa',ic:'cup',t:['10:00','12:00','14:30','傍晚'],spots:[
+  ['大阪中之島美術館','黑色方塊建築，常有大型特展。',''],['大阪市中央公會堂','百年紅磚建築，地下有老派洋食餐廳。',''],
+  ['北濱河畔咖啡','露台面對土佐堀川。',''],['梅田晚餐','','']]},
+ {id:'wakayama',area:'和歌山',name:'和歌山城＋貓站長貴志站',sc:'kichijoji',ic:'heart',t:['09:00','11:30','14:00','傍晚'],spots:[
+  ['和歌山城','天守閣可以登頂，看和歌山市區。',''],['和歌山電鐵貴志川線','草莓電車、玩具電車等彩繪列車。',''],
+  ['貴志站','以貓站長聞名的小站，車站本身做成貓臉造型。','貓站長的上班日和時間不固定，去之前查官網。'],['回大阪','','']]});
+Object.assign(O.route,{kidsplaza:{namba:'堺筋線直達扇町，約 15 分鐘',umeda:'走到 JR 天滿站或搭堺筋線，約 10 分鐘',tennoji:'JR 環狀線到天滿，約 20 分鐘',usj:'JR 到大阪站轉環狀線到天滿，約 30 分鐘'},
+ nakanoshima:{namba:'四橋線到肥後橋，走 7 分鐘，約 15 分鐘',umeda:'走路約 15 分鐘，或京阪中之島線',tennoji:'御堂筋線到淀屋橋，走 10 分鐘，約 20 分鐘',usj:'JR 到福島站走 10 分鐘，約 25 分鐘'},
+ wakayama:{namba:'南海特急到和歌山市，約 60 分鐘；JR 和歌山站轉貴志川線',umeda:'JR 紀州路快速到和歌山，約 1 小時 30 分',tennoji:'JR 紀州路快速到和歌山，約 70 分鐘',usj:'JR 到天王寺轉紀州路快速，約 1 小時 40 分',tip:'和歌山站到貴志站約 30 分鐘，買一日券比較划算。'}});
+Object.assign(O.dest,{kidsplaza:'キッズプラザ大阪',nakanoshima:'大阪市立科学館',wakayama:'貴志駅'});
+
+/* 京都 */
+const KY=CT['京都'];
+KY.pool.adult.push({id:'amanohashidate',area:'京都府北部',name:'天橋立＋伊根舟屋一日團',sc:'sea',ic:'tree',t:['08:00','11:00','14:00','傍晚'],spots:[
+  ['天橋立','從展望台彎腰倒看「飛龍觀」，沙洲像一條龍；有纜車和吊椅上山。','跟一日團最省事，自己搭車要轉好幾次。'],
+  ['伊根舟屋','一樓停船、二樓住人的海邊木屋，搭遊覽船餵海鷗。',''],['海鮮午餐','',''],['回京都晚餐','','']]},
+ {id:'shimogamo',area:'左京區',name:'下鴨神社＋出町柳＋御金神社',sc:'kichijoji',ic:'lantern',t:['09:30','11:30','14:00','傍晚'],spots:[
+  ['下鴨神社（賀茂御祖神社）','糺之森參道很舒服，蕾絲御守很有名。',''],['出町柳鴨川三角洲','跳烏龜石過河，出町雙葉豆大福排隊名店。',''],
+  ['御金神社','金色鳥居，求財運的人很多。',''],['四條河原町逛街','','']]});
+Object.assign(KY.route,{amanohashidate:{kyotost:'京都站集合的一日團，或 JR 特急到天橋立約 2 小時',kawara:'先到京都站集合',karasuma:'先到京都站集合',tip:'冬天有螃蟹季，很多團會加螃蟹午餐。'},
+ shimogamo:{kyotost:'巴士 4、205 號到下鴨神社前，約 30 分鐘',kawara:'京阪祇園四條到出町柳，約 10 分鐘',karasuma:'地鐵烏丸線到今出川，走 15 分鐘'}});
+Object.assign(KY.dest,{amanohashidate:'天橋立',shimogamo:'下鴨神社'});
+
+/* 福岡 */
+const F=CT['福岡'];
+F.pool.adult.push({id:'kokura',area:'北九州',name:'小倉城＋旦過市場＋皿倉山夜景',sc:'asakusa',ic:'lantern',t:['10:00','12:00','14:30','傍晚'],spots:[
+  ['小倉城＋小倉城庭園','天守閣裡有互動展示。',''],['旦過市場、魚町銀天街','「北九州的廚房」，小吃、海鮮邊走邊吃。',''],
+  ['小倉燒烏龍麵、八幡炒麵','北九州在地名物。',''],['皿倉山纜車看夜景','「日本新三大夜景」之一，從八幡站轉免費接駁巴士到纜車站。','山上很冷，多帶一件外套。']]},
+ {id:'kumamoto',area:'熊本',name:'熊本城＋櫻之馬場城彩苑',sc:'asakusa',ic:'lantern',t:['09:30','12:00','14:00','傍晚'],spots:[
+  ['九州新幹線到熊本','博多出發約 35 分鐘。',''],['熊本城天守閣','地震後修復完成的天守閣，頂樓看熊本市區。',''],
+  ['櫻之馬場城彩苑','城下的美食伴手禮街，熊本名物馬肉、太平燕。',''],['熊本熊廣場','鶴屋百貨旁，熊本熊會出來跳舞（時間看官網）。','']]});
+F.pool.family.push({id:'htb',area:'長崎',name:'豪斯登堡一整天',sc:'disney',ic:'burst',park:1,spots:[
+  ['搭 JR 特急「豪斯登堡號」','博多出發約 1 小時 45 分，直達園區門口的車站。',''],['荷蘭街景、運河遊船','整座園區像荷蘭小鎮，冬天有超大燈海。',''],
+  ['遊樂設施、室內遊樂區','有不少給小小孩的設施，雨天也有室內館可以玩。','票種很多，先上官網看當天開放的設施。']]});
+Object.assign(F.route,{kokura:{hakata:'山陽新幹線到小倉，約 15 分鐘',tenjin:'地鐵到博多轉新幹線，約 30 分鐘',nakasu:'地鐵到博多轉新幹線，約 25 分鐘'},
+ kumamoto:{hakata:'九州新幹線到熊本約 35 分鐘，轉路面電車到熊本城',tenjin:'地鐵到博多轉新幹線，約 55 分鐘',nakasu:'地鐵到博多轉新幹線，約 50 分鐘'},
+ htb:{hakata:'JR 特急豪斯登堡號直達，約 1 小時 45 分',tenjin:'到博多轉特急，約 2 小時',nakasu:'到博多轉特急，約 2 小時'}});
+Object.assign(F.dest,{kokura:'小倉城',kumamoto:'熊本城',htb:'ハウステンボス'});
+
+/* 沖繩 */
+const K=CT['沖繩'];
+const SHURI={id:'shuri',area:'首里',name:'首里城正殿（2026/11 重新開放）＋國際通',sc:'asakusa',ic:'lantern',spots:[
+  ['首里城正殿','2019 年火災燒毀，2026/11/23 復原完成重新開放；看正殿內部要事先預約。門票大人 ¥1,000、高中 ¥760、國中小 ¥370、6 歲以下免費。','正殿以外的收費區不用預約。剛開放人很多，越早訂越好。'],
+  ['守禮門、首里城公園','2000 日圓鈔票上的守禮門，公園不收費的地方可以自由散步。',''],
+  ['搭單軌電車回國際通','首里站到國際通的牧志站約 10 分鐘。','']]};
+K.pool.family.push(SHURI);K.pool.adult.push({...SHURI,t:['09:00','11:30','14:00','傍晚']});
+Object.assign(K.route,{shuri:{naha:'單軌電車到首里站，走 15 分鐘，約 30 分鐘',chatan:'開車約 35 分鐘',onna:'開車約 60 分鐘',motobu:'開車約 90 分鐘'}});K.dest.shuri='首里城公園';
+
+/* 北海道 */
+const H=CT['北海道'];
+const ROY={id:'royce',area:'當別',name:'ROYCE 巧克力小鎮',sc:'snow',ic:'heart',spots:[
+  ['ROYCE Cacao & Chocolate Town','看可可豆變成巧克力的工廠、可可農場造景，大概要 1.5～2 小時；10:00～17:00（最後入場 15:00），大人 ¥1,200、4 歲到國中 ¥500、3 歲以下免費。','採事先網路預約，人多時現場不賣票。'],
+  ['巧克力 DIY 工作坊','做自己的巧克力，¥1,700，約 30 分鐘、不能預約。',''],
+  ['一樓工廠直營店','不用門票，現場限定品很多。','']]};
+H.pool.family.push(ROY);H.pool.adult.push({...ROY,t:['10:00','12:00','14:00','傍晚']});
+Object.assign(H.route,{royce:{sapporo:'JR 學園都市線到「ロイズタウン」站，約 30 分鐘',susukino:'地鐵到札幌站轉 JR，約 45 分鐘',otaru:'JR 到札幌轉學園都市線，約 75 分鐘'}});H.dest.royce='ロイズカカオ＆チョコレートタウン';
+
+/* 名古屋 */
+const N=CT['名古屋'];
+N.pool.family.push({id:'science',area:'伏見',name:'FUJI 名古屋科學館（世界最大級天象儀）＋綠洲 21',sc:'ikebukuro',ic:'burst',spots:[
+  ['FUJI 名古屋科學館','內徑 35 公尺、世界最大級的天象儀；零下 30 度的「極寒實驗室」、9 公尺的「龍捲風實驗室」很震撼。9:30～17:00，國中以下免費，大人看展加天象儀 ¥800。','週一、每月第 3 個週五休館；天象儀每年冬天有一段時間停演，出發前看官網。'],
+  ['白川公園午餐','科學館就在公園裡。',''],['綠洲 21、中部電力 MIRAI TOWER','傍晚上「水之宇宙船」看夜景。','']]});
+N.pool.adult.push({id:'gifu',area:'岐阜',name:'岐阜城＋金華山纜車',sc:'asakusa',ic:'lantern',t:['09:30','11:30','14:00','傍晚'],spots:[
+  ['JR 到岐阜','名古屋出發約 20 分鐘。',''],['金華山纜車上岐阜城','織田信長的城，山頂看長良川和濃尾平原。',''],
+  ['長良川畔、川原町老街','',''],['回名古屋吃燒肉','','']]});
+Object.assign(N.route,{science:{nagoya:'地鐵東山線到伏見，走 5 分鐘，約 10 分鐘',sakae:'地鐵東山線一站到伏見，約 10 分鐘',kanayama:'地鐵名城線到榮轉東山線，約 15 分鐘'},
+ gifu:{nagoya:'JR 東海道線到岐阜約 20 分鐘，轉巴士到金華山纜車站',sakae:'到名古屋站轉 JR，約 40 分鐘',kanayama:'JR 到名古屋轉車，約 35 分鐘'}});
+Object.assign(N.dest,{science:'FUJIなごや科学館',gifu:'岐阜城'});
+
+/* 必吃・必買：388 支影片裡反覆出現的店 */
+const add=(c,k,arr)=>EATBUY[c][k].push(...arr.filter(x=>!EATBUY[c][k].some(y=>y[0]===x[0])));
+add('東京','eat',[['柴又草糰子','shibamata','帝釋天參道現做'],['熱海布丁','atami',''],['三崎鮪魚定食','misaki',''],['梅丘壽司美登利','ginza','銀座店常排隊，抽號碼牌'],['佐藤養助 稻庭烏龍','ginza',''],['八十八良葉舍 抹茶','asakusa','淺草'],['無敵家拉麵','ikebukuro','池袋深夜排隊名店'],['淺草文化觀光中心','asakusa','8 樓免費展望台']]);
+add('東京','buy',[['輕井澤王子 Outlet','karuizawa',''],['豪德寺招福貓','gotokuji','寺裡就買得到'],['原宿哈利波特專賣店','shibuya',''],['銀座 Loft','ginza','']]);
+add('大阪','eat',[['蟹道樂 道頓堀本店','dotonbori',''],['木津市場海鮮丼','umeda','在地批發市場，早上去'],['人類皆拉麵','dotonbori','深夜拉麵'],['中之島美術館咖啡','nakanoshima','']]);
+add('大阪','buy',[['寶可夢中心大阪 DX','dotonbori','心齋橋大丸'],['愛電王難波本店','dotonbori','家電免稅'],['扭蛋之森 梅田茶屋町','umeda','關西最大扭蛋店'],['阪急百貨梅田','umeda','伴手禮、甜點']]);
+add('京都','eat',[['麵屋優光','nishiki','河原町排隊拉麵'],['文の助茶屋','kiyomizu','蕨餅、甜品'],['中村屋可樂餅','arashiyama','嵐山邊走邊吃'],['% Arabica 嵐山','arashiyama','河邊咖啡'],['出町雙葉豆大福','shimogamo','']]);
+add('京都','buy',[['阿闍梨餅（滿月）','','京都人推的伴手禮，週三休'],['茶之菓（Malebranche）','','抹茶夾心餅'],['祇園辻利','','抹茶甜點、茶葉'],['よーじや 吸油面紙','','祇園本店'],['本家西尾八橋','kiyomizu','清水坂'],['寶可夢中心京都','','京都高島屋 S.C.']]);
+add('福岡','eat',[['大砲拉麵','canal','久留米系豚骨'],['一幸舍 泡系拉麵','canal',''],['ABEKI 起司蛋糕','tenjinshop','藥院'],['天山 草莓大福','dazaifu','太宰府參道'],['旦過市場小吃','kokura',''],['濱田屋 水炊鍋','canal','']]);
+add('福岡','buy',[['福岡任天堂','tenjinshop','天神'],['寶可夢中心福岡','canal','2026 搬到博多站更大的新店'],['鈴懸 和菓子','canal','博多站'],['茅乃舍 高湯包','canal',''],['熊本熊廣場','kumamoto','']]);
+add('沖繩','eat',[['暖暮拉麵','naharoute',''],['花商 花生豆腐','naharoute','國際通'],['雪鹽餅乾（雪塩さんど）','naharoute','國際通本店'],['泊港漁市場','naharoute','海鮮丼、生魚片'],['糸滿魚市場','senaga','南部海鮮']]);
+add('沖繩','buy',[['平和通、櫻坂通','naharoute','國際通旁的老商店街'],['壺屋陶器街','naharoute','沖繩陶器、風獅爺'],['iias 沖繩豐崎','senaga','離機場 20 分鐘的大商場']]);
+add('北海道','eat',[['若雞時代 炸半雞','otaru','小樽排隊名店'],['根室花丸 迴轉壽司','odori','札幌站、時計台都有店'],['一幻 蝦湯拉麵','odori',''],['松尾成吉思汗','beer',''],['Sandria 24 小時三明治','odori',''],['北菓樓 夢不思議泡芙','otaru','']]);
+add('北海道','buy',[['ROYCE 工廠直營店','royce',''],['北菓樓 小樽本館','otaru',''],['柳月 三方六','','十勝年輪蛋糕'],['KINOTOYA 起司塔','odori',''],['小樽堺町通','otaru','玻璃、音樂盒、甜點一條街']]);
+add('名古屋','eat',[['鳥開總本家 親子丼','sakae',''],['うな富士 鰻魚飯','atsuta','名古屋鰻魚飯人氣店'],['麵家獅子丸','sakae',''],['飛驒牛飯 匠家','castle',''],['宮きしめん','atsuta','熱田神宮內']]);
+add('名古屋','buy',[['名古屋 PARCO','sakae','寶可夢中心、潮牌'],['大名古屋大廈、Gate Tower','','車站上的百貨'],['唐吉訶德 榮本店','sakae','']]);
+for(const [c,ids] of Object.entries({'東京':['karuizawa','atami','misaki','shibamata','gotokuji'],'大阪':['kidsplaza','nakanoshima','wakayama'],'京都':['amanohashidate','shimogamo'],'福岡':['kokura','kumamoto','htb'],'沖繩':['shuri'],'北海道':['royce'],'名古屋':['science','gifu']})){const p=PRESETS[c].find(x=>x[0]==='new');if(p)p[2].push(...ids);else PRESETS[c].push(['new','近一年新玩法',ids])}
+})();
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -1487,7 +1615,6 @@ function screen(){
     <h3 class="qh">去程、回程哪一天？</h3>
     <div class="dbox"><button type="button" class="dfield ${!pickEnd?'on':''}" data-pick="start"><small>去程</small><b>${md(S.date)}（${wd(S.date)}）</b></button><button type="button" class="dfield ${pickEnd?'on':''}" data-pick="end"><small>回程</small><b>${S.ret?`${md(S.ret)}（${wd(S.ret)}）`:'選回程'}</b></button></div>
     <p class="note" style="margin:8px 0 0">${pickEnd?'再點一下回程那天':'先點去程，再點回程'}${S.ret?`・<b style="color:var(--ink)">${S.days} 天 ${S.days-1} 夜</b>`:''}${calMsg?`・<span style="color:var(--red)">${calMsg}</span>`:''}</p>
-    <div class="quick"><button type="button" data-quick="1">明天就出發（5 天 4 夜）</button><button type="button" data-quick="7">下週出發</button></div>${lastMinCard('step')}
     ${calendar()}
     <h3 class="qh">去程班機（直飛）</h3>${flBox('o')}<details class="rough" ${S.fo?'':'open'}><summary>還沒訂機票？選大概幾點到${S.city}</summary>${seg('arr',S.arr,[['am','早上到','12 點前'],['pm','下午到','12～17 點'],['night','晚上到','17 點後']])}</details>
     <h3 class="qh">回程班機（直飛）</h3>${flBox('b')}<details class="rough" ${S.fb?'':'open'}><summary>還沒訂機票？選大概幾點起飛</summary>${seg('dep',S.dep,[['am','早上飛','12 點前'],['pm','下午飛','12～17 點'],['night','晚上飛','17 點後']])}</details>
@@ -1657,7 +1784,7 @@ function result(){
   ${stayCard()}
   ${links()}
   ${tmap()}
-  ${lastMinCard('res')}${styleBar()}
+  ${styleBar()}
   <div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(d.p.area):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
   <div class="card day">${dayBody(plan.cur)}</div>
   ${cityEatBuy()}

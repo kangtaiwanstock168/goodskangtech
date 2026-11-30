@@ -210,6 +210,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 details{margin-top:12px}summary{cursor:pointer;color:var(--sub);font-size:14px;min-height:32px}
 details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .note{font-size:14px;color:var(--sub);margin:10px 0 0}
+.traffic .tr{padding:10px 0;border-top:1px solid var(--line)}.traffic .tr:first-of-type{border-top:0}.traffic .tr b{display:block;font-size:15px}.traffic .tr p{margin:4px 0 0;font-size:14px;color:var(--sub);line-height:1.6}.traffic .lnk{background:none;border:0;padding:0;color:var(--red);font:inherit;cursor:pointer}
+.wk{display:none}.wk.has{display:block;position:relative;margin:0 0 12px;border-radius:14px;overflow:hidden;background:var(--pill)}.wk img{display:block;width:100%;height:190px;object-fit:cover}.dayimg.has img{height:210px}.wkcap{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 7px;border-radius:8px;text-decoration:none}
+.stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.stc{display:flex;flex-direction:column;text-align:left;padding:0;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);overflow:hidden;cursor:pointer;font:inherit}.stc[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}.stc .wk{margin:0;border-radius:0;min-height:96px;display:block;background:var(--pill)}.stc .wk img{height:96px}.stt{padding:8px 10px 10px}.stt b{display:block;font-size:15px}.stt small{display:block;font-size:12px;color:var(--sub);margin-top:2px;line-height:1.45}
+.why{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--pill);font-size:14px;color:var(--sub)}.why b{color:var(--ink)}.why ul{margin:6px 0 0;padding-left:18px}.why li{margin:4px 0;line-height:1.55}
 .sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.quick button{border:1px dashed var(--red);background:#fff;color:var(--red);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer}
 .lmcard{border:2px solid var(--red)}.lmrow{margin:10px 0 0}.lmrow p{margin:4px 0;font-size:15px;line-height:1.6}.lmrow .up{color:var(--red);font-weight:700}
@@ -1498,6 +1502,8 @@ add('名古屋','buy',[['名古屋 PARCO','sakae','寶可夢中心、潮牌'],['
 for(const [c,ids] of Object.entries({'東京':['karuizawa','atami','misaki','shibamata','gotokuji'],'大阪':['kidsplaza','nakanoshima','wakayama'],'京都':['amanohashidate','shimogamo'],'福岡':['kokura','kumamoto','htb'],'沖繩':['shuri'],'北海道':['royce'],'名古屋':['science','gifu']})){const p=PRESETS[c].find(x=>x[0]==='new');if(p)p[2].push(...ids);else PRESETS[c].push(['new','近一年新玩法',ids])}
 })();
 
+const WKI={"大阪|kaiyukan": "j:海遊館", "大阪|tennoji": "j:天王寺動物園", "大阪|hirakata": "j:ひらかたパーク", "大阪|tsuruhashi": "j:鶴橋", "大阪|tennoji*": "j:天王寺", "大阪|kyoto": "j:伏見稲荷大社", "大阪|dotonbori": "j:道頓堀", "大阪|shinsekai": "j:通天閣", "大阪|castle": "j:大阪城天守閣", "大阪|umeda*": "j:梅田", "京都|kinkaku": "j:鹿苑寺", "京都|karasuma*": "j:烏丸御池駅", "大阪|usj": "j:ユニバーサルシティ駅", "大阪|nara": "j:奈良公園", "京都|ginkaku": "j:慈照寺", "大阪|katsuoji": "j:勝尾寺", "大阪|namba*": "j:難波", "福岡|anpanman": "j:博多リバレイン", "大阪|wakayama": "j:貴志駅", "大阪|usj*": "j:ユニバーサル・シティウォーク大阪", "大阪|nakanoshima": "j:大阪市立科学館", "沖繩|kaichu": "j:海中道路", "京都|shimogamo": "j:賀茂御祖神社", "東京|puroland": "j:多摩センター駅", "京都|kiyomizu": "j:清水寺", "京都|kibune": "j:貴船神社", "沖繩|junglia": "j:今帰仁村", "沖繩|naha*": "j:那覇市", "京都|nishiki": "j:錦市場", "福岡|kokura": "j:小倉城", "京都|amanohashidate": "j:天橋立", "東京|ueno": "j:恩賜上野動物園", "北海道|otaru": "j:小樽運河", "福岡|tenjinshop": "j:天神地下街", "北海道|susukino*": "j:すすきの", "福岡|ohori": "j:大濠公園", "東京|odaiba": "j:豊洲", "沖繩|shuri": "j:首里城", "福岡|kumamoto": "j:熊本城", "東京|disney": "j:舞浜駅", "福岡|htb": "j:ハウステンボス", "福岡|yufuin": "j:金鱗湖", "北海道|odori": "j:大通公園", "東京|hp": "j:としまえん", "福岡|tosu": "j:鳥栖プレミアム・アウトレット", "東京|disneysea": "j:東京ディズニーシー・ステーション駅", "東京|kichijoji": "j:井の頭恩賜公園", "東京|fuji": "j:河口湖", "北海道|asahiyama": "j:旭川市旭山動物園", "東京|asakusa": "j:浅草寺", "東京|shinjuku": "j:新宿御苑", "沖繩|busena": "j:ブセナ海中公園", "沖繩|kouri": "j:沖縄県道247号古宇利屋我地線", "東京|akiba": "j:秋葉原", "名古屋|ghibli": "j:愛・地球博記念公園", "名古屋|aquarium": "j:名古屋港水族館", "東京|ueno*": "j:上野", "東京|shibamata": "j:柴又帝釈天", "東京|kamakura": "j:鶴岡八幡宮", "名古屋|sakae": "j:オアシス21", "東京|azabudai": "j:麻布台ヒルズ", "東京|kiyosumi": "j:清澄庭園", "東京|kinshicho*": "j:錦糸町", "京都|kyotost*": "z:京都站", "東京|asakusa*": "j:浅草", "京都|fushimi": "j:伏見稲荷大社", "名古屋|higashiyama": "j:東山動植物園", "名古屋|castle": "j:名古屋城", "東京|karuizawa": "j:雲場池", "名古屋|gifu": "j:岐阜城", "京都|nara": "j:奈良公園", "名古屋|anpanman": "j:名古屋港", "大阪|rinku": "j:りんくうプレミアム・アウトレット", "沖繩|motobu*": "j:本部町", "京都|railway": "z:京都鐵道博物館", "大阪|umeda": "z:梅田藍天大廈", "京都|kawara*": "z:四條河原町", "京都|arashiyama": "j:渡月橋", "名古屋|toyota": "j:トヨタ産業技術記念館", "名古屋|legoland": "j:金城ふ頭", "京都|eigamura": "j:東映太秦映画村", "名古屋|inuyama": "j:犬山城", "大阪|expo": "z:萬博紀念公園", "東京|gotokuji": "j:豪徳寺", "東京|ginza": "j:築地市場", "名古屋|atsuta": "j:熱田神宮", "東京|ikebukuro*": "j:池袋", "東京|shinjuku*": "j:新宿", "東京|shibuya": "j:明治神宮", "東京|maihama*": "j:舞浜駅", "福岡|dazaifu": "z:太宰府天滿宮", "北海道|teine": "j:サッポロテイネ", "福岡|marine": "j:マリンワールド海の中道", "福岡|momochi": "z:福岡塔", "沖繩|botanical": "j:東南植物楽園", "福岡|hakata*": "z:博多站", "大阪|kobe": "z:神戶港", "沖繩|onna*": "j:恩納村", "北海道|shiroi": "j:白い恋人パーク", "北海道|maruyama": "z:札幌市圓山動物園", "沖繩|manzamo": "z:萬座毛", "福岡|mojiko": "z:門司港站", "沖繩|naharoute": "z:國際通", "沖繩|american": "z:美國村", "福岡|tenjin*": "j:天神 (福岡市)", "北海道|sapporo*": "z:札幌站", "沖繩|chatan*": "j:北谷町", "京都|uji": "j:平等院", "沖繩|churaumi": "z:沖繩美麗海水族館", "北海道|takino": "j:滝野すずらん丘陵公園", "北海道|biei": "j:青い池", "福岡|nakasu*": "j:中洲", "沖繩|senaga": "j:瀬長島", "東京|ikebukuro": "j:サンシャインシティ", "北海道|noboribetsu": "z:登別溫泉", "沖繩|south": "j:玉泉洞", "北海道|jozankei": "z:定山溪溫泉", "北海道|beer": "z:札幌啤酒博物館", "福岡|itoshima": "j:二見ヶ浦 (福岡県)", "北海道|otaru*": "z:小樽市", "東京|toyosu": "j:豊洲市場", "東京|koenji": "j:高円寺駅", "名古屋|nagoya*": "j:名古屋駅", "名古屋|sakae*": "j:栄 (名古屋市)", "東京|hama*": "j:浜松町駅", "名古屋|kanayama*": "j:金山駅 (愛知県)", "東京|misaki": "j:三崎漁港", "東京|nippori*": "j:日暮里駅", "名古屋|tokoname": "j:常滑市", "東京|togoshi": "j:戸越銀座", "東京|kawagoe": "j:時の鐘 (川越市)", "名古屋|railway": "j:リニア・鉄道館", "東京|tokyo*": "j:東京駅", "名古屋|science": "j:名古屋市科学館", "名古屋|shirakawa": "j:白川郷", "東京|tachikawa": "j:国営昭和記念公園", "福岡|canal": "j:キャナルシティ博多", "沖繩|minatogawa": "j:浦添市"};
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -1542,11 +1548,11 @@ function estimate(tier){
   const air=S.air==='lcc'||S.air==='fsc'?S.air:(tier==='save'?'lcc':'fsc');
   const F=COST.from[S.from]||COST.from.TPE;
   const air2=air==='lcc'&&!F.lcc?'fsc':air==='fsc'&&!F.fsc?'lcc':air;
-  const LMx=lastMin(),picked=S.fo&&S.fb&&S.fo[7]&&S.fb[7]?S.fo[7]+S.fb[7]:0;const seatP=picked||(LMx?(air2==='lcc'?LMx.cheap[1]:LMx.fsc[1]):F[air2]);
+  const LMx=lastMin(),picked=S.fo?(S.fo[6]&&F.lcc?'lcc':F.fsc?'fsc':'lcc'):'';const air3=picked||air2;const seatP=LMx?(air3==='lcc'?LMx.cheap[1]:LMx.fsc[1]):F[air3];
   const flight=seats*seatP+laps*COST.lap;
   const hotel=rooms*nights*COST.room[tier]*roomFactor*cc.roomF;
   const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days;
-  return {tier,air:air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local,rooms,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
+  return {tier,air:picked||air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local,rooms,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
 }
 function build(){
   useCity();
@@ -1600,6 +1606,17 @@ function calendar(){
     return `<div class="mon"><h4>${yy} 年 ${mm+1} 月</h4><div class="wk">${[...WD].map(w=>`<i>${w}</i>`).join('')}</div><div class="grid">${cells}</div></div>`};
   return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>日本連假（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
 }
+/* ---------- 景點照片：維基百科（自由授權圖片） ---------- */
+let WKC={};try{WKC=JSON.parse(localStorage.getItem('wkCache2')||'{}')}catch(e){}
+function wkFill(){document.querySelectorAll('[data-wk]').forEach(el=>{const k=el.dataset.wk,v=WKC[k];if(!v||el.dataset.done)return;el.dataset.done=1;const [src,title,host]=v;
+  el.innerHTML=`<img src="${esc(src)}" alt="${esc(title)}" loading="lazy" decoding="async">${el.dataset.nocap?'':`<a class="wkcap" href="https://${host}.wikipedia.org/wiki/${encodeURIComponent(title)}" target="_blank" rel="noopener">照片：${esc(title)}・維基百科</a>`}`;el.classList.add('has')})}
+let wkBusy={};
+function wkLoad(){wkFill();const need={};document.querySelectorAll('[data-wk]').forEach(el=>{const k=el.dataset.wk;if(WKC[k]||wkBusy[k]||!WKI[k])return;const [h,...t]=WKI[k].split(':');(need[h]=need[h]||{})[t.join(':')]=(need[h][t.join(':')]||[]).concat(k)});
+  for(const [h,m] of Object.entries(need)){const titles=Object.keys(m);Object.values(m).flat().forEach(k=>wkBusy[k]=1);const host=h==='z'?'zh':'ja';
+    for(let i=0;i<titles.length;i+=40){const part=titles.slice(i,i+40);
+      fetch(`https://${host}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&pilicense=free&titles=${encodeURIComponent(part.join('|'))}`).then(r=>r.json()).then(r=>{const q=r.query||{},map={};part.forEach(t=>map[t]=t);(q.normalized||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});(q.redirects||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});
+        const pg={};(q.pages||[]).forEach(p=>pg[p.title]=p);part.forEach(t=>{const p=pg[map[t]];if(p&&p.thumbnail)m[t].forEach(k=>WKC[k]=[p.thumbnail.source,p.title,host])});try{localStorage.setItem('wkCache2',JSON.stringify(WKC))}catch(e){}wkFill()}).catch(()=>{})}}}
+try{new MutationObserver(()=>{clearTimeout(window.__wkT);window.__wkT=setTimeout(()=>{try{wkLoad()}catch(e){}},30)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 function screen(){
   useCity();
   const app=$('#app');app.classList.toggle('wide',step===4);
@@ -1641,13 +1658,13 @@ function screen(){
     <p class="note">點一個就直接排行程；預算抓緊一點也沒關係，會照預算挑省錢的玩法。</p>`;
     go.hidden=false;gb.innerHTML=`${ic('plane')}<span>用這個預算排行程</span>`;gb.querySelector('svg').style.cssText='width:22px;height:22px';
   }else{h=view==='prep'?prepView():view==='spend'?spendView():view==='card'?cardView():result()}
-  app.innerHTML=`<div class="screen">${h}</div>`;tabbar();
+  app.innerHTML=`<div class="screen">${h}</div>`;tabbar();try{wkLoad()}catch(e){}
   window.scrollTo({top:0});
 }
 
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
-  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${tip?`<div class="tip"><b>阿康提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;
@@ -1701,7 +1718,7 @@ function dayBody(i){
   const rk=RKEY[base],stayName=STAYS.find(x=>x.id===base).name;
   const ride=R[rk]?`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b>${isTYO()&&base==='nippori'?'日暮里到上野 JR 一站，接下來：':''}${esc(R[rk])}${R.tip&&base!=='maihama'?`<br><span style="color:var(--sub)">${esc(R.tip)}</span>`:''}<br><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看${C().mode==='driving'?'開車':'搭車'}路線 ›</a></div>`:`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看從${esc(stayName)}出發的搭車路線 ›</a></div>`;
   if(plan.small&&!park){s.splice(1,0,slot('11:30','午餐＋午睡','回飯店睡，或讓小孩在推車上睡、大人慢慢散步。','',1));s=s.slice(0,3)}
-  return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+warn+ride+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
+  return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+`<div class="wk dayimg" data-wk="${esc(S.city+'|'+p.id)}"></div>`+warn+ride+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
 }
 
 function qlinks(){
@@ -1731,18 +1748,41 @@ function shareText(){
 }
 
 
-function recStay(){if(!isTYO())return C().rec(plan&&plan.fam);return S.from==='TSA'||S.port==='hnd'?'hama':S.port==='nrt'?(plan&&plan.fam?'ueno':'nippori'):(plan&&plan.fam?'ueno':'shinjuku')}
+function recStay0(){if(!isTYO())return C().rec(plan&&plan.fam);return S.from==='TSA'||S.port==='hnd'||S.fo&&S.fo[4]==='HND'?'hama':S.port==='nrt'?(plan&&plan.fam?'ueno':'nippori'):(plan&&plan.fam?'ueno':'shinjuku')}
+function rideMin(t){if(!t)return null;let m=0,ok=0;const h=t.match(/(\d+)\s*小時/);if(h){m+=60*h[1];ok=1}const all=[...t.matchAll(/(\d+)\s*分/g)];if(all.length){m+=+all[0][1];ok=1}if(!ok&&/走路就到|走路到|走過去/.test(t))return 5;return ok?m:null}
+function stayMins(id){if(!plan||!plan.days)return null;const rk=RKEY[id]||id;let s=0,n=0;for(const d of plan.days){if(!d.p)continue;const m=rideMin((ROUTE[d.p.id]||{})[rk]);if(m!=null){s+=m;n++}}return n?{avg:Math.round(s/n),n,sum:s}:null}
+function stayRank(){const base=recStay0(),lo=Math.min(...STAYS.map(x=>x.med)),tier=plan&&plan.est?plan.est.tier:'std',w={save:15,std:6,lux:2}[tier]||6,D=Math.max(1,plan&&plan.days?plan.days.filter(d=>d.p).length:1);
+  return STAYS.map(x=>{const m=stayMins(x.id);if(!m)return null;const kid=plan&&plan.fam&&/親子|小孩|幼兒/.test(x.fit)?-10:0;return {x,m,sc:m.avg*D+(x.id===base?-30:0)+(x.med-lo)/1000*w+kid}}).filter(Boolean).sort((a,b)=>a.sc-b.sc)}
+function recStay(){const r=stayRank();return r.length>=2?r[0].x.id:recStay0()}
 function baseOf(){return S.stay&&STAYS.some(x=>x.id===S.stay)?S.stay:recStay()}
-function recWhy(){const r=STAYS.find(x=>x.id===recStay());if(!r)return'';
-  const who=S.who==='family'?'帶小孩':S.who==='solo'?'一個人':'朋友出遊';
-  const port=isTYO()?(S.from==='TSA'||S.port==='hnd'?'、羽田進出':S.port==='nrt'?'、成田進出':''):'';
-  return `阿康推薦住<b>${esc(r.name.replace(/（.*）/,''))}</b>：${who}${port}最順，${esc(r.good.split('；')[0])}。`}
+function recWhy(){const id=recStay(),r=STAYS.find(x=>x.id===id);if(!r)return'';
+  const who=S.who==='family'?'帶小孩':S.who==='solo'?'一個人':'朋友出遊',b0=recStay0()===id;
+  const ap=S.fo?(APN[S.fo[4]]||''):'',port=ap?`${ap}進出`:'機場進出';
+  const rk=stayRank(),me=rk.find(z=>z.x.id===id),nx=rk.find(z=>z.x.id!==id);const nm=x=>esc(x.name.replace(/（.*）/,''));
+  const kidRe=/阿卡將|西松屋|奶粉|尿布|小孩|親子|推車|兒童/,good=(r.good.split(/[；，]/).find(g=>(b0||!/成田|羽田|機場|關西|新千歲|中部/.test(g))&&(S.who==='family'||!kidRe.test(g)))||r.good.split(/[；，]/).find(g=>S.who==='family'||!kidRe.test(g))||'');
+  if(me){let cmp='';if(nx){const dm=me.m.avg-nx.m.avg,dp=r.med-nx.x.med;
+      cmp=dm>0?`（${nm(nx.x)}平均約 ${nx.m.avg} 分鐘稍近，但${b0?`${port}從${nm(r)}比較順`:dp<0?`每晚貴約 NT$${(-dp).toLocaleString()}`:'綜合房價和適合度比較不划算'}）`:`（第二名${nm(nx.x)}約 ${nx.m.avg} 分鐘${dp>0?`，每晚便宜約 NT$${dp.toLocaleString()}`:''}）`}
+    return `依你這 ${me.m.n} 天排的景點算：建議住<b>${nm(r)}</b>，每天到景點單程平均約 <b>${me.m.avg} 分鐘</b>${cmp}。${good?(b0?`${who}、${port}也順：`:`${who}適合：`)+esc(good)+'。':''}`}
+  return `建議住<b>${nm(r)}</b>：${who}${b0?`、${port}`:''}最順，${esc(good)}。`}
 function stayCard(){
   const cur=baseOf(),rec=recStay(),L=qlinks(),meds=STAYS.map(x=>x.med),lo=Math.min(...meds);
   const tags=x=>[x.id===rec?'推薦':'',x.med===lo?'最便宜':'',...x.fit.split('、').slice(0,2)].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
-  return `<div class="card stay"><h2 class="sec">住哪裡？</h2><p class="note" style="margin:0 0 6px">${recWhy()}</p><p class="note" style="margin:0 0 12px">每區下面寫了適合誰，選了之後每天的「怎麼去」會跟著換。價格是 Booking 實查的一晚中間價（2 大 2 小、2027/1 平日）。<a class="mini" href="${esc(L.hotel)}" target="_blank" rel="noopener">看${esc(L.area)}這幾晚的房價 ›</a></p>
-  <div class="stays">${STAYS.map(x=>`<button type="button" class="opt st" data-stay="${x.id}" aria-pressed="${x.id===cur}"><b>${x.name.replace('（迪士尼周邊）','').replace('東京車站・銀座','東京站')}</b><span class="pm">${x.price}・${(x.med/1000).toFixed(1)}k/晚</span><span class="tg2">${tags(x).map(g=>`<i class="${g==='推薦'?'r':''}">${g}</i>`).join('')}</span></button>`).join('')}</div>
-  ${(x=>`<div class="stayd"><b>${x.name}</b><span class="pr">${x.price}</span><p class="price">一晚大約 <b>${x.hi?`NT$ ${x.lo.toLocaleString()}～${x.hi.toLocaleString()}`:`NT$ ${x.lo.toLocaleString()} 起`}</b>・中間價 NT$ ${x.med.toLocaleString()}</p><p>✔ ${x.good}</p><p class="bad">✕ ${x.bad}</p><p class="fit">適合：${x.fit}</p></div>`)(STAYS.find(x=>x.id===cur))}</div>`;
+  return `<div class="card stay"><h2 class="sec">住哪裡？</h2><p class="note" style="margin:0 0 6px">${recWhy()}</p><p class="note" style="margin:0 0 12px">建議是把你每天要去的景點、從各區出發要搭多久都算過，再加上房價和機場進出排出來的。每區寫了適合誰，選了之後每天的「怎麼去」會跟著換。價格是 Booking 實查的一晚中間價（2 大 2 小、2027/1 平日）。<a class="mini" href="${esc(L.hotel)}" target="_blank" rel="noopener">看${esc(L.area)}這幾晚的房價 ›</a></p>
+  <div class="stays">${STAYS.map(x=>`<button type="button" class="opt st" data-stay="${x.id}" aria-pressed="${x.id===cur}"><b>${x.name.replace('（迪士尼周邊）','').replace('東京車站・銀座','東京站')}</b><span class="pm">${x.price}・${(x.med/1000).toFixed(1)}k/晚</span>${(m=>m?`<span class="pm">每天單程約 ${m.avg} 分</span>`:'')(stayMins(x.id))}<span class="tg2">${tags(x).map(g=>`<i class="${g==='推薦'?'r':''}">${g}</i>`).join('')}</span></button>`).join('')}</div>
+  ${(x=>`<div class="stayd"><div class="wk" data-wk="${esc(S.city+'|'+x.id+'*')}"></div><b>${x.name}</b><span class="pr">${x.price}</span><p class="price">一晚大約 <b>${x.hi?`NT$ ${x.lo.toLocaleString()}～${x.hi.toLocaleString()}`:`NT$ ${x.lo.toLocaleString()} 起`}</b>・中間價 NT$ ${x.med.toLocaleString()}</p><p>✔ ${x.good}</p><p class="bad">✕ ${x.bad}</p><p class="fit">適合：${x.fit}</p></div>`)(STAYS.find(x=>x.id===cur))}</div>`;
+}
+function trafficCard(){
+  const base=baseOf(),st=STAYS.find(x=>x.id===base),c=C(),ap=S.fo?S.fo[4]:'';
+  const PORTT={NRT:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',HND:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘'};
+  const inT=isTYO()?(PORTT[ap]||'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'):c.arrive;
+  const outT=isTYO()?(ap==='NRT'||S.fb&&S.fb[2]==='NRT'?'成田比較遠，起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發'):c.early;
+  const rk=RKEY[base]||base,rows=plan.days.map((d,i)=>d.p?{i,d,m:rideMin((ROUTE[d.p.id]||{})[rk])}:null).filter(Boolean);
+  const ic=isTYO()?'Suica 或 PASMO':c.ic;
+  return `<div class="card traffic"><h2 class="sec">交通怎麼走？</h2>
+  <div class="tr"><b>落地進市區</b><p>${esc(inT)}${S.fo?`（你的去程降落${APN[ap]||ap}）`:''}，先到${esc(st.name.replace(/（.*）/,''))}放行李。</p></div>
+  <div class="tr"><b>每天出門</b><p>從${esc(BASES[base]||st.name)}出發，${rows.map(r=>`<button type="button" class="lnk" data-day="${r.i}">Day ${r.i+1} ${esc(r.d.p.area.split('（')[0])}${r.m!=null?` 約 ${r.m} 分`:''}</button>`).join('、')}。每天的搭法寫在行程裡的「怎麼去」。</p></div>
+  <div class="tr"><b>車票</b><p>${c.mode==='driving'?'這裡景點分散，行程照租車排；':''}${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。${plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':''}</p></div>
+  <div class="tr"><b>回程去機場</b><p>${esc(outT)}${S.fb?`（${esc(S.fb[5])} ${S.fb[1]} 起飛）`:''}。</p></div></div>`;
 }
 function tmap(){
   if(!isTYO()){const ds=plan.days.map((d,i)=>d.p?{i,d}:null).filter(Boolean);return `<div class="card tmap"><h2 class="sec">這趟會去哪些地方</h2><p class="note" style="margin:0 0 10px">點了跳到那一天；每天都整天在同一區，不用來回跑。</p><div class="sum" style="margin:0">${ds.map(({i,d})=>`<button type="button" data-day="${i}" ${i===plan.cur?'style="border-color:var(--red);color:var(--red)"':''}>Day ${i+1}・${esc(d.p.area)}</button>`).join('')}</div><a class="maplink" style="display:inline-block;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.city)}" target="_blank" rel="noopener">在 Google 地圖看${S.city} ›</a></div>`}
@@ -1774,6 +1814,7 @@ function result(){
   <div class="card day">${dayBody(plan.cur)}</div>
   ${tmap()}
   ${stayCard()}
+  ${trafficCard()}
   ${flightCard()}
   <article class="pass" id="passCard">
     <div class="passTop"><div class="passLbl"><span>BOARDING PASS・登機證</span><span>${esc(TIER[e.tier])}</span></div>
@@ -1790,10 +1831,13 @@ function result(){
         <div><span><span class="dot" style="background:${CL[2]}"></span>吃喝、交通、門票${C().car?'、租車':''}</span><span>${money(e.local)}</span></div>
         <div><span><span class="dot" style="background:var(--red);width:3px"></span>你的預算</span><span>${money(S.budget)}</span></div>
       </div>
-      ${e.picked?`<p class="note">機票照你選的班機算：去程${esc(S.fo[5])} NT$${S.fo[7].toLocaleString()}＋回程${esc(S.fb[5])} NT$${S.fb[7].toLocaleString()}，每人來回 ${money(e.picked)} × ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></p>`:`
-      <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${e.air===v}">${l}<b>${money(e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">廉航<b>沒有</b><small>${e.F.name}沒有廉航直飛${S.city}</small></div>`).join('')}</div>
-      <p class="note">${e.F.lcc?`${e.seats} 個座位，選傳統航空總共多 ${money(e.seats*(e.F.fsc-e.F.lcc))}。`:''}${esc(e.F.note)}（以 2027/1/10～1/14 實查為例）</p>
-      `}
+      <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${e.air===v}">${l}<b>${money(e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">${l}<b>沒有</b><small>${e.F.name}沒有${l}直飛${S.city}</small></div>`).join('')}</div>
+      <div class="why"><b>機票為什麼是這個價？</b><ul>
+        <li>這是<b>每人來回</b>的價格，2027/1 平日在 Google 航班實查：${esc(e.F.note)}</li>
+        <li>大家常說的「日本來回 1 萬 5 上下」，就是傳統航空平日的行情；廉航便宜幾千塊，但託運行李要另外買。</li>
+        <li>會比這裡貴的情況：寒暑假、過年、連假、週五去週日回，或是去回程分開買兩張單程票。</li>
+        ${S.fo?`<li>你選的${esc(S.fo[5])}是${S.fo[6]?'廉航':'傳統航空'}，所以用${e.air==='lcc'?'廉航':'傳統航空'}的來回價算，共 ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></li>`:''}
+      </ul></div>
       <p class="note">${esc(e.air==="fsc"?TIER_NOTE[e.tier].replace("廉航＋","傳統航空＋"):TIER_NOTE[e.tier])}</p>
       ${plan.short?`<div class="warn">${e.realF||e.realH?`用你查到的價格算，總共大約 <b>${money(e.total)}</b>。可以換便宜一點的航班或飯店、少玩一天，或預算再加一點。`:`最省的玩法也要大約 <b>${money(e.total)}</b>。可以少玩一天、避開連假和旺季，或預算再加一點。`}</div>`:''}
       <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${roomLabel} × ${e.nights} 晚 × ${money(Math.round(COST.room[e.tier]*e.roomFactor*C().roomF))}<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
@@ -1990,7 +2034,7 @@ function storyImage(){
   const lh=rows.length>8?72:88;
   rows.forEach(([a,b])=>{y+=lh;x.globalAlpha=.6;x.font=F(800,38);x.fillText(a,80,y);x.globalAlpha=1;x.font=F(700,44);const t=wrapText(x,b,W-330)[0];x.fillText(t,280,y)});
   const tips=plan.days.flatMap(d=>d.p?d.p.spots.map(s=>s[2]||''):[]).filter(t=>t.length>12&&t.length<70).sort((a,b)=>b.length-a.length);const tip=tips[0]||'';
-  if(tip&&y<H-520){y+=70;x.font=F(700,40);const ls=wrapText(x,tip,W-240).slice(0,3);const th=110+ls.length*56;x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect(80,y,W-160,th,30);x.fill();x.fillStyle='#F7D26A';x.font=F(900,38);x.fillText('阿康提醒',120,y+62);x.fillStyle='#fff';x.font=F(700,40);ls.forEach((l,k)=>x.fillText(l,120,y+122+k*56))}
+  if(tip&&y<H-520){y+=70;x.font=F(700,40);const ls=wrapText(x,tip,W-240).slice(0,3);const th=110+ls.length*56;x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.roundRect(80,y,W-160,th,30);x.fill();x.fillStyle='#F7D26A';x.font=F(900,38);x.fillText('小提醒',120,y+62);x.fillStyle='#fff';x.font=F(700,40);ls.forEach((l,k)=>x.fillText(l,120,y+122+k*56))}
   x.globalAlpha=.85;x.font=F(700,38);x.fillText('你也排一個 → IG 搜尋 @goodskang',80,H-150);x.globalAlpha=.55;x.font=F(500,32);x.fillText('機票房價為 2027/1 實查行情估算，實際以訂購時為準',80,H-90);x.globalAlpha=1;
   return cv;
 }
@@ -2010,13 +2054,20 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
   if(b.dataset.act==='copylink'){const ok=()=>{const l=$('#linkLbl');if(l)l.textContent='已複製 ✓'};try{navigator.clipboard.writeText(tripLink()).then(ok,()=>{})}catch(e){}}
 });
 /* ---------- 直飛班機挑選 ---------- */
-function flList(d){const c=C(),f=FL[c.air]&&FL[c.air][S.from];return f?(f[d]||[]):[]}
+const WK='日一二三四五六';
+function flDate(d){return d==='o'?S.date:(S.ret||addDays(S.date,S.days-1))}
+function flMi(dt){const m=+dt.slice(5,7);return m===12||m<12&&m>5&&dt<'2026-12-31'?0:Math.min(5,m)}   /* 抽樣週：12、1、2、3、4、5 月 */
+function flRuns(x,dt){if(!x||!x[8])return !!x;if(!dt)return true;return !!(x[8][flMi(dt)]>>new Date(dt+'T00:00:00Z').getUTCDay()&1)}
+function flDays(x,dt){const m=x[8]&&x[8][flMi(dt)];if(!m||m===127)return '';const a=[];for(let i=1;i<8;i++)if(m>>(i%7)&1)a.push(WK[i%7]);return '只飛週'+a.join('、')}
+function flAll(d){const c=C(),f=FL[c.air]&&FL[c.air][S.from];return f?(f[d]||[]):[]}
+function flList(d){const dt=flDate(d);return flAll(d).filter(x=>flRuns(x,dt))}
 function flBox(d){
   const L=flList(d),cur=d==='o'?S.fo:S.fb,SL=d==='o'?SLOT_O:SLOT_B;
   if(!S.from)return `<p class="note">先選上面的出發機場，這裡會列出直飛班機。</p>`;
-  if(!L.length)return `<p class="note">這個機場目前查不到直飛班表，用下面的大概時間就好。</p>`;
+  if(!L.length)return `<p class="note">${flAll(d).length?`${flDate(d).slice(5).replace('-','/')}（週${WK[new Date(flDate(d)+'T00:00:00Z').getUTCDay()]}）這天沒有直飛，換一天出發或用下面的大概時間。`:'這個機場目前查不到直飛班表，用下面的大概時間就好。'}</p>`;
+  const dd=flDate(d),dl=`${dd.slice(5).replace('-','/')}（週${WK[new Date(dd+'T00:00:00Z').getUTCDay()]}）`;
   const rows=[0,1,2,3,4].map(s=>[s,L.filter(x=>x[0]===s)]).filter(x=>x[1].length);
-  return `${cur?`<div class="flcur"><b>${esc(cur[5])}</b> ${esc(d==='o'?`${cur[1]} ${APN[cur[2]]||cur[2]} → ${cur[3]} ${APN[cur[4]]||cur[4]}`:`${cur[1]} ${APN[cur[2]]||cur[2]} → ${cur[3]} ${APN[cur[4]]||cur[4]}`)}<small>${cur[6]?'廉航':'傳統航空'}・單程約 NT$${cur[7].toLocaleString()}</small></div>`:''}<details class="flmore" ${cur?'':'open'}><summary>${cur?'換班機':'選班機'}（共 ${L.length} 班直飛）</summary><div class="fls">${rows.map(([s,fs])=>`<div class="flrow"><span class="fls-t">${SL[s]}</span><div class="flbtns">${fs.map(x=>{const on=cur&&cur.join()===x.join();return `<button type="button" class="flb ${on?'on':''}" data-fl="${d}|${encodeURIComponent(JSON.stringify(x))}" aria-pressed="${on}"><b>${x[5]}</b><span class="ft">${x[1]} ${APN[x[2]]||x[2]} → ${x[3]} ${APN[x[4]]||x[4]}</span><small>${x[6]?'廉航':'傳統航空'}・單程約 NT$${x[7].toLocaleString()}</small></button>`}).join('')}</div></div>`).join('')}</div></details>`;
+  return `${cur?`<div class="flcur"><b>${esc(cur[5])}</b> ${esc(d==='o'?`${cur[1]} ${APN[cur[2]]||cur[2]} → ${cur[3]} ${APN[cur[4]]||cur[4]}`:`${cur[1]} ${APN[cur[2]]||cur[2]} → ${cur[3]} ${APN[cur[4]]||cur[4]}`)}<small>${cur[6]?'廉航・行李另外買':'傳統航空・含託運行李'}</small></div>`:''}<details class="flmore" ${cur?'':'open'}><summary>${cur?'換班機':'選班機'}（${dl}共 ${L.length} 班直飛）</summary><div class="fls">${rows.map(([s,fs])=>`<div class="flrow"><span class="fls-t">${SL[s]}</span><div class="flbtns">${fs.map(x=>{const on=cur&&cur.join()===x.join();return `<button type="button" class="flb ${on?'on':''}" data-fl="${d}|${encodeURIComponent(JSON.stringify(x))}" aria-pressed="${on}"><b>${x[5]}</b><span class="ft">${x[1]} ${APN[x[2]]||x[2]} → ${x[3]} ${APN[x[4]]||x[4]}</span><small>${x[6]?'廉航':'傳統航空'}${flDays(x,dd)?`・${flDays(x,dd)}`:''}</small></button>`}).join('')}</div></div>`).join('')}</div></details>`;
 }
 function pickFlight(d,x){
   const h=+(d==='o'?x[3]:x[1]).slice(0,2);
@@ -2028,11 +2079,12 @@ function autoFlight(){
   if(!S.from)return;
   const want=S.air==='fsc'?0:S.air==='lcc'?1:-1,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
   const lst=d=>{let L=flList(d);if(ap){const f=L.filter(x=>(d==='o'?x[4]:x[2])===ap);if(f.length)L=f}return L};
-  const sO=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=6&&hh(x[3])>=8&&hh(x[3])<14?0:80)+hh(x[3])/10+(want>=0&&x[6]!==want?3:0);
-  const sB=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=14&&hh(x[1])<20?0:80)+Math.abs(hh(x[1])-16)/10+(want>=0&&x[6]!==want?3:0);
+  const sO=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=6&&hh(x[3])>=8&&hh(x[3])<14?0:80)+hh(x[3])/10+(want>=0&&x[6]!==want?200:0);
+  const sB=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=14&&hh(x[1])<20?0:80)+Math.abs(hh(x[1])-16)/10+(want>=0&&x[6]!==want?200:0);
   const air=x=>x[5].replace(/日本航空|全日空航空/g,'').trim()||x[5];
   if(S.autoB&&S.fo&&!S.autoO&&S.fb&&air(S.fb)!==air(S.fo)){S.fb=null}   /* 去程手動換了，回程跟著換同家 */
   if(S.autoO&&S.fb&&!S.autoB&&S.fo&&air(S.fo)!==air(S.fb)){S.fo=null}
+  if(S.fo&&!flRuns(S.fo,flDate('o'))||S.fo&&!S.fo[8]){S.fo=null;S.autoO=0}if(S.fb&&!flRuns(S.fb,flDate('b'))||S.fb&&!S.fb[8]){S.fb=null;S.autoB=0}
   const O=lst('o'),B=lst('b');
   const needO=!S.fo&&!S.roughO,needB=!S.fb&&!S.roughB;
   if(needO&&needB){let best=null,bs=1e9;for(const o of O)for(const r of B){const sc=sO(o)+sB(r)+(air(o)===air(r)?0:150)+(o[4]===r[2]?0:20);if(sc<bs){bs=sc;best=[o,r]}}
@@ -2042,8 +2094,11 @@ function autoFlight(){
 }
 function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
 /* ---------- 排法、必吃必買 ---------- */
-function styleBar(){const P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>(plan.fam?POOL.family:POOL.adult).some(p=>p.id===id)));if(!P.length)return'';
-  return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">想怎麼玩？</h2><div class="chips">${[['','阿康推薦'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div><p class="note" style="margin:8px 0 0">先選玩法，下面每天的行程會跟著重排；住宿、機票在行程後面再挑。</p></div>`}
+function styleBar(){const all=plan.fam?POOL.family:POOL.adult,P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>all.some(p=>p.id===id)));if(!P.length)return'';
+  const mid=Math.max(1,S.days-2),byId=id=>all.find(p=>p.id===id);
+  const pv=ids=>{const L=[...ids.map(byId).filter(Boolean),...all.filter(p=>!ids.includes(p.id))].slice(0,mid);return L};
+  const opts=[['','綜合推薦',all.map(p=>p.id)],...P];
+  return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">想怎麼玩？</h2><p class="note" style="margin:0 0 10px">先選玩法：下面每天的行程跟著排，住哪裡再依這些景點的距離重新算。</p><div class="stg">${opts.map(([v,l,ids])=>{const L=pv(ids);return `<button type="button" class="stc" data-style="${v}" aria-pressed="${(S.style||'')===v}"><span class="wk" data-wk="${esc(S.city+'|'+(L[0]?L[0].id:''))}" data-nocap="1"></span><span class="stt"><b>${l}</b><small>${L.map(p=>esc(p.area.split('（')[0])).join('・')}</small></span></button>`}).join('')}</div></div>`}
 const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
 function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id);if(!e.length&&!b.length)return'';
   const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</a>`).join('');
@@ -2097,7 +2152,7 @@ document.addEventListener('click',ev=>{
   else if(d.dep){S.dep=d.dep;S.fb=null;S.roughB=1;S.autoB=0;REKEEP();STAY();return}
   else if(d.port){S.port=d.port;if(S.autoO)S.fo=null;if(S.autoB)S.fb=null;useCity();REKEEP();STAY();return}
   else if(d.from){if(S.from!==d.from){S.fo=null;S.fb=null;S.roughO=S.roughB=0}if(S.from==='TSA'&&d.from!=='TSA')S.port='tbd';S.from=d.from;if(d.from==='TSA'&&isTYO())S.port='hnd'}
-  else if(d.air){S.air=d.air;const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.air){S.air=d.air;if(S.fo&&(S.fo[6]?'lcc':'fsc')!==d.air){S.fo=null;S.fb=null;S.autoO=S.autoB=0;S.roughO=S.roughB=0}try{autoFlight()}catch(e){}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.budget){S.budget=+d.budget;GEN()}
   else if(d.who){S.who=d.who;if(S.who==='family'&&!S.kids.length)S.kids=['small'];if(S.who!=='solo'&&S.adults<1)S.adults=2;
     if(S.who==='solo'){step=3;save();screen();return}
@@ -2109,7 +2164,7 @@ document.addEventListener('click',ev=>{
   else if(d.cal){const x=d.cal;calMsg='';
     if(!pickEnd||x<=S.date){S.date=x;S.ret=null;pickEnd=true}
     else{let n=dDiff(S.date,x)+1;if(n>MAXD){calMsg=`最多排 ${MAXD} 天，回程先設成第 ${MAXD} 天`;x2=addDays(S.date,MAXD-1);S.ret=x2}else S.ret=x;pickEnd=false;S.days=dDiff(S.date,S.ret)+1}
-    save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+    try{autoFlight()}catch(e){}save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.calnav){const [yy,mm]=calM.split('-').map(Number);const nd=new Date(Date.UTC(yy,mm-1+ +d.calnav,1));const nm=`${nd.getUTCFullYear()}-${String(nd.getUTCMonth()+1).padStart(2,'0')}`;if(nm>=TODAY.slice(0,7))calM=nm;const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.pick){pickEnd=d.pick==='end'&&!!S.date;const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.stay){S.stay=d.stay;REKEEP();STAY();return}

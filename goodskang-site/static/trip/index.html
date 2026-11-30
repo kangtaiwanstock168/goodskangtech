@@ -211,6 +211,9 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--sub);font-size:14px;m
 details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .note{font-size:14px;color:var(--sub);margin:10px 0 0}
 .sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.quick button{border:1px dashed var(--red);background:#fff;color:var(--red);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer}
+.lmcard{border:2px solid var(--red)}.lmrow{margin:10px 0 0}.lmrow p{margin:4px 0;font-size:15px;line-height:1.6}.lmrow .up{color:var(--red);font-weight:700}
+.sum .redo{background:var(--red);color:#fff;border-color:var(--red);font-weight:700;padding:0 16px;box-shadow:0 4px 12px rgba(200,40,50,.25)}.sum .redo:active{transform:scale(.96)}
 .sum button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;cursor:pointer}
 .sec{font-size:20px;font-weight:900;margin:0 0 4px}
 .book,.share{margin-top:14px}
@@ -1213,7 +1216,7 @@ const EATBUY={
  '京都':{eat:[['錦市場','nishiki','玉子燒、豆乳甜甜圈'],['麵屋猪一','nishiki','河原町排隊拉麵'],['伊藤久右衛門','fushimi','宇治抹茶甜點'],['中村藤吉','uji','宇治本店抹茶'],['嵐山 Ozuru 烏龍麵','arashiyama','嵐山午餐'],['古都芋本舖','arashiyama','地瓜甜點'],['湯豆腐','arashiyama','嵐山名物'],['二寧坂星巴克','kiyomizu','榻榻米座位的星巴克'],['稻荷壽司','fushimi','參道小吃']],
   buy:[['寺町、新京極','nishiki','藥妝、伴手禮'],['京都 BAL','nishiki','選物百貨'],['京都站伊勢丹','railway','伴手禮一次買'],['友都八喜京都','railway','京都站旁家電'],['嵐山 Snoopy、Miffy 商店','arashiyama','角色限定商品']]},
  '沖繩':{eat:[['第一牧志公設市場','naharoute','一樓買海鮮、二樓代煮'],['沖繩麵','naharoute','三層肉軟骨排骨湯麵'],['Jack’s Steak House','naharoute','老字號平價牛排'],['Taco Rice キジムナー','american','塔可飯'],['Blue Seal 冰淇淋','american','紅芋、鹽金楚糕口味'],['港川外人住宅','american','可麗露、水果塔、咖啡'],['古宇利島蝦蝦飯','kouri','蒜香蝦飯餐車'],['美麗海水族館周邊海景餐廳','churaumi','']],
-  buy:[['國際通','naharoute','紅芋塔、金楚糕、泡盛'],['美國村 Depot Island','american','古著、美軍風雜貨'],['永旺夢樂城來客夢','rycom','下雨天一次逛完'],['瀨長島 Umikaji Terrace','','機場旁邊，回程順路'],['DFS T 廣場','naharoute','免稅精品']]},
+  buy:[['國際通','naharoute','紅芋塔、金楚糕、泡盛'],['美國村 Depot Island','american','古著、美軍風雜貨'],['永旺夢樂城來客夢','botanical','下雨天一次逛完'],['瀨長島 Umikaji Terrace','','機場旁邊，回程順路'],['DFS T 廣場','naharoute','免稅精品']]},
  '福岡':{eat:[['一蘭總本店','canal','發源地本店'],['博多一双','canal','濃厚豚骨，常排隊'],['元祖博多明太重','canal','整條明太子蓋飯'],['牛腸鍋 前田屋','tenjinshop','博多名物'],['かわ屋 雞皮串','tenjinshop','捲起來烤的雞皮'],['中洲屋台','canal','河邊攤販'],['博多一番街牛舌早餐','canal','博多站早餐'],['梅枝餅','dazaifu','參道現烤'],['柳川鰻魚蒸籠飯','dazaifu','柳川名物'],['門司港燒咖哩','mojiko','門司港名物']],
   buy:[['天神地下街','tenjinshop','有屋頂的地下街'],['博多運河城','canal','購物、噴水秀'],['Yodobashi 博多','canal','家電玩具'],['LaLaport 福岡','lalaport','購物中心＋鋼彈'],['明太子伴手禮','canal','博多站買最方便']]},
  '北海道':{eat:[['二條市場海鮮丼','odori','早上吃最新鮮'],['湯咖哩（奧芝商店、SHO-RIN）','moiwa','札幌名物，辣度可選'],['成吉思汗烤羊肉','beer','啤酒園吃到飽'],['札幌味噌拉麵','odori','薄野拉麵橫丁'],['はちきょう 鮭魚卵','odori','鮭魚卵滿出來'],['六花亭 判官燒','maruyama','北海道神宮茶屋'],['LeTAO 起司蛋糕','otaru','小樽本店'],['旭川拉麵','asahiyama','醬油口味'],['夜芭菲','odori','札幌流行的晚餐後甜點']],
@@ -1231,6 +1234,136 @@ const PRESETS={
  '北海道':[['first','第一次來',['odori','otaru','asahiyama','noboribetsu']],['park','玩雪',['takino','teine','asahiyama','shiroi']],['food','吃貨購物',['odori','otaru','beer']],['out','溫泉放鬆',['noboribetsu','jozankei']]],
  '名古屋':[['first','第一次來',['castle','legoland','ghibli','inuyama','sakae']],['park','樂園控',['legoland','ghibli','railway','aquarium']],['food','吃貨購物',['sakae','castle','atsuta']],['out','郊外一日遊',['inuyama','shirakawa','tokoname']]]
 };
+
+/* ===== 2026-11 第二輪蒸餾：一年內 YouTube 影片（說明欄章節）＋官方資訊查證 ===== */
+(()=>{const T=CT['東京'],TP=T.pool;
+TP.family.push(
+ {id:'tachikawa',area:'立川',name:'立川昭和紀念公園＋室內遊樂場',sc:'kichijoji',ic:'tree',spots:[
+  ['國營昭和紀念公園','東京巨蛋約 2 倍大的「みんなの原っぱ」草地，「こどもの森」有圓頂彈跳床、超長吊床等大型遊具，跑一整天也跑不完。','門票另計；大到要騎腳踏車或搭園內遊園車移動，推車也很好推。'],
+  ['PLAY! PARK（GREEN SPRINGS）','立川站旁 GREEN SPRINGS 3 樓的室內遊樂場，平日 10:00～17:00、假日 10:00～18:00，下雨也能放電。','休館日不固定，出發前看官網。'],
+  ['回程繞去吉祥寺','中央線順路，商店街吃晚餐、逛一下再回飯店。','']]},
+ {id:'azabudai',area:'麻布台',name:'teamLab Borderless＋東京車站寶可夢中心',sc:'odaiba',ic:'burst',spots:[
+  ['teamLab Borderless（麻布台之丘）','2024 年從台場搬來，沒有地圖、作品會跑來跑去；大人 ¥3,800 起（依日期浮動）、4～12 歲 ¥1,500、3 歲以下免費。','只能事先買指定日期時段票；推車不能進館，要放置物區。'],
+  ['麻布台之丘午餐','商場裡有景觀餐廳和甜點店。',''],
+  ['東京車站一番街','寶可夢中心、拉麵街、Tomica 等角色街都在地下一樓，雨天也不用出站。','']]});
+TP.adult.push(
+ {id:'kawagoe',area:'川越',name:'川越小江戶一日',sc:'asakusa',ic:'lantern',t:['10:00','12:00','14:00','傍晚'],spots:[
+  ['藏造一番街＋時之鐘','老倉庫街和木造鐘樓，整條街像江戶時代。','週末人很多，早點到。'],
+  ['菓子屋橫丁','一整排老派零食和糖果店，邊走邊吃。',''],
+  ['冰川神社','求姻緣的神社，「鯛魚籤」要用小釣竿釣起來。',''],
+  ['回池袋吃晚餐','東武東上線直達池袋。','']]},
+ {id:'kiyosumi',area:'清澄白河',name:'清澄白河咖啡＋深川老街',sc:'asakusa',ic:'cup',t:['10:00','12:00','14:30','傍晚'],spots:[
+  ['清澄庭園','池子、石頭步道、老松樹，很安靜的日式庭園。',''],
+  ['清澄白河咖啡巡禮','藍瓶咖啡日本 1 號店就在這區，附近小咖啡店、烘豆店很多。',''],
+  ['深川不動堂＋富岡八幡宮','門前仲町一帶，參道小吃、老店多。',''],
+  ['深川飯或月島文字燒','深川飯是蛤蜊拌飯；或往月島吃文字燒。','']]},
+ {id:'azabudai',area:'麻布台',name:'teamLab Borderless＋有樂町',sc:'odaiba',ic:'burst',t:['10:00','13:00','15:30','晚上'],spots:[
+  ['teamLab Borderless','大人 ¥3,800 起（依日期浮動），只賣事先指定時段票。',''],
+  ['麻布台之丘','新商場，景觀餐廳、甜點店集中。',''],
+  ['有樂町、銀座逛街','',''],
+  ['東京車站拉麵街','','']]},
+ {id:'togoshi',area:'戶越銀座',name:'戶越銀座銅板美食＋高輪 Gateway',sc:'kichijoji',ic:'bag',t:['10:30','12:30','14:30','傍晚'],spots:[
+  ['戶越銀座商店街','東京最長的商店街之一，可樂餅、飯糰、糰子都是銅板價。',''],
+  ['武藏小山商店街','當地人買菜的拱廊商店街。',''],
+  ['高輪 Gateway 新商場 NEWoMan','JR 新站旁的新商場，吃飯逛街一次解決。',''],
+  ['晚餐','','']]});
+Object.assign(ROUTE,{
+ tachikawa:{ueno:'JR 到東京站，轉中央線快速到立川，約 60 分鐘',shinjuku:'JR 中央線快速（中央特快更快）到立川，約 30 分鐘',tokyo:'JR 中央線快速直達立川，約 55 分鐘',ikebukuro:'JR 山手線到新宿，轉中央線到立川，約 45 分鐘',hama:'JR 到東京站轉中央線，約 65 分鐘',asakusa:'銀座線到神田，轉中央線到立川，約 65 分鐘',kinshicho:'總武線到御茶之水，轉中央線快速，約 65 分鐘',maihama:'京葉線到東京站，轉中央線，約 75 分鐘',tip:'公園西立川口離 JR 西立川站最近；PLAY! PARK 在立川站北口。'},
+ azabudai:{ueno:'日比谷線直達神谷町，約 20 分鐘',shinjuku:'丸之內線到霞關，轉日比谷線一站到神谷町，約 25 分鐘',tokyo:'丸之內線到霞關，轉日比谷線到神谷町，約 20 分鐘',ikebukuro:'丸之內線到霞關，轉日比谷線，約 35 分鐘',hama:'走到大門搭大江戶線到六本木一丁目或赤羽橋，約 15 分鐘',asakusa:'銀座線到銀座，轉日比谷線到神谷町，約 30 分鐘',kinshicho:'半藏門線到大手町，轉丸之內線再轉日比谷線，約 40 分鐘',maihama:'京葉線到八丁堀，轉日比谷線到神谷町，約 40 分鐘'},
+ kawagoe:{ueno:'JR 到池袋，轉東武東上線急行到川越，約 60 分鐘',shinjuku:'JR 埼京線（直通川越線）到川越，約 55 分鐘',tokyo:'丸之內線到池袋，轉東武東上線，約 65 分鐘',ikebukuro:'東武東上線急行到川越，約 30 分鐘',hama:'JR 到池袋轉東武東上線，約 70 分鐘',asakusa:'到上野轉 JR 到池袋，再轉東武東上線，約 75 分鐘',kinshicho:'到池袋轉東武東上線，約 75 分鐘',maihama:'到東京站轉丸之內線到池袋，再轉東武東上線，約 90 分鐘',tip:'川越站下車後搭小江戶巡迴巴士到老街，或走 20 分鐘。'},
+ kiyosumi:{ueno:'大江戶線（上野御徒町）直達清澄白河，約 20 分鐘',shinjuku:'大江戶線直達清澄白河，約 30 分鐘',tokyo:'走到大手町搭半藏門線到清澄白河，約 15 分鐘',ikebukuro:'丸之內線到大手町，轉半藏門線，約 35 分鐘',hama:'大江戶線（大門）直達清澄白河，約 20 分鐘',asakusa:'都營淺草線到藏前，轉大江戶線，約 20 分鐘',kinshicho:'半藏門線兩站到清澄白河，約 5 分鐘',maihama:'京葉線到八丁堀轉日比谷線、大江戶線，約 35 分鐘'},
+ togoshi:{ueno:'JR 山手線到五反田，轉東急池上線到戶越銀座，約 35 分鐘',shinjuku:'JR 山手線到五反田，轉池上線，約 25 分鐘',tokyo:'JR 山手線到五反田，轉池上線，約 25 分鐘',ikebukuro:'JR 山手線到五反田，轉池上線，約 40 分鐘',hama:'JR 山手線到五反田，轉池上線，約 15 分鐘',asakusa:'都營淺草線直達戶越站，走 5 分鐘，約 35 分鐘',kinshicho:'JR 到東京站轉山手線到五反田，約 40 分鐘',maihama:'京葉線到東京站轉山手線，約 50 分鐘'}});
+Object.assign(DEST,{tachikawa:'國營昭和紀念公園',azabudai:'teamLab Borderless 麻布台之丘',kawagoe:'川越 時の鐘',kiyosumi:'清澄白河站',togoshi:'戶越銀座商店街'});
+Object.assign(MAPPOS,{tachikawa:[14,118],azabudai:[168,176],kawagoe:[60,18],kiyosumi:[222,146],togoshi:[140,222]});
+Object.assign(AREA_IC,{tachikawa:'tree',azabudai:'burst',kawagoe:'lantern',kiyosumi:'cup',togoshi:'bag'});
+
+/* 大阪 */
+const O=CT['大阪'];
+O.pool.family.push({id:'hirakata',area:'枚方',name:'枚方公園（ひらパー）一整天',sc:'disney',ic:'burst',park:1,spots:[
+  ['大阪在地人的老遊樂園','比環球影城小、排隊少，小小孩能玩的設施多；大人 ¥2,000、小學生以下 ¥1,200（入園）。','冬天平日有不少休園日，一定先看官網行事曆。'],
+  ['冬天的「光之遊樂園」','2026/10/31～2027/4/4 的週末、假日和特定日點燈，晚上也能搭 26 種設施。',''],
+  ['京阪電車回市區','','']]});
+O.pool.adult.push({id:'tsuruhashi',area:'鶴橋',name:'鶴橋燒肉＋天王寺＋四天王寺',sc:'asakusa',ic:'lantern',t:['11:00','13:00','15:00','晚上'],spots:[
+  ['鶴橋商店街','韓國街，泡菜、韓式小吃一條街。',''],['鶴橋燒肉午餐','車站一出來就是燒肉味，中午套餐最划算。',''],
+  ['四天王寺','日本最古老的官寺之一，五重塔很好拍。',''],['天王寺 Q\'s mall、阿倍野 HARUKAS','逛街、看夜景。','']]},
+ {id:'rinku',area:'臨空城',name:'臨空城 Outlet＋海邊夕陽（最後一天順路）',sc:'odaiba',ic:'bag',t:['10:00','12:00','14:00','傍晚'],spots:[
+  ['泉佐野漁協青空市場','在地漁港市場，現點現烤海鮮。',''],['臨空城 Premium Outlets','離關西機場一站，最後一天把行李寄放就能逛。',''],
+  ['海邊看夕陽','Outlet 就在海邊。',''],['搭南海、JR 一站到機場','','']]});
+Object.assign(O.route,{hirakata:{namba:'御堂筋線到淀屋橋，轉京阪本線到枚方公園，約 45 分鐘',umeda:'走到京阪淀屋橋或北濱，搭京阪到枚方公園，約 40 分鐘',tennoji:'地鐵到淀屋橋，轉京阪，約 55 分鐘',usj:'JR 到大阪站，走到淀屋橋轉京阪，約 60 分鐘'},
+ tsuruhashi:{namba:'近鐵難波線到鶴橋，約 10 分鐘',umeda:'JR 環狀線到鶴橋，約 15 分鐘',tennoji:'JR 環狀線兩站到鶴橋，約 5 分鐘',usj:'JR 到西九條轉環狀線，約 30 分鐘'},
+ rinku:{namba:'南海本線到臨空城，約 40 分鐘',umeda:'JR 關空快速到臨空城，約 60 分鐘',tennoji:'JR 關空快速到臨空城，約 45 分鐘',usj:'JR 到西九條轉關空快速，約 65 分鐘',tip:'最後一天行李寄在 Outlet 投幣櫃，逛完直接去機場。'}});
+Object.assign(O.dest,{hirakata:'ひらかたパーク',tsuruhashi:'鶴橋站',rinku:'臨空城 Premium Outlets'});
+
+/* 沖繩 */
+const K=CT['沖繩'];
+K.pool.family.push({id:'busena',area:'名護',name:'部瀨名海中公園＋萬座毛',sc:'sea',ic:'fish',spots:[
+  ['海中展望塔','沖繩本島唯一的海中展望塔，走下螺旋梯，隔著窗看水深 4～5 公尺的熱帶魚，不用下水。','11～3 月 9:00～17:30；海況差會停開。'],
+  ['鯨魚造型玻璃船','船底是玻璃，約 20 分鐘；買展望塔套票比較划算。',''],
+  ['萬座毛','開車 15 分鐘，象鼻岩斷崖看夕陽。','']]},
+ {id:'senaga',area:'豐崎',name:'瀨長島＋DMM Kariyushi 水族館（最後一天順路）',sc:'sea',ic:'fish',spots:[
+  ['DMM Kariyushi 水族館','在 iias 沖繩豐崎商場裡，室內、可以近距離看樹懶、企鵝；離機場開車約 20 分鐘。','3 歲以下免費；2026/3 起票價調整，以官網為準。'],
+  ['瀨長島 Umikaji Terrace','白色階梯小店街，飛機從頭上飛過；幸福鬆餅也在這。',''],
+  ['還車、去機場','瀨長島離機場最近，最後一天排這裡最從容。','']]});
+K.pool.adult.push({id:'minatogawa',area:'港川',name:'港川外人住宅＋美國村夕陽',sc:'sea',ic:'cup',t:['10:30','12:30','15:00','傍晚'],spots:[
+  ['港川外人住宅','美軍老平房改成的咖啡店、選物店、可麗露店，一間一間逛。',''],['塔可飯午餐','',''],
+  ['Depot Island 逛街','',''],['北谷日落海灘看夕陽','','']]});
+Object.assign(K.route,{busena:{naha:'開車約 75 分鐘（走沖繩自動車道到許田 IC）',chatan:'開車約 50 分鐘',onna:'開車約 15 分鐘',motobu:'開車約 35 分鐘'},
+ senaga:{naha:'開車約 20 分鐘',chatan:'開車約 45 分鐘',onna:'開車約 70 分鐘',motobu:'開車約 100 分鐘'},
+ minatogawa:{naha:'開車約 25 分鐘',chatan:'開車約 15 分鐘',onna:'開車約 45 分鐘',motobu:'開車約 80 分鐘'}});
+Object.assign(K.dest,{busena:'ブセナ海中公園',senaga:'瀬長島ウミカジテラス',minatogawa:'港川外人住宅'});
+
+/* 福岡 */
+const F=CT['福岡'];
+const YUF={id:'yufuin',area:'由布院',name:'由布院一日（金鱗湖＋湯之坪街道）',sc:'onsen',ic:'tree',t:['09:00','11:30','14:00','傍晚'],spots:[
+  ['搭高速巴士「ゆふいん號」','博多巴士總站出發約 2 小時 10～20 分，單程 ¥3,250 左右，要先上網訂位。','回程也要訂，晚班很早客滿。'],
+  ['湯之坪街道','小吃、雜貨一路逛到湖邊，B-speak 生乳捲排隊名店。',''],
+  ['金鱗湖','冬天早上湖面冒煙最美。',''],['泡個湯再回福岡','街上有可以純泡湯的溫泉旅館。','']]};
+F.pool.adult.push(YUF);F.pool.family.push({...YUF,t:undefined});
+F.pool.family.push({id:'tosu',area:'鳥栖',name:'鳥栖 Premium Outlets＋LaLaport 玩具美術館',sc:'shinjuku',ic:'bag',spots:[
+  ['鳥栖 Premium Outlets','九州最大的 Outlet，童裝、運動品牌多。','開車最方便；搭車要從博多搭 JR 到鳥栖再轉巴士。'],
+  ['美食街午餐','',''],['回福岡逛博多運河城','','']]});
+Object.assign(F.route,{yufuin:{hakata:'博多巴士總站搭「ゆふいん號」高速巴士，約 2 小時 15 分',tenjin:'西鐵天神高速巴士總站上車，約 2 小時 20 分',nakasu:'走到博多巴士總站搭高速巴士，約 2 小時 30 分',tip:'也可以搭 JR 特急「由布院之森」，全車指定席要先訂。'},
+ tosu:{hakata:'JR 鹿兒島本線到鳥栖約 30 分鐘，轉巴士；開車約 35 分鐘',tenjin:'到博多轉 JR，約 50 分鐘',nakasu:'到博多轉 JR，約 50 分鐘'}});
+Object.assign(F.dest,{yufuin:'金鱗湖',tosu:'鳥栖プレミアム・アウトレット'});
+
+/* 北海道 */
+const H=CT['北海道'];
+H.pool.adult.push({id:'jogai',area:'札幌市區',name:'場外市場早餐＋北大＋紅磚廳舍',sc:'snow',ic:'fish',t:['08:00','10:30','13:30','晚上'],spots:[
+  ['二條／場外市場海鮮早餐','場外市場在中央批發市場旁，早上最熱鬧。',''],['北海道大學','銀杏大道、校園雪景，免費進去散步。',''],
+  ['北海道舊本廳舍（紅磚廳舍）','整修後重新開放，旁邊有白色戀人店。',''],['薄野晚餐、夜芭菲','札幌人喝完酒吃聖代收尾。','']]});
+Object.assign(H.route,{jogai:{sapporo:'地鐵東西線到二十四軒，走 7 分鐘到場外市場，約 15 分鐘',susukino:'地鐵到大通轉東西線到二十四軒，約 20 分鐘',otaru:'JR 到札幌站，再轉地鐵，約 50 分鐘'}});H.dest.jogai='札幌場外市場';
+
+/* 名古屋 */
+const N=CT['名古屋'];
+N.pool.family.push({id:'anpanman',area:'長島',name:'名古屋麵包超人博物館＋長島 Outlet',sc:'disney',ic:'heart',spots:[
+  ['名古屋麵包超人兒童博物館＆公園','在三重縣長島度假村裡，10:00～17:00（最後入場 16:00），有麵包超人劇場、戶外遊樂區；建議買指定日期網路票。','館內和劇場不能推推車，有推車停放區。'],
+  ['爵士夢長島 Outlet','走路就到，中部最大的 Outlet。',''],['搭巴士回名古屋站','','']]});
+N.pool.adult.push({id:'toyota',area:'名古屋站北',name:'豐田產業技術紀念館＋則武之森',sc:'railway',ic:'train',t:['09:30','12:00','14:00','傍晚'],spots:[
+  ['豐田產業技術紀念館','紡織機到汽車的真機動態展示，大人 ¥1,000；週一休館（遇假日改隔天）。','名鐵榮生站走 3 分鐘。'],
+  ['則武之森','Noritake 老工廠紅磚園區，咖啡廳、餐具店。',''],['名古屋站午餐、地下街','',''],['MIRAI TOWER 夜景','','']]});
+Object.assign(N.route,{anpanman:{nagoya:'名鐵巴士中心搭直達巴士到長島溫泉，約 50 分鐘',sakae:'先到名古屋站名鐵巴士中心，約 70 分鐘',kanayama:'先到名古屋站名鐵巴士中心，約 65 分鐘',tip:'巴士班次不多，回程時間先查好。'},
+ toyota:{nagoya:'名鐵一站到榮生，走 3 分鐘，約 10 分鐘',sakae:'地鐵東山線到名古屋，轉名鐵到榮生，約 20 分鐘',kanayama:'名鐵經名古屋到榮生，約 15 分鐘'}});
+Object.assign(N.dest,{anpanman:'名古屋アンパンマンこどもミュージアム&パーク',toyota:'トヨタ産業技術記念館'});
+
+/* 必吃・必買補充 */
+const add=(c,k,arr)=>EATBUY[c][k].push(...arr.filter(x=>!EATBUY[c][k].some(y=>y[0]===x[0])));
+add('東京','eat',[['清澄白河 藍瓶咖啡','kiyosumi','日本 1 號店'],['深川飯','kiyosumi','蛤蜊拌飯，深川在地名物'],['川越菓子屋橫丁','kawagoe','老派零食一條街'],['戶越銀座可樂餅、飯糰','togoshi','銅板美食'],['利久牛舌','shibuya','仙台牛舌連鎖，澀谷 Hikarie 有店']]);
+add('東京','buy',[['東京車站角色街','azabudai','寶可夢中心、Tomica、吉伊卡哇都在一番街'],['高輪 Gateway NEWoMan','togoshi','JR 新站旁新商場']]);
+add('大阪','eat',[['燒肉鶴橋','tsuruhashi','中午套餐最划算'],['利久牛舌','umeda','厚切牛舌'],['神座拉麵','dotonbori','道頓堀宵夜'],['泉佐野漁協青空市場','rinku','現烤海鮮']]);
+add('大阪','buy',[['天王寺 Q\'s mall','tsuruhashi','推車友善，親子必逛']]);
+add('京都','eat',[['京都車站拉麵小路','','10 樓拉麵街'],['七味家本舖','kiyomizu','清水坂上的七味粉老店']]);
+add('京都','buy',[['任天堂京都','','京都高島屋 S.C. 裡的任天堂官方店'],['SNOOPY 巧克力 清水坂店','',''],['京都車站伴手禮','railway','八橋、抹茶甜點一次買']]);
+add('沖繩','eat',[['A&W 漢堡、沙士','american','沖繩限定美式速食'],['幸福鬆餅 瀨長島店','senaga',''],['Houki Boshi 可麗露','minatogawa','港川外人住宅'],['塩屋 國際通','naharoute','雪鹽冰淇淋']]);
+add('沖繩','buy',[['PARCO CITY','naharoute','浦添的大型商場，大創、童裝一次買'],['唐吉訶德 國際通店','naharoute','24 小時'],['Calbee+ 國際通','naharoute','現炸薯條']]);
+add('福岡','eat',[['Shin Shin 拉麵','tenjinshop','天神本店，博多豚骨'],['みやけうどん','canal','在地人吃的軟麵烏龍'],['B-speak 生乳捲','yufuin','由布院排隊名店']]);
+add('福岡','buy',[['博多站 MING 伴手禮街','canal','明太子、通りもん一次買'],['鳥栖 Premium Outlets','tosu','九州最大 Outlet']]);
+add('北海道','eat',[['場外市場海鮮丼','jogai','早上最熱鬧'],['湯咖哩 Picante','odori',''],['森彥咖啡','maruyama','老木屋咖啡']]);
+add('北海道','buy',[['白色戀人 紅磚廳舍店','jogai',''],['札幌地下街 Pole Town','odori','下雪天也能逛']]);
+add('名古屋','eat',[['コンパル 炸蝦三明治','castle','大須本店，在地喫茶老店'],['大須 御手洗糰子','castle',''],['飛驒牛（丸明）','sakae','']]);
+add('名古屋','buy',[['爵士夢長島 Outlet','anpanman','中部最大 Outlet'],['中部電力 MIRAI TOWER','sakae','夜景，順逛綠洲 21']]);
+})();
+(()=>{const P={'東京':['azabudai','tachikawa','kawagoe','kiyosumi','togoshi','toyosu','koenji'],'大阪':['hirakata','tsuruhashi','katsuoji','rinku'],'沖繩':['junglia','busena','minatogawa','senaga'],'福岡':['yufuin','tosu','lalaport'],'北海道':['jogai','shiroi','biei','teine'],'名古屋':['anpanman','toyota','railway']};
+for(const c in P)PRESETS[c].push(['new','近一年新玩法',P[c]]);})();
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
@@ -1276,7 +1409,7 @@ function estimate(tier){
   const air=S.air==='lcc'||S.air==='fsc'?S.air:(tier==='save'?'lcc':'fsc');
   const F=COST.from[S.from]||COST.from.TPE;
   const air2=air==='lcc'&&!F.lcc?'fsc':air==='fsc'&&!F.fsc?'lcc':air;
-  const seatP=F[air2];
+  const LMx=lastMin();const seatP=LMx?(air2==='lcc'?LMx.cheap[1]:LMx.fsc[1]):F[air2];
   const flight=seats*seatP+laps*COST.lap;
   const hotel=rooms*nights*COST.room[tier]*roomFactor*cc.roomF;
   const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days;
@@ -1291,6 +1424,7 @@ function build(){
   const pick=fit||est[2];
   let pool=(fam?POOL.family:POOL.adult).slice();
   const pr=(PRESETS[S.city]||[]).find(x=>x[0]===S.style);if(pr){const ids=pr[2];pool=[...ids.map(id=>pool.find(p=>p.id===id)).filter(Boolean),...pool.filter(p=>!ids.includes(p.id))]}
+  if(isShort()){const late=['kichijoji','ghibli'];pool=[...pool.filter(p=>!late.includes(p.id)),...pool.filter(p=>late.includes(p.id))]}
   const mid=Math.max(0,S.days-2);
   plan={est:pick,short:fit?0:pick.total-S.budget,small:fam&&S.kids.some(k=>k!=='big'),fam,days:[{kind:'arrive'}],spare:pool.slice(mid),cur:0};
   pool.slice(0,mid).forEach(p=>plan.days.push({kind:'play',p}));
@@ -1313,7 +1447,7 @@ function savePlan(){try{localStorage.setItem('akangPlan',JSON.stringify({key:tri
 const LABELS=['目的地','日期','預算','旅伴'];
 function band(){
   const el=$('#band');
-  if(step===4){el.innerHTML=`<div class="bar"><span class="brand"><i></i>阿康的旅遊 App</span><button type="button" class="again" data-go="0">↻ 重新排</button></div><div class="cdw">${countdown()}</div>`;return}
+  if(step===4){el.innerHTML=`<div class="bar"><span class="brand"><i></i>阿康的旅遊 App</span></div><div class="cdw">${countdown()}</div>`;return}
   const pct=(step/3*100);
   el.innerHTML=`<div class="bar"><button type="button" class="back" data-act="back" ${step===0?'hidden':''}>‹ 上一步</button><span class="brand"><i></i>阿康的旅遊 App</span><span style="width:64px"></span></div>
   <div class="route"><span class="code">${S.from||'???'}<small>${S.from?COST.from[S.from].name:'出發地'}</small></span><div class="track"><span class="done" style="width:${pct}%"></span><svg viewBox="0 0 24 24" style="left:${pct}%" aria-hidden="true">${P.plane}</svg></div><span class="code" style="text-align:right">${step===0?'???':C().code}<small>${step===0?'選目的地':S.city}</small></span></div>
@@ -1353,6 +1487,7 @@ function screen(){
     <h3 class="qh">去程、回程哪一天？</h3>
     <div class="dbox"><button type="button" class="dfield ${!pickEnd?'on':''}" data-pick="start"><small>去程</small><b>${md(S.date)}（${wd(S.date)}）</b></button><button type="button" class="dfield ${pickEnd?'on':''}" data-pick="end"><small>回程</small><b>${S.ret?`${md(S.ret)}（${wd(S.ret)}）`:'選回程'}</b></button></div>
     <p class="note" style="margin:8px 0 0">${pickEnd?'再點一下回程那天':'先點去程，再點回程'}${S.ret?`・<b style="color:var(--ink)">${S.days} 天 ${S.days-1} 夜</b>`:''}${calMsg?`・<span style="color:var(--red)">${calMsg}</span>`:''}</p>
+    <div class="quick"><button type="button" data-quick="1">明天就出發（5 天 4 夜）</button><button type="button" data-quick="7">下週出發</button></div>${lastMinCard('step')}
     ${calendar()}
     <h3 class="qh">去程班機（直飛）</h3>${flBox('o')}<details class="rough" ${S.fo?'':'open'}><summary>還沒訂機票？選大概幾點到${S.city}</summary>${seg('arr',S.arr,[['am','早上到','12 點前'],['pm','下午到','12～17 點'],['night','晚上到','17 點後']])}</details>
     <h3 class="qh">回程班機（直飛）</h3>${flBox('b')}<details class="rough" ${S.fb?'':'open'}><summary>還沒訂機票？選大概幾點起飛</summary>${seg('dep',S.dep,[['am','早上飛','12 點前'],['pm','下午飛','12～17 點'],['night','晚上飛','17 點後']])}</details>
@@ -1496,7 +1631,7 @@ function result(){
   const roomLabel=`${e.rooms} 間${e.fam&&e.beds>=3?'家庭房':'房'}`;
   const ret=addDays(S.date,S.days-1);
   return `${fromShare?`<div class="sharedbar">這是朋友分享給你的 <b>${esc(S.city)} ${S.days} 天</b>行程。想用自己的日期、人數重排？<br><button type="button" data-go="1">改成我的條件</button></div>`:back?'<p class="note" style="margin:0 0 12px">這是你上次排好的行程，日期和人數都還在。</p>':''}
-  <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[`預算 ${S.budget/10000} 萬`,2],[who,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}</div>
+  <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[`預算 ${S.budget/10000} 萬`,2],[who,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}<button type="button" class="redo" data-go="0">↻ 重新排</button></div>
   <article class="pass">
     <div class="passTop"><div class="passLbl"><span>BOARDING PASS・登機證</span><span>${esc(TIER[e.tier])}</span></div>
       <div class="fly"><span class="code">${S.from||'TPE'}<small>${e.F.name}</small></span><span class="mid"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg></span><span class="code" style="text-align:right">${C().code}<small>${S.city}</small></span></div></div>
@@ -1522,7 +1657,7 @@ function result(){
   ${stayCard()}
   ${links()}
   ${tmap()}
-  ${styleBar()}
+  ${lastMinCard('res')}${styleBar()}
   <div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(d.p.area):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
   <div class="card day">${dayBody(plan.cur)}</div>
   ${cityEatBuy()}
@@ -1770,6 +1905,38 @@ function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filte
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
   return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">整理自近半年台灣旅遊 YouTuber 最常推薦的店，點了開 Google 地圖。</p><details open><summary>必吃 ${E.eat.length} 家</summary>${E.eat.map(x=>row(x,'吃')).join('')}</details><details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details></div>`}
+/* ---------- 臨時出發（14 天內） ---------- */
+/* 2026-11-30 實查：Google 航班 桃園出發、12/1 去 12/5 回、直飛、1 位成人來回含稅；Booking 同日期 2 人 1 房前 15 間熱門住宿每晚中位數 */
+const LM_DATE='2026-12-01',LM_CHECKED='11/30';
+const LM={TYO:{cheap:['酷航 14:30 起飛、18:30 到成田',9677],am:['中華航空 09:30 起飛、13:30 到成田',13925],fsc:['中華航空 14:25 起飛、18:30 到成田',13052],h:[['上野',5472,6900],['新宿',5957,7400]]},
+ KIX:{cheap:['捷星日本 18:15 起飛、21:45 到關西',8510],am:['台灣虎航 06:55 起飛、10:25 到關西',10966],fsc:['星宇航空 07:40 起飛、11:10 到關西',13154],h:[['難波',2397,3600,'大阪'],['京都站',4072,3200,'京都']]},
+ FUK:{cheap:['台灣虎航 13:40 起飛、16:55 到福岡',9281],am:['台灣虎航 06:45 起飛、10:00 到福岡',9681],fsc:['中華航空 16:25 起飛、19:35 到福岡',13241],h:[['博多',5636,4600]]},
+ OKA:{cheap:['台灣虎航 18:20 起飛、20:40 到那霸',5115],am:['台灣虎航 06:35 起飛、08:55 到那霸',6015],fsc:['中華航空 16:50 起飛、19:25 到那霸',10350],h:[['那霸',2220,2800]]},
+ CTS:{cheap:['台灣虎航 06:15 起飛、10:55 到新千歲',11511],am:['台灣虎航 06:15 起飛、10:55 到新千歲',11511],fsc:['星宇航空 09:15 起飛、14:05 到新千歲',20681],h:[['札幌站',3498,6500]]},
+ NGO:{cheap:['台灣虎航 08:45 起飛、12:25 到中部',12710],am:['台灣虎航 08:45 起飛、12:25 到中部',12710],fsc:['中華航空 17:15 起飛、20:50 到中部',13418],h:[['名古屋站',3257,7400]]}};
+const daysTo=()=>dDiff(TODAY,S.date);
+const isShort=()=>S.date&&daysTo()>=0&&daysTo()<=14;
+/* 實查資料只在「桃園出發、日期在 12/1 前後 3 天內」時直接拿來算錢 */
+function lastMin(){const L=LM[C().air];if(!L||S.from!=='TPE'||!S.date||S.date<TODAY)return null;return Math.abs(dDiff(LM_DATE,S.date))<=3?L:null}
+/* 旺季：日本年底年初、黃金週、盂蘭盆、春節前後 */
+function peakOf(a,b){const P=[['12-27','01-04','日本過年'],['04-29','05-05','日本黃金週'],['08-11','08-16','日本盂蘭盆連假'],['2027-02-03','2027-02-12','農曆春節前後']];
+  for(const [s,e,n] of P){const full=s.length>5;for(let x=a;x<=b;x=addDays(x,1)){const k=full?x:x.slice(5);if(s<=e?(k>=s&&k<=e):(k>=s||k<=e))return n}}return''}
+function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LM[C().air],ret=S.ret||addDays(S.date,S.days-1),pk=peakOf(S.date,ret),exact=lastMin();
+  const when=n===0?'今天':n===1?'明天':`${n} 天後`;
+  const fl=L?`<div class="lmrow"><b>機票（桃園出發來回、1 人含稅）</b>
+    <p>最便宜：${L.cheap[0]}，約 <b>NT$${L.cheap[1].toLocaleString()}</b>（廉航不含托運行李）</p>
+    ${L.am[0]!==L.cheap[0]?`<p>白天就落地、第一天能玩：${L.am[0]}，約 <b>NT$${L.am[1].toLocaleString()}</b>${L.am[1]>L.cheap[1]?`，比最便宜的多 NT$${(L.am[1]-L.cheap[1]).toLocaleString()}`:''}</p>`:''}
+    <p>傳統航空含行李：${L.fsc[0]}，約 <b>NT$${L.fsc[1].toLocaleString()}</b></p>
+    <p class="note" style="margin:4px 0 0">對照 1 月出發的價格：廉航 ${COST.from.TPE.lcc?`約 NT$${COST.from.TPE.lcc.toLocaleString()}`:'—'}、傳統航空約 NT$${(COST.from.TPE.fsc||0).toLocaleString()}。${L.cheap[1]<=(COST.from.TPE.lcc||1e9)?'12 月初是淡季，臨時買反而沒有比較貴。':'臨時買比 1 月貴一點。'}</p></div>
+   <div class="lmrow"><b>住宿（2 人 1 房，每晚）</b>${L.h.filter(x=>!x[3]||x[3]===S.city).map(([a,now,base])=>{const r=Math.round((now-base)/base*100);return `<p>${a}：約 <b>NT$${now.toLocaleString()}</b>，${r>=8?`<span class="up">比 1 月貴約 ${r}%</span>`:r<=-8?`比 1 月便宜約 ${-r}%`:'跟 1 月差不多'}</p>`}).join('')}</div>`:'';
+  return `<div class="card lmcard"><h2 class="sec" style="margin-top:0">${when}出發，老實說貴不貴？</h2>
+   ${pk?`<p class="warn" style="margin:0 0 10px">這幾天碰到<b>${pk}</b>，臨時訂機票、住宿都會明顯變貴，也常常沒位子。能改日期的話，避開這段會省很多。</p>`:''}
+   ${L?`<p class="note" style="margin:0 0 8px">${exact?'':'下面是'}${LM_CHECKED} 實查「${md(LM_DATE)} 出發、5 天 4 夜」的價格${exact?'，你的日期就在這幾天，預算已經照這個算。':'，給你當參考；你的日期實際多少，點下面的 Google 航班、Booking 看當下價格。'}</p>${fl}`:`<p class="note">這個城市還沒有臨時出發的實查價，點下面的 Google 航班、Booking 看當下價格。</p>`}
+   <div class="lmrow"><b>臨時出發要先處理</b>
+    <p>1. 先訂機票、再訂飯店：便宜的時段最先賣完，飯店選擇比較多。</p>
+    <p>2. 樂園門票：迪士尼、環球影城平日通常還買得到，但一定要先上官網確認有票${/東京|名古屋/.test(S.city)?'；吉卜力美術館、吉卜力公園大多提前一個月就賣完，行程已經幫你排到最後備用':''}。</p>
+    ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>'}
+   </div>${where==='step'?'':''}</div>`}
 
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,.pin');if(!b)return;const d=b.dataset;let x2;
@@ -1790,6 +1957,7 @@ document.addEventListener('click',ev=>{
   else if(d.a)S.adults=Math.min(10,Math.max(1,S.adults+ +d.a))
   else if(d.k){if(+d.k>0&&S.kids.length<6)S.kids.push('small');if(+d.k<0&&S.kids.length>1)S.kids.pop()}
   else if(d.age){S.kids[+d.kid]=d.age}
+  else if(d.quick){const n=+d.quick;S.date=addDays(TODAY,n);if(n===1)S.days=5;S.ret=addDays(S.date,S.days-1);pickEnd=false;calMsg='';S.fo=null;S.fb=null}
   else if(d.cal){const x=d.cal;calMsg='';
     if(!pickEnd||x<=S.date){S.date=x;S.ret=null;pickEnd=true}
     else{let n=dDiff(S.date,x)+1;if(n>MAXD){calMsg=`最多排 ${MAXD} 天，回程先設成第 ${MAXD} 天`;x2=addDays(S.date,MAXD-1);S.ret=x2}else S.ret=x;pickEnd=false;S.days=dDiff(S.date,S.ret)+1}

@@ -1340,7 +1340,7 @@ function screen(){
   let h='';
   if(step===0){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
-    h=`<h1>這次想飛去哪？</h1><p class="hint">日本 6 個熱門地點都能排，點一張車票開始。</p>
+    h=`<h1>這次想飛去哪？</h1><p class="hint">日本 7 個熱門城市都能排，點一張車票開始。</p>
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
     <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk" data-city="${n}" style="--tc:${CITY_COLOR[n]}"><span class="tkl"><span class="code">${CT[n].code}</span><small>${CT[n].roma}</small></span><span class="tkr"><b>${n}</b><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
     <div class="soonT">即將開航</div>

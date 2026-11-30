@@ -1738,7 +1738,7 @@ function flightCard(){
   ${!isTYO()?'':S.from==='TSA'?'<p class="note">松山只飛羽田。</p>':`<h3 class="qh" style="margin-top:0">降落哪個機場？</h3>${seg('port',S.port,[['nrt','成田',''],['hnd','羽田',''],['tbd','都可以','']])}`}
   <h3 class="qh">去程</h3>${flBox('o')}<details class="rough"><summary>還沒決定班機？選大概幾點到</summary>${seg('arr',S.arr,[['am','早上到','12 點前'],['pm','下午到','12～17 點'],['night','晚上到','17 點後']])}</details>
   <h3 class="qh">回程</h3>${flBox('b')}<details class="rough"><summary>還沒決定班機？選大概幾點起飛</summary>${seg('dep',S.dep,[['am','早上飛','12 點前'],['pm','下午飛','12～17 點'],['night','晚上飛','17 點後']])}</details>
-  <p class="note" style="margin-top:8px">班表是 2027/1 在 Google 航班查到的直飛班機，實際班次、價格以航空公司為準。</p></div>`;
+  <p class="note" style="margin-top:8px">班表是在 Google 航班把 2026/12、2027/1、2027/4 各抓一整週的所有直飛班次，依你出發那天是星期幾、冬季或夏季班表，只列當天有飛的班機。實際班次以航空公司為準。</p></div>`;
 }
 
 function shareText(){
@@ -1749,7 +1749,7 @@ function shareText(){
 
 
 function recStay0(){if(!isTYO())return C().rec(plan&&plan.fam);return S.from==='TSA'||S.port==='hnd'||S.fo&&S.fo[4]==='HND'?'hama':S.port==='nrt'?(plan&&plan.fam?'ueno':'nippori'):(plan&&plan.fam?'ueno':'shinjuku')}
-function rideMin(t){if(!t)return null;let m=0,ok=0;const h=t.match(/(\d+)\s*小時/);if(h){m+=60*h[1];ok=1}const all=[...t.matchAll(/(\d+)\s*分/g)];if(all.length){m+=+all[0][1];ok=1}if(!ok&&/走路就到|走路到|走過去/.test(t))return 5;return ok?m:null}
+function rideMin(t){if(!t)return null;const ab=t.match(/約\s*(?:(\d+)\s*小時\s*)?(\d+)\s*分/);if(ab)return (+ab[1]||0)*60+(+ab[2]);const h1=t.match(/約\s*(\d+)\s*小時/);if(h1)return 60*h1[1];const all=[...t.matchAll(/(\d+)\s*分/g)].map(x=>+x[1]);if(all.length)return Math.max(...all);if(/走路/.test(t))return 5;return null}
 function stayMins(id){if(!plan||!plan.days)return null;const rk=RKEY[id]||id;let s=0,n=0;for(const d of plan.days){if(!d.p)continue;const m=rideMin((ROUTE[d.p.id]||{})[rk]);if(m!=null){s+=m+(isTYO()&&id==='nippori'?5:0);n++}}return n?{avg:Math.round(s/n),n,sum:s}:null}
 function stayRank(){const base=recStay0(),lo=Math.min(...STAYS.map(x=>x.med)),tier=plan&&plan.est?plan.est.tier:'std',w={save:15,std:6,lux:2}[tier]||6,D=Math.max(1,plan&&plan.days?plan.days.filter(d=>d.p).length:1);
   return STAYS.map(x=>{const m=stayMins(x.id);if(!m)return null;const kid=plan&&plan.fam&&/親子|小孩|幼兒/.test(x.fit)?-10:0;return {x,m,sc:m.avg*D+(x.id===base?-30:0)+(x.med-lo)/1000*w+kid}}).filter(Boolean).sort((a,b)=>a.sc-b.sc)}
@@ -1776,7 +1776,7 @@ function trafficCard(){
   const PORTT={NRT:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',HND:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘'};
   const inT=isTYO()?(PORTT[ap]||'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'):c.arrive;
   const outT=isTYO()?(ap==='NRT'||S.fb&&S.fb[2]==='NRT'?'成田比較遠，起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發'):c.early;
-  const rk=RKEY[base]||base,rows=plan.days.map((d,i)=>d.p?{i,d,m:rideMin((ROUTE[d.p.id]||{})[rk])}:null).filter(Boolean);
+  const rk=RKEY[base]||base,rows=plan.days.map((d,i)=>d.p?{i,d,m:(m=>m==null?m:m+(isTYO()&&base==='nippori'?5:0))(rideMin((ROUTE[d.p.id]||{})[rk]))}:null).filter(Boolean);
   const ic=isTYO()?'Suica 或 PASMO':c.ic;
   return `<div class="card traffic"><h2 class="sec">交通怎麼走？</h2>
   <div class="tr"><b>落地進市區</b><p>${esc(inT)}${S.fo?`（你的去程降落${APN[ap]||ap}）`:''}，先到${esc(st.name.replace(/（.*）/,''))}放行李。</p></div>
@@ -1836,6 +1836,7 @@ function result(){
         <li>這是<b>每人來回</b>的價格，2027/1 平日在 Google 航班實查：${esc(e.F.note)}</li>
         <li>大家常說的「日本來回 1 萬 5 上下」，就是傳統航空平日的行情；廉航便宜幾千塊，但託運行李要另外買。</li>
         <li>會比這裡貴的情況：寒暑假、過年、連假、週五去週日回，或是去回程分開買兩張單程票。</li>
+        ${(pk=>pk?`<li><b style="color:var(--red)">你的日期碰到「${pk}」</b>，實際票價通常比這裡的平日行情高，訂票前先按上面「看今天票價」確認。</li>`:'')(peakOf(S.date,addDays(S.date,S.days-1)))}
         ${S.fo?`<li>你選的${esc(S.fo[5])}是${S.fo[6]?'廉航':'傳統航空'}，所以用${e.air==='lcc'?'廉航':'傳統航空'}的來回價算，共 ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></li>`:''}
       </ul></div>
       <p class="note">${esc(e.air==="fsc"?TIER_NOTE[e.tier].replace("廉航＋","傳統航空＋"):TIER_NOTE[e.tier])}</p>
@@ -2056,7 +2057,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
 /* ---------- 直飛班機挑選 ---------- */
 const WK='日一二三四五六';
 function flDate(d){return d==='o'?S.date:(S.ret||addDays(S.date,S.days-1))}
-function flMi(dt){const m=+dt.slice(5,7);return m===12||m<12&&m>5&&dt<'2026-12-31'?0:Math.min(5,m)}   /* 抽樣週：12、1、2、3、4、5 月 */
+function flMi(dt){return dt>='2027-03-28'?2:dt<'2027-01-01'?0:1}   /* 抽樣週：12 月、1 月（冬季班表到 3/27）、4 月（夏季班表 3/28 起） */
 function flRuns(x,dt){if(!x||!x[8])return !!x;if(!dt)return true;return !!(x[8][flMi(dt)]>>new Date(dt+'T00:00:00Z').getUTCDay()&1)}
 function flDays(x,dt){const m=x[8]&&x[8][flMi(dt)];if(!m||m===127)return '';const a=[];for(let i=1;i<8;i++)if(m>>(i%7)&1)a.push(WK[i%7]);return '只飛週'+a.join('、')}
 function flAll(d){const c=C(),f=FL[c.air]&&FL[c.air][S.from];return f?(f[d]||[]):[]}

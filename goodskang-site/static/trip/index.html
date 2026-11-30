@@ -1781,7 +1781,7 @@ function trafficCard(){
   return `<div class="card traffic"><h2 class="sec">交通怎麼走？</h2>
   <div class="tr"><b>落地進市區</b><p>${esc(inT)}${S.fo?`（你的去程降落${APN[ap]||ap}）`:''}，先到${esc(st.name.replace(/（.*）/,''))}放行李。</p></div>
   <div class="tr"><b>每天出門</b><p>從${esc(BASES[base]||st.name)}出發，${rows.map(r=>`<button type="button" class="lnk" data-day="${r.i}">Day ${r.i+1} ${esc(r.d.p.area.split('（')[0])}${r.m!=null?` 約 ${r.m} 分`:''}</button>`).join('、')}。每天的搭法寫在行程裡的「怎麼去」。</p></div>
-  <div class="tr"><b>車票</b><p>${c.mode==='driving'?'這裡景點分散，行程照租車排；':''}${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。${plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':''}</p></div>
+  ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用${plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''}。${/刷/.test(ic)?esc(ic)+'。':''}</p></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。${plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':''}</p></div>`}
   <div class="tr"><b>回程去機場</b><p>${esc(outT)}${S.fb?`（${esc(S.fb[5])} ${S.fb[1]} 起飛）`:''}。</p></div></div>`;
 }
 function tmap(){

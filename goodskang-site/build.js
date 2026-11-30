@@ -628,15 +628,21 @@ footer{margin:40px 0 20px;padding-top:18px;border-top:1px solid var(--border);co
 .hx h2{margin:0;font-size:2rem;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
 .hx .lede{margin:0;color:var(--muted);font-size:1rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:560px){.hx .brand{padding:20px}.hx h2{font-size:1.5rem}}
-.sbox{position:relative}
-.sbox input{width:100%;font:inherit;font-size:1rem;padding:13px 16px 13px 44px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);outline:none}
-.sbox input:focus{border-color:var(--accent-line);box-shadow:0 0 0 4px var(--accent-soft)}
-.sbox svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
-.sres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;display:none;max-height:340px;overflow:auto}
+.sbox{position:relative;max-width:240px}
+.sbox input{width:100%;font:inherit;font-size:.86rem;padding:7px 12px 7px 32px;border-radius:var(--pill);border:1px solid var(--border);background:var(--card2);color:var(--text);outline:none}
+.sbox input:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.sbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.sres{position:absolute;left:0;width:min(420px,calc(100vw - 48px));top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;display:none;max-height:340px;overflow:auto}
 .sres.on{display:block}.sres a{display:block;padding:9px 10px;border-radius:8px;color:var(--text);font-size:.92rem;line-height:1.45}.sres a:hover,.sres a.f{background:var(--accent-soft);text-decoration:none}.sres a small{display:block;color:var(--muted);font-size:.75rem}.sres p{margin:8px 10px;color:var(--muted);font-size:.88rem}
-.quick{display:flex;flex-wrap:wrap;gap:8px}
-.quick a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--pill);background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:.9rem;font-weight:600;transition:background .15s}
-.quick a:hover{background:var(--accent-soft);text-decoration:none}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1}
+.qt{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:14px 34px 14px 16px;border-radius:14px;background:var(--card2);border:1px solid var(--border);color:var(--text);transition:transform .15s,background .15s}
+.qt:hover{text-decoration:none;background:var(--accent-soft);transform:translateY(-2px)}
+.qt b{font-size:1.02rem}.qt span{color:var(--muted);font-size:.8rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qt em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:1.3rem;color:var(--muted)}
+.qt.qs{grid-column:1/-1;background:var(--ink);border-color:transparent}.qt.qs b{color:#fff}.qt.qs span{color:rgba(255,255,255,.65)}.qt.qs em{color:#fff}.qt.qs:hover{background:var(--ink);opacity:.92}
+@media(max-width:600px){.qt{padding:12px 28px 12px 14px}.qt span{white-space:normal;font-size:.76rem}}
+@media(min-width:861px){.hv .th{flex:1;aspect-ratio:auto;min-height:260px}}
+@media(prefers-color-scheme:dark){.qt.qs{background:var(--accent);}.qt.qs:hover{background:var(--accent)}.qt.qs b,.qt.qs em{color:#10141D}.qt.qs span{color:rgba(16,20,29,.72)}}
 .hotpin{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--text)}
 .hotpin:hover{text-decoration:none;border-color:var(--gold)}.hotpin img{width:64px;height:64px;object-fit:cover;border-radius:10px}
 .hotpin em{font-style:normal;font-size:.75rem;font-weight:800;color:var(--gold)}.hotpin b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.45}
@@ -814,17 +820,18 @@ async function main(){
   const heroV = videos.find(v => !v.short && v.published && !String(v.published).startsWith('1970') && !v.approx) || latest;
   const heroHtml = heroV ? `<a class="hv" href="${vUrl(heroV)}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/${heroV.id}/maxresdefault.jpg" alt="${attr(heroV.title)}" fetchpriority="high"><span class="play">▶ 最新影片</span></div><div class="tx"><div class="bdg"><span class="cv">YouTube</span><span>${ago(heroV.published, ymd(heroV.published))}</span></div><h3>${esc(heroV.title)}</h3><div class="m">${[views(heroV), 'YouTube 阿康爸的平安科技日常'].filter(Boolean).join('・')}</div></div></a>` : '';
   const sIdx = river.slice(0, 80).map(p => ({t: p.title, u: p.url, c: secOf(p).label === p.category && !isPick(p) && !isTravel(p) ? '3C 實測' : secOf(p).label, d: p.date}));
+  const pool = river.filter(p => p !== pin);
   const pinHtml = pin ? `<a class="hotpin" href="${pin.url}">${pin.cover ? `<img src="${attr(pin.cover)}" alt="" loading="lazy">` : '<span></span>'}<span><em>大家都在看</em><b>${esc(pin.title)}</b></span></a>` : '';
   const brandHtml = `<div class="brand"><div class="eyebrow">阿康爸的平安科技日常・GOODSKANG</div><h2>iPhone、Apple、特斯拉,阿康買來用過才說</h2><p class="lede">真實生活派的開箱與實測,影片重點都整理成文章;再加一個免費、免註冊的台股 AI 作戰室。</p>
-<div class="sbox"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="搜尋文章:iPhone Duo、行動電源、Model Y…" autocomplete="off" aria-label="搜尋站內文章"><div class="sres" id="qr" role="listbox"></div></div>
-<div class="quick"><a href="/videos.html">影音</a><a href="/posts.html">3C 實測</a><a href="/picks.html">愛用清單</a><a href="/travel.html">親子旅遊</a><a href="${site.tool}" target="_blank" rel="noopener">台股 AI 作戰室</a></div>${pinHtml}</div>`;
+<div class="qgrid">${[['/videos.html', '影音', `最新開箱影片・${videos.length} 支`, ''], ['/posts.html', '3C 實測', `iPhone、Apple、特斯拉・${pool.filter(p => !isPick(p) && !isTravel(p)).length} 篇`, ''], ['/picks.html', '愛用清單', `自己在用的才推・${pool.filter(isPick).length} 篇`, ''], ['/travel.html', '親子旅遊', '帶兩個小孩出國的經驗', ''], [site.tool, '台股 AI 作戰室', '打代號看五燈與交易計畫・免費', ' target="_blank" rel="noopener"']].map(([u, t, d, x], i) => `<a class="qt${i === 4 ? ' qs' : ''}" href="${u}"${x}><b>${t}</b><span>${d}</span><em>›</em></a>`).join('')}</div>
+<div class="sbox"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="找文章" autocomplete="off" aria-label="搜尋站內文章"><div class="sres" id="qr" role="listbox"></div></div>
+${pinHtml}</div>`;
   // ② 文章網格:4 頁籤,每頁籤最多 6 張,同一頁籤內不重複、置頂文已在 Hero 不再出現
   const lbl = p => isPick(p) ? ['愛用清單', 'cp'] : isTravel(p) ? ['親子旅遊', 'ct'] : [p.auto ? (p.source === 'fb' ? 'FB 快訊' : 'IG 快訊') : '3C 實測', 'c3'];
   const GENT = /^(阿康報好康|阿康愛用清單|科技|3C|開箱|心得|分享|好物)$/;
   const keyTag = p => (p.tags || []).find(t => !GENT.test(t) && t.length <= 14) || '';
   const gCard = p => { const [l, c] = lbl(p), k = keyTag(p); return `<a class="gc" href="${p.url}">${p.cover ? `<img src="${attr(p.cover)}" alt="${attr(p.title)}" loading="lazy">` : '<span class="ph"></span>'}<span class="tx"><span class="bdg"><span class="${c}">${l}</span>${k ? `<span>${esc(k)}</span>` : ''}<span>${ago(p.iso, p.date)}</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary || '')}</p></span></a>`; };
   const uniq = arr => { const seen = new Set(); return arr.filter(p => { const k = p.url + '|' + String(p.title).slice(0, 24); if(seen.has(p.url) || seen.has(String(p.title).slice(0, 24))) return false; seen.add(p.url); seen.add(String(p.title).slice(0, 24)); return true; }); };
-  const pool = river.filter(p => p !== pin);
   const TABS = [['all', '全部', pool, '/posts.html'], ['tech', '3C 實測', pool.filter(p => !isPick(p) && !isTravel(p)), '/posts.html'], ['picks', '愛用清單', pool.filter(isPick), '/picks.html'], ['travel', '親子旅遊', pool.filter(isTravel), '/travel.html']].filter(t => t[2].length);
   const tabBar = (grp, arr) => `<div class="tabs" role="tablist" data-g="${grp}">${arr.map(([k, n], i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" data-t="${k}">${n}</button>`).join('')}</div>`;
   const postsSec = `<div class="hs"><h2>實測文章與清單</h2>${tabBar('p', TABS)}<a class="more" id="pmore" href="/posts.html">全部文章 →</a></div>${TABS.map(([k, , arr, more], i) => `<div class="pane grid3" data-g="p" data-t="${k}" data-more="${more}"${i ? ' hidden' : ''}>${uniq(arr).slice(0, 6).map(gCard).join('')}</div>`).join('')}`;

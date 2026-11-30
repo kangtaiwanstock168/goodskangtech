@@ -7,6 +7,7 @@ const ROOT = __dirname, DIST = path.join(ROOT, 'dist'), C = path.join(ROOT, 'con
 const site = JSON.parse(fs.readFileSync(path.join(C, 'site.json'), 'utf8'));
 const NAMES = (() => { try{ return JSON.parse(fs.readFileSync(path.join(C, 'names.json'), 'utf8')); }catch(e){ return {}; } })();
 const BUILT = new Date();
+let LAST_UPD = BUILT;   // 頁尾「最後更新」:取最新影片、股市資料裡較新的那天(main 裡設定)
 const TZ = d => new Date(new Date(d).getTime() + 8 * 3600e3);   // 台北時間顯示
 const ymd = d => { const t = TZ(d); return (isNaN(t.getTime()) || t.getTime() < 946684800000) ? '' : t.toISOString().slice(0, 10); };   // 日期壞掉/未知(1970)就留白,不能讓整站建失敗   // 日期壞掉不能讓整站建失敗
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -446,16 +447,21 @@ const CSS = `
          每個顏色三種深淺：-soft（底色）、-strong（滑過）、-line（框線）
    圓角：--r 卡片與圖片、--r-s 按鈕與小元件、--pill 標籤與膠囊
    原則：一個區塊只用一個強調色；數字用 --gold；不放大型 3D 動畫，速度優先 */
-:root{--bg:#10141D;--card:#161B27;--border:#2A3140;--text:#EDEFF4;--muted:#9BA3B4;--accent:#5B85F5;--gold:#FFD43B;--amber:#E0A45C;--red:#F26B6B;--green:#4CC38A;
+:root{color-scheme:light dark;--bg:#F5F5F7;--card:#FFFFFF;--card2:#F5F5F7;--border:rgba(0,0,0,.08);--text:#1D1D1F;--muted:#6E6E73;--accent:#0066CC;--gold:#B45309;--amber:#B45309;--red:#DC2626;--green:#16A34A;
+--accent-soft:rgba(0,102,204,.08);--accent-strong:rgba(0,102,204,.16);--accent-line:rgba(0,102,204,.3);
+--gold-soft:rgba(180,83,9,.07);--gold-line:rgba(180,83,9,.35);--green-soft:rgba(22,163,74,.08);--red-soft:rgba(220,38,38,.07);--red-line:rgba(220,38,38,.3);
+--up:#DC2626;--up-bg:#FEE2E2;--dn:#16A34A;--dn-bg:#DCFCE7;--hdr:rgba(245,245,247,.86);--on-gold:#FFFFFF;--shadow:0 8px 24px rgba(0,0,0,.08);--ink:#1D1D1F;--ink-text:#F5F5F7;
+--r:16px;--r-s:10px;--pill:999px}
+@media(prefers-color-scheme:dark){:root{--bg:#10141D;--card:#161B27;--card2:#1B2130;--border:#2A3140;--text:#EDEFF4;--muted:#9BA3B4;--accent:#7EA0F7;--gold:#FFD43B;--amber:#E0A45C;--red:#F26B6B;--green:#4CC38A;
 --accent-soft:rgba(91,133,245,.12);--accent-strong:rgba(91,133,245,.24);--accent-line:rgba(91,133,245,.35);
 --gold-soft:rgba(255,212,59,.1);--gold-line:rgba(255,212,59,.4);--green-soft:rgba(76,195,138,.08);--red-soft:rgba(242,107,107,.08);--red-line:rgba(242,107,107,.35);
---r:12px;--r-s:8px;--pill:999px}
+--up:#F87171;--up-bg:rgba(248,113,113,.14);--dn:#4ADE80;--dn-bg:rgba(74,222,128,.12);--hdr:rgba(16,20,29,.92);--on-gold:#10141D;--shadow:0 8px 24px rgba(0,0,0,.35);--ink:#1B2130;--ink-text:#EDEFF4}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 img{max-width:100%;height:auto}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-header.top{position:sticky;top:0;z-index:50;background:rgba(16,20,29,.96);border-bottom:1px solid var(--border)}
+header.top{position:sticky;top:0;z-index:50;background:var(--hdr);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--border)}
 .nav{display:flex;align-items:center;gap:14px;height:58px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem;color:var(--text);white-space:nowrap}
 .logo b{color:var(--accent)}.logo .home{color:var(--muted);flex:none}.logo:hover{text-decoration:none}.logo:hover .home{color:var(--text)}
@@ -468,7 +474,8 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(16,20,29,.96);border
 .mergecta{display:grid;gap:2px;margin:14px 0;padding:14px 16px;border:2px solid var(--gold);border-radius:var(--r);background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--text);text-decoration:none}.mergecta span{font-size:.85rem;color:var(--gold);font-weight:700}.mergecta b{font-size:1.05rem;line-height:1.45}.mergecta em{font-style:normal;color:var(--accent);font-weight:700}.mergecta.reel{border-color:var(--border);background:var(--card,transparent)}.mergecta:hover{filter:brightness(1.08)}.hotc{border:2px solid var(--gold)!important}.hotc h3{color:var(--gold)}
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:18px 0}
 @media(max-width:820px){.hero{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;overflow:hidden}
+@media(max-width:560px){.card{padding:16px}}
 .hero .main{padding:0}
 .hero .main .yt{border-radius:var(--r) 12px 0 0}
 .hero .main .cap{padding:12px 16px}
@@ -496,14 +503,15 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(16,20,29,.96);border
 .cta{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:var(--r);padding:22px}
 @media(max-width:820px){.cta{grid-template-columns:1fr}}
 .cta h2{margin:0 0 6px;font-size:1.4rem}.cta p{margin:0 0 12px;color:var(--muted)}
-.btn{display:inline-block;padding:11px 18px;border-radius:var(--r-s);background:var(--gold);color:#10141D;font-weight:800;text-decoration:none}
+.btn{display:inline-block;padding:11px 18px;border-radius:var(--r-s);background:var(--gold);color:var(--on-gold);font-weight:800;text-decoration:none}
 .btn:hover{text-decoration:none;filter:brightness(1.1)}
 .btn.o{background:transparent;color:var(--text);border:1px solid var(--border)}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .feat div{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-s);padding:10px;font-size:.88rem}
 .hot{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:820px){.hot{grid-template-columns:1fr}}
 .stock{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:.95rem}
-.stock:last-child{border-bottom:0}.up{color:var(--red)}.down{color:var(--green)}
+.stock:last-child{border-bottom:0}.up{color:var(--up)}.down{color:var(--dn)}
+.stock,.kpi,.num,.bx,.hv .m,.gc .m,.vc .m{font-variant-numeric:tabular-nums}
 .stock .nm{font-weight:700}.stock .sub{color:var(--muted);font-size:.8rem}
 .chips a{display:inline-block;padding:4px 12px;border-radius:var(--pill);border:1px solid var(--border);background:transparent;margin:3px 6px 3px 0;font-weight:700;font-size:.88rem}
 /* 文章頁(2026-10 改版):像 MacRumors / 9to5Mac 一樣用「讀的版面」——內文不裝框、行距寬、小標是純文字;只有「阿康怎麼看」和「要注意」保留底色 */
@@ -515,7 +523,7 @@ article h1{font-size:1.85rem;line-height:1.3;margin:10px 0 10px;letter-spacing:-
 .crumb{color:var(--muted);font-size:.85rem;margin:14px 0 0;letter-spacing:.02em}.crumb .cat{margin-left:8px}
 article .meta{color:var(--muted);font-size:.85rem;margin-bottom:14px}
 article .body{font-size:1.08rem}article .body h2{font-size:1.32rem;margin:36px 0 10px;border-left:4px solid var(--gold);padding-left:12px;line-height:1.4;color:var(--gold)}article .body h3{font-size:1.08rem;margin:24px 0 6px;color:var(--amber)}
-article .body p code,article .body li code,article .body td code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:4px}article .body .steps{margin:12px 0 18px;display:flex;flex-direction:column}article .body .step{display:flex;align-items:center;gap:12px;background:#1b1d24;border:1px solid var(--border);border-radius:14px;padding:11px 14px;position:relative}article .body .step+.step{margin-top:12px}article .body .step+.step::before{content:"";position:absolute;left:32px;top:-13px;width:2px;height:13px;background:#3c4050}article .body .step .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;color:#fff;flex:none}article .body .step .t{font-size:1rem;line-height:1.55}article .body .step .tok{display:inline-block;background:rgba(47,124,246,.2);color:#8ab8ff;padding:1px 7px;border-radius:7px;font-weight:700;margin:0 2px}article .body .step.c0 .ic{background:#2f7cf6}article .body .step.c1 .ic{background:#f5a623}article .body .step.c2 .ic{background:#30b050}article .body .step.c3 .ic{background:#8e5ce6}article .body .step.c4 .ic{background:#e5484d}article .body .step.c5 .ic{background:#6e6e73}article .body .codebox{margin:14px 0}article .body .codebox pre{margin:0;padding:14px;background:#0b0d10;color:#e6e6e6;border:1px solid var(--border);border-radius:var(--r);overflow-x:auto;font-size:.82rem;line-height:1.55;-webkit-overflow-scrolling:touch}article .body .codebox code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}article .body .codebox .copy{display:block;width:100%;margin:0 0 10px;font-size:1.05rem;font-weight:700;padding:15px 16px;border-radius:12px;border:0;background:var(--gold);color:#111;cursor:pointer;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}article .body .codebox .copy-b{margin:10px 0 0}article .body .codebox .copy.done{background:#2ecc71}article .body .codebox .copy:active{transform:scale(.98)}article .body img{border-radius:var(--r);margin:8px 0}article .body blockquote{border-left:3px solid var(--gold);margin:12px 0;padding:6px 12px;color:var(--muted)}
+article .body p code,article .body li code,article .body td code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:4px}article .body .steps{margin:12px 0 18px;display:flex;flex-direction:column}article .body .step{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:11px 14px;position:relative}article .body .step+.step{margin-top:12px}article .body .step+.step::before{content:"";position:absolute;left:32px;top:-13px;width:2px;height:13px;background:var(--border)}article .body .step .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:800;color:#fff;flex:none}article .body .step .t{font-size:1rem;line-height:1.55}article .body .step .tok{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:7px;font-weight:700;margin:0 2px}article .body .step.c0 .ic{background:#2f7cf6}article .body .step.c1 .ic{background:#f5a623}article .body .step.c2 .ic{background:#30b050}article .body .step.c3 .ic{background:#8e5ce6}article .body .step.c4 .ic{background:#e5484d}article .body .step.c5 .ic{background:#6e6e73}article .body .codebox{margin:14px 0}article .body .codebox pre{margin:0;padding:14px;background:#0b0d10;color:#e6e6e6;border:1px solid var(--border);border-radius:var(--r);overflow-x:auto;font-size:.82rem;line-height:1.55;-webkit-overflow-scrolling:touch}article .body .codebox code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}article .body .codebox .copy{display:block;width:100%;margin:0 0 10px;font-size:1.05rem;font-weight:700;padding:15px 16px;border-radius:12px;border:0;background:var(--gold);color:#111;cursor:pointer;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}article .body .codebox .copy-b{margin:10px 0 0}article .body .codebox .copy.done{background:#2ecc71}article .body .codebox .copy:active{transform:scale(.98)}article .body img{border-radius:var(--r);margin:8px 0}article .body blockquote{border-left:3px solid var(--gold);margin:12px 0;padding:6px 12px;color:var(--muted)}
 .body .tbl{overflow-x:auto;margin:14px 0}.body table{width:100%;border-collapse:collapse;font-size:.95rem}.body th,.body td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.6}.body th{background:var(--accent-soft);white-space:nowrap}.body td:first-child{white-space:nowrap;font-weight:600}
 .cover{width:100%;max-height:440px;object-fit:cover;border-radius:var(--r)}
 .cover.social{display:block;width:100%;max-width:min(420px,100%);max-height:525px;margin:0 auto;object-fit:contain;background:var(--bg)}.native-video{margin:16px auto;max-width:420px}.native-video video{display:block;width:100%;max-height:75vh;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:var(--r)}.native-video .play-note{color:var(--muted);font-size:.9rem;margin:8px 0}.native-video .video-error{color:var(--gold);font-size:.9rem}.video-links{margin:12px auto 20px;max-width:420px}.video-links .ig-url{font-size:.82rem;line-height:1.5;overflow-wrap:anywhere;margin:10px 0 0}.video-links .ig-help{font-size:.82rem;color:var(--muted);line-height:1.6;margin:8px 0}.native-video a:focus-visible,.video-links a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.igtop{display:flex;justify-content:center;margin:12px 0}.igtop .instagram-media{margin:0 auto!important;max-width:420px!important;min-width:0!important;width:100%!important}
@@ -525,7 +533,7 @@ article .body .tip{border-left:3px solid var(--gold);background:var(--gold-soft)
 article .body .tip b{color:var(--gold);margin-right:6px}
 article .body .src{color:var(--muted);font-size:.85rem;margin-top:22px}
 article .body .lead p:first-child{font-size:1.16rem;color:var(--text);line-height:1.9;padding-left:14px;border-left:3px solid var(--accent)}
-article .body .num{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}article .body .qt{color:#CFE0FF}article .body td .num{font-weight:700}
+article .body .num{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}article .body .qt{color:var(--accent)}article .body td .num{font-weight:700}
 @media(max-width:560px){article .body{font-size:1.02rem}article .body .lead p:first-child{font-size:1.08rem}article .body h2{font-size:1.18rem;margin:28px 0 8px}}
 .toc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:18px 0 10px;padding:12px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}.toc b{font-size:.82rem;color:var(--gold);margin-right:4px;letter-spacing:.04em;width:100%}.toc a{font-size:.92rem;color:var(--muted);padding:0}.toc a::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin:0 6px 2px 0}.toc a:hover{color:var(--text);text-decoration:none}@media(max-width:560px){.toc{gap:4px 0}.toc a{width:100%;padding:3px 0}}
 article .body .blk{--c:var(--accent);background:transparent;border:0;border-radius:0;padding:0;margin:0;scroll-margin-top:90px}
@@ -547,7 +555,7 @@ article .body .blk.pt{display:flex;gap:12px;align-items:flex-start;padding:4px 0
 .share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.share.bottom{margin:22px 0 4px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
 .share .lbl{font-size:.85rem;color:var(--muted);margin-right:2px}
 .share .sh{font:inherit;font-size:.85rem;font-weight:700;padding:6px 12px;border-radius:var(--pill);border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;text-decoration:none;line-height:1.4}.share .sh.cp{border-color:var(--gold);color:var(--gold)}.linecta{margin-top:26px;padding:18px 18px 16px;border:1px solid #06C755;border-radius:var(--r);background:rgba(6,199,85,.08)}.linecta h2{margin:0 0 6px;font-size:1.15rem}.linecta p{margin:0 0 12px;color:var(--muted)}.linecta .btn.lnj{background:#06C755;border-color:#06C755;color:#fff;font-weight:800}
-.share .sh:hover{text-decoration:none;border-color:var(--muted)}.share .line{border-color:#06C755;color:#06C755}.share .fb{border-color:#4C7BF3;color:#7EA0F7}.share .more{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
+.share .sh:hover{text-decoration:none;border-color:var(--muted)}.share .line{border-color:#06C755;color:#06C755}.share .fb{border-color:#4C7BF3;color:#4C7BF3}.share .more{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
 .gal{margin:12px auto;max-width:440px}.gal .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:var(--r);scrollbar-width:none}.gal .track::-webkit-scrollbar{display:none}
 .gal .track img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:center;margin:0;border-radius:0;background:var(--card)}
 .gal .galnav{display:flex;align-items:center;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:.85rem}.gal .galnav button{font:inherit;font-size:1.2rem;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
@@ -569,7 +577,7 @@ footer{margin:40px 0 20px;padding-top:18px;border-top:1px solid var(--border);co
 .lead1{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--border)}
 .lead1 img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .lead1 .ov{padding:14px 18px 16px}
-.lead1 .k{display:inline-block;padding:2px 10px;border-radius:var(--pill);background:var(--gold);color:#10141D;font-size:.75rem;font-weight:800;margin-bottom:8px}
+.lead1 .k{display:inline-block;padding:2px 10px;border-radius:var(--pill);background:var(--gold);color:var(--on-gold);font-size:.75rem;font-weight:800;margin-bottom:8px}
 .lead1 h2{margin:0;font-size:1.5rem;line-height:1.35;color:var(--text)}
 .lead1 p{margin:8px 0 0;color:var(--muted);font-size:.95rem;line-height:1.6}
 .lead1 .meta{color:var(--muted);font-size:.8rem;margin-top:8px}
@@ -612,9 +620,95 @@ footer{margin:40px 0 20px;padding-top:18px;border-top:1px solid var(--border);co
 /* 看完接著看:整張卡可點;手機橫向小卡一欄,iPad／Duo 內螢幕自動兩到三欄 */
 .nextbox{margin:26px 0;padding:16px;border:1px solid var(--border);border-radius:var(--r);background:var(--card)}.nextbox .nxh{margin:0 0 12px;font-weight:800;font-size:1.08rem;color:var(--text)}.nxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.nx{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);border-radius:var(--r-s);transition:transform .15s}.nx:hover{transform:translateY(-2px)}.nxi{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-s);overflow:hidden;background:var(--accent-soft)}.nxi img{width:100%;height:100%;object-fit:cover;display:block;margin:0!important;border-radius:0!important}.nxi b{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:.78rem;padding:2px 8px;border-radius:99px}.nxt{display:flex;flex-direction:column;gap:3px}.nxt em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--gold,#f5b301)}.nxt strong{font-size:.98rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxt small{color:var(--muted);font-size:.8rem}@media(max-width:560px){.nxgrid{grid-template-columns:1fr;gap:14px}.nx{flex-direction:row;align-items:center}.nxi{flex:0 0 132px;width:132px}.nxt strong{font-size:.95rem}}
 .rail .it{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);color:var(--text);align-items:start}.rail .it:last-of-type{border-bottom:0}.rail .it:hover{text-decoration:none}.rail .it:hover b{color:var(--accent)}.rail .it img{width:82px;height:56px;object-fit:cover;border-radius:var(--r-s);background:var(--bg)}.rail .it b{display:block;font-size:.9rem;line-height:1.45;font-weight:700}.rail .it .m{color:var(--muted);font-size:.74rem;margin-top:3px}
+/* ── 首頁 2026-11-30 改版:Apple 式留白、5 區(Hero／文章網格／影音精選／作戰室 Bento／關於阿康)── */
+.hx{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin:24px 0 8px;align-items:stretch}
+@media(max-width:860px){.hx{grid-template-columns:1fr;gap:16px;margin-top:16px}}
+.hx .brand{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px}
+.hx .eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.hx h2{margin:0;font-size:2rem;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.hx .lede{margin:0;color:var(--muted);font-size:1rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:560px){.hx .brand{padding:20px}.hx h2{font-size:1.5rem}}
+.sbox{position:relative}
+.sbox input{width:100%;font:inherit;font-size:1rem;padding:13px 16px 13px 44px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);outline:none}
+.sbox input:focus{border-color:var(--accent-line);box-shadow:0 0 0 4px var(--accent-soft)}
+.sbox svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.sres{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:6px;display:none;max-height:340px;overflow:auto}
+.sres.on{display:block}.sres a{display:block;padding:9px 10px;border-radius:8px;color:var(--text);font-size:.92rem;line-height:1.45}.sres a:hover,.sres a.f{background:var(--accent-soft);text-decoration:none}.sres a small{display:block;color:var(--muted);font-size:.75rem}.sres p{margin:8px 10px;color:var(--muted);font-size:.88rem}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--pill);background:var(--card2);border:1px solid var(--border);color:var(--text);font-size:.9rem;font-weight:600;transition:background .15s}
+.quick a:hover{background:var(--accent-soft);text-decoration:none}
+.hotpin{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--text)}
+.hotpin:hover{text-decoration:none;border-color:var(--gold)}.hotpin img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.hotpin em{font-style:normal;font-size:.75rem;font-weight:800;color:var(--gold)}.hotpin b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.45}
+.hv{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;color:var(--text);transition:transform .18s,box-shadow .18s}
+.hv:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none}
+.hv .th{position:relative;aspect-ratio:16/9;background:var(--card2)}.hv .th img{width:100%;height:100%;object-fit:cover;display:block}
+.hv .play{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--pill);background:rgba(0,0,0,.66);color:#fff;font-size:.82rem;font-weight:700;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hv .tx{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}
+.hv h3{margin:0;font-size:1.2rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hv .m{color:var(--muted);font-size:.82rem}
+.bdg{display:flex;flex-wrap:wrap;gap:6px}
+.bdg span{display:inline-block;padding:2px 10px;border-radius:var(--pill);font-size:.74rem;font-weight:700;background:var(--card2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+.bdg .c3{background:var(--accent-soft);color:var(--accent);border-color:transparent}.bdg .cp{background:var(--gold-soft);color:var(--gold);border-color:transparent}.bdg .ct{background:var(--green-soft);color:var(--green);border-color:transparent}.bdg .cv{background:var(--red-soft);color:var(--red);border-color:transparent}
+.hs{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:44px 0 14px}
+.hs h2{margin:0;font-size:1.45rem;letter-spacing:-.01em}.hs .more{margin-left:auto;font-size:.9rem;font-weight:600}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--pill);background:var(--card);border:1px solid var(--border);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.tabs button{font:inherit;font-size:.88rem;font-weight:600;padding:7px 14px;border:0;border-radius:var(--pill);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--text);color:var(--bg)}
+@media(max-width:560px){.hs{margin-top:34px}.hs .tabs{order:3;width:100%}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.grid3{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.grid3{grid-template-columns:1fr;gap:14px}}
+.gc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;color:var(--text);transition:transform .18s,box-shadow .18s}
+.gc:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none}
+.gc img,.gc .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--card2)}
+.gc .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gc h3{margin:0;font-size:1.02rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.gc p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){.gc{display:grid;grid-template-columns:120px 1fr}.gc img,.gc .ph{aspect-ratio:auto;height:100%;min-height:96px}.gc .tx{padding:12px 14px;gap:6px}.gc h3{font-size:.95rem;min-height:0}.gc p{display:none}}
+.pane[hidden]{display:none}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr);gap:14px}}
+.vc{display:flex;flex-direction:column;gap:10px;color:var(--text)}.vc:hover{text-decoration:none}.vc:hover h3{color:var(--accent)}
+.vc .th{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--card2);transition:transform .18s}.vc:hover .th{transform:translateY(-2px)}
+.vc img{width:100%;height:100%;object-fit:cover;display:block}
+.vc .tag{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.66);color:#fff;font-size:.72rem;font-weight:700}
+.vc h3{margin:0;font-size:.95rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc .m{color:var(--muted);font-size:.8rem}
+.bento{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;background:var(--ink);color:var(--ink-text);border:1px solid var(--border)}
+@media(max-width:980px){.bento{grid-template-columns:1fr 1fr}.bento .bl{grid-column:1/-1}}
+@media(max-width:600px){.bento{grid-template-columns:minmax(0,1fr)}}
+.bento>*,.hx>*,.grid3>*,.grid4>*{min-width:0}
+@media(max-width:600px){.gc .bdg span:nth-child(2){display:none}.vc .m{font-size:.75rem}}
+.bento .bl{padding:28px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,rgba(255,255,255,.06),transparent 60%)}
+.bento .bl h2{margin:0;font-size:1.5rem;color:#fff}.bento .bl p{margin:0;color:rgba(255,255,255,.72);font-size:.92rem;line-height:1.6}
+.bento .bl .free{display:inline-block;width:max-content;padding:3px 10px;border-radius:var(--pill);background:rgba(255,255,255,.12);color:#fff;font-size:.75rem;font-weight:700}
+.bento form{display:flex;gap:8px}.bento input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;outline:none}
+.bento input::placeholder{color:rgba(255,255,255,.5)}.bento input:focus{border-color:rgba(255,255,255,.5)}
+.bento form button{font:inherit;font-weight:700;padding:12px 18px;border-radius:12px;border:0;background:#fff;color:#1D1D1F;cursor:pointer;white-space:nowrap}
+.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.caps a{display:block;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#fff;font-size:.86rem;font-weight:600;line-height:1.35}
+.caps a:hover{background:rgba(255,255,255,.16);text-decoration:none}
+.bento .bc{padding:24px;border-left:1px solid rgba(255,255,255,.08)}
+@media(max-width:980px){.bento .bc{border-top:1px solid rgba(255,255,255,.08)}.bento .bc:nth-of-type(2){border-left:0}}
+@media(max-width:600px){.bento .bc{border-left:0}.bento .bl,.bento .bc{padding:20px}}
+.bento h3{margin:0 0 4px;font-size:1rem;color:#fff}.bento .d{color:rgba(255,255,255,.55);font-size:.76rem;margin-bottom:10px}
+.bx{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;font-size:.92rem}
+.bx:last-of-type{border-bottom:0}.bx:hover{text-decoration:none}.bx:hover .n{text-decoration:underline}
+.bx .n{font-weight:700}.bx .id{color:rgba(255,255,255,.5);font-size:.78rem;margin-left:6px;font-weight:500}
+.bx .r{display:flex;align-items:center;gap:8px}.bx .px{color:rgba(255,255,255,.85)}
+.chg{display:inline-block;min-width:64px;text-align:center;padding:2px 8px;border-radius:var(--pill);font-size:.8rem;font-weight:700;background:#FEE2E2;color:#DC2626}
+.chg.dn{background:#DCFCE7;color:#16A34A}.chg.nt{background:rgba(255,255,255,.12);color:#fff}
+.bento .full{display:inline-block;margin-top:12px;color:#fff;font-size:.86rem;font-weight:600;opacity:.85}
+.bento .nb{margin:10px 0 0;color:rgba(255,255,255,.5);font-size:.72rem}
+.about2{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin:44px 0 10px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+@media(max-width:760px){.about2{grid-template-columns:1fr}}
+.about2 h2{margin:0 0 6px;font-size:1.2rem}.about2 p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.about2 .acts{display:flex;flex-wrap:wrap;gap:8px}
+.about2 .acts a{padding:9px 14px;border-radius:var(--pill);border:1px solid var(--border);color:var(--text);font-size:.88rem;font-weight:600}
+.about2 .acts a.pri{background:var(--text);color:var(--bg);border-color:var(--text)}.about2 .acts a:hover{text-decoration:none;border-color:var(--accent-line)}
 `;
 
-const NAV = [['/videos.html', '最新影片'], ['/posts.html', '3C 科技新聞'], ['/travel.html', '親子旅遊快訊'], ['/picks.html', '阿康愛用清單推薦'], ['/hot.html', 'AI 股票工具'], ['/about.html', '關於阿康 / 合作']];
+const NAV = [['/videos.html', '影音'], ['/posts.html', '實測文章'], ['/picks.html', '愛用清單'], ['/hot.html', '台股 AI 工具'], ['/about.html', '關於阿康']];
 // 分區:愛用清單(導購指南)、親子旅遊、其餘都是 3C 科技新聞
 const isPick = p => p.category === '阿康愛用清單';
 const TECH_T = /iPhone|iPad|Apple|蘋果|AirPods|Mac|特斯拉|Tesla|手機/i;
@@ -655,7 +749,7 @@ ${site.ga ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${si
 <main class="wrap">${h1 ? `<h1 class="sr">${esc(h1)}</h1>` : ''}${body}</main>
 <footer class="wrap">
 <div class="social"><a href="${site.youtube}" target="_blank" rel="noopener">YouTube</a><a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${site.tool}" target="_blank" rel="noopener">台股 AI 作戰室</a><a href="mailto:${site.email}">合作邀約</a></div>
-<p style="margin-top:12px;">© ${BUILT.getFullYear()} ${esc(site.name)}(GOODSKANG)・本站內容為原創,未經授權禁止複製或商業使用・<a href="/rss.xml">RSS</a>・<a href="/llms.txt">llms.txt</a>・最後更新 ${ymd(BUILT)}</p>
+<p style="margin-top:12px;">© ${BUILT.getFullYear()} ${esc(site.name)}(GOODSKANG)・本站內容為原創,未經授權禁止複製或商業使用・<a href="/rss.xml">RSS</a>・<a href="/llms.txt">llms.txt</a>・最後更新 ${ymd(LAST_UPD)}</p>
 <div class="disc">股市相關內容皆為歷史統計與公開資料整理,非投資建議,損益自負。</div>
 </footer></body></html>`);
 }
@@ -672,11 +766,12 @@ const nextBox = (p, all, vids) => { if(!p.next || !p.next.length) return '';
   return cards.length ? `<div class="nextbox"><p class="nxh">${esc(p.nextTitle || '👀 看完這篇，大家接著看')}</p><div class="nxgrid">${cards.join('')}</div></div>` : ''; };
 const pRow = p => `<div class="row${p.auto ? ' igrow' : ''}" data-c="${attr(p.category)}"><a href="${p.url}">${p.cover ? `<img src="${attr(p.cover)}" alt="${attr(p.title)}" loading="lazy">` : `<div style="width:150px;height:96px;border-radius:var(--r);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:2rem;"></div>`}</a><div><span class="cat">${esc(secOf(p).label)}</span> <span style="color:var(--muted);font-size:.8rem;">${p.date}</span>${p.auto ? `<span class="tag">${p.source === 'ig' ? 'IG' : 'FB'}</span>` : ''}<h3><a href="${p.url}" style="color:var(--text);">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p></div></div>`;
 const nmOf = id => NAMES[id] || id;
+const stockNm = (id, nm) => String(nm || NAMES[id] || id).replace(/\*/g, '').trim();   // 2026-11-30:股名表改成全市場;真的查不到才只印代號一次
 function hotBlock(hot){
   const list = ((hot.scan && hot.scan.list) || []).slice(0, 8), top = ((hot.news && hot.news.top) || []).slice(0, 8);
   const link = id => `${site.tool}?s=${encodeURIComponent(id)}`;
   const a = list.length ? list.map(h => `<div class="stock"><span><a class="nm" href="${link(h.id)}" target="_blank" rel="noopener">${esc((h.name || h.id).replace(/\*/g, ''))}</a> <span class="sub">${h.id}${h.k ? '・人氣' : ''}</span></span><span><b>${h.c}</b> <span class="up">▲ ${Number(h.pct).toFixed(2)}%</span> <span class="sub">${(h.val / 1e8).toFixed(1)} 億</span></span></div>`).join('') : '<p style="color:var(--muted);">今日資料更新中。</p>';
-  const b = top.length ? top.map(x => `<div class="stock"><span><a class="nm" href="${link(x.id)}" target="_blank" rel="noopener">${esc(nmOf(x.id))}</a> <span class="sub">${x.id}</span></span><span class="sub">${x.n} 則</span></div>`).join('') : '<p style="color:var(--muted);">今日資料更新中。</p>';
+  const b = top.length ? top.map(x => `<div class="stock"><span><a class="nm" href="${link(x.id)}" target="_blank" rel="noopener">${esc(nmOf(x.id))}</a>${NAMES[x.id] ? ` <span class="sub">${x.id}</span>` : ''}</span><span class="sub">${x.n} 則</span></div>`).join('') : '<p style="color:var(--muted);">今日資料更新中。</p>';
   const themes = ((hot.news && hot.news.themes) || []).slice(0, 4).map(t => `<span class="pill">${esc(t.name)}</span> ${(t.stocks || []).slice(0, 4).map(s => `<a href="${link(s.id)}" target="_blank" rel="noopener">${esc(nmOf(s.id))}</a>`).join('、')}`).join(' <span style="opacity:.4">|</span> ');
   return `<div class="hot"><div class="card"><h3 style="margin:0 0 8px;">強勢股雷達 <span class="sub" style="color:var(--muted);font-size:.8rem;">${esc((hot.scan && hot.scan.d) || '')} 收盤・成交值最大的上漲股與漲停股</span></h3>${a}</div><div class="card"><h3 style="margin:0 0 8px;">話題雷達 <span style="color:var(--muted);font-size:.8rem;">${esc((hot.news && hot.news.day) || '')} 新聞被點名次數</span></h3>${b}${themes ? `<p style="margin:10px 0 0;font-size:.9rem;line-height:2;">今日主題:${themes}</p>` : ''}</div></div><p class="disc">依證交所/櫃買公開資料與新聞報導則數客觀排序,非選股建議;點任一檔可直接到 AI 作戰室看五燈檢查表與交易計畫卡。</p>`;
 }
@@ -687,6 +782,7 @@ async function main(){
   fs.mkdirSync(path.join(DIST, 'img'), {recursive: true});
   const manual = loadPosts();
   const [videos, hot, social] = await Promise.all([loadVideos(), loadHot(), loadSocial()]);
+  { const c = [videos[0] && videos[0].published, hot.scan && hot.scan.d && hot.scan.d + 'T14:30:00+08:00', hot.news && hot.news.day && String(hot.news.day).split('~').pop().trim() + 'T08:00:00+08:00'].map(d => new Date(d)).filter(d => !isNaN(d) && d <= BUILT); if(c.length) LAST_UPD = new Date(Math.max(...c)); }
   // 手動貼文優先;自動抓的 IG/FB 貼文若手動已寫過(同一個 IG 連結)就略過
   const posts = manual.concat(social.filter(sp => !manual.some(mp => (mp.ig && mp.ig === sp.ig) || (mp.fb && mp.fb === sp.fb)))).sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
   // 2026-10-30 阿康:同一件事的 IG 短版併到主文(主文 frontmatter 寫 merge: ig-xxxx),列表只留主文;
@@ -704,62 +800,66 @@ async function main(){
   if(fs.existsSync(path.join(ROOT, 'static'))) fs.cpSync(path.join(ROOT, 'static'), DIST, {recursive: true});
   if(fs.existsSync(path.join(ROOT, 'admin'))) fs.cpSync(path.join(ROOT, 'admin'), path.join(DIST, 'admin'), {recursive: true});
   fs.writeFileSync(path.join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d1117"/><rect x="24" y="14" width="16" height="30" rx="4" fill="#f85149"/><rect x="31" y="6" width="2" height="8" fill="#f85149"/><rect x="31" y="44" width="2" height="10" fill="#f85149"/><circle cx="28" cy="26" r="2" fill="#0d1117"/><circle cx="36" cy="26" r="2" fill="#0d1117"/><path d="M27 34q5 4 10 0" stroke="#0d1117" stroke-width="2" fill="none"/></svg>`);
-  // 首頁(MacRumors / 9to5Mac 式):第一屏=一則大主題+最新清單,第二排=四張圖卡(本週最多人看的影片),再來是新聞河流+右欄
-  // 「本週影片」=7 天內的影片,觀看數高→低、同觀看數新→舊;不足 4 支就用最新的補
+  // 首頁(2026-11-30 改版,5 區):Hero 雙欄 → 文章網格(4 頁籤)→ 影音精選(2 頁籤)→ 台股 AI 作戰室 Bento → 關於阿康
   const latest = videos[0];
-  const wk = Date.now() - 7 * 864e5;
-  const week = videos.filter(v => v.id !== (latest && latest.id) && new Date(v.published).getTime() >= wk).sort((a, b) => (b.views || 0) - (a.views || 0) || String(b.published).localeCompare(String(a.published)));
-  const vid4 = week.concat(videos.filter(v => v.id !== (latest && latest.id) && !week.includes(v))).slice(0, 4);
   const toolFeat = ['五燈順勢檢查表', '防守位與部位計算', '交易計畫卡(5/10/20 日歷史統計)', '話題雷達・強勢股雷達', '六種存股策略回測', '本益比體檢'];
   const ctaHtml = `<div class="cta"><div><h2>阿康的台股 AI 作戰室——免費・免註冊</h2><p>打一檔代號:五燈檢查表、標註 K 線、防守與部位、交易計畫卡馬上出來;想存股就做六種策略回測。不報明牌、不喊進出,把數據攤開你自己決定。</p><a class="btn" href="${site.tool}" target="_blank" rel="noopener">開啟工具 →</a> <a class="btn o" href="/hot.html">看今日熱門股</a></div><div class="feat">${toolFeat.map(f => `<div>${f}</div>`).join('')}</div></div>`;
-  // 「多久以前」:今天用小時,其餘用日期(IG 有精確時間、手寫文章只有日期)
   const ago = (iso, date) => { const t = iso ? new Date(iso).getTime() : NaN; if(!isNaN(t)){ const h = (Date.now() - t) / 36e5; if(h < 1) return '剛剛'; if(h < 24) return `${Math.floor(h)} 小時前`; if(h < 48) return '昨天'; } return date || ymd(iso); };
-  // 新聞河流:所有文章(原創實測、IG 快訊、親子旅遊、愛用清單)依時間混排;太短的 IG 頁不進首頁
-  const river = posts.filter(listed);
-  // 2026-10-30 阿康:置頂熱門文和新影片並存——大圖永遠給「最新」(新上的長影片比最新文章新就放影片),熱門文改成右側清單第一格＋手機頂端金色條
-  const pin = river.find(isFeat);
-  const leadPost = river.find(p => p !== pin && !p.auto && p.cover) || river.find(p => p !== pin && p.cover) || river.find(p => p !== pin);
   const vt = d => new Date(d).getTime() || 0;
-  const lv = videos.find(v => !v.short && v.published && !String(v.published).startsWith('1970') && !v.approx);
-  const vidLead = lv && !posts.some(p => ytId(p.youtube) === lv.id) && (!leadPost || vt(lv.published) > vt(leadPost.iso || (leadPost.date + 'T23:59:00+08:00'))) ? lv : null;
-  const lead = vidLead ? null : leadPost;
-  const heroV = vidLead || latest;
-  const rest = river.filter(p => p !== lead && p !== pin);
-  const vTime = v => `https://www.youtube.com/watch?v=${v.id}`;
-  const leadHtml = lead
-    ? `<a class="lead1" href="${lead.url}"><img src="${attr(lead.cover || (latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : ''))}" alt="${attr(lead.title)}" fetchpriority="high"><div class="ov"><span class="k">${isFeat(lead) ? '🔥 大家都在看・' : ''}${esc(secOf(lead).label)}</span><h2>${esc(lead.title)}</h2><p>${esc(lead.summary.slice(0, 90))}${lead.summary.length > 90 ? '…' : ''}</p><div class="meta">${ago(lead.iso, lead.date)}・${esc(site.author)}</div></div></a>`
-    : (heroV ? `<a class="lead1" href="${vTime(heroV)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${heroV.id}/maxresdefault.jpg" alt="${attr(heroV.title)}" fetchpriority="high"><div class="ov"><span class="k">🎬 最新影片</span><h2>${esc(heroV.title)}</h2><div class="meta">${ago(heroV.published, ymd(heroV.published))}・YouTube</div></div></a>` : '');
-  const pinItem = pin ? `<a class="it pin" href="${pin.url}">${pin.cover ? `<img src="${attr(pin.cover)}" alt="" loading="lazy">` : ''}<span><b>${esc(pin.title)}</b><span class="m"><span class="k2">🔥 大家都在看</span>${esc(secOf(pin).label)}</span></span></a>` : '';
-  const pinBar = pin ? `<a class="pinbar" href="${pin.url}"><span>🔥 大家都在看</span><b>${esc(pin.title)}</b><em>→</em></a>` : '';
-  const latestList = pinItem + rest.slice(0, pin ? 4 : 5).map(p => `<a class="it" href="${p.url}">${p.cover ? `<img src="${attr(p.cover)}" alt="" loading="lazy">` : `<span style="width:82px;height:56px;border-radius:var(--r-s);background:var(--accent-soft);display:block;"></span>`}<span><b>${esc(p.title)}</b><span class="m"><span class="k2">${esc(secOf(p).label)}</span>${ago(p.iso, p.date)}</span></span></a>`).join('');
-  const stripHtml = vid4.length ? `<div class="sec" style="margin-top:22px;"><h2>本週影片</h2><span>${week.length ? '7 天內・最多人看' : '最新上片'}</span><a href="/videos.html">全部影片 →</a></div><div class="strip">${(latest && latest !== vidLead ? [latest].concat(vid4) : vid4).slice(0, 4).map(v => `<a href="${vTime(v)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${attr(v.title)}" loading="lazy"><b>${esc(v.title)}</b><span class="m">${[ymd(v.published), v.views ? Number(v.views).toLocaleString('zh-TW') + ' 次' : ''].filter(Boolean).join('・')}</span></a>`).join('')}</div>` : '';
-  const riverRows = rest.slice(pin ? 4 : 5, 17).map(p => pRow(p).replace('<span style="color:var(--muted);font-size:.8rem;">' + p.date + '</span>', `<span style="color:var(--muted);font-size:.8rem;">${ago(p.iso, p.date)}</span>`)).join('');
-  const railVideos = videos.slice(0, 6).filter(v => v !== latest && !vid4.includes(v)).concat(videos.slice(6, 14)).slice(0, 5);
-  const hotMini = (() => { const list = ((hot.scan && hot.scan.list) || []).slice(0, 5); if(!list.length) return ''; const link = id => `${site.tool}?s=${encodeURIComponent(id)}`;
-    return `<div class="card"><h3>今日強勢股 <span style="color:var(--muted);font-size:.75rem;font-weight:400;">${esc((hot.scan && hot.scan.d) || '')}</span></h3>${list.map(h => `<div class="stock"><span><a class="nm" href="${link(h.id)}" target="_blank" rel="noopener">${esc((h.name || h.id).replace(/\*/g, ''))}</a> <span class="sub">${h.id}</span></span><span><b>${h.c}</b> <span class="up">▲ ${Number(h.pct).toFixed(2)}%</span></span></div>`).join('')}<a href="/hot.html" style="display:block;margin-top:8px;font-size:.88rem;">話題雷達、完整名單 →</a><p class="disc" style="margin-top:8px;">公開資料客觀排序,非選股建議。</p></div>`; })();
-  const home = `
-${pinBar}
-<section class="fp">
-  ${leadHtml}
-  <div class="latest"><h3>最新</h3>${latestList}<a class="more" href="/posts.html">更多 3C 科技新聞 →</a></div>
-</section>
-${stripHtml}
-<div class="two">
-  <div>
-    <div class="sec"><h2>科技新聞</h2><span>實測文章・IG 快訊・親子旅遊,依時間排</span><a href="/posts.html">更多 →</a></div>
-    <div class="list card river">${riverRows || '<p style="color:var(--muted);">第一篇快訊準備中。</p>'}</div>
-    ${travel.length ? `<div class="sec"><h2>親子旅遊快訊</h2><span>帶兩個小孩出國的實際經驗</span><a href="/travel.html">更多 →</a></div><div class="list card">${travel.slice(0, 3).map(pRow).join('')}</div>` : ''}
-    ${picks.length ? `<div class="sec"><h2>阿康愛用清單</h2><span>自己在用、親手測過才放</span><a href="/picks.html">全部 →</a></div><div class="list card">${picks.slice(0, 3).map(pRow).join('')}</div>` : ''}
-  </div>
-  <aside class="rail">
-    <div class="card ctaS"><h3>台股 AI 作戰室</h3><p>打一檔代號,五燈檢查表、交易計畫卡、六種存股回測馬上出來。免費、免註冊,不報明牌。</p><a class="btn" href="${site.tool}" target="_blank" rel="noopener">開啟工具 →</a></div>
-    ${hotMini}
-    ${railVideos.length ? `<div class="card"><h3>更多影片</h3>${railVideos.map(v => `<a class="vi" href="${vTime(v)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"><span><b>${esc(v.title)}</b><span class="m">${[ymd(v.published), v.views ? Number(v.views).toLocaleString('zh-TW') + ' 次' : ''].filter(Boolean).join('・')}</span></span></a>`).join('')}<a href="${site.youtube}" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:.88rem;">到 YouTube 訂閱 →</a></div>` : ''}
-    <div class="card"><h3>關於阿康</h3><p style="margin:0;color:var(--muted);font-size:.9rem;line-height:1.7;">${esc(site.about.slice(0, 110))}…</p><a href="/about.html" style="display:block;margin-top:8px;font-size:.88rem;">完整介紹 / 合作邀約 →</a></div>
-  </aside>
-</div>
-<div class="sec"><h2>今日熱門股快照</h2><span>每天自動更新</span><a href="/hot.html">完整 →</a></div>${hotBlock(hot)}
-<div style="margin-top:22px;">${ctaHtml}</div>`;
+  const vUrl = v => `https://www.youtube.com/watch?v=${v.id}`;
+  const views = v => v.views ? `${Number(v.views).toLocaleString('zh-TW')} 次觀看` : '';
+  const river = posts.filter(listed);
+  const pin = river.find(isFeat);      // 2026-10-30 阿康:置頂熱門文和新影片並存——Hero 右欄給最新影片,置頂文放 Hero 左欄
+  // ① Hero:右欄=最新一支長影片(沒有就最新一支)
+  const heroV = videos.find(v => !v.short && v.published && !String(v.published).startsWith('1970') && !v.approx) || latest;
+  const heroHtml = heroV ? `<a class="hv" href="${vUrl(heroV)}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/${heroV.id}/maxresdefault.jpg" alt="${attr(heroV.title)}" fetchpriority="high"><span class="play">▶ 最新影片</span></div><div class="tx"><div class="bdg"><span class="cv">YouTube</span><span>${ago(heroV.published, ymd(heroV.published))}</span></div><h3>${esc(heroV.title)}</h3><div class="m">${[views(heroV), 'YouTube 阿康爸的平安科技日常'].filter(Boolean).join('・')}</div></div></a>` : '';
+  const sIdx = river.slice(0, 80).map(p => ({t: p.title, u: p.url, c: secOf(p).label === p.category && !isPick(p) && !isTravel(p) ? '3C 實測' : secOf(p).label, d: p.date}));
+  const pinHtml = pin ? `<a class="hotpin" href="${pin.url}">${pin.cover ? `<img src="${attr(pin.cover)}" alt="" loading="lazy">` : '<span></span>'}<span><em>大家都在看</em><b>${esc(pin.title)}</b></span></a>` : '';
+  const brandHtml = `<div class="brand"><div class="eyebrow">阿康爸的平安科技日常・GOODSKANG</div><h2>iPhone、Apple、特斯拉,阿康買來用過才說</h2><p class="lede">真實生活派的開箱與實測,影片重點都整理成文章;再加一個免費、免註冊的台股 AI 作戰室。</p>
+<div class="sbox"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="搜尋文章:iPhone Duo、行動電源、Model Y…" autocomplete="off" aria-label="搜尋站內文章"><div class="sres" id="qr" role="listbox"></div></div>
+<div class="quick"><a href="/videos.html">影音</a><a href="/posts.html">3C 實測</a><a href="/picks.html">愛用清單</a><a href="/travel.html">親子旅遊</a><a href="${site.tool}" target="_blank" rel="noopener">台股 AI 作戰室</a></div>${pinHtml}</div>`;
+  // ② 文章網格:4 頁籤,每頁籤最多 6 張,同一頁籤內不重複、置頂文已在 Hero 不再出現
+  const lbl = p => isPick(p) ? ['愛用清單', 'cp'] : isTravel(p) ? ['親子旅遊', 'ct'] : [p.auto ? (p.source === 'fb' ? 'FB 快訊' : 'IG 快訊') : '3C 實測', 'c3'];
+  const GENT = /^(阿康報好康|阿康愛用清單|科技|3C|開箱|心得|分享|好物)$/;
+  const keyTag = p => (p.tags || []).find(t => !GENT.test(t) && t.length <= 14) || '';
+  const gCard = p => { const [l, c] = lbl(p), k = keyTag(p); return `<a class="gc" href="${p.url}">${p.cover ? `<img src="${attr(p.cover)}" alt="${attr(p.title)}" loading="lazy">` : '<span class="ph"></span>'}<span class="tx"><span class="bdg"><span class="${c}">${l}</span>${k ? `<span>${esc(k)}</span>` : ''}<span>${ago(p.iso, p.date)}</span></span><h3>${esc(p.title)}</h3><p>${esc(p.summary || '')}</p></span></a>`; };
+  const uniq = arr => { const seen = new Set(); return arr.filter(p => { const k = p.url + '|' + String(p.title).slice(0, 24); if(seen.has(p.url) || seen.has(String(p.title).slice(0, 24))) return false; seen.add(p.url); seen.add(String(p.title).slice(0, 24)); return true; }); };
+  const pool = river.filter(p => p !== pin);
+  const TABS = [['all', '全部', pool, '/posts.html'], ['tech', '3C 實測', pool.filter(p => !isPick(p) && !isTravel(p)), '/posts.html'], ['picks', '愛用清單', pool.filter(isPick), '/picks.html'], ['travel', '親子旅遊', pool.filter(isTravel), '/travel.html']].filter(t => t[2].length);
+  const tabBar = (grp, arr) => `<div class="tabs" role="tablist" data-g="${grp}">${arr.map(([k, n], i) => `<button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}" data-t="${k}">${n}</button>`).join('')}</div>`;
+  const postsSec = `<div class="hs"><h2>實測文章與清單</h2>${tabBar('p', TABS)}<a class="more" id="pmore" href="/posts.html">全部文章 →</a></div>${TABS.map(([k, , arr, more], i) => `<div class="pane grid3" data-g="p" data-t="${k}" data-more="${more}"${i ? ' hidden' : ''}>${uniq(arr).slice(0, 6).map(gCard).join('')}</div>`).join('')}`;
+  // ③ 影音精選:最新上架(長影片優先)/ 7 天最熱門(不足就往前 30 天補),各 4 支,不重複 Hero 那支
+  const others = videos.filter(v => v !== heroV);
+  const newest = others.filter(v => !v.short).concat(others.filter(v => v.short)).sort((a, b) => (a.short ? 1 : 0) - (b.short ? 1 : 0) || vt(b.published) - vt(a.published)).slice(0, 4);
+  const byViews = (a, b) => (b.views || 0) - (a.views || 0) || vt(b.published) - vt(a.published);
+  const wk = others.filter(v => vt(v.published) >= Date.now() - 7 * 864e5).sort(byViews);
+  const hot4 = wk.concat(others.filter(v => !wk.includes(v) && vt(v.published) >= Date.now() - 30 * 864e5).sort(byViews)).slice(0, 4);
+  const vCardH = v => `<a class="vc" href="${vUrl(v)}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${attr(v.title)}" loading="lazy">${v.short ? '<span class="tag">Shorts</span>' : ''}</span><h3>${esc(v.title)}</h3><span class="m">${[ymd(v.published), v.views ? Number(v.views).toLocaleString('zh-TW') + ' 次觀看' : ''].filter(Boolean).join('・')}</span></a>`;
+  const VT = [['new', '最新上架', newest], ['hot', '7 天最熱門', hot4]].filter(t => t[2].length);
+  const vidSec = VT.length ? `<div class="hs"><h2>影音精選</h2>${tabBar('v', VT)}<a class="more" href="/videos.html">全部影片 →</a></div>${VT.map(([k, , arr], i) => `<div class="pane grid4" data-g="v" data-t="${k}"${i ? ' hidden' : ''}>${arr.map(vCardH).join('')}</div>`).join('')}` : '';
+  // ④ 台股 AI 作戰室 Bento:左=代號輸入+6 個功能膠囊;右=強勢股 Top 5、話題雷達 Top 5
+  const tl = (id, tab) => `${site.tool}?s=${encodeURIComponent(id)}${tab ? '&tab=' + tab : ''}`;
+  const CAPS = [['五燈順勢檢查表', 'analysis'], ['標註 K 線', 'analysis'], ['防守位與部位', 'analysis'], ['交易計畫卡', 'analysis'], ['六種存股回測', 'strategy'], ['強勢股・話題雷達', 'strategy']];
+  const sTop = ((hot.scan && hot.scan.list) || []).slice(0, 5), nTop = ((hot.news && hot.news.top) || []).slice(0, 5);
+  const chg = x => { const v = Number(x); return isNaN(v) ? '' : `<span class="chg${v < 0 ? ' dn' : v === 0 ? ' nt' : ''}">${v > 0 ? '+' : ''}${v.toFixed(2)}%</span>`; };
+  const bentoHtml = `<div class="hs"><h2>台股 AI 作戰室</h2><a class="more" href="/hot.html">完整榜單 →</a></div><div class="bento">
+<div class="bl"><span class="free">免費・免註冊・非投資建議</span><h2>打一檔代號,數據攤開給你看</h2><p>五燈檢查表、交易計畫卡、六種存股回測,不報明牌、不喊進出。</p>
+<form action="${site.tool}" method="get" target="_blank"><input name="s" placeholder="輸入代號或名稱,例:2330" aria-label="股票代號" inputmode="search" required><button type="submit">分析</button></form>
+<div class="caps">${CAPS.map(([n, t]) => `<a href="${site.tool}?tab=${t}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div>
+<div class="bc"><h3>強勢股 Top 5</h3><div class="d">${esc((hot.scan && hot.scan.d) || '')} 收盤・成交值最大的上漲股</div>${sTop.length ? sTop.map(h => `<a class="bx" href="${tl(h.id)}" target="_blank" rel="noopener"><span><span class="n">${esc(stockNm(h.id, h.name))}</span><span class="id">${h.id}</span></span><span class="r"><span class="px">${h.c}</span>${chg(h.pct)}</span></a>`).join('') : '<p class="nb">今日資料更新中。</p>'}</div>
+<div class="bc"><h3>話題雷達 Top 5</h3><div class="d">${esc((hot.news && hot.news.day) || '')} 新聞被點名次數</div>${nTop.length ? nTop.map(x => `<a class="bx" href="${tl(x.id)}" target="_blank" rel="noopener"><span><span class="n">${esc(stockNm(x.id))}</span>${NAMES[x.id] ? `<span class="id">${x.id}</span>` : ''}</span><span class="r"><span class="chg nt">${x.n} 則</span></span></a>`).join('') : '<p class="nb">今日資料更新中。</p>'}<p class="nb">公開資料客觀排序,非選股建議,損益自負。</p></div></div>`;
+  // ⑤ 關於阿康
+  const aboutHtml = `<section class="about2"><div><h2>關於阿康</h2><p>${esc(site.about)}</p></div><div class="acts"><a href="${site.youtube}" target="_blank" rel="noopener">YouTube</a><a href="${site.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a><a class="pri" href="/about.html#contact">合作邀約</a></div></section>`;
+  const homeJs = `<script>(()=>{document.querySelectorAll('.tabs').forEach(b=>{b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const g=b.dataset.g;b.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===t?'true':'false'));document.querySelectorAll('.pane[data-g="'+g+'"]').forEach(p=>{p.hidden=p.dataset.t!==t.dataset.t;if(!p.hidden&&p.dataset.more){const m=document.getElementById('pmore');if(m)m.href=p.dataset.more}})})});
+const I=${JSON.stringify(sIdx).replace(/</g, '\\u003c')},q=document.getElementById('q'),r=document.getElementById('qr');if(!q)return;const E=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const run=()=>{const v=q.value.trim().toLowerCase();if(!v){r.classList.remove('on');return}const ws=v.split(/\\s+/);const m=I.filter(x=>ws.every(w=>(x.t+' '+x.c).toLowerCase().includes(w))).slice(0,8);r.innerHTML=m.length?m.map((x,i)=>'<a href="'+x.u+'"'+(i?'':' class="f"')+'>'+E(x.t)+'<small>'+E(x.c)+'・'+x.d+'</small></a>').join(''):'<p>找不到「'+E(q.value)+'」,換個關鍵字試試,或看<a href="/posts.html">全部文章</a></p>';r.classList.add('on')};
+q.addEventListener('input',run);q.addEventListener('focus',run);q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=r.querySelector('a[href^="/"]');if(a)location.href=a.getAttribute('href')}if(e.key==='Escape')r.classList.remove('on')});document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))r.classList.remove('on')})})()</script>`;
+  const home = `<section class="hx">${brandHtml}${heroHtml}</section>
+${postsSec}
+${vidSec}
+${bentoHtml}
+${aboutHtml}
+${homeJs}`;
   fs.writeFileSync(path.join(DIST, 'index.html'), page({title: `${site.name}|iPhone・Apple・特斯拉開箱 & 台股 AI 工具`, desc: site.description, url: '/', body: home, cur: '/', h1: `${site.name}：iPhone、Apple、特斯拉開箱與台股 AI 工具`, image: latest ? `https://i.ytimg.com/vi/${latest.id}/maxresdefault.jpg` : ''}));
   // 影片頁
   const vLd = videos.slice(0, 30).map(v => ({'@context': 'https://schema.org', '@type': 'VideoObject', name: v.title, description: v.desc || v.title, thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, ...(v.published && !v.published.startsWith('1970') ? {uploadDate: v.published} : {}), embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, url: `https://www.youtube.com/watch?v=${v.id}`, author: {'@type': 'Person', name: site.author}}));
@@ -825,7 +925,7 @@ ${p.html.includes('[[接著看]]') ? '' : nextBox(p, posts, videos)}
 <h2>頻道里程碑</h2>${site.milestones.map(([d, t]) => `<div class="milestone"><b>${esc(d)}</b><span>${esc(t)}</span></div>`).join('')}
 <h2>三個平台</h2><ul><li><a href="${site.youtube}" target="_blank" rel="noopener">YouTube 阿康爸的平安科技日常</a>——每週 3~5 支開箱與心得</li><li><a href="${site.instagram}" target="_blank" rel="noopener">Instagram @goodskang</a>・<a href="${site.facebook}" target="_blank" rel="noopener">Facebook</a>——每天的科技快訊</li><li><a href="${site.tool}" target="_blank" rel="noopener">阿康的台股 AI 作戰室</a>——免費台股工具</li></ul>
 <h2>合作邀約</h2><p>工商影片秉持公開、公正原則,影片內一定會標示廠商 Sponsor 資訊。合作請寄 <a href="mailto:${site.email}">${site.email}</a>,或到 IG / FB 私訊(通常比較快收到)。</p>
-<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="card" style="display:grid;gap:10px;max-width:560px;"><input type="hidden" name="form-name" value="contact"><p style="display:none"><label>不要填<input name="bot-field"></label></p><label>品牌 / 公司<input name="company" required style="width:100%;padding:9px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--bg);color:var(--text)"></label><label>Email<input name="email" type="email" required style="width:100%;padding:9px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--bg);color:var(--text)"></label><label>合作內容<textarea name="message" rows="4" required style="width:100%;padding:9px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--bg);color:var(--text)"></textarea></label><button class="btn" type="submit" style="border:0;cursor:pointer;">送出</button></form>
+<form id="contact" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="card" style="display:grid;gap:10px;max-width:560px;"><input type="hidden" name="form-name" value="contact"><p style="display:none"><label>不要填<input name="bot-field"></label></p><label>品牌 / 公司<input name="company" required style="width:100%;padding:9px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--bg);color:var(--text)"></label><label>Email<input name="email" type="email" required style="width:100%;padding:9px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--bg);color:var(--text)"></label><label>合作內容<textarea name="message" rows="4" required style="width:100%;padding:9px;border-radius:var(--r-s);border:1px solid var(--border);background:var(--bg);color:var(--text)"></textarea></label><button class="btn" type="submit" style="border:0;cursor:pointer;">送出</button></form>
 </div></article>`;
   fs.writeFileSync(path.join(DIST, 'about.html'), page({title: `關於阿康 / 合作邀約|${site.name}`, desc: site.about, url: '/about.html', cur: '/about.html', type: 'profile', body: about}));
   // sitemap / rss / feed.json / robots / llms

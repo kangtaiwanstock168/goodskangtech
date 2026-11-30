@@ -1060,6 +1060,7 @@ function useCity(){
   AREA_IC={...AIC0};[...c.pool.family,...c.pool.adult].forEach(p=>{if(p.ic)AREA_IC[p.id]=p.ic});
   if(S.stay&&!STAYS.some(x=>x.id===S.stay))S.stay=null;
   if(S.from&&COST.from[S.from]&&COST.from[S.from].x)S.from=null;
+  try{autoFlight()}catch(e){}
 }
 
 /* 直飛班表：Google 航班 2027/1/10 去、1/14 回 單程實查；每個時段挑最便宜的廉航與傳統航空各一班 */
@@ -1741,12 +1742,23 @@ function flBox(d){
   if(!S.from)return `<p class="note">先選上面的出發機場，這裡會列出直飛班機。</p>`;
   if(!L.length)return `<p class="note">這個機場目前查不到直飛班表，用下面的大概時間就好。</p>`;
   const rows=[0,1,2,3,4].map(s=>[s,L.filter(x=>x[0]===s)]).filter(x=>x[1].length);
-  return `<div class="fls">${rows.map(([s,fs])=>`<div class="flrow"><span class="fls-t">${SL[s]}</span><div class="flbtns">${fs.map(x=>{const on=cur&&cur.join()===x.join();return `<button type="button" class="flb ${on?'on':''}" data-fl="${d}|${encodeURIComponent(JSON.stringify(x))}" aria-pressed="${on}"><b>${x[5]}</b><span class="ft">${x[1]} ${APN[x[2]]||x[2]} → ${x[3]} ${APN[x[4]]||x[4]}</span><small>${x[6]?'廉航':'傳統航空'}・單程約 NT$${x[7].toLocaleString()}</small></button>`}).join('')}</div></div>`).join('')}</div>`;
+  const auto=d==='o'?S.autoO:S.autoB;return `${auto&&cur?`<p class="note flauto">已先幫你帶入${d==='o'?'不用搭紅眼、白天落地':'最後一天還能玩半天'}的班機，行程照這班排；想換就點別班。</p>`:''}<div class="fls">${rows.map(([s,fs])=>`<div class="flrow"><span class="fls-t">${SL[s]}</span><div class="flbtns">${fs.map(x=>{const on=cur&&cur.join()===x.join();return `<button type="button" class="flb ${on?'on':''}" data-fl="${d}|${encodeURIComponent(JSON.stringify(x))}" aria-pressed="${on}"><b>${x[5]}</b><span class="ft">${x[1]} ${APN[x[2]]||x[2]} → ${x[3]} ${APN[x[4]]||x[4]}</span><small>${x[6]?'廉航':'傳統航空'}・單程約 NT$${x[7].toLocaleString()}</small></button>`}).join('')}</div></div>`).join('')}</div>`;
 }
 function pickFlight(d,x){
   const h=+(d==='o'?x[3]:x[1]).slice(0,2);
   if(d==='o'){S.fo=x;S.arr=h<12||x[3].includes('+1')?'am':h<17?'pm':'night';S.air=x[6]?'lcc':'fsc';if(isTYO())S.port=x[4]==='HND'?'hnd':'nrt'}
   else{S.fb=x;S.dep=h<12?'am':h<17?'pm':'night'}
+}
+/* 沒選班機時先帶入預設：去程早上到優先、回程下午飛優先，同時段挑跟預算相符的廉航／傳統航空 */
+function autoFlight(){
+  if(!S.from)return;
+  const want=S.air==='fsc'?0:1,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
+  const pick=(d,good,score)=>{let L=flList(d);if(ap){const f=L.filter(x=>(d==='o'?x[4]:x[2])===ap);if(f.length)L=f}if(!L.length)return null;
+    const G=L.filter(good),P=G.length?G:L;return P.slice().sort((x,y)=>(x[6]!==want)-(y[6]!==want)||score(x)-score(y))[0]};
+  /* 去程：不搭紅眼（06:00 後起飛），08～14 點落地最好排，越早到越好 */
+  if(!S.fo&&!S.roughO){const x=pick('o',x=>hh(x[1])>=6&&hh(x[3])>=8&&hh(x[3])<14,x=>hh(x[1])<6?99:hh(x[3]));if(x){pickFlight('o',x);S.autoO=1}}
+  /* 回程：14～20 點起飛，最後一天還能玩半天，越接近 16 點越好 */
+  if(!S.fb&&!S.roughB){const x=pick('b',x=>hh(x[1])>=14&&hh(x[1])<20,x=>Math.abs(hh(x[1])-16));if(x){pickFlight('b',x);S.autoB=1}}
 }
 function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
 /* ---------- 排法、必吃必買 ---------- */
@@ -1762,14 +1774,14 @@ function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,.pin');if(!b)return;const d=b.dataset;let x2;
   if(stickClick(b,d))return;
-  if(d.city){if(S.city!==d.city){S.stay=null;S.real=null;S.fo=null;S.fb=null;S.style=null}S.city=d.city;useCity();if(!isTYO())S.port='tbd';step=1}
+  if(d.city){if(S.city!==d.city){S.stay=null;S.real=null;S.fo=null;S.fb=null;S.style=null;S.roughO=S.roughB=0}S.city=d.city;useCity();if(!isTYO())S.port='tbd';step=1}
   else if(d.days){S.days=+d.days}
   else if(d.style!==undefined){S.style=d.style||null;saved=null;build();plan.fresh=true;savePlan();save();screen();const t=$('.tabs');if(t)t.scrollIntoView({block:'start'});return}
-  else if(d.fl){const [dd,js]=d.fl.split('|');pickFlight(dd,JSON.parse(decodeURIComponent(js)));save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
-  else if(d.arr){S.arr=d.arr;S.fo=null}
-  else if(d.dep){S.dep=d.dep;S.fb=null}
-  else if(d.port){S.port=d.port}
-  else if(d.from){if(S.from!==d.from){S.fo=null;S.fb=null}if(S.from==='TSA'&&d.from!=='TSA')S.port='tbd';S.from=d.from;if(d.from==='TSA'&&isTYO())S.port='hnd'}
+  else if(d.fl){const [dd,js]=d.fl.split('|');if(dd==='o'){S.autoO=0;S.roughO=0}else{S.autoB=0;S.roughB=0}pickFlight(dd,JSON.parse(decodeURIComponent(js)));save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.arr){S.arr=d.arr;S.fo=null;S.roughO=1;S.autoO=0}
+  else if(d.dep){S.dep=d.dep;S.fb=null;S.roughB=1;S.autoB=0}
+  else if(d.port){S.port=d.port;if(S.autoO)S.fo=null;if(S.autoB)S.fb=null}
+  else if(d.from){if(S.from!==d.from){S.fo=null;S.fb=null;S.roughO=S.roughB=0}if(S.from==='TSA'&&d.from!=='TSA')S.port='tbd';S.from=d.from;if(d.from==='TSA'&&isTYO())S.port='hnd'}
   else if(d.air){S.air=d.air;const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.budget){S.budget=+d.budget;step=3}
   else if(d.who){S.who=d.who;if(S.who==='family'&&!S.kids.length)S.kids=['small'];if(S.who!=='solo'&&S.adults<1)S.adults=2;

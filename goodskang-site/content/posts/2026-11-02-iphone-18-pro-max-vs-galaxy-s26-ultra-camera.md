@@ -1,6 +1,6 @@
 ---
 title: iPhone 18 Pro Max 對決 Galaxy S26 Ultra 拍照：同樣 NT$49,900，可變光圈散景 iPhone 較自然，長焦、AI 修圖與防震三星領先
-seo_title: iPhone 18 Pro Max vs S26 Ultra 拍照實測：可變光圈、100 倍變焦、AI 修圖比較
+seo_title: iPhone 18 Pro Max vs S26 Ultra 拍照比較：5 回合實測，散景、長焦、AI 修圖誰贏
 date: 2026-11-02
 category: 科技新聞
 tags: iPhone 18 Pro Max, Galaxy S26 Ultra, 可變光圈, 手機拍照, 演唱會拍攝, AI 修圖

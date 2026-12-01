@@ -2502,7 +2502,7 @@ document.addEventListener('click',ev=>{
   else if(d.port){S.port=d.port;if(S.autoO)S.fo=null;if(S.autoB)S.fb=null;useCity();REKEEP();STAY();return}
   else if(d.from){if(S.from!==d.from){S.fo=null;S.fb=null;S.roughO=S.roughB=0}if(S.from==='TSA'&&d.from!=='TSA')S.port='tbd';S.from=d.from;if(d.from==='TSA'&&isTYO())S.port='hnd'}
   else if(d.air){S.air=d.air;S.airU=1;if(S.fo&&(S.fo[6]?'lcc':'fsc')!==d.air){S.fo=null;S.fb=null;S.autoO=S.autoB=0;S.roughO=S.roughB=0}try{autoFlight()}catch(e){}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
-  else if(d.budget){S.budget=+d.budget;GEN();if(plan.short&&d.tier){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}}
+  else if(d.budget){S.budget=+d.budget;GEN();if(plan.short&&d.tier){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}if(d.tier&&d.tier!=='save'){for(let k=0;k<3;k++){const e=plan.est;if(e.air==='fsc'||!e.F.fsc||!e.F.lcc)break;S.budget+=Math.ceil((e.F.fsc-e.F.lcc)*e.seats/5000)*5000;GEN()}if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}}}
   else if(d.who){S.who=d.who;if(S.who==='family'&&!S.kids.length)S.kids=['small'];if(S.who!=='solo'&&S.adults<1)S.adults=2;
     if(S.who==='solo'){step=3;save();screen();return}
     save();screen();const t=$('#cntBox');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60);return}

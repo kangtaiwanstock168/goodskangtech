@@ -217,6 +217,11 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .stc.wsh.all{justify-content:center;min-height:96px;border-style:dashed}.stc.wsh[aria-pressed=true] b{color:var(--red)}
 .wk.sp.has{margin:8px 0 4px;max-width:520px}.wk.sp img{height:150px}
 .bookc .ci{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.bookc .ci b{font-size:15px}.bookc .ci p{margin:3px 0 0;font-size:14px;color:var(--sub);line-height:1.55}.bookc .ci.ok b{text-decoration:line-through;color:var(--sub)}
+.secnav{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.secnav::-webkit-scrollbar{display:none}.secnav button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.wxr{display:flex;gap:10px}.wxr>div{flex:1;background:var(--pill);border-radius:12px;padding:10px 6px;text-align:center}.wxr b{display:block;font-size:20px}.wxr small{font-size:12px;color:var(--sub)}
+.fbr{display:flex;flex-wrap:wrap;gap:8px}.fbr button{flex:1 1 30%;min-height:46px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+#toTop{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;cursor:pointer}#toTop.on{opacity:1;pointer-events:auto}
+.wmore{grid-column:1/-1;min-height:44px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--red);font:inherit;font-weight:700;cursor:pointer}
 .why{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--pill);font-size:14px;color:var(--sub)}.why b{color:var(--ink)}.why ul{margin:6px 0 0;padding-left:18px}.why li{margin:4px 0;line-height:1.55}
 .sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.quick button{border:1px dashed var(--red);background:#fff;color:var(--red);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer}
@@ -1797,6 +1802,24 @@ Object.assign(APPEND,{
 '大阪|四天王寺':'時間夠的話再搭路面電車（阪堺電車）到住吉大社，紅色的太鼓橋很有名。'});
 for(const [c,cc] of Object.entries(CT))for(const g of ['family','adult'])for(const d of cc.pool[g])for(const x of d.spots){const v=APPEND[c+'|'+x[0]];if(v&&!x[1].includes(v.slice(0,8)))x[1]=x[1]+(/[。！]$/.test(x[1])?'':'。')+v}})();
 
+/* ===== 2026-12 介面與旅客在意的細節 ===== */
+/* 各城市各月的天氣：Open-Meteo 歷史天氣 2025/11～2026/10 實際紀錄，[白天均溫,早晚均溫,下雨天數,下雪天數]，1～12 月 */
+const WX={'東京':'10/1/1/1,12/3/7/2,14/7/15/1,20/12/13/0,25/16/8/0,24/19/17/0,31/24/18/0,31/24/15/0,25/21/22/0,24/16/7/0,16/9/6/0,12/4/7/0','大阪':'9/1/3/1,12/3/7/1,15/6/12/0,21/12/13/0,26/17/10/0,27/20/16/0,33/26/13/0,35/27/17/0,29/23/20/0,25/16/11/0,17/8/6/0,13/4/7/0','京都':'8/-1/1/0,11/1/7/1,14/4/12/0,20/10/12/0,26/15/9/0,27/19/15/0,34/24/11/0,35/25/16/0,28/21/20/0,24/14/11/0,16/6/3/0,12/2/9/0','福岡':'9/2/8/2,12/4/12/1,14/6/12/0,19/12/17/0,25/16/10/0,26/20/21/0,32/25/17/0,34/26/20/0,27/22/18/0,24/17/12/0,17/9/3/0,13/5/10/0','沖繩':'19/15/12/0,20/16/11/0,22/17/8/0,25/20/19/0,26/22/20/0,28/25/21/0,31/27/11/0,31/27/29/0,30/26/23/0,29/24/15/0,25/21/8/0,22/18/12/0','北海道':'-3/-12/15/14,0/-8/14/10,5/-3/10/7,13/3/8/0,19/9/14/0,22/13/15/0,25/18/13/0,27/19/8/0,22/13/11/0,16/8/14/1,8/0/13/4,1/-6/16/10','名古屋':'8/-1/6/4,12/2/6/0,15/5/11/0,20/11/12/0,27/16/9/0,27/19/17/0,34/25/8/0,35/26/20/0,28/22/24/0,25/16/8/0,16/8/7/0,11/3/7/0'};
+function wxOf(){const w=WX[S.city];if(!w||!S.date)return null;const m=+S.date.slice(5,7),[hi,lo,rain,snow]=w.split(',')[m-1].split('/').map(Number);return {m,hi,lo,rain,snow}}
+function wxCard(){const x=wxOf();if(!x)return'';const kid=plan&&plan.fam;
+  const wear=x.hi<=3?'羽絨外套、毛帽、手套、圍巾全上，鞋子要防滑防水；室內暖氣很強，裡面穿薄的、用洋蔥式穿法':x.hi<=12?'厚外套或羽絨外套加圍巾；室內和電車暖氣強，裡面穿薄長袖，方便穿脫':x.hi<=18?'薄外套加長袖，早晚溫差大，多帶一件針織衫':x.hi<=25?'短袖或薄長袖，帶一件薄外套進冷氣房':'短袖、帽子、防曬；室外很悶熱，帶小風扇和水';
+  return `<div class="card wxc" id="wxCard"><h2 class="sec">${x.m} 月的${S.city}穿什麼？</h2><div class="wxr"><div><b>${x.hi}°C</b><small>白天</small></div><div><b>${x.lo}°C</b><small>早晚</small></div><div><b>${x.rain} 天</b><small>這個月下雨</small></div>${x.snow?`<div><b>${x.snow} 天</b><small>下雪</small></div>`:''}</div><p class="note" style="margin:10px 0 0">${wear}。${x.rain>=14?'這個月大約每兩天就有一天下雨，折傘放包包，行程裡留一天室內的當備案。':x.rain>=8?'偶爾下雨，帶一把折傘。':''}${x.snow>=5?'路面會積雪結冰，'+(kid?'推車很難推，小小孩用背巾比較實際。':'走路放慢、鞋底要有紋路。'):''}</p><p class="note" style="margin:6px 0 0;font-size:12px">數字是去年同一個月的實際平均（Open-Meteo 歷史天氣），市中心通常再高 1～3 度；出發前一週再看一次預報。</p></div>`}
+/* 區塊導覽：點了跳過去 */
+function secNav(){const L=[['dayTop','每天行程'],['bookTop','先搶的票'],['stayTop','住哪裡'],['trafTop','交通'],['wxCard','天氣穿著'],['flc','機票'],['passCard','花費明細'],['eatTop','必吃必買']];return `<div class="secnav" role="navigation" aria-label="跳到">${L.map(([id,l])=>`<button type="button" data-sec="${id}">${l}</button>`).join('')}</div>`}
+/* 這份行程有沒有幫到你：送 GA 事件，之後看得到數字 */
+function fbCard(){let v='';try{v=localStorage.getItem('akangFb')||''}catch(e){}return `<div class="card fbc"><h2 class="sec">這份行程有幫到你嗎？</h2>${v?`<p class="note" style="margin:0">收到了，謝謝！${v==='no'?'哪裡不好用，到下面的 LINE 社群跟阿康說一聲，會改。':'出發後覺得哪一天排得不好，也歡迎到 LINE 社群說。'}</p>`:`<div class="fbr"><button type="button" data-fb="yes">有，照這個走</button><button type="button" data-fb="some">有一點，還要自己改</button><button type="button" data-fb="no">沒有，不好用</button></div>`}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sec],[data-fb],[data-wmore],#toTop');if(!b)return;
+  if(b.id==='toTop'){window.scrollTo({top:0,behavior:'smooth'});return}
+  if(b.dataset.sec){const map={dayTop:'.tabs',bookTop:'.bookc',stayTop:'.card.stay',trafTop:'.card.traffic',eatTop:'.eatbuy,.card.eb'};const x=document.getElementById(b.dataset.sec)||document.querySelector(map[b.dataset.sec]||'#none');if(x){const y=x.getBoundingClientRect().top+window.scrollY-56;window.scrollTo({top:y,behavior:'smooth'})}return}
+  if(b.dataset.fb){try{localStorage.setItem('akangFb',b.dataset.fb);if(window.gtag)gtag('event','trip_feedback',{answer:b.dataset.fb,city:S.city,who:S.who,days:S.days})}catch(e){}const c=b.closest('.fbc');if(c)c.outerHTML=fbCard();return}
+  if(b.dataset.wmore!==undefined){window.__wAll=1;const y=window.scrollY;screen();window.scrollTo({top:y})}});
+(()=>{const t=document.createElement('button');t.id='toTop';t.type='button';t.setAttribute('aria-label','回到最上面');t.textContent='↑';document.body.appendChild(t);const f=()=>{t.classList.toggle('on',window.scrollY>900&&typeof step!=='undefined'&&step===4)};window.addEventListener('scroll',f,{passive:true})})();
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -1897,6 +1920,7 @@ function band(){
 }
 
 function calendar(){
+  if(!window.__calNav&&S.date&&S.date.slice(0,7)>=TODAY.slice(0,7))calM=S.date.slice(0,7);
   const [y,m]=calM.split('-').map(Number);
   const months=[0,1].map(k=>{const d=new Date(Date.UTC(y,m-1+k,1));return [d.getUTCFullYear(),d.getUTCMonth()]});
   const minM=TODAY.slice(0,7);
@@ -2115,6 +2139,7 @@ function result(){
   return `${fromShare?`<div class="sharedbar">這是朋友分享給你的 <b>${esc(S.city)} ${S.days} 天</b>行程。想用自己的日期、人數重排？<br><button type="button" data-go="1">改成我的條件</button></div>`:back?'<p class="note" style="margin:0 0 12px">這是你上次排好的行程，日期和人數都還在。</p>':''}
   <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[who,2],[`預算 ${S.budget/10000} 萬`,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}<button type="button" class="redo" data-go="0">↻ 重新排</button></div>
   <button type="button" class="card quick" data-jump="passCard"><span>預估總花費 <b>${money(e.total)}</b>${plan.short?`<em class="up">超過預算 ${money(plan.short)}</em>`:`<em>預算內</em>`}</span><span class="chev">看明細 ›</span></button>
+  ${secNav()}
   ${styleBar()}
   <div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(d.p.area):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
   <div class="card day">${dayBody(plan.cur)}</div>
@@ -2122,6 +2147,7 @@ function result(){
   ${tmap()}
   ${stayCard()}
   ${trafficCard()}
+  ${wxCard()}
   ${flightCard()}
   <article class="pass" id="passCard">
     <div class="passTop"><div class="passLbl"><span>BOARDING PASS・登機證</span><span>${esc(TIER[e.tier])}</span></div>
@@ -2153,6 +2179,7 @@ function result(){
   </article>
   ${cityEatBuy()}
   ${shareCard()}
+  ${fbCard()}
   <a class="card cta" href="https://line.me/ti/g2/-pss-Qh7VBGsfn6_6CI6BK9xipk3wl8MPifxOQ" target="_blank" rel="noopener"><span>排好了還有問題？<br><b>加入阿康的 LINE 社群</b>，大家一起幫你看</span><span class="chev">›</span></a>
   <button type="button" class="againBig" data-go="0">↻ 換個條件，重新排一次</button>
   <p class="foot">機票、房價、門票與營業時間請以官方公告為準。</p>`;
@@ -2418,7 +2445,7 @@ function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.
   const card=w=>{const id=fam?w[2]:w[3],on=must.includes(w[0]),day=plan.days.findIndex(d=>d.p&&d.p.id===id);return `<button type="button" class="stc wsh" data-wish="${w[0]}" aria-pressed="${on}"><span class="wk" data-wk="${esc(WKI['W|'+S.city+'|'+w[0]]?'W|'+S.city+'|'+w[0]:wkKey(id))}" data-nocap="1"></span><span class="stt"><b>${on?'✓ ':''}${esc(w[1])}</b>${on?`<small>${day>0?`排在 Day ${day+1}`:'天數不夠，還沒排進去'}</small>`:''}</span></button>`};
   return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">這趟一定要去哪？</h2><p class="note" style="margin:0 0 10px">可以勾好幾個，勾了就排進行程；每個大約玩一整天。這趟扣掉抵達和回家，有 <b style="color:var(--ink)">${mid} 天</b>可以排${n?`，你勾了 ${n} 個`:''}。</p>
   ${over>0?`<div class="warn" style="margin:0 0 10px">勾了 ${n} 個，但只有 ${mid} 天可以玩，後面 ${over} 個排不進去。<button type="button" class="mini lnk" data-go="1">多玩幾天 ›</button></div>`:''}
-  <div class="stg">${W.map(card).join('')}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>
+  <div class="stg">${(()=>{const open=window.__wAll||must.length>6,on=W.filter(w=>must.includes(w[0])),off=W.filter(w=>!must.includes(w[0])),show=open?W:[...on,...off].slice(0,Math.max(6,on.length+(on.length%2)));return show.map(card).join('')+(show.length<W.length?`<button type="button" class="wmore" data-wmore="1">再看 ${W.length-show.length} 個熱門行程 ▾</button>`:'')})()}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>
   ${P.length?`<p class="note" style="margin:12px 0 6px">剩下的天數想偏哪種玩法？</p><div class="chips">${[['','都可以'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div>`:''}</div>`}
 const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
 function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id);if(!e.length&&!b.length)return'';
@@ -2487,7 +2514,7 @@ document.addEventListener('click',ev=>{
     if(!pickEnd||x<=S.date){S.date=x;S.ret=null;pickEnd=true}
     else{let n=dDiff(S.date,x)+1;if(n>MAXD){calMsg=`最多排 ${MAXD} 天，回程先設成第 ${MAXD} 天`;x2=addDays(S.date,MAXD-1);S.ret=x2}else S.ret=x;pickEnd=false;S.days=dDiff(S.date,S.ret)+1}
     try{autoFlight()}catch(e){}save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
-  else if(d.calnav){const [yy,mm]=calM.split('-').map(Number);const nd=new Date(Date.UTC(yy,mm-1+ +d.calnav,1));const nm=`${nd.getUTCFullYear()}-${String(nd.getUTCMonth()+1).padStart(2,'0')}`;if(nm>=TODAY.slice(0,7))calM=nm;const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.calnav){window.__calNav=1;const [yy,mm]=calM.split('-').map(Number);const nd=new Date(Date.UTC(yy,mm-1+ +d.calnav,1));const nm=`${nd.getUTCFullYear()}-${String(nd.getUTCMonth()+1).padStart(2,'0')}`;if(nm>=TODAY.slice(0,7))calM=nm;const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.pick){pickEnd=d.pick==='end'&&!!S.date;const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.stay){S.stay=d.stay;REKEEP();STAY();return}
   else if(d.go!==undefined){step=+d.go;fromShare=false}

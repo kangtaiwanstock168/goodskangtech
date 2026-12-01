@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .from4 .opt[aria-pressed=true]{padding:7px 3px}
 .from4 .code{font-size:20px;display:block}
 .eb{margin:6px 0 10px;background:var(--pill);border-radius:14px;padding:12px}.eb h3{margin:0 0 8px;font-size:15px}.ebl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.ebc{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-decoration:none;color:var(--ink)}.ebc b{display:block;font-size:14px}.ebc small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
-.ebr{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:52px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.ebr b{display:block;font-size:15px}.ebr small{display:block;font-size:12.5px;color:var(--sub)}.ebcard summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ebr{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);padding:6px 0}.ebr b{display:block;font-size:15px}.ebr small{display:block;font-size:12.5px;color:var(--sub)}.ebcard summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .stylebar .chips{margin-top:0}
 .tg{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;margin-right:6px;vertical-align:1px}.te{background:var(--red)}.tb{background:var(--ai2)}.ebr .tg{margin:0}
 .fls{display:grid;gap:10px}.flrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:start}.fls-t{font-size:13px;color:var(--sub);padding-top:12px}
@@ -277,6 +277,11 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .voice .vhead{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--soft);line-height:1.7;font-weight:600}
 .voice .vs.o,.voice .vs.n{color:var(--ink)}
 .voice .vfoot{font-size:12.5px;color:var(--sub);margin:4px 0 12px;line-height:1.6}
+.ebi{position:relative;width:60px;height:60px;border-radius:12px;background:var(--pill);overflow:hidden;display:grid;place-items:center}
+.ebi .wk.has{position:absolute;inset:0;margin:0;border-radius:0}.ebi .wk img{width:100%;height:100%}
+.ebi .tg{position:relative;z-index:1;margin:0}.ebi .wk.has+.tg{position:absolute;left:3px;top:3px;width:18px;height:18px;font-size:10.5px}
+.ebc .wk.ebp.has{margin:0 0 8px;border-radius:9px}.ebc .wk.ebp img{height:92px}
+.ebcard .wkc{font-size:12px;color:var(--sub);margin:10px 0 0}
 .tip{margin-top:8px;font-size:14px;background:var(--pill);border-radius:10px;padding:8px 12px}
 .tip b{color:var(--red);font-weight:700;margin-right:6px}
 .alt{margin-top:8px;width:100%;min-height:48px;border:1.5px dashed var(--line);background:none;border-radius:12px;cursor:pointer;color:var(--sub);font-size:15px}
@@ -2082,6 +2087,33 @@ Object.assign(VOICE,{
   for(const g of ['family','adult']){const n=K.pool[g].find(x=>x.id==='naharoute');if(n){const s=n.spots.find(x=>x[0]==='首里城公園');if(s){s[1]='正殿 2026/11/23 重建完成、重新開放，看正殿內部要事先預約，大人 ¥1,000；城牆上可以看整個那霸市區。';s[2]='預約方式和開放時間看首里城公園官網。'}}}
 }catch(e){}})();
 
+/* ===== 2026-12-01 圖片補強：必吃必買、抵達／回程那天、原本沒配圖的行程點，全部對應到維基百科的自由授權照片 ===== */
+const WKR=[
+/* 東京 */
+[/豐洲|千客萬來/,'豊洲市場'],[/築地/,'築地場外市場'],[/月島|文字燒/,'もんじゃ焼き'],[/壽喜燒|今半/,'すき焼き'],[/人形燒/,'人形焼'],[/阿美橫/,'アメヤ横丁'],[/思い出/,'思い出横丁'],[/柚子鹽|AFURI/,'塩ラーメン'],[/炸肉餅/,'メンチカツ'],[/可樂餅/,'コロッケ'],[/牛舌/,'牛タン'],[/藍瓶/,'ブルーボトルコーヒー'],[/深川飯/,'深川めし'],[/菓子屋/,'菓子屋横丁'],[/柴又|草糰子/,'柴又帝釈天'],[/布丁/,'カスタードプディング'],[/鮪魚/,'マグロ'],[/稻庭/,'稲庭うどん'],[/淺草文化觀光/,'浅草文化観光センター'],[/扭蛋/,'カプセルトイ'],[/Bic Camera/,'ビックカメラ'],[/Yodobashi|友都八喜/,'ヨドバシカメラ'],[/松本清/,'マツモトキヨシ'],[/伊東屋|Loft/,'伊東屋'],[/一番街|角色街|東京車站拉麵/,'東京駅'],[/晴空街道/,'東京ソラマチ'],[/高圓寺|古著/,'高円寺駅'],[/高輪/,'高輪ゲートウェイ駅'],[/輕井澤王子/,'軽井沢・プリンスショッピングプラザ'],[/豪德寺|招福貓/,'豪徳寺'],[/原宿/,'竹下通り'],[/美登利/,'寿司'],
+/* 大阪 */
+[/黑門/,'黒門市場'],[/章魚燒/,'たこ焼き'],[/大阪燒/,'お好み焼き'],[/串炸/,'串カツ'],[/綜合果汁|千成屋/,'ミックスジュース'],[/551|肉包/,'551蓬莱'],[/阪急百貨/,'阪急うめだ本店'],[/天神橋筋/,'天神橋筋'],[/北新地/,'北新地'],[/鶴橋/,'鶴橋'],[/神座/,'ラーメン'],[/泉佐野/,'泉佐野市'],[/蟹道樂/,'かに道楽'],[/木津市場/,'海鮮丼'],[/中之島美術館/,'大阪中之島美術館'],[/勝牛|炸牛排/,'牛カツ'],[/心齋橋筋/,'心斎橋筋商店街'],[/道頓堀唐吉訶德/,'道頓堀'],[/Grand Front|LUCUA|茶屋町/,'z:Grand Front大阪'],[/環球影城周邊/,'ユニバーサル・シティウォーク大阪'],[/臨空城/,'りんくうプレミアム・アウトレット'],[/Q's mall/,'あべのキューズタウン'],[/愛電王/,'エディオン'],
+/* 京都 */
+[/Ozuru/,'うどん'],[/錦市場/,'錦市場'],[/伊藤久右衛門/,'伊藤久右衛門'],[/中村藤吉/,'宇治茶'],[/古都芋|地瓜/,'大学芋'],[/湯豆腐/,'湯豆腐'],[/二寧坂|星巴克/,'産寧坂'],[/稻荷壽司/,'稲荷寿司'],[/七味/,'七味唐辛子'],[/蕨餅|文の助/,'わらび餅'],[/Arabica/,'渡月橋'],[/豆大福/,'大福'],[/寺町|新京極/,'新京極通'],[/京都 BAL/,'河原町通'],[/伊勢丹/,'京都駅ビル'],[/Snoopy、Miffy/,'嵐山'],[/任天堂/,'任天堂'],[/八橋|京都車站伴手禮/,'八ツ橋'],[/阿闍梨餅/,'阿闍梨餅'],[/Malebranche|茶之菓/,'マールブランシュ'],[/辻利/,'抹茶'],[/よーじや/,'祇園'],[/巧克力.*清水|SNOOPY 巧克力/,'産寧坂'],
+/* 沖繩 */
+[/牧志/,'第一牧志公設市場'],[/沖繩麵/,'沖縄そば'],[/Steak|牛排/,'ステーキ'],[/Taco|塔可飯/,'タコライス'],[/Blue Seal/,'アイスクリーム'],[/蝦蝦飯/,'古宇利島'],[/A&W/,'ハンバーガー'],[/鬆餅/,'ホットケーキ'],[/可麗露|港川/,'カヌレ'],[/雪鹽|塩屋/,'雪塩'],[/花生豆腐/,'ジーマーミ豆腐'],[/泊港/,'刺身'],[/糸滿/,'糸満漁港'],[/豬肉蛋飯糰|Potama/,'おにぎり'],[/阿古豬/,'アグー'],[/Depot Island|美國村/,'美浜アメリカンビレッジ'],[/來客夢/,'イオンモール沖縄ライカム'],[/瀨長島/,'瀬長島'],[/DFS/,'おもろまち駅'],[/PARCO CITY/,'サンエー浦添西海岸 PARCO CITY'],[/Calbee/,'ポテトチップス'],[/平和通|櫻坂/,'那覇市'],[/壺屋/,'壺屋焼'],[/iias/,'イーアス沖縄豊崎'],[/國際通/,'国際通り'],[/美麗海水族館周邊/,'海洋博公園'],
+/* 福岡・熊本 */
+[/一蘭/,'一蘭'],[/大砲/,'久留米ラーメン'],[/一双|Shin Shin|一幸舍|博多拉麵/,'博多ラーメン'],[/明太/,'辛子明太子'],[/牛腸鍋/,'もつ鍋'],[/雞皮/,'焼き鳥'],[/屋台/,'屋台'],[/梅枝餅/,'梅ヶ枝餅'],[/柳川/,'柳川市'],[/燒咖哩/,'焼きカレー'],[/うどん/,'博多うどん'],[/生乳捲/,'ロールケーキ'],[/起司蛋糕/,'チーズケーキ'],[/草莓大福/,'いちご大福'],[/旦過/,'旦過市場'],[/水炊/,'水炊き'],[/黑亭|桂花/,'熊本ラーメン'],[/馬肉/,'馬刺し'],[/蜂樂/,'今川焼き'],[/赤牛/,'あか牛'],[/努努雞/,'唐揚げ'],[/草千里/,'草千里ヶ浜'],[/長崎次郎/,'長崎次郎書店'],[/天神地下街/,'天神地下街'],[/運河城/,'博多駅'],[/LaLaport|鋼彈/,'ショッピングセンター'],[/MING|博多站|櫛田/,'博多駅'],[/鳥栖/,'鳥栖プレミアム・アウトレット'],[/鈴懸|和菓子/,'和菓子'],[/茅乃舍|高湯/,'鰹節'],[/熊本熊/,'鶴屋百貨店'],[/陣太鼓/,'熊本市'],[/辛子蓮根/,'辛子蓮根'],[/牡蠣/,'カキ (貝)'],[/糸島|海邊咖啡店|^看夕陽/,'桜井二見ヶ浦'],[/入湯手形|巴士上山|巴士下山/,'黒川温泉'],[/ゆふいん/,'由布院駅'],[/渡輪/,'能古島'],
+/* 北海道 */
+[/二條.*市場|二條市場/,'二条市場'],[/湯咖哩/,'スープカレー'],[/成吉思汗/,'ジンギスカン (料理)'],[/味噌拉麵|拉麵橫丁/,'札幌ラーメン'],[/鮭魚卵|はちきょう/,'イクラ'],[/判官/,'北海道神宮'],[/LeTAO/,'ルタオ'],[/旭川拉麵/,'旭川ラーメン'],[/夜芭菲/,'パフェ'],[/場外市場/,'海鮮丼'],[/炸半雞|若雞時代/,'フライドチキン'],[/迴轉壽司/,'寿司'],[/三明治/,'サンドイッチ'],[/泡芙/,'シュークリーム'],[/出拔小路/,'小樽運河'],[/起司塔/,'タルト (洋菓子)'],[/狸小路/,'狸小路商店街'],[/北一硝子/,'ガラス工芸'],[/音樂盒/,'小樽オルゴール堂'],[/JR Tower|JR 塔|札幌站/,'JRタワー'],[/地下街 Pole Town|札幌地下街/,'大通公園'],[/ROYCE|Royce/,'ロイズコンフェクト'],[/北菓樓/,'北菓楼'],[/三方六|柳月/,'バウムクーヘン'],[/堺町/,'小樽市'],[/六花亭/,'マルセイバターサンド'],[/白色戀人/,'白い恋人'],[/特急到旭川/,'旭川駅'],[/堆雪人|雪地健行/,'滝野すずらん丘陵公園'],[/圓山/,'円山公園 (札幌市)'],[/滑雪|山上午餐/,'サッポロテイネ'],[/河童 Liner|回.*泡湯/,'定山渓温泉'],[/啤酒園/,'サッポロビール博物館'],[/海鮮早餐|海鮮丼/,'海鮮丼'],[/回札幌/,'札幌駅'],
+/* 名古屋 */
+[/鰻魚/,'ひつまぶし'],[/味噌豬排/,'味噌カツ'],[/手羽先/,'手羽先唐揚げ'],[/味噌煮込/,'味噌煮込みうどん'],[/台灣拉麵/,'台湾ラーメン'],[/Komeda/,'コメダ珈琲店'],[/犬山城下町/,'犬山城'],[/火車便當/,'駅弁'],[/炸蝦/,'エビフライ'],[/御手洗糰子/,'みたらし団子'],[/飛驒牛|丸明/,'飛騨牛'],[/親子丼/,'親子丼'],[/きしめん/,'きしめん'],[/舩坂|酒藏/,'日本酒'],[/大須/,'大須商店街'],[/高島屋|Gate Tower|大名古屋/,'JRセントラルタワーズ'],[/蝦仙貝/,'えびせんべい'],[/常滑 AEON/,'イオンモール常滑'],[/常滑/,'やきもの散歩道'],[/長島/,'三井アウトレットパーク ジャズドリーム長島'],[/MIRAI TOWER|榮商圈/,'名古屋テレビ塔'],[/PARCO/,'名古屋パルコ'],[/迷你樂園|駕訓學校|開園就進去/,'レゴランド・ジャパン'],[/駕駛模擬器/,'リニア・鉄道館'],[/魔女之谷/,'愛・地球博記念公園'],[/兒童動物園/,'東山動植物園'],[/三光稻荷/,'犬山城'],[/白川公園/,'名古屋市科学館'],[/到岐阜/,'岐阜駅'],[/名古屋站|回名古屋|回市區/,'名古屋駅'],
+/* 其他行程點 */
+[/超級任天堂/,'ユニバーサル・スタジオ・ジャパン'],[/哈利波特魔法世界/,'ユニバーサル・スタジオ・ジャパン'],[/樂高樂園探索中心/,'天保山マーケットプレース'],[/神戶麵包超人/,'神戸アンパンマンこどもミュージアム&モール'],[/福岡麵包超人/,'博多リバレイン'],[/名古屋麵包超人/,'名古屋アンパンマンこどもミュージアム&パーク'],[/光之遊樂園/,'ひらかたパーク'],[/梅田/,'梅田'],[/奈良町/,'猿沢池'],[/回大阪|南海、JR/,'関西空港駅'],[/回京都站|京都站/,'京都駅'],[/嵐山/,'嵐山'],[/回市區吃晚餐|回京都晚餐/,'先斗町'],[/伏見稻荷/,'伏見稲荷大社'],[/宇治/,'宇治市'],[/東寺/,'東寺'],[/翡翠海灘/,'海洋博公園'],[/鳳梨園/,'パイナップル'],[/新原海灘/,'南城市'],[/鯨魚造型玻璃船/,'ブセナ海中公園'],[/還車、去機場/,'那覇空港'],[/海景咖啡|海邊咖啡午餐/,'南城市'],[/日落海灘|北谷/,'北谷町'],[/河口湖/,'河口湖'],[/貓街|奧澀谷/,'原宿'],[/池袋/,'池袋'],[/城堡投影/,'シンデレラ城'],[/夢幻泉鄉|大樹下的遊行/,'z:東京迪士尼海洋'],[/難波 PARKS/,'なんばパークス'],[/道頓堀/,'道頓堀'],[/難波一帶|心齋橋/,'心斎橋筋商店街'],[/天神/,'天神 (福岡市)'],[/薄野/,'すすきの'],
+/* 機場、第一天最後一天的通用格 */
+[/抵達成田/,'成田国際空港'],[/抵達羽田/,'東京国際空港'],[/抵達關西/,'関西国際空港'],[/抵達福岡/,'福岡空港'],[/抵達熊本/,'熊本空港'],[/抵達那霸/,'那覇空港'],[/抵達新千歲/,'新千歳空港'],[/抵達中部/,'中部国際空港'],[/便利商店|直接進飯店/,'おにぎり'],[/寄放/,'コインロッカー'],[/整理行李|退稅/,'免税店'],[/睡飽|吃早餐/,'朝食'],[/居酒屋/,'居酒屋'],[/燒肉/,'焼肉'],[/拉麵|麵家|麵屋/,'ラーメン'],[/咖啡/,'喫茶店'],[/壽司/,'寿司'],[/寶可夢中心/,'ポケモンセンター'],[/唐吉訶德/,'ドン・キホーテ (企業)'],[/Outlet/,'アウトレットモール'],[/抹茶/,'抹茶'],[/烏龍/,'うどん'],[/美食街/,'フードコート'],[/購物中心/,'ショッピングセンター']];
+const WKFOOD={'東京':'寿司','大阪':'たこ焼き','京都':'おばんざい','福岡':'博多ラーメン','沖繩':'沖縄そば','北海道':'スープカレー','名古屋':'ひつまぶし'};
+function wkAuto(pre,name,note){const k=pre+name;if(WKI[k])return k;try{if(/吃第一餐/.test(name)){const kk='FOOD|'+S.city;WKI[kk]='j:'+WKFOOD[S.city];return kk}}catch(e){}
+  try{if(pre==='S|'&&/^入住/.test(name)){const kk=S.city+'|'+baseOf()+'*';if(WKI[kk])return kk}
+    if(pre==='S|'&&/去機場|前往機場/.test(name)){const T={NRT:'成田国際空港',HND:'東京国際空港',KIX:'関西国際空港',FUK:'福岡空港',OKA:'那覇空港',CTS:'新千歳空港',NGO:'中部国際空港',KMJ:'熊本空港'},CA={'東京':'NRT','大阪':'KIX','京都':'KIX','福岡':'FUK','沖繩':'OKA','北海道':'CTS','名古屋':'NGO'},ap=(S.fb&&S.fb[2])||CA[S.city],kk='AIR|'+ap;if(T[ap]){WKI[kk]='j:'+T[ap];return kk}}}catch(e){}
+  for(const s of [name,name+' '+(note||'')])for(const [re,t] of WKR)if(re.test(s)){WKI[k]=/^z:/.test(t)?t:'j:'+t;return k}return ''}
+(()=>{try{for(const c in CT)for(const g of ['family','adult'])for(const p of CT[c].pool[g]||[])for(const s of p.spots||[])if(!/^開園前|^先衝|^午餐用|^下午看|^挑排隊|^行動點餐|^按預約|^尊享卡|^下午挑|^夜間表演|^晚餐$|^回飯店|^角色餐廳|^展示大廳|^搭巴士回|^恐龍探險|^高空溜索/.test(s[0]))wkAuto('S|',s[0])}catch(e){}})();
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -2254,7 +2286,7 @@ function screen(){
 
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
-  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;
@@ -2712,10 +2744,10 @@ function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.
   ${P.length?`<p class="note" style="margin:12px 0 6px">剩下的天數想偏哪種玩法？</p><div class="chips">${[['','都可以'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div>`:''}</div>`}
 const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
 function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id);if(!e.length&&!b.length)return'';
-  const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</a>`).join('');
+  const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
-function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">整理自近一年台灣旅遊 YouTuber 最常推薦的店，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details></div>`}
+function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">整理自近一年台灣旅遊 YouTuber 最常推薦的店，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-11-30 實查：Google 航班 桃園出發、12/1 去 12/5 回、直飛、1 位成人來回含稅；Booking 同日期 2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-01',LM_CHECKED='11/30';

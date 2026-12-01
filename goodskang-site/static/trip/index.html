@@ -264,6 +264,7 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .slot p{margin:3px 0 0;font-size:15px}
 .rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
 .rest .time,.rest h3{color:var(--sub)}
+.seasn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(214,40,57,.10);font-size:14px;line-height:1.7}.seasn b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}
 .voice{margin:12px 0 4px;border:1px solid var(--line,#e6e1d6);border-radius:12px;padding:0 14px;font-size:14.5px;background:var(--card,#fff)}
 .voice summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;min-height:44px}
 .voice summary::-webkit-details-marker{display:none}
@@ -1095,7 +1096,7 @@ const C=()=>CT[S.city]||CT['東京'];
 const isTYO=()=>!!C().tokyo;
 function useCity(){
   const c=C();if(!AIC0)AIC0={...AREA_IC};
-  POOL=c.pool;STAYS=c.stays;BASES=c.bases;DEST=c.dest;ROUTE=c.route;COST.from=c.from;
+  POOL=seasonPool(c.pool);STAYS=c.stays;BASES=c.bases;DEST=c.dest;ROUTE=c.route;COST.from=c.from;
   RKEY=c.rkey||Object.fromEntries(c.stays.map(x=>[x.id,x.id]));MAPPOS=c.mappos||{};BASEPOS=c.basepos||{};
   AREA_IC={...AIC0};[...c.pool.family,...c.pool.adult].forEach(p=>{if(p.ic)AREA_IC[p.id]=p.ic});
   if(S.stay&&!STAYS.some(x=>x.id===S.stay))S.stay=null;
@@ -1827,7 +1828,7 @@ const WX={'東京':'10/1/1/1,12/3/7/2,14/7/15/1,20/12/13/0,25/16/8/0,24/19/17/0,
 function wxOf(){const w=WX[S.city];if(!w||!S.date)return null;const m=+S.date.slice(5,7),[hi,lo,rain,snow]=w.split(',')[m-1].split('/').map(Number);return {m,hi,lo,rain,snow}}
 function wxCard(){const x=wxOf();if(!x)return'';const kid=plan&&plan.fam;
   const wear=x.hi<=3?'羽絨外套、毛帽、手套、圍巾全上，鞋子要防滑防水；室內暖氣很強，裡面穿薄的、用洋蔥式穿法':x.hi<=12?'厚外套或羽絨外套加圍巾；室內和電車暖氣強，裡面穿薄長袖，方便穿脫':x.hi<=18?'薄外套加長袖，早晚溫差大，多帶一件針織衫':x.hi<=25?'短袖或薄長袖，帶一件薄外套進冷氣房':'短袖、帽子、防曬；室外很悶熱，帶小風扇和水';
-  return `<div class="card wxc" id="wxCard"><h2 class="sec">${x.m} 月的${S.city}穿什麼？</h2><div class="wxr"><div><b>${x.hi}°C</b><small>白天</small></div><div><b>${x.lo}°C</b><small>早晚</small></div><div><b>${x.rain} 天</b><small>這個月下雨</small></div>${x.snow?`<div><b>${x.snow} 天</b><small>下雪</small></div>`:''}</div><p class="note" style="margin:10px 0 0">${wear}。${x.rain>=14?'這個月大約每兩天就有一天下雨，折傘放包包，行程裡留一天室內的當備案。':x.rain>=8?'偶爾下雨，帶一把折傘。':''}${x.snow>=5?'路面會積雪結冰，'+(kid?'推車很難推，小小孩用背巾比較實際。':'走路放慢、鞋底要有紋路。'):''}</p><p class="note" style="margin:6px 0 0;font-size:12px">數字是去年同一個月的實際平均（Open-Meteo 歷史天氣），市中心通常再高 1～3 度；出發前一週再看一次預報。</p></div>`}
+  return `<div class="card wxc" id="wxCard"><h2 class="sec">${x.m} 月的${S.city}穿什麼？</h2><div class="wxr"><div><b>${x.hi}°C</b><small>白天</small></div><div><b>${x.lo}°C</b><small>早晚</small></div><div><b>${x.rain} 天</b><small>這個月下雨</small></div>${x.snow?`<div><b>${x.snow} 天</b><small>下雪</small></div>`:''}</div>${seasonNote()?`<p class="seasn"><b>${x.m} 月去要知道</b>${esc(seasonNote())}</p>`:''}<p class="note" style="margin:10px 0 0">${wear}。${x.rain>=14?'這個月大約每兩天就有一天下雨，折傘放包包，行程裡留一天室內的當備案。':x.rain>=8?'偶爾下雨，帶一把折傘。':''}${x.snow>=5?'路面會積雪結冰，'+(kid?'推車很難推，小小孩用背巾比較實際。':'走路放慢、鞋底要有紋路。'):''}</p><p class="note" style="margin:6px 0 0;font-size:12px">數字是去年同一個月的實際平均（Open-Meteo 歷史天氣），市中心通常再高 1～3 度；出發前一週再看一次預報。</p></div>`}
 /* 區塊導覽：點了跳過去 */
 function secNav(){const L=[['dayTop','每天行程'],['bookTop','先搶的票'],['stayTop','住哪裡'],['trafTop','交通'],['wxCard','天氣穿著'],['flc','機票'],['passCard','花費明細'],['eatTop','必吃必買']];return `<div class="secnav" role="navigation" aria-label="跳到">${L.map(([id,l])=>`<button type="button" data-sec="${id}">${l}</button>`).join('')}</div>`}
 /* 這份行程有沒有幫到你：送 GA 事件，之後看得到數字 */
@@ -2389,6 +2390,118 @@ Object.assign(VOICE,{
 });
 })();
 
+/* ===== 2026-12-01 季節引擎：同一個城市，不同月份給不同的行程、文字和提醒 =====
+   起因：北海道的行程全部是用冬天寫的，7 月去的人會看到「整片雪原」「企鵝散步」「補買雪靴」。
+   來源：旭山動物園開園期間（旭川市公告、2026/2027）、瀧野鈴蘭丘陵公園 2026 夏期公告、富田農場薰衣草東部 2026 開園期間、四季彩之丘 2026 入園費、積丹一日巴士團 2026 行程 */
+const MON=()=>S.date?+S.date.slice(5,7):new Date().getMonth()+1;
+function tripMDs(){const a=[];if(!S.date)return a;for(let i=0;i<(S.days||1);i++)a.push(addDays(S.date,i).slice(5));return a}
+const mdIn=(md,r)=>r[0]<=r[1]?(md>=r[0]&&md<=r[1]):(md>=r[0]||md<=r[1]);
+function inSeason(p){if(p.mon&&!p.mon.includes(MON()))return false;if(p.off){const ds=tripMDs();if(ds.length&&ds.every(d=>p.off.some(r=>mdIn(d,r))))return false}return true}
+function seasonPool(pool){const r=(SEAS[S.city]||[]).find(x=>x.m.includes(MON())),top=r&&r.top||[];const f=L=>{const a=L.filter(inSeason);return top.length?[...top.map(id=>a.find(p=>p.id===id)).filter(Boolean),...a.filter(p=>!top.includes(p.id))]:a};return{family:f(pool.family),adult:f(pool.adult)}}
+/* 第幾個星期幾（例：每月第 2、4 個週三） */
+const nthDow=(iso,dow,ns)=>{const d=new Date(iso+'T00:00:00Z');return d.getUTCDay()===dow&&ns.includes(Math.ceil(d.getUTCDate()/7))};
+/* 行程日落在休園期間：排的時候避開，避不開就在當天提醒 */
+function offNote(p,iso){if(!p||!p.off||!iso)return'';const md=iso.slice(5),r=p.off.find(r=>mdIn(md,r));return r?`這天（${+md.slice(0,2)}/${+md.slice(3)}）在休園期間（${+r[0].slice(0,2)}/${+r[0].slice(3)}～${+r[1].slice(0,2)}/${+r[1].slice(3)}），請把這個行程換到別天或換別的玩法。`:''}
+const SEAS={};
+function applySeason(city){const c=CT[city],rules=SEAS[city];if(!c||!rules)return;const done=new Set();
+  for(const g of ['family','adult'])for(const p of c.pool[g]){if(done.has(p))continue;done.add(p);
+    const base={name:p.name,t:p.t,spots:p.spots,sc:p.sc,area:p.area},cache={};
+    const cur=()=>{const m=MON();if(cache[m])return cache[m];const r=rules.find(x=>x.m.includes(m));let v=base;
+      if(r){const pv=(r.plans&&r.plans[p.id])||{};const sp=(pv.spots||base.spots).map(s=>[0,1,2].map(i=>(r.swap||[]).reduce((y,[a,b])=>y.split(a).join(b),s[i]||'')));
+        v={name:pv.name||base.name,area:pv.area||base.area,sc:pv.sc||r.sc&&base.sc==='snow'&&r.sc||base.sc,t:pv.spots?(pv.t||(base.t&&base.t.length===sp.length?base.t:undefined)):base.t,spots:sp}}
+      return cache[m]=v};
+    for(const k of ['name','t','spots','sc','area'])Object.defineProperty(p,k,{get(){return cur()[k]},set(x){base[k]=x;for(const m in cache)delete cache[m]},configurable:true,enumerable:true})}}
+/* ---------- 北海道 ---------- */
+(()=>{const H=CT['北海道'];if(!H)return;
+const G=[4,5,6,7,8,9,10,11],SU=[6,7,8,9],SH=[4,5,10,11];
+const find=id=>[...H.pool.family,...H.pool.adult].filter(p=>p.id===id);
+find('teine').forEach(p=>p.mon=[12,1,2,3]);
+find('maruyama').forEach(p=>p.clx=iso=>nthDow(iso,3,[2,4]));
+find('asahiyama').forEach(p=>p.off=[['04-08','04-28'],['11-04','11-10'],['12-30','01-01']]);
+find('takino').forEach(p=>p.off=[['04-01','04-18'],['11-11','12-22']]);
+const SHK={id:'shakotan',area:'積丹',name:'積丹半島：神威岬＋海膽丼一日團',sc:'sea',ic:'wave',mon:[6,7,8,9],t:['08:30','11:30','13:00','15:00'],spots:[
+  ['札幌站搭一日觀光巴士','積丹半島在小樽再過去，沒有電車，路線巴士班次很少。札幌站北口出發的一日觀光巴士最省事，來回大約 9～10 小時；中央巴士的定期觀光巴士每年 5～9 月開。','一定要先訂，7、8 月的週末很快滿。自己租車從札幌開單程約 2 小時。'],
+  ['島武意海岸','穿過一條人走的小隧道，眼前突然出現「積丹藍」的海和斷崖，是日本海岸百選。可以走階梯下到海邊，上來很喘。',''],
+  ['海膽丼午餐','積丹的海膽只有 6～8 月開放捕撈，這三個月才吃得到當地現剝的生海膽丼；9 月以後來，吃到的是海鮮丼或別的產地的海膽。','當季海膽丼價格每天不同、不便宜；跟團要看清楚行程含的是海膽丼還是海鮮丼。'],
+  ['神威岬','從停車場沿著稜線上的步道走到岬角盡頭大約 20～30 分鐘，兩邊都是海，盡頭是燈塔和立在海上的神威岩。','風大或起霧時步道的門會關，只能走到入口的「女人禁制之門」；一路上下坡、沒有遮蔭，穿好走的鞋、帶帽子和水。']]};
+H.pool.adult.push(SHK);H.pool.family.push({...SHK,spots:SHK.spots.map(s=>s.slice())});
+H.dest.shakotan='神威岬';H.route.shakotan={sapporo:'參加札幌站北口出發的一日觀光巴士，來回約 9～10 小時',susukino:'先到札幌站北口集合，再同上',otaru:'部分一日團會停小樽站接人；或 JR 到札幌站集合',tip:'沒有電車到積丹，自己搭路線巴士要在小樽或余市轉車、班次很少，不建議。'};
+Object.assign(WKI,{'北海道|shakotan':'j:神威岬','S|札幌站搭一日觀光巴士':'j:積丹町','S|島武意海岸':'j:島武意海岸','S|海膽丼午餐':'j:ウニ','S|神威岬':'j:神威岬',
+ 'S|富田農場（ファーム富田）':'j:ファーム富田','S|四季彩之丘':'j:四季彩の丘','S|白金青池、白鬚瀑布':'j:青い池','S|兒童谷大型遊具':'j:滝野すずらん丘陵公園','S|Country Garden 花田':'j:チューリップ','S|蘆別瀑布、玩水':'j:アシリベツの滝'});
+const BIEI_SU={name:'富良野薰衣草＋美瑛青池一日團',area:'富良野・美瑛',sc:'kichijoji',t:['08:00','11:00','14:00','傍晚'],spots:[
+  ['富田農場（ファーム富田）','富良野最有名的花田，免費入園、不用預約。薰衣草通常 6 月下旬開始開，7 月上旬到中旬最滿，8 月上旬收割完；其他時候有罌粟、鼠尾草、波斯菊排成的彩色花帶。必吃薰衣草霜淇淋和富良野哈密瓜。','7 月的週末停車場和周邊道路會大塞車，一日團通常只停 60～90 分鐘。7 月下旬以後才到，大片的薰衣草已經在收割。'],
+  ['四季彩之丘','美瑛丘陵上像彩虹一樣一條一條的花田，可以搭拖拉機巴士繞一圈，旁邊有羊駝牧場。7～9 月要收入園費：高中生以上 ¥800、中小學生 ¥500。','售票機不收信用卡，帶現金。'],
+  ['白金青池、白鬚瀑布','青池的藍色在晴天、沒下雨的日子最明顯，下過大雨會變混濁；再往上 5 分鐘車程是白鬚瀑布，地下水從岩壁流進藍色的美瑛川。','青池停車場要收費，中午前後最擠。'],
+  ['旭川拉麵晚餐','一日團回程多半經過旭川，可以在這裡吃完拉麵再回札幌。','']]};
+const BIEI_SH={name:'美瑛青池・白鬚瀑布一日團',sc:'kichijoji',spots:[
+  ['白金青池','藍色的池子裡立著一根根枯木。5 月融雪後顏色最藍，10 月周圍的落葉松變成金黃色；11 月起晚上有點燈。','4 月和 11 月山上還可能下雪、路面結冰，跟團比自己開車安全。'],
+  ['白鬚瀑布','地下水從岩壁縫隙流出來，落進顏色偏藍的美瑛川。',''],
+  ['四季彩之丘、聖誕樹之木','美瑛的丘陵景色：4 月是殘雪和剛翻過的田，5 月起才有花；10 月到隔年 6 月不收入園費。那棵孤零零的聖誕樹之木只能在路邊拍，不能走進田裡。',''],
+  ['旭川拉麵晚餐','一日團回程多半經過旭川，可以在這裡吃完拉麵再回札幌。','']]};
+const TAKINO_G={name:'瀧野鈴蘭丘陵公園：花田＋大型遊具',sc:'kichijoji',spots:[
+  ['兒童谷大型遊具','北海道唯一的國營公園。兒童谷有彩虹色的大網巢、彈跳白蛋、長溜滑梯和地下隧道，室內外都有，小孩可以玩掉一整個上午。15 歲以上 ¥450、未滿 15 歲免費。','夏季開園大約 4 月下旬～11/10，9:00～17:00（6～8 月到 18:00）；4 月上旬、11/11～12/22 換季休園。'],
+  ['Country Garden 花田','5 月中下旬是 23 萬株鬱金香，之後夏天的向日葵和鼠尾草、秋天的波斯菊和掃帚草輪流開。','園區很大，入口可以租腳踏車；花況每年不同，出發前看官網的開花情報。'],
+  ['蘆別瀑布、玩水','蘆別瀑布是日本瀑布百選，停車場走過去約 10 分鐘；7、8 月有小孩可以下去踩水的小溪和草地上的水樂園。','夏天帶換洗衣物和毛巾。']]};
+const SW=[
+ ['，車窗外整片雪原','，一路是石狩平原的田野和丘陵'],
+ ['早上 8 點左右的班次出發，才來得及 10:30 開園。','夏季 9:30 開園，搭早上 7、8 點的班次最剛好。'],
+ ['北極熊跳水、海豹從圓柱水管游過去；冬天還有企鵝散步。冬季 10:30～15:30，15:00 停止入園。','北極熊跳水、海豹從圓柱水管游過去、企鵝在水中隧道頭上游。4/29～10/15 是 9:30～17:15、10/16～11/3 到 16:30，都是 16:00 停止入園；大人 ¥1,000。企鵝散步只有冬天積雪期才有。'],
+ ['中學生以下免費；12/30～1/1 休園。','中學生以下免費；每年 4/8～4/28、11/4～11/10 休園，8/10～8/16 有夜間開園到 21:00。'],
+ ['冬季 10:30～15:30，企鵝散步。','北極熊跳水、海豹游過圓柱水管、企鵝在水中隧道頭上游。4/29～10/15 是 9:30～17:15（16:00 停止入園），大人 ¥1,000、中學生以下免費；企鵝散步只有冬天才有。每年 4/8～4/28、11/4～11/10 休園。'],
+ ['，天冷吃剛好',''],
+ ['石造倉庫和運河，冬天下雪最有感覺。','石造倉庫和運河，白天可以搭運河遊船，傍晚點燈後最好拍。'],
+ ['坡道結冰很滑，鞋底要有防滑。','小樽坡道多，穿好走的鞋。'],
+ ['冬天整片雪地可以堆雪人；2 月初是札幌雪祭。再往南走到中島公園，冬天整片雪地，','橫跨 13 個街區的帶狀公園，有噴水池、花壇和大草地；通常 4 月下旬到 10 月中有賣烤玉米的攤車，7 月下旬到 8 月中整座公園變成露天啤酒花園。再往南走到中島公園，'],
+ ['2027 年雪祭是 2/4～2/11。','啤酒花園和各種祭典的日期每年不同，出發前看札幌觀光協會的公告。'],
+ ['2 月初雪祭期間大雪像。再往南走到中島公園，冬天整片雪地，','帶狀公園裡有噴水池和花壇，通常 4 月下旬到 10 月中有烤玉米攤車、7 月下旬到 8 月中是露天啤酒花園。再往南走到中島公園，'],
+ ['；下雪天逛街不用撐傘','；下雨天逛街不用撐傘'],
+ ['，冬天動物特別有精神。冬季 9:30～16:00。','。3～10 月 9:30～16:30、11～2 月到 16:00。'],
+ ['雪中的神社很美，','參道兩旁是高大的原生林，5 月初是札幌的賞櫻名所，'],
+ ['冬天步道結冰，要穿防滑鞋。','硫磺味很重；步道有階梯，推車不好走。'],
+ ['山頂很冷，帽子手套要戴。','山頂風大，夏天也帶一件薄外套。'],
+ ['看完夜景山上很冷，早點回飯店泡澡。','看完夜景搭纜車下山，回薄野吃宵夜或回飯店休息。'],
+ ['，冬天整個園區像童話','，夏天中庭的玫瑰花園很漂亮'],
+ ['，冬天雪景很安靜','，夏天走在裡面很涼快'],
+ ['銀杏大道、校園雪景，免費進去散步。','白楊林道、大草地和小河，免費進去散步；10 月下旬到 11 月初銀杏大道整條變成金黃色。']];
+SEAS['北海道']=[{m:SU,sc:'kichijoji',swap:SW,top:['odori','otaru','biei','asahiyama','shakotan'],plans:{biei:BIEI_SU,takino:TAKINO_G}},{m:SH,sc:'kichijoji',swap:SW,plans:{biei:BIEI_SH,takino:TAKINO_G}}];
+applySeason('北海道');
+/* 城市層級的文字、願望清單、玩法也跟著季節換 */
+const snow=()=>[12,1,2,3].includes(MON());
+const cv=(k,w,g)=>Object.defineProperty(H,k,{get(){return snow()?w:g},configurable:true,enumerable:true});
+cv('early',H.early,'新千歲機場到市區要 40 分鐘，機場本身很好逛，起飛前 3 個半小時出發');
+cv('firstFam',H.firstFam,['札幌站周邊','JR 塔、大丸百貨都在站邊，吃湯咖哩，順便買好隔天要用的東西。']);
+const W0=WISH['北海道'],P0=PRESETS['北海道'];
+Object.defineProperty(WISH,'北海道',{get(){const m=MON();if(snow())return W0;return [...W0.filter(w=>w[0]!=='ski').map(w=>w[0]==='snow'?['snow','瀧野公園花田・大型遊具',w[2],w[3]]:w[0]==='biei'?['biei',SU.includes(m)?'富良野薰衣草・美瑛青池':'美瑛・青池',w[2],w[3]]:w),...(SU.includes(m)?[['shakotan','積丹神威岬・海膽丼','shakotan','shakotan']]:[])]},configurable:true,enumerable:true});
+Object.defineProperty(PRESETS,'北海道',{get(){if(snow())return P0;const su=SU.includes(MON());return [['first','第一次來',['odori','otaru','asahiyama','biei']],['park',su?'花田大自然':'大自然',su?['biei','shakotan','takino','asahiyama']:['biei','takino','asahiyama','noboribetsu']],['food','吃貨購物',['odori','otaru','beer']],['out','溫泉放鬆',['noboribetsu','jozankei']],['new','近一年新玩法',['jogai','shiroi','royce']]]},configurable:true,enumerable:true});
+/* 重複的店合併 */
+const E=EATBUY['北海道'];if(E){E.eat=E.eat.filter(x=>!['海味はちきょう','Sandria 三明治','若雞時代 なると','神宮茶屋 判官餅'].includes(x[0]));E.buy=E.buy.filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i);
+  E.eat.push(['富良野哈密瓜、薰衣草霜淇淋','biei','6～9 月限定，富田農場裡就有'],['積丹海膽丼','shakotan','6～8 月才有當地現剝的生海膽'],['大通公園烤玉米','odori','4 月下旬～10 月中的攤車'])}
+Object.assign(WKI,{'E|富良野哈密瓜、薰衣草霜淇淋':'j:ファーム富田','E|積丹海膽丼':'j:ウニ','E|大通公園烤玉米':'j:トウモロコシ'});
+})();
+/* ---------- 這個月去要知道的事（放在天氣卡裡） ---------- */
+const SEASON_NOTE=(()=>{
+ const HON=['新年 1/1～1/3 很多餐廳、小店和市場休息，百貨有福袋和冬季折扣；一年最冷，但晴天多。','梅花季，是一年裡觀光客最少、房價最便宜的時候；中旬起花粉很多，會過敏的人帶口罩。','下旬櫻花開始開，機票和房價從這時候漲；日本學校放春假，樂園人多。','上旬是櫻花滿開到飄落，全年人最多的時候之一；4/29 起是黃金週連假，日本人大移動，住宿最貴。','5/3～5/6 黃金週過後，是天氣最舒服、人也變少的時候；紫藤、杜鵑、新綠。','中旬起梅雨，大約每兩天下一次雨，行程裡留室內備案；繡球花季。','中旬梅雨結束就直接變酷暑，白天常超過 33 度；下旬起日本暑假，樂園大排長龍，各地有煙火大會和祭典。','全年最熱，中午盡量排室內；8/11～8/16 盂蘭盆節連假，新幹線和飯店最滿；也是颱風季。','還是很熱，颱風最多的月份，班機有機會延誤取消，買不便險；下旬有連假。','天氣穩定、不冷不熱，是最舒服的月份之一；下旬起萬聖節活動。','下旬到 12 月初是紅葉最紅的時候，熱門景點人擠人、房價也貴；早晚要穿外套。','聖誕點燈到 12/25；12/29 起到新年很多店提早關門或休息，12/31 晚上電車有加班車。'];
+ const ov=(base,o)=>base.map((x,i)=>o[i+1]||x);
+ return {
+ '東京':ov(HON,{3:'東京櫻花通常 3 月下旬開、4 月初滿開，機票和房價從這時候漲；日本學校放春假，迪士尼人很多。',11:'明治神宮外苑的銀杏通常 11 月下旬最黃，紅葉 11 月底到 12 月上旬；早晚要穿外套。'}),
+ '大阪':ov(HON,{3:'大阪櫻花通常 3 月底開、4 月初滿開，大阪城公園和造幣局最有名；日本春假，環球影城人很多。'}),
+ '京都':ov(HON,{4:'上旬櫻花滿開，清水寺、嵐山、哲學之道人擠人，公車常擠不上去，盡量搭地鐵和電車；4/29 起黃金週。',7:'整個 7 月是祇園祭，7/17 和 7/24 是山鉾巡行，那幾天市中心交通管制、飯店最貴；京都盆地又悶又熱。',11:'下旬到 12 月初紅葉最紅，是京都一年最擠的時候：東福寺、永觀堂、清水寺都要排隊，飯店要很早訂。'}),
+ '名古屋':ov(HON,{3:'名古屋櫻花通常 3 月下旬開，名古屋城和鶴舞公園是名所；日本春假，樂高樂園人多。'}),
+ '福岡':ov(HON,{3:'福岡櫻花通常 3 月下旬開，舞鶴公園和西公園是名所。',7:'7/1～7/15 是博多祇園山笠，7/15 清晨的「追山笠」最有名；梅雨大約 7 月中結束，之後很熱。',11:'11 月中下旬九州場所相撲在福岡；紅葉在 11 月下旬，太宰府的光明禪寺最有名。'}),
+ '熊本':ov(HON,{3:'熊本城櫻花通常 3 月下旬開；阿蘇的草原 3 月會燒山（野燒），之後才慢慢變綠。',6:'6 月到 7 月中是梅雨，九州的雨特別大，阿蘇常起霧看不到火口，山區行程要有備案。',7:'中旬梅雨結束後很熱；阿蘇草千里這時候最綠，山上比市區涼。',11:'阿蘇、高千穗的紅葉在 11 月上中旬；早晚山上已經很冷。'}),
+ '沖繩':['一年最冷也只有 15～20 度，不能下水，但有賞鯨船（1～3 月）；1 月下旬到 2 月是全日本最早的櫻花，風大要帶外套。','賞鯨季、職棒春訓；還不能下水，海邊風大，是房價最便宜的時候。','中旬起各海灘陸續「開海」，但水還很冷；白天短袖、早晚薄外套。','白天 25 度上下，可以下水了，是梅雨前最舒服的月份；月底起黃金週房價變貴。','黃金週後大約 5 月中進入梅雨，到 6 月下旬，常下大雨，海上活動可能取消。','下旬梅雨結束，之後是一年裡海最漂亮、天氣最穩的時候；紫外線很強，防曬衣必備。','海最漂亮的旺季，也是颱風季的開始；租車和飯店要早訂，中午太陽很毒。','旺季加颱風最多的月份，颱風來時班機和海上活動全停，買不便險、行程留彈性。','還能下水，颱風仍然多；9 月中以後人變少、房價下降。','大部分海灘開放到 10 月底，水還是溫的；東北季風開始，北部的海浪變大。','不太能下水了，20～25 度很適合開車兜風；海邊風大。','不能下水；美麗海水族館、國際通有點燈，是淡季、房價便宜。'],
+ '北海道':['一年最冷，整個月都在零下；路面結冰，要穿防滑的雪靴。雪祭在 2 月初，1 月是滑雪和玩雪最好的時候。','2027 年札幌雪祭是 2/4～2/11，那一週札幌的飯店最貴、要很早訂；小樽雪燈之路也在 2 月中。','雪還很厚，滑雪場開到月底或 4 月；白天開始融雪，路上濕滑泥濘，穿防水的鞋。','雪融得差不多但樹還沒綠，是北海道最尷尬的月份：玩雪設施收了、花還沒開，旭山動物園 4/8～4/28、瀧野公園 4 月上旬休園；月底函館和札幌才開櫻花。','上旬是札幌的櫻花季（比東京晚一個多月），中旬瀧野公園鬱金香；早晚只有個位數，要帶外套。','北海道沒有梅雨，是日本這個月唯一天氣好的地方；6 月中 YOSAKOI 索朗祭，下旬富良野薰衣草開始開，積丹海膽開季。','薰衣草最滿是 7 月上旬到中旬；白天 25 度上下、早晚涼，是北海道的旺季，租車和飯店最貴、要早訂；下旬起大通公園啤酒花園。','向日葵和各色花田，上旬薰衣草收割完；8/11～8/16 盂蘭盆節最擠，積丹海膽到月底。下旬早晚開始轉涼。','中旬以後已經像秋天，大雪山 9 月中下旬就開始紅葉，是全日本最早的；札幌秋季美食祭在大通公園。','定山溪、登別的紅葉在 10 月上中旬，北大銀杏在月底；早晚接近 0 度，要帶厚外套，山上可能下初雪。','初雪的月份，但積雪還不夠玩雪；很多夏季設施收了、冬季的還沒開，旭山動物園 11/4～11/10、瀧野公園 11/11～12/22 休園。下旬札幌白色燈樹節開始。','開始積雪，滑雪場陸續開放（通常 12 月上中旬），瀧野公園 12/23 起冬季開園；大通公園有慕尼黑聖誕市集到 12/25。'],
+ '釜山':['一年最冷但很少下雪，白天約 6 度，海邊風大體感更冷；人少、房價最便宜。新年 1/1 放假。','農曆春節（2027 年是 2/6～2/9）很多餐廳和市場休息，韓國人返鄉，KTX 很難訂。','下旬釜山的櫻花開始開（比首爾早一週），鎮海軍港節在 3 月底到 4 月初。','上旬櫻花滿開，達麥吉路、溫泉川是名所；白天 15～20 度，是最舒服的月份之一。','5/5 兒童節前後樂園和水族館很擠；海雲台沙雕節通常在 5 月下旬。','下旬起梅雨到 7 月中；海水浴場通常 6 月初部分開放、7/1 全面開放。','中旬梅雨結束後很悶熱；7 月底到 8 月初是韓國人的暑假，海雲台沙灘和飯店是一年最擠、最貴的時候。','海水浴場開放到 8 月底；又熱又擠，中午排室內（水族館、百貨、汗蒸幕）。颱風偶爾會來。','中秋連假（2027 年是 9/14～9/16）很多店休息、交通很滿；之後天氣轉涼，很舒服。','釜山國際電影節通常在 10 月上旬；天氣最穩定、不冷不熱。','釜山煙火節通常在 11 月上旬的週六，廣安里周邊那晚飯店很貴、要很早訂；下旬紅葉。','海雲台燈節、南浦洞光復路聖誕樹節；海邊風大，要穿羽絨外套。']}})();
+function seasonNote(){const L=SEASON_NOTE[S.city];if(!L||!S.date)return'';return L[MON()-1]||''}
+
+/* ---------- 休館日補齊：文字裡早就寫了，但排行程時沒避開 ---------- */
+(()=>{const set=(city,id,f)=>{const c=CT[city];if(!c)return;[...c.pool.family,...c.pool.adult].filter(p=>p.id===id).forEach(f)};
+set('名古屋','science',p=>p.cl='mon');set('名古屋','toyota',p=>p.cl='mon');
+set('大阪','nakanoshima',p=>p.cl='mon');set('大阪','kidsplaza',p=>p.clx=iso=>nthDow(iso,1,[2,3]));
+set('東京','kichijoji',p=>{p.cl='tue';const s=p.spots.find(x=>/吉卜力/.test(x[0]));if(s&&!/週二/.test(s[2]||''))s[2]=((s[2]||'')+(s[2]?'；':'')+'每週二休館，另外有長期的換展休館，訂票時看得到。').replace(/。；/,'；')});
+set('東京','railway',p=>{p.cl='tue';const s=p.spots.find(x=>/鐵道博物館/.test(x[0]));if(s&&!/週二/.test(s.join('')))s[2]=((s[2]||'')+(s[2]?'；':'')+'每週二和年底年初休館。').replace(/。；/,'；')});
+})();
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -2459,7 +2572,7 @@ function build0(){
   {/* 同一批景點，挑一個順序：樂園避開週末、休館日避開、遠的一日遊不排在抵達隔天以外的…只調順序不換景點 */
     const pick=pool.slice(0,mid),PARK=['disney','disneysea','disneyland','puroland','usj','hp','legoland','junglia','htb','ghibli'],FAR=['fuji','karuizawa','atami','kamakura','misaki','amanohashidate','shirakawa','biei','asahiyama','kumamoto','yufuin','htb','noboribetsu','kyoto','wakayama'];
     const dowOf=i=>new Date(addDays(S.date,i+1)+'T00:00:00Z').getUTCDay();
-    const pen=(p,i)=>{const w=dowOf(i);let s=0;if((p.park||PARK.includes(p.id))&&(w===0||w===6))s+=10;if(p.cl==='mon'&&w===1||p.cl==='tue'&&w===2||p.cl==='wed'&&w===3)s+=50;if(S.city==='東京'&&p.id==='ueno'&&w===1)s+=50;if(FAR.includes(p.id)&&i===0&&S.arr==='night')s+=6;return s};const ksPen=a=>{if(S.city!=='福岡')return 0;let s=0,seen=0;const n=a.filter(p=>KS.includes(p.id)).length;if(n<2)return 0;a.forEach((p,i)=>{if(KS.includes(p.id)){seen++}else if(seen>0)s+=40});return s};
+    const pen=(p,i)=>{const w=dowOf(i);let s=0;if((p.park||PARK.includes(p.id))&&(w===0||w===6))s+=10;if(p.cl==='mon'&&w===1||p.cl==='tue'&&w===2||p.cl==='wed'&&w===3)s+=50;if(p.off&&offNote(p,addDays(S.date,i+1)))s+=80;if(p.clx&&p.clx(addDays(S.date,i+1)))s+=50;if(S.city==='東京'&&p.id==='ueno'&&w===1)s+=50;if(FAR.includes(p.id)&&i===0&&S.arr==='night')s+=6;return s};const ksPen=a=>{if(S.city!=='福岡')return 0;let s=0,seen=0;const n=a.filter(p=>KS.includes(p.id)).length;if(n<2)return 0;a.forEach((p,i)=>{if(KS.includes(p.id)){seen++}else if(seen>0)s+=40});return s};
     if(pick.length>1&&pick.length<=6){let best=pick,bs=pick.reduce((a,p,i)=>a+pen(p,i),0)+ksPen(pick);
       if(bs>0){const perm=(a,n=a.length)=>{if(n===1){const sc=a.reduce((x,p,i)=>x+pen(p,i)+(pick.indexOf(p)!==i?0.01:0),0)+ksPen(a);if(sc<bs){bs=sc;best=a.slice()}return}for(let i=0;i<n;i++){perm(a,n-1);const j=n%2?0:i;[a[j],a[n-1]]=[a[n-1],a[j]]}};perm(pick.slice());pool=[...best,...pool.slice(mid)]}}}
   pool.slice(0,mid).forEach(p=>plan.days.push({kind:'play',p}));
@@ -2608,7 +2721,7 @@ function dayBody(i){
   const hol=x=>JPH.includes(x),md2=dayISO.slice(5);
   const closed=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1)))||md2>='12-29'||md2==='01-01';
   const clMon=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1))),clWed=dow===3&&!hol(dayISO);const clTue=(dow===2&&!hol(dayISO))||(dow===3&&hol(addDays(dayISO,-1))),clDate=(p.id==='legoland'&&['2027-01-13','2027-01-14','2027-01-19','2027-01-20','2027-01-21'].includes(dayISO))||(p.id==='railway'&&S.city==='名古屋'&&dayISO==='2027-01-19');
-  const warn=(p.cl==='mon'&&clMon)||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${p.name.split('＋')[0]}的休館日，建議按下面「這天換別的玩法」換掉。</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館，建議按下面「這天換別的玩法」換掉。</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?(KR()?'韓國':'日本')+'國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
+  const warn=offNote(p,dayISO)?`<div class="warn" style="margin:0 0 10px">${p.name.split('＋')[0].split('：')[0]}${offNote(p,dayISO)}</div>`:(p.cl==='mon'&&clMon)||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate||(p.clx&&p.clx(dayISO))?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${p.name.split('＋')[0]}的休館日，建議按下面「這天換別的玩法」換掉。</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館，建議按下面「這天換別的玩法」換掉。</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?(KR()?'韓國':'日本')+'國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
   const gm=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const noMap=t=>/^搭|^回|過去$|看夕陽|開園前|夜間表演|超級任天堂|^下午到|午餐|開園前|挑排隊|行動點餐|卡位|搭京王|出發|月台|大樹下|角色餐廳|展示大廳|尊享卡|下午挑|夜間表演|水上碰碰船|推車午睡|散步過去|兒童動物園/.test(t);
   let s=p.spots.map((x,j)=>{if(base==='kumamoto'&&/新幹線到熊本/.test(x[0]))x=['從飯店走去熊本城','前一晚已經住在熊本市區，早上不用趕新幹線，開門就進城。',''];const h=slot(times[j]||'',x[0],x[1],x[2]&&x[2]!=='—'?x[2]:'','',p.id+':'+j).replace('</p>',WKI['S|'+x[0]]?`</p><div class="wk sp" data-wk="${esc('S|'+x[0])}"></div>`:'</p>');return noMap(x[0])?h:h.replace('</p>',`</p><a class="maplink" href="${esc(gm(x[0].replace(/^午餐：/,'')+' '+p.area.split('（')[0]))}" target="_blank" rel="noopener">在地圖上看 ›</a>`)});
@@ -3031,7 +3144,7 @@ function autoFlight0(){
 }
 function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
 /* ---------- 排法、必吃必買 ---------- */
-function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.city]||[]).filter(w=>fam?w[2]:w[3]),P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>all.some(p=>p.id===id)));
+function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.city]||[]).filter(w=>all.some(p=>p.id===(fam?w[2]:w[3]))),P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>all.some(p=>p.id===id)));
   const must=S.must||[],mid=Math.max(1,S.days-2),n=wishIds().length,over=n-mid;
   const card=w=>{const id=fam?w[2]:w[3],on=must.includes(w[0]),day=plan.days.findIndex(d=>d.p&&d.p.id===id);return `<button type="button" class="stc wsh" data-wish="${w[0]}" aria-pressed="${on}"><span class="wk" data-wk="${esc(WKI['W|'+S.city+'|'+w[0]]?'W|'+S.city+'|'+w[0]:wkKey(id))}" data-nocap="1"></span><span class="stt"><b>${on?'✓ ':''}${esc(w[1])}</b>${on?`<small>${day>0?`排在 Day ${day+1}`:'天數不夠，還沒排進去'}</small>`:''}</span></button>`};
   return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">這趟一定要去哪？</h2><p class="note" style="margin:0 0 10px">可以勾好幾個，勾了就排進行程；每個大約玩一整天。這趟扣掉抵達和回家，有 <b style="color:var(--ink)">${mid} 天</b>可以排${n?`，你勾了 ${n} 個`:''}。</p>

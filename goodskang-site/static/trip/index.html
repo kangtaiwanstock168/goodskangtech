@@ -264,6 +264,17 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .slot p{margin:3px 0 0;font-size:15px}
 .rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
 .rest .time,.rest h3{color:var(--sub)}
+.voice{margin:12px 0 4px;border:1px solid var(--line,#e6e1d6);border-radius:12px;padding:0 14px;font-size:14.5px;background:var(--card,#fff)}
+.voice summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;min-height:44px}
+.voice summary::-webkit-details-marker{display:none}
+.voice summary span{font-size:13px;color:var(--sub)}
+.voice summary span::after{content:' ▾'}
+.voice[open] summary span::after{content:' ▴'}
+.voice ul{margin:0;padding:0;list-style:none}
+.voice li{padding:9px 0;border-top:1px solid var(--line,#e6e1d6);line-height:1.65}
+.voice .vs{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:7px;background:var(--pill);color:var(--sub);white-space:nowrap}
+.voice .vs.y{color:var(--red)}
+.voice .vfoot{font-size:12.5px;color:var(--sub);margin:4px 0 12px;line-height:1.6}
 .tip{margin-top:8px;font-size:14px;background:var(--pill);border-radius:10px;padding:8px 12px}
 .tip b{color:var(--red);font-weight:700;margin-right:6px}
 .alt{margin-top:8px;width:100%;min-height:48px;border:1.5px dashed var(--line);background:none;border-radius:12px;cursor:pointer;color:var(--sub);font-size:15px}
@@ -1731,7 +1742,7 @@ function arrOf(c){const p=S.fo&&c.ports&&c.ports[S.fo[4]],b=S.city==='福岡'?da
 function earlyOf(c){const p=S.fb&&c.ports&&c.ports[S.fb[2]];if(p)return p.early+(S.city==='福岡'&&plan&&dayBase(plan.days.length-1)!=='kumamoto'?'；人在福岡的話還要先搭新幹線到熊本，回程建議改選福岡機場起飛':'');return c.early}
 function splitNote(){if(!splitOn())return'';const k=ksDays(),m=STAYS.find(x=>x.id===mainBase()),ku=STAYS.find(x=>x.id==='kumamoto'),p=stayP(ku),n=k.length,first=k[0],cont=k.every((v,i)=>i===0||v===k[i-1]+1);
   const out=S.fb&&S.fb[2]==='KMJ';
-  return `<div class="why" style="margin:0 0 12px"><b>這趟有 ${n} 天在熊本那一側（${k.map(i=>'Day '+(i+1)).join('、')}）</b><ul><li>福岡到熊本搭九州新幹線約 35 分鐘，但阿蘇要從熊本出發才順，每天從福岡來回太累。</li><li>建議分兩段住：前面住<b>${esc(m.name)}</b>，Day ${first} 玩完${cont?'':'（熊本那幾天排在一起）'}搭新幹線到<b>熊本市區住 ${out?n:n-1||1} 晚</b>；行程裡這幾天的「怎麼去」已經改成從熊本出發。</li><li>熊本市區${p.lab}一晚大約 NT$ ${p.lo.toLocaleString()}～${p.hi.toLocaleString()}，通常比博多便宜。</li><li>${out?'你的回程是熊本機場起飛，最後一天從熊本市區搭機場巴士就好，不用折回福岡。':'回程想省掉折回福岡，可以到下面「機票時間」把回程換成<b>熊本起飛</b>的班機（有飛的日子才會列出來）。'}</li></ul></div>`}
+  return `<div class="why" style="margin:0 0 12px"><b>這趟有 ${n} 天在熊本那一側（${k.map(i=>'Day '+(i+1)).join('、')}）</b><ul><li>福岡到熊本搭九州新幹線約 35 分鐘，但阿蘇要從熊本出發才順，每天從福岡來回太累。</li><li>建議分兩段住：前面住<b>${esc(m.name)}</b>，Day ${first} 玩完${cont?'':'（熊本那幾天排在一起）'}搭新幹線到<b>熊本市區住 ${Math.min(S.days-1,out?n+1:n)} 晚</b>（前一晚就先過去，隔天一早直接開始玩）；行程裡這幾天的「怎麼去」已經改成從熊本出發。</li><li>熊本市區${p.lab}一晚大約 NT$ ${p.lo.toLocaleString()}～${p.hi.toLocaleString()}，通常比博多便宜。</li><li>${out?'你的回程是熊本機場起飛，最後一天從熊本市區搭機場巴士就好，不用折回福岡。':'回程想省掉折回福岡，可以到下面「機票時間」把回程換成<b>熊本起飛</b>的班機（有飛的日子才會列出來）。'}</li></ul></div>`}
 
 /* ===== 深度補強（2026-12）：使用者點名的白川鄉、名古屋、沖繩、大阪、東京重點行程，把一句話的說明寫成「怎麼走、看什麼、要注意什麼」 ===== */
 const DEEP={
@@ -1820,6 +1831,195 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.wmore!==undefined){window.__wAll=1;const y=window.scrollY;screen();window.scrollTo({top:y})}});
 (()=>{const t=document.createElement('button');t.id='toTop';t.type='button';t.setAttribute('aria-label','回到最上面');t.textContent='↑';document.body.appendChild(t);const f=()=>{t.classList.toggle('on',window.scrollY>900&&typeof step!=='undefined'&&step===4)};window.addEventListener('scroll',f,{passive:true})})();
 
+/* ===== 去過的人怎麼說（2026-12-01 整理）：g＝Google 地圖評論、y＝YouTube 旅遊影片下面的留言；全部用自己的話改寫，是旅客個人經驗 ===== */
+const VOICE={
+'東京|tdl':{q:'東京ディズニーランド',v:[
+ ['g','「美女與野獸」是最多人點名必玩的設施，也排最久，有人寫排了 3 小時；付費快速通關（DPA）一次只能買一項，很多人說就用在這一項。'],
+ ['g','帶小孩先量身高：不少設施要滿 102 公分才能搭。'],
+ ['g','遊行的觀賞區可以在官方 App 抽籤，抽不到就提早去路線旁卡位。'],
+ ['y','有留言分享平日 9:00 才開始安檢、沒有提早放人，覺得不用天沒亮就出門；從開園待到晚上 7 點多約 10 小時，大人小孩都累癱，體力要算進去。'],
+ ['y','「幽靈公館」不可怕、很多人說值得排；「加勒比海盜」就是坐船慢慢看，不刺激，怕刺激的人可以放心。']]},
+'東京|tds':{q:'東京ディズニーシー',v:[
+ ['g','熱門設施排 160 分鐘以上很常見，有人一整天只玩到 3 項，還特地多買一天門票重來。'],
+ ['g','所有抽選、DPA 都在官方 App，而且要人進了園區才能操作；多人建議 7:00～7:15 就到門口排。'],
+ ['y','留言整理的 DPA 搶購順序：先搶「冰雪奇緣」（常常 10 點前賣完）→「翱翔」→ 其他；「樂佩」「小飛俠」到傍晚大多還買得到。'],
+ ['y','暑假去的人說，就算抽到優先入場，也常因為卡在前一個設施而趕不上時段，行程別排太滿。'],
+ ['y','「海龜漫談」和史迪奇是日文互動型的設施，聽不懂日文樂趣會少一半。']]},
+'東京|asakusa':{q:'雷門',v:[
+ ['g','平日晚上也很擠；想拍沒有人的雷門只能清晨去。'],
+ ['g','仲見世的店大多 10 點才開，早到就先拍照、參拜，再回頭逛街。'],
+ ['g','御朱印處在本堂左手邊、要排隊，自己帶御朱印帳。'],
+ ['y','有人傍晚 6 點才到晴空塔，現場只買得到 8 點的場次，最後沒上去；要上展望台就先上網訂時段。'],
+ ['y','淺草寺的籤「凶」特別多，抽到不用太在意，綁在旁邊的架子上就好。']]},
+'東京|fuji':{q:'新倉山浅間公園 忠霊塔',v:[
+ ['g','五重塔展望台要爬 398 階；旁邊有一條比較緩的之字形坡道，上去走坡道、下來走樓梯比較省力。'],
+ ['g','有人 6:30 從河口湖出發，說 9 點以後擠到很難拍；清晨雲也最少。'],
+ ['y','富士回遊（新宿直達河口湖的特急）一天只有來回各三班左右，沒先訂位很容易沒位子。'],
+ ['y','好幾則留言都說自駕或包車比等環湖巴士自由；想避開人潮，有人推薦西湖療癒之里根場。'],
+ ['y','下吉田商店街那條拍富士山的馬路，遊客太多已經影響居民；要去就清晨去、不要站在車道上。'],
+ ['y','河口淺間神社的遙拜所入口要投 100 日圓；櫻花季也可能只看到花苞，富士山和櫻花同框要看運氣。']]},
+'東京|slam':{q:'鎌倉高校前駅',v:[
+ ['g','平交道現在禁止站在馬路中間和路邊拍照，週末現場有人管制。'],
+ ['g','沿著海邊往鎌倉方向走，會有另一個很像的路口，人少很多（Google 評論和 YouTube 留言都有人這樣建議）。'],
+ ['g','假日人非常多，能排平日就排平日。'],
+ ['g','天氣好的時候，從車站月台就看得到海和遠方的富士山。']]},
+'東京|hp':{q:'ワーナー ブラザース スタジオツアー東京',v:[
+ ['g','一般逛 3～4 小時；哈利波特迷有人從進門到離開待了 8 小時，走到腳痠。'],
+ ['g','館內館外都有置物櫃；評論都建議門票先上網訂好再去。'],
+ ['y','真正要另外付錢的只有「騎掃帚」和「通緝令」的影片，可以先體驗、看了成品再決定買不買，一組五千多日圓、三個人可以一起拍。'],
+ ['y','西武線往豐島園的車一小時大約四班，而且只有寫「各停 豊島園」的才會到；多人建議改搭班次比較多的都營大江戶線。'],
+ ['g','中途咖啡廳的奶油啤酒，杯子可以帶回家當紀念。']]},
+'東京|shibuya':{q:'SHIBUYA SKY',v:[
+ ['g','頂樓風非常大，帽子、圍巾、包包都要先放進置物櫃才能上去。'],
+ ['g','有人入場時被要求出示護照、核對訂位姓名，護照帶在身上比較保險。'],
+ ['g','日落時段最快賣完；頂樓最熱門的那個拍照角落要另外排隊。']]},
+'東京|teamlab':{q:'チームラボプラネッツ TOKYO DMM',v:[
+ ['g','很多人建議訂最早的時段：8:30 進場的人說 9:30 以後學校團體進來，又擠又吵。'],
+ ['g','全程赤腳、有一區水深到小腿，穿容易捲高的褲子；現場有置物櫃和毛巾。'],
+ ['y','也有留言潑冷水：門票四千多日圓、人一多體驗就打折，和影片看到的有落差，期待不要放太高。'],
+ ['g','Google 地圖顯示 2026/12/3（四）特別休館，那幾天去的人訂票前先看官網。']]},
+'東京|ghibli':{q:'三鷹の森ジブリ美術館',v:[
+ ['g','票非常難買：有人開四台裝置一起排線上隊伍，也有人最後直接買含門票的導覽行程。'],
+ ['g','館內全面禁止拍照，而且比想像中小。'],
+ ['g','有人週六 16:00 那一場進去，說人潮過了一開始那一波就散了，逛起來很舒服。']]},
+'東京|ginza':{q:'築地場外市場',v:[
+ ['g','8 點左右到，人少、好拍；逛完整區加上吃要 3 小時左右。'],
+ ['g','每家只買小份，才吃得了很多家。'],
+ ['g','有些店平日固定會休息，特別想吃哪一家先查那家的公休日。']]},
+'大阪|usj':{q:'ユニバーサル・スタジオ・ジャパン',v:[
+ ['g','熱門設施排 150 分鐘是常態；快速通關很貴，但多數人說沒買會排到腿軟。'],
+ ['y','也有相反的經驗：有人 8 月去、沒買快通，一天玩了 12 項（沒看遊行）。想省錢就開園前到、先衝最熱門的。'],
+ ['g','大白鯊、侏儸紀公園這類老設施排隊短很多，可以穿插在熱門設施之間。'],
+ ['g','有評論提醒：體型比較壯的人，有幾項設施的安全壓桿會扣不上，排之前先試坐入口的測試座椅。'],
+ ['g','想把全部設施玩完，不少人說要兩天。']]},
+'大阪|dotonbori':{q:'黒門市場',v:[
+ ['g','黑門市場 8:45 左右、店家剛開的時候去最好逛，下午很擠，熱門攤位也會賣完。'],
+ ['g','市場中間最貴，越往外圍越便宜；先繞一圈再決定買哪家。'],
+ ['y','好幾則留言說海鮮是「觀光客價」：有人烤帝王蟹腳加扇貝、牡蠣花了兩萬多日圓還覺得踩雷，吃海鮮一不小心就破萬。水果攤反而被稱讚便宜又甜。'],
+ ['y','年底去的人注意：有留言提醒日本過年前後（約 12 月底到 1 月初）很多店休息。']]},
+'大阪|castle':{q:'大阪城天守閣',v:[
+ ['g','當日票可以先在網路上買，直接跳過售票處的隊伍。'],
+ ['g','早上剛開門人最少；有人 8 點在公園散步，幾乎沒有觀光客。'],
+ ['g','電梯只到 5 樓，最上面三層要走樓梯；頂樓可以 360 度看大阪市區，傍晚夕陽很美。']]},
+'大阪|kaiyukan':{q:'海遊館',v:[
+ ['g','建議提前兩三天上網買指定時段的票，平日去。'],
+ ['g','鯨鯊大水槽最上面那一層最擠；整個館是繞著水槽往下走的，越往下人越少，一樣看得到。'],
+ ['g','大多逛 2 小時以上，有人待了半天。']]},
+'大阪|nara':{q:'奈良公園',v:[
+ ['g','公園門口的鹿最會搶食；往裡面、往春日大社方向走，鹿比較溫和、人也少，鹿仙貝留到裡面再餵。'],
+ ['g','餵完把兩手攤開給鹿看，牠們就知道沒有了、不會一直追。'],
+ ['g','有人下午才到，鹿仙貝已經賣完；想餵就早點去。'],
+ ['y','留言裡有人看著朋友被鹿咬；也有人只排半天，結果沒時間進東大寺看大佛。夏天從車站走到東大寺非常熱。']]},
+'大阪|kyoto':{q:'伏見稲荷大社',v:[
+ ['g','伏見稻荷整圈走完約 2 小時，都是階梯；人全擠在山下，過了第一個展望點之後幾乎沒人，想拍空景就往上走。'],
+ ['g','清水寺早上 6 點開門，那時候幾乎沒有人；週六最擠。傍晚看夕陽很美，但上山的參道會擠到走不動。'],
+ ['y','夏天去的人說京都熱到 40 度；另外傍晚 6 點以後，清水寺周邊的店幾乎都關了。']]},
+'大阪|umeda':{q:'梅田スカイビル 空中庭園展望台',v:[
+ ['g','建議先買票；有兩種電梯，從 3 樓搭的那一部才看得到風景。'],
+ ['g','那段懸空的手扶梯不用買票就能搭，驗票口在更上面。'],
+ ['g','頂樓戶外區不能吃東西，風大、白天很曬；傍晚到入夜最多人推薦。']]},
+'京都|fushimi':{q:'伏見稲荷大社',v:[
+ ['g','整圈走完約 2 小時（上山 2 小時、下山 1 小時的人也有），全是階梯，穿好走的鞋、帶水。'],
+ ['g','人全擠在山下那一段；過了寫著「到山頂 40 分鐘」的牌子和第一個展望點之後，鳥居下幾乎沒有人，不必為了避開人潮清晨 5 點起床。'],
+ ['g','24 小時開放：有人傍晚上山，一路看夕陽到點燈；也有人半夜去，說完全是另一種氣氛。']]},
+'京都|kiyomizu':{q:'清水寺',v:[
+ ['g','早上 6 點開門，那時候參道安靜、舞台上幾乎沒人，還能看日出。'],
+ ['g','能排平日就排平日，週六最擠。'],
+ ['g','有人 10 月下午 4 點去看夕陽，覺得是整趟最棒的決定，但松原通（上山的參道）擠到走不動。'],
+ ['y','留言提醒：傍晚 6 點以後，二年坂、三年坂的店幾乎都關了，要逛街別太晚到。']]},
+'京都|arashiyama':{q:'嵐山 竹林の小径',v:[
+ ['g','竹林的主步道很短，幾分鐘就走完；白天擠到肩碰肩。'],
+ ['g','有人搭 5 點的首班車、6:15 到，現場不到 20 人；但也有人說太早去竹林裡偏暗，等太陽出來光線才好看。'],
+ ['y','嵯峨野小火車的票：有人在第三方平台買，兩個月後被通知額滿取消；留言建議一個月前開賣時直接上官網訂。'],
+ ['y','冬天不要選開放式的「富貴號」車廂，行進間吹風非常冷。']]},
+'京都|nara':{q:'奈良公園',v:[
+ ['g','公園門口的鹿最會搶食；往春日大社方向走，鹿比較溫和、人也少。'],
+ ['g','餵完把兩手攤開給鹿看，牠們就不會一直追。'],
+ ['g','下午鹿仙貝可能賣完，想餵就早點去。']]},
+'沖繩|churaumi':{q:'沖縄美ら海水族館',v:[
+ ['g','平日早上 10:30 就已經很擠；館內餐廳常客滿，有人改在出口附近的小吃攤解決。'],
+ ['g','海豚表演和部分戶外區不用買門票就能看，表演時間先查好再排動線。'],
+ ['g','從那霸過去車程很長，多數人會住北部或排一整天。'],
+ ['y','住的方面，留言說名護市區的旅館比海邊的度假飯店便宜不少。']]},
+'沖繩|kouri':{q:'古宇利大橋',v:[
+ ['g','橋兩邊那種藍綠色的海，評論都說要晴天才看得到，陰天顏色差很多。'],
+ ['y','不開車的人提醒：北部景點之間常常只能靠計程車，車資要先估進預算。']]},
+'沖繩|american':{q:'美浜アメリカンビレッジ',v:[
+ ['g','週末和傍晚車位很難找，外圍的收費停車場其實不遠（有人寫停 4 小時 300 日圓）。'],
+ ['g','最多人推薦傍晚去：先看海邊夕陽，天黑後整區點燈。'],
+ ['g','商店價格比別的地方高一些，餐廳價位則算合理。'],
+ ['y','不自駕的話，那霸機場和國際通有直達巴士到美國村，留言說大約 1,000 日圓；回程末班車時間要先查。']]},
+'沖繩|manzamo':{q:'万座毛',v:[
+ ['g','入場 100 日圓、停車場免費；步道是單向一圈，很快走完。'],
+ ['g','步道窄、人多的時候很難慢慢看，評論說是「拍完照就走」的景點，順路停一下就好。']]},
+'沖繩|naha':{q:'国際通り 那覇',v:[
+ ['g','挑車輛管制、整條變行人徒步區的時段去最好逛。'],
+ ['g','牧志公設市場藏在旁邊的巷子裡，要往裡面鑽；兩側小巷的店也比大馬路有趣。'],
+ ['g','有評論說深夜走起來不太安心，白天和傍晚逛就好。']]},
+'北海道|otaru':{q:'小樽運河',v:[
+ ['g','運河本身很單純，評論都說周邊的老街（堺町通）才是重點，留時間慢慢走。'],
+ ['g','運河遊船約 30～40 分鐘，傍晚的班次要先預約；不想花錢，沿著運河走一趟也看得到一樣的風景。'],
+ ['g','11 月初就有人遇到下雪、氣溫 3 度左右，晚上點燈很美但要穿夠。']]},
+'北海道|asahiyama':{q:'旭山動物園',v:[
+ ['g','冬天開園時間很短（Google 地圖顯示 10:30～15:30），一般要逛 3～4 小時，建議 11 點前進場。'],
+ ['g','企鵝散步要積雪夠深才有，有人去太早、雪不夠就沒看到；出發前看官網公告。'],
+ ['g','夏天大熱天去的人說，動物都躲起來不太動；冬天才是這裡的主場。']]},
+'北海道|shiroi':{q:'白い恋人パーク',v:[
+ ['g','不買票也能逛商店、庭園和拍外觀；要付費的是工廠見學和手作體驗。'],
+ ['g','有評論說平日下午 1 點到，現場還買得到體驗的名額。'],
+ ['g','開車去記得跟櫃台要停車折抵；有人只逛商店、30 分鐘內離開，停車沒被收費。']]},
+'北海道|odori':{q:'二条市場',v:[
+ ['g','二條市場比想像中小，大約兩三個街區，價格是觀光區的價位。'],
+ ['g','有名的海鮮丼店要排隊，有人直接換對面那家，也吃得很滿意；早上 10 點左右人還不多。'],
+ ['g','已經逛過別的海鮮市場、對海鮮沒特別愛的人，評論說跳過也沒關係。']]},
+'名古屋|legoland':{q:'レゴランド・ジャパン',v:[
+ ['g','平日去的人幾乎都說不用排：有人每項等不到 10 分鐘，全部玩過一輪。'],
+ ['y','假日就完全不一樣，留言說「假日人多到爆」，能排平日就排平日。'],
+ ['g','最適合國小年紀的小孩；沒帶小孩的大人，評論說幾個小時就逛完了。'],
+ ['g','夏天的玩水區要先預約時段，進園就先約。']]},
+'名古屋|ghibli':{q:'ジブリパーク',v:[
+ ['g','門票有分種類，現場買不到，一定要先上網買；想進每棟建築物裡面要買等級高的那種票。'],
+ ['g','它是一座很大的公園、吉卜力場景散在各處，不是遊樂園，要走非常多路，先看天氣。'],
+ ['g','多數人說「吉卜力大倉庫」一定要包含，可以拍照的場景最多；其他區的屋內大多不能拍。'],
+ ['g','和無臉男合照要排很久；有人開園前一小時到，門口已經排了上百人。']]},
+'名古屋|castle':{q:'名古屋城',v:[
+ ['g','天守閣目前關閉、不能進去，只能看外觀；可以進去的是重建的本丸御殿。'],
+ ['g','本丸御殿要排隊，有人週末 10 點到、等了 45 分鐘；裡面的金箔障壁畫是重點。'],
+ ['g','下午 4 點半就關門，別排太晚。']]},
+'名古屋|shirakawa':{q:'白川郷 荻町城跡展望台',v:[
+ ['g','上展望台的步道大約走 12 分鐘，很陡、階梯高低不平；也可以搭接駁巴士上去，再沿車道慢慢走下來。'],
+ ['y','參加一日團的人說，高山和白川鄉通常各停 2 小時；遇到日本連假被縮成 1.5 小時，回程還塞車、晚了快兩小時才回到名古屋。'],
+ ['y','自己搭濃飛巴士的話，留言提醒要先上網預約，現場排隊不一定有位子。'],
+ ['y','也有留言大推直接租車：機場借、機場還，高山、白川鄉、金澤都能自己開。'],
+ ['g','順遊高山老街的人注意：店家大多下午 5 點就關，餐廳下午還會休息，午餐別拖太晚。']]},
+'福岡|dazaifu':{q:'太宰府天満宮',v:[
+ ['g','中午和週末，參道會擠到走不動，下雨天還會被雨傘戳到；評論一致建議一大早去。'],
+ ['g','參道上邊走邊吃的梅枝餅是大家都會提到的名物。'],
+ ['g','想拍沒有人的太鼓橋和本殿，只有清晨。']]},
+'福岡|canal':{q:'中洲屋台横丁',v:[
+ ['g','中洲河邊的屋台大約傍晚 5 點開始擺，約二十攤，客人大多是觀光客。'],
+ ['g','評論普遍說價格不便宜（有人寫雞翅一支約 350 日圓、牛排串約 900 日圓），吃的是氣氛；先看門口的價目表再坐下。'],
+ ['g','冬天很冷、夏天很悶，春天和秋天去最舒服。']]},
+'福岡|yufuin':{q:'湯の坪街道',v:[
+ ['g','湯之坪街道的店大約下午 5 點就準時關門，要早點去。'],
+ ['g','街道很窄，開車的人評論建議停在外圍的收費停車場再走進去。'],
+ ['y','留言說由布院店多到一天逛不完，沒去過的人建議留一天半、住一晚泡溫泉。']]},
+'福岡|kumamoto':{q:'熊本城',v:[
+ ['g','早上 9:30～10:00 之後人就很多，開門就進去最好。'],
+ ['g','天守閣裡面是現代化的展示館，一共 6 層要自己爬，電梯留給行動不便的人。'],
+ ['g','多則評論建議先下載熊本城官方 App，有中文導覽。'],
+ ['g','地震後還在修復，要走特別參觀通道進去，比想像中多走一段；最後入場是 16:30。']]},
+'福岡|aso':{q:'草千里ヶ浜',v:[
+ ['g','山上天氣變得很快：有人第一天起大霧什麼都看不到，隔天再上去才看到。行程排得出彈性最好。'],
+ ['g','有評論提到火口周邊有管制、不能靠近；也有人遇到上山的路大塞車，公車 30 分鐘的路開了 2 小時。當天早上先看官方的火口規制情報。'],
+ ['y','留言普遍說阿蘇自駕最方便，熊本機場旁邊就有很多租車公司；不開車就要先把火車和巴士的班次查好。']]}
+};
+const VSRC={g:'Google 地圖評論',y:'YouTube 留言'};
+/* 行程 id → 必去清單的 key（VOICE 用必去清單的 key 當索引） */
+function voiceOf(pid){const fam=S.who==='family',L=WISH[S.city]||[],w=L.find(x=>(fam?x[2]:x[3])===pid)||L.find(x=>x[2]===pid||x[3]===pid);return w?VOICE[S.city+'|'+w[0]]:null}
+function voiceCard(pid){let V=null;try{V=voiceOf(pid)}catch(e){}if(!V)return'';
+  return `<details class="voice" open><summary><b>去過的人怎麼說</b><span>${V.v.length} 則重點</span></summary><ul>${V.v.map(x=>`<li><i class="vs ${x[0]}">${VSRC[x[0]]}</i>${esc(x[1])}</li>`).join('')}</ul><p class="vfoot">2026/12/1 看 Google 地圖評論和 YouTube 旅遊影片留言整理的，是旅客個人經驗，價格、時間以官方為準。<a href="${esc("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(V.q))}" target="_blank" rel="noopener">自己看 Google 地圖上的評論 ›</a></p></details>`}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -1868,9 +2068,10 @@ function estimate(tier){
   const flight=seats*seatP+laps*COST.lap;
   let st=null;try{st=STAYS.find(x=>x.id===baseOf())}catch(e){}st=st||STAYS[0];const sp=stayP(st),rooms2=Math.max(1,Math.ceil(beds/sp.per));
   const roomP=Math.round(tier==='save'?sp.lo:tier==='std'?sp.med:sp.hi*1.6);
-  const hotel=rooms2*nights*roomP;
+  let kn=0,roomPk=0;try{if(splitOn()){const k=ksDays(),ku=STAYS.find(x=>x.id==='kumamoto'),pk=stayP(ku);kn=Math.min(nights,S.fb&&S.fb[2]==='KMJ'?k.length+1:k.length);roomPk=Math.round(tier==='save'?pk.lo:tier==='std'?pk.med:pk.hi*1.6)}}catch(e){kn=0}
+  const hotel=rooms2*((nights-kn)*roomP+kn*roomPk);
   const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days;
-  return {tier,air:picked||air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local,rooms:rooms2,roomP,stayName:st.name,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
+  return {tier,air:picked||air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local,rooms:rooms2,roomP,kn,roomPk,stayName:st.name,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
 }
 function build(){build0();try{const k=plan;build0();plan.days=k.days;plan.spare=k.spare;plan.cur=k.cur}catch(e){}}
 function build0(){
@@ -2045,7 +2246,7 @@ function dayBody(i){
   const rk=RKEY[base],stayName=STAYS.find(x=>x.id===base).name;
   const ride=R[rk]?`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b>${isTYO()&&base==='nippori'?'日暮里到上野 JR 一站，接下來：':''}${esc(R[rk])}${R.tip&&base!=='maihama'?`<br><span style="color:var(--sub)">${esc(R.tip)}</span>`:''}<br><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看${C().mode==='driving'?'開車':'搭車'}路線 ›</a></div>`:`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看從${esc(stayName)}出發的搭車路線 ›</a></div>`;
   if(plan.small&&!park){s.splice(1,0,slot('11:30','午餐＋午睡','回飯店睡，或讓小孩在推車上睡、大人慢慢散步。','',1));s=s.slice(0,3)}
-  return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+`<div class="wk dayimg" data-wk="${esc(wkKey(p.id))}"></div>`+warn+ride+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
+  return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+`<div class="wk dayimg" data-wk="${esc(wkKey(p.id))}"></div>`+warn+ride+voiceCard(p.id)+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
 }
 
 function qlinks(){
@@ -2160,7 +2361,7 @@ function result(){
       <div class="stack" role="img" aria-label="預算分配">${[e.flight,e.hotel,e.local].map((v,i)=>`<i style="width:${pc(v)};background:${CL[i]}"></i>`).join('')}<span class="mark" style="left:calc(${pc(S.budget)} - 1px)"></span></div>
       <div class="legend">
         <div><span><span class="dot" style="background:${CL[0]}"></span>機票${e.realF?'（你查到的）':''}</span><span>${money(e.flight)}</span></div>
-        <div><span><span class="dot" style="background:${CL[1]}"></span>住宿 ${e.nights} 晚${e.realH?'（你查到的）':'・'+roomLabel}</span><span>${money(e.hotel)}</span></div>
+        <div><span><span class="dot" style="background:${CL[1]}"></span>住宿 ${e.nights} 晚${e.realH?'（你查到的）':'・'+roomLabel+(e.kn?`・福岡 ${e.nights-e.kn} 晚＋熊本 ${e.kn} 晚`:'')}</span><span>${money(e.hotel)}</span></div>
         <div><span><span class="dot" style="background:${CL[2]}"></span>吃喝、交通、門票${C().car?'、租車':''}</span><span>${money(e.local)}</span></div>
         <div><span><span class="dot" style="background:var(--red);width:3px"></span>你的預算</span><span>${money(S.budget)}</span></div>
       </div>
@@ -2174,7 +2375,7 @@ function result(){
       </ul></div>
       <p class="note">${esc(e.air==="fsc"?TIER_NOTE[e.tier].replace("廉航＋","傳統航空＋"):TIER_NOTE[e.tier])}</p>
       ${plan.short?`<div class="warn">${e.realF||e.realH?`用你查到的價格算，總共大約 <b>${money(e.total)}</b>。可以換便宜一點的航班或飯店、少玩一天，或預算再加一點。`:`最省的玩法也要大約 <b>${money(e.total)}</b>。可以少玩一天、避開連假和旺季，或預算再加一點。`}</div>`:''}
-      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${roomLabel} × ${e.nights} 晚 × ${money(e.roomP)}（${esc(e.stayName.replace(/（.*）/,''))}的${e.tier==='save'?'便宜價位':e.tier==='std'?'中間價位':'高價位'}，換住宿區會跟著變）<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
+      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${e.kn&&!e.realH?`${roomLabel} ×（${esc(e.stayName.replace(/（.*）/,''))} ${e.nights-e.kn} 晚 × ${money(e.roomP)} ＋ 熊本市區 ${e.kn} 晚 × ${money(e.roomPk)}），分兩段住、各用各的房價`:`${roomLabel} × ${e.nights} 晚 × ${money(e.roomP)}`}（${e.tier==='save'?'便宜價位':e.tier==='std'?'中間價位':'高價位'}，換住宿區會跟著變）<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
     </div>
   </article>
   ${cityEatBuy()}

@@ -2629,6 +2629,30 @@ FEE['沖繩']=[
  [/美麗海水族館/,'大人 ¥2,180、高中生 ¥1,440、中小學生 ¥710，未滿 6 歲免費','https://churaumi.okinawa/guide/info/'],
  [/沖繩世界玉泉洞/,'入園票：大人 ¥2,000、兒童 ¥1,000','https://www.gyokusendo.co.jp/okinawaworld/fee/'],
  [/DMM Kariyushi/,'18 歲以上 ¥3,100～3,500、13～17 歲 ¥2,500～2,900、4～12 歲 ¥2,000～2,400（依日期分三種價位），3 歲以下免費','https://kariyushi-aquarium.com/fee-ticket/']];
+FEE['京都'].push(
+ [/^金閣寺/,'參拜費：高中生以上 ¥500、中小學生 ¥300','https://www.shokoku-ji.jp/kinkakuji/access/'],
+ [/^銀閣寺/,'參拜費：高中生以上 ¥1,000、中小學生 ¥500','https://www.shokoku-ji.jp/ginkakuji/access/']);
+FEE['沖繩'].push(
+ [/^東南植物樂園/,'白天（9:30～17:00）：15 歲以上 ¥2,000、4～14 歲 ¥800；晚上燈光秀時段 ¥2,500／¥900；整天 ¥2,850／¥1,200，3 歲以下免費','https://www.southeast-botanical.jp/information/'],
+ [/^名護鳳梨園/,'16 歲以上 ¥1,500、4～15 歲 ¥800','https://www.nagopine.com/access'],
+ [/^海中展望塔/,'展望塔：高中生以上 ¥1,050、4 歲～國中生 ¥530；加玻璃船的套票 ¥2,100／¥1,050','https://www.busena-marinepark.com/observatory.html'],
+ [/^鯨魚造型玻璃船/,'只搭玻璃船：高中生以上 ¥1,560、4 歲～國中生 ¥780；跟展望塔一起買套票 ¥2,100／¥1,050 比較划算','https://www.busena-marinepark.com/glassboat.html']);
+const FEE_KUMA=[/^熊本城天守閣/,'高中生以上 ¥800、中小學生 ¥300，學齡前免費','https://castle.kumamoto-guide.jp/info/'];
+FEE['福岡']=[
+ [/^福岡麵包超人兒童博物館/,'1 歲以上都要票，¥2,000～2,200（依日期，大人小孩同價）','https://www.fukuoka-anpanman.jp/guide/'],
+ [/^海洋世界/,'大人和高中生 ¥2,500、中小學生 ¥1,200、3 歲以上幼兒 ¥700、65 歲以上 ¥2,200','https://marine-world.jp/general-guide/regular-fees/'],
+ [/^海之中道海濱公園/,'15 歲以上 ¥450、65 歲以上 ¥210，國中生以下免費','https://uminaka-park.jp/guide/open-hour/'],
+ [/^福岡市動物園/,'大人 ¥600、高中生 ¥300，國中生以下免費','https://zoo.city.fukuoka.lg.jp/'],
+ [/^福岡塔/,'高中生以上 ¥1,000、中小學生 ¥500、4 歲以上幼兒 ¥200','https://www.fukuokatower.co.jp/charge/'],
+ FEE_KUMA];
+FEE['熊本']=[FEE_KUMA];
+FEE['北海道']=[
+ [/^旭山動物園/,'大人 ¥1,000，國中生以下免費','https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/generalinformation/d052849.html'],
+ [/^札幌電視塔/,'展望台：高中生以上 ¥1,200、中小學生 ¥600，學齡前免費','https://www.tv-tower.co.jp/pricetime.html'],
+ [/^圓山動物園/,'大人 ¥800、高中生 ¥400（要出示學生證），國中生以下免費','https://www.city.sapporo.jp/zoo/s077/76124.html'],
+ [/^登別熊牧場/,'大人 ¥3,200、4 歲～小學生 ¥1,600，3 歲以下免費（含來回纜車）','https://bearpark.jp/information/'],
+ [/^藻岩山/,'纜車＋迷你登山車來回：國中生以上 ¥2,100、小學生以下 ¥1,050','https://mt-moiwa.jp/guide/'],
+ [/^白色戀人公園/,'付費區：高中生以上 ¥1,200、4 歲～國中生 ¥600，3 歲以下免費','https://www.shiroikoibitopark.jp/park-guide/map.html']];
 /* 樂園日的門票佔每日預算多少（花費明細裡說明） */
 const PARKFEE={'東京':{ids:['disney','disneyland','disneysea'],n:'迪士尼',a:8900,c:5300,k:'4～11 歲'},'大阪':{ids:['usj'],n:'環球影城',a:8400,c:5500,k:'4～11 歲'}};
 function parkNote(){const P=PARKFEE[S.city];if(!P||!plan||!plan.days)return'';const n=plan.days.filter(d=>d.p&&P.ids.includes(d.p.id)).length;if(!n)return'';const r=RATE0,tw=x=>'NT$'+(Math.round(x*r/10)*10).toLocaleString();return `<br>這趟有 ${n} 天排${P.n}：光門票大人就要 ¥${P.a.toLocaleString()} 起（約 ${tw(P.a)}）、${P.k} ¥${P.c.toLocaleString()} 起（約 ${tw(P.c)}），那天會比每天平均花得多；選省錢價位的話，總額建議自己再多抓一點。`}

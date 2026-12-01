@@ -264,6 +264,7 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .slot p{margin:3px 0 0;font-size:15px}
 .rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
 .rest .time,.rest h3{color:var(--sub)}
+.seasp,.seasl{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(214,40,57,.35);background:rgba(214,40,57,.07);font-size:14px;line-height:1.7}.seasl{margin:12px 0 0}.seasp>b,.seasl>b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}.seasp p,.seasl p{margin:4px 0 0}.seasp strong,.seasl strong{display:block}.seasp a,.seasl a,.seasl .lk{color:var(--red);font-size:13px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
 .seasn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(214,40,57,.10);font-size:14px;line-height:1.7}.seasn b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}
 .voice{margin:12px 0 4px;border:1px solid var(--line,#e6e1d6);border-radius:12px;padding:0 14px;font-size:14.5px;background:var(--card,#fff)}
 .voice summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;min-height:44px}
@@ -363,6 +364,19 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 @media(min-width:640px){.tix{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tk{display:grid;grid-template-columns:auto minmax(0,1fr);border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;text-align:left;font:inherit;color:var(--ink);min-height:118px;transition:transform .15s}
 .tk:active{transform:scale(.97)}
+.tk.tkp{display:flex;flex-direction:column;min-height:0}
+.tkimg{position:relative;display:block;aspect-ratio:16/10;background:var(--tc);overflow:hidden}
+.tkimg .wk,.tkimg .wk.has{display:block;position:absolute;inset:0;margin:0;border-radius:0;min-height:0;background:transparent}
+.tkimg .wk img{width:100%;height:100%;object-fit:cover}
+.tkimg .wkcap{display:none}
+.tksh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 48%,rgba(0,0,0,.72) 100%)}
+.tkimg .code{position:absolute;left:10px;top:8px;color:#fff;font-size:15px;letter-spacing:.06em;padding:2px 8px;border:1.5px dashed rgba(255,255,255,.8);border-radius:8px;background:rgba(0,0,0,.25)}
+.tkn{position:absolute;left:12px;right:10px;bottom:8px;color:#fff;display:flex;align-items:baseline;gap:8px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tkn b{font-size:22px;line-height:1.1}
+.tkn small{font-size:10px;letter-spacing:.1em;opacity:.9}
+.tkp .tkr{flex:1;padding:9px 12px 11px}
+.hcred{margin:8px 2px 0;font-size:11px;color:var(--sub);line-height:1.6}
+.hcred a{color:inherit}
 .tkl{background:var(--tc);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 10px;border-right:2px dashed rgba(255,255,255,.6);min-width:70px}
 .tkl .code{font-size:22px}.tkl small{font-size:10px;opacity:.75;letter-spacing:.08em}
 .tkr{padding:10px 12px;display:flex;flex-direction:column;gap:3px}.tkr b{font-size:19px}.tkr small{font-size:12.5px;color:var(--sub);line-height:1.35}.tkr em{font-style:normal;font-size:12px;color:var(--red);font-weight:700;margin-top:auto}
@@ -1828,7 +1842,7 @@ const WX={'東京':'10/1/1/1,12/3/7/2,14/7/15/1,20/12/13/0,25/16/8/0,24/19/17/0,
 function wxOf(){const w=WX[S.city];if(!w||!S.date)return null;const m=+S.date.slice(5,7),[hi,lo,rain,snow]=w.split(',')[m-1].split('/').map(Number);return {m,hi,lo,rain,snow}}
 function wxCard(){const x=wxOf();if(!x)return'';const kid=plan&&plan.fam;
   const wear=x.hi<=3?'羽絨外套、毛帽、手套、圍巾全上，鞋子要防滑防水；室內暖氣很強，裡面穿薄的、用洋蔥式穿法':x.hi<=12?'厚外套或羽絨外套加圍巾；室內和電車暖氣強，裡面穿薄長袖，方便穿脫':x.hi<=18?'薄外套加長袖，早晚溫差大，多帶一件針織衫':x.hi<=25?'短袖或薄長袖，帶一件薄外套進冷氣房':'短袖、帽子、防曬；室外很悶熱，帶小風扇和水';
-  return `<div class="card wxc" id="wxCard"><h2 class="sec">${x.m} 月的${S.city}穿什麼？</h2><div class="wxr"><div><b>${x.hi}°C</b><small>白天</small></div><div><b>${x.lo}°C</b><small>早晚</small></div><div><b>${x.rain} 天</b><small>這個月下雨</small></div>${x.snow?`<div><b>${x.snow} 天</b><small>下雪</small></div>`:''}</div>${seasonNote()?`<p class="seasn"><b>${x.m} 月去要知道</b>${esc(seasonNote())}</p>`:''}<p class="note" style="margin:10px 0 0">${wear}。${x.rain>=14?'這個月大約每兩天就有一天下雨，折傘放包包，行程裡留一天室內的當備案。':x.rain>=8?'偶爾下雨，帶一把折傘。':''}${x.snow>=5?'路面會積雪結冰，'+(kid?'推車很難推，小小孩用背巾比較實際。':'走路放慢、鞋底要有紋路。'):''}</p><p class="note" style="margin:6px 0 0;font-size:12px">數字是去年同一個月的實際平均（Open-Meteo 歷史天氣），市中心通常再高 1～3 度；出發前一週再看一次預報。</p></div>`}
+  return `<div class="card wxc" id="wxCard"><h2 class="sec">${x.m} 月的${S.city}穿什麼？</h2><div class="wxr"><div><b>${x.hi}°C</b><small>白天</small></div><div><b>${x.lo}°C</b><small>早晚</small></div><div><b>${x.rain} 天</b><small>這個月下雨</small></div>${x.snow?`<div><b>${x.snow} 天</b><small>下雪</small></div>`:''}</div>${seasonNote()?`<p class="seasn"><b>${x.m} 月去要知道</b>${esc(seasonNote())}</p>`:''}<p class="note" style="margin:10px 0 0">${wear}。${x.rain>=14?'這個月大約每兩天就有一天下雨，折傘放包包，行程裡留一天室內的當備案。':x.rain>=8?'偶爾下雨，帶一把折傘。':''}${x.snow>=5?'路面會積雪結冰，'+(kid?'推車很難推，小小孩用背巾比較實際。':'走路放慢、鞋底要有紋路。'):''}</p>${seasonList()}<p class="note" style="margin:6px 0 0;font-size:12px">數字是去年同一個月的實際平均（Open-Meteo 歷史天氣），市中心通常再高 1～3 度；出發前一週再看一次預報。</p></div>`}
 /* 區塊導覽：點了跳過去 */
 function secNav(){const L=[['dayTop','每天行程'],['bookTop','先搶的票'],['stayTop','住哪裡'],['trafTop','交通'],['wxCard','天氣穿著'],['flc','機票'],['passCard','花費明細'],['eatTop','必吃必買']];return `<div class="secnav" role="navigation" aria-label="跳到">${L.map(([id,l])=>`<button type="button" data-sec="${id}">${l}</button>`).join('')}</div>`}
 /* 這份行程有沒有幫到你：送 GA 事件，之後看得到數字 */
@@ -2502,6 +2516,87 @@ set('東京','kichijoji',p=>{p.cl='tue';const s=p.spots.find(x=>/吉卜力/.test
 set('東京','railway',p=>{p.cl='tue';const s=p.spots.find(x=>/鐵道博物館/.test(x[0]));if(s&&!/週二/.test(s.join('')))s[2]=((s[2]||'')+(s[2]?'；':'')+'每週二和年底年初休館。').replace(/。；/,'；')});
 })();
 
+/* ---------- 其他城市：只在冬天成立的提醒，其他月份換掉 ---------- */
+SEAS['東京']=[{m:[6,7,8,9],swap:[['冬天晚上很冷，圍巾手套帶著。','夏天晚上還是悶熱，帶小風扇和水。'],['冬天很冷，鞋子要防滑。','比東京涼 5 度左右，夏天是避暑勝地，週末和暑假人很多。'],['冬天晴天比較容易看到富士山，雲多就看不到，出發前看天氣。','夏天雲多，富士山常常整天被遮住，早上機會最大；出發前先看河口湖的即時影像。']]},
+ {m:[4,5,10,11],swap:[['冬天晚上很冷，圍巾手套帶著。','晚上會轉涼，帶一件外套。'],['冬天很冷，鞋子要防滑。','比東京冷 5 度左右，多帶一件外套。'],['冬天晴天比較容易看到富士山，雲多就看不到，出發前看天氣。','雲多就看不到富士山，早上機會最大；出發前先看河口湖的即時影像。']]}];
+SEAS['大阪']=[{m:[5,6,7,8,9],swap:[['冬天傍晚很冷，帽子手套帶著。','夏天很曬，帽子、水壺和小風扇帶著。'],['冬天風大，外套要夠暖。','草地上沒有遮蔭，夏天排在早上或傍晚。'],['冬天的「光之遊樂園」','夏天的泳池「THE BOON」'],['2026/10/31～2027/4/4 的週末、假日和特定日點燈，晚上也能搭 26 種設施。','每年夏天（大約 7 月到 9 月上旬）園內會開放有滑水道和流水池的大型泳池，要另外買票；開放日期每年公布，出發前看官網。'],['冬天平日有不少休園日，一定先看官網行事曆。','平日也有休園日，一定先看官網行事曆。']]},
+ {m:[4,10,11],swap:[['冬天傍晚很冷，帽子手套帶著。','傍晚會轉涼，帶一件外套。'],['冬天風大，外套要夠暖。','']]}];
+SEAS['沖繩']=[{m:[5,6,7,8,9,10],swap:[['冬天風大，帶外套。','橋上和沙灘幾乎沒有遮蔭，防曬要做足。'],['冬天水溫低，業者會提供防寒衣。','夏天是旺季，要提早預約；颱風或浪大時會取消。']]},{m:[4,11],swap:[['冬天風大，帶外套。','海邊風大，帶一件薄外套。']]}];
+['東京','大阪','沖繩'].forEach(applySeason);
+Object.assign(WKI,{'S|夏天的泳池「THE BOON」':'j:ひらかたパーク'});
+
+/* ---------- 這個月限定：櫻花、紅葉、祭典、點燈（都是歷年的時間，不是當年公告；出發前再看一次） ---------- */
+const SEASON_PICK={
+'東京':[
+ [[3,4],'賞櫻：上野公園','中央大道兩排櫻花，通常 3 月下旬開、4 月初滿開，晚上有燈籠；假日人非常多。','上野恩賜公園',['ueno','akiba']],
+ [[3,4],'賞櫻：隅田公園','淺草旁的隅田川兩岸，櫻花配晴空塔一起拍。','隅田公園',['asakusa']],
+ [[3,4],'賞櫻：目黑川、千鳥之淵','目黑川（中目黑站）是整條河兩岸的櫻花隧道；千鳥之淵（九段下站）可以划船看護城河的櫻花，晚上都有點燈。','目黒川 桜',['shibuya','ginza']],
+ [[3,4],'賞櫻：新宿御苑','草地大、品種多，花期比別處長；櫻花季的週末有時要先上網預約入園時段，出發前看官網。','新宿御苑',['shinjuku']],
+ [[6],'繡球花：鎌倉明月院、長谷寺','6 月上旬到下旬；長谷寺人多時要抽號碼牌等進繡球花步道。','長谷寺 鎌倉',['kamakura']],
+ [[7,8],'隅田川花火大會','通常在 7 月最後一個週六。淺草一帶下午就開始交通管制、人非常多，當天不要排淺草逛街。','隅田川花火大会',['asakusa']],
+ [[11,12],'銀杏、紅葉：明治神宮外苑','神宮外苑的銀杏大道通常 11 月下旬最黃；六義園、新宿御苑的紅葉在 11 月底到 12 月上旬。','明治神宮外苑 いちょう並木',['shibuya','shinjuku']],
+ [[11,12,1,2],'冬季點燈','丸之內仲通、六本木櫸木坂、澀谷青之洞窟，大多從 11 月中到 12/25，丸之內到 2 月中。','丸の内イルミネーション',['ginza','shibuya']],
+ [[1],'新年參拜','1/1～1/3 明治神宮、淺草寺人山人海，參拜要排 1～2 小時；很多餐廳和小店休息。','明治神宮',['asakusa','shibuya']]],
+'大阪':[
+ [[3,4],'賞櫻：大阪城公園','西之丸庭園看得到櫻花配天守閣，晚上有點燈；造幣局的櫻花通道每年 4 月上中旬只開一週，近年要先上網預約。','大阪城 西の丸庭園',['castle']],
+ [[7],'天神祭','每年 7/24、7/25，25 日晚上有上百艘船的船渡御和煙火，大川沿岸人非常多、飯店很貴。','天神祭',['castle','umeda']],
+ [[11,12],'紅葉：箕面、勝尾寺','11 月中下旬最紅，勝尾寺晚上有點燈；假日上山的巴士要排很久。','勝尾寺',['katsuoji']],
+ [[11,12],'御堂筋點燈、大阪光之饗宴','御堂筋 4 公里的銀杏樹掛滿燈，通常 11 月上旬到 12 月底；中之島的光之文藝復興在 12 月中下旬。','御堂筋イルミネーション',['umeda','dotonbori','nakanoshima']],
+ [[1],'十日戎（今宮戎神社）','1/9～1/11 求生意興隆的祭典，難波一帶很熱鬧。','今宮戎神社',['dotonbori','shinsekai']]],
+'京都':[
+ [[3,4],'賞櫻：圓山公園、清水寺','圓山公園的大枝垂櫻晚上打燈，清水寺櫻花季有夜間特別參拜。','円山公園 京都',['kiyomizu']],
+ [[3,4],'賞櫻：哲學之道、蹴上傾斜鐵道','水道兩旁的櫻花隧道；傾斜鐵道可以走在舊鐵軌上拍。','哲学の道',['ginkaku']],
+ [[3,4],'賞櫻：嵐山','渡月橋後面整座山的山櫻；嵐電有一段「櫻花隧道」。','嵐山 渡月橋',['arashiyama']],
+ [[5,6,7,8,9],'川床料理','貴船的餐廳把座位搭在溪流上面（5～9 月），市區鴨川邊的納涼床也是 5～9 月；都要先訂位。','貴船 川床',['kibune','nishiki','kiyomizu']],
+ [[7],'祇園祭','整個 7 月。7/14～7/16 宵山晚上四條通變成步行區，7/17、7/24 是山鉾巡行；那幾天市中心交通管制、公車改道。','祇園祭 山鉾',['nishiki','kiyomizu']],
+ [[8],'五山送火','每年 8/16 晚上 8 點，山上依序點起「大」字等五座火；鴨川邊、出町柳人很多。','五山送り火',['ginkaku','shimogamo']],
+ [[11,12],'紅葉：東福寺','通天橋一整片紅葉，通常 11 月中下旬最紅；紅葉季橋上禁止拍照、要排隊。','東福寺 通天橋',['fushimi']],
+ [[11,12],'紅葉：清水寺、高台寺夜間點燈','紅葉季晚上有特別參拜，清水舞台打燈很美，但人擠人。','清水寺',['kiyomizu']],
+ [[11,12],'紅葉：永觀堂、南禪寺','永觀堂是京都紅葉第一名所，白天晚上分開收費。','永観堂',['ginkaku']],
+ [[11,12],'紅葉：嵐山','常寂光寺、天龍寺、寶嚴院；渡月橋假日有行人管制。','常寂光寺',['arashiyama']]],
+'名古屋':[
+ [[3,4],'賞櫻：名古屋城、山崎川','名古屋城櫻花季晚上延長開放；山崎川是日本櫻花名所百選。','名古屋城',['castle']],
+ [[11,12,1,2,3],'名花之里冬季點燈','長島的名花之里是日本最大規模的點燈之一，通常 10 月下旬到隔年 5 月底，天黑後才開始。','なばなの里',['anpanman']],
+ [[11,12],'紅葉：東山動植物園、德川園','11 月中下旬，晚上有點燈。','徳川園',['higashiyama','castle']]],
+'福岡':[
+ [[3,4],'賞櫻：舞鶴公園（福岡城跡）','福岡城櫻花祭通常 3 月下旬到 4 月初，晚上城牆打燈。','舞鶴公園 福岡',['tenjinshop','ohori']],
+ [[7],'博多祇園山笠','7/1～7/15。市區各處擺出十幾公尺高的裝飾山笠可以參觀；7/15 清晨 4:59 的「追山笠」要半夜去卡位。','櫛田神社',['canal']],
+ [[11,12],'紅葉：太宰府、光明禪寺','11 月下旬。','光明禅寺',['dazaifu']],
+ [[11,12],'博多站聖誕市集','博多站前廣場和天神，通常 11 月中到 12/25，晚上有熱紅酒和點燈。','博多駅 クリスマスマーケット',['canal','tenjinshop']],
+ [[11,12,1,2,3],'糸島牡蠣小屋','冬天限定，大約 10 月底到隔年 3、4 月；自己烤，店家會借外套擋炭灰。','糸島 牡蠣小屋',['itoshima']]],
+'熊本':[
+ [[3,4],'賞櫻：熊本城','城牆配櫻花，通常 3 月下旬到 4 月初，晚上有點燈。','熊本城',['castle','kumamon']],
+ [[7,8],'阿蘇草千里最綠的時候','山上比市區涼 5 度以上；梅雨（6 月到 7 月中）常起霧，結束後視野最好。','草千里ヶ浜',['aso','cuddly']],
+ [[11],'紅葉：高千穗峽、菊池溪谷','11 月上中旬到下旬。','高千穂峡',['takachiho']]],
+'沖繩':[
+ [[1,2],'全日本最早的櫻花','本部八重岳、今歸仁城跡的緋寒櫻，1 月下旬到 2 月上旬，今歸仁城晚上有點燈。','今帰仁城跡',['churaumi','kouri']],
+ [[1,2,3],'賞鯨船','座頭鯨 1～3 月游到慶良間海域，那霸、北谷都有半日船班；會暈船的人先吃藥，小小孩有年齡限制。','那覇 ホエールウォッチング',['naharoute','american']],
+ [[6,7,8,9],'海上活動要留備案','颱風季，浮潛、玻璃船、離島船班常在前一天才通知取消；把海上活動排在行程前段，取消了還能改天。','',['manzamo','churaumi','kouri']],
+ [[10],'那霸大綱挽','10 月體育節連假，國際通旁的國道上拉世界最大的稻草繩，可以下去一起拉。','那覇大綱挽',['naharoute','shuri']]],
+'北海道':[
+ [[2],'札幌雪祭','2027 年是 2/4～2/11。大通公園是大雪像、薄野是冰雕，晚上打燈；那一週札幌的飯店最貴。','さっぽろ雪まつり 大通会場',['odori']],
+ [[2],'小樽雪燈之路','通常 2 月上中旬的傍晚，運河和舊手宮線點滿雪蠟燭。','小樽運河',['otaru']],
+ [[4,5],'賞櫻：圓山公園、北海道神宮','札幌的櫻花通常 4 月底到 5 月上旬，比東京晚一個多月。','円山公園 札幌',['maruyama','shiroi']],
+ [[7,8],'大通公園啤酒花園','通常 7 月下旬到 8 月中，各家啤酒廠各佔一個街區，中午開到晚上。','大通公園',['odori']],
+ [[10],'紅葉：定山溪','通常 10 月上中旬，有賞楓纜車和紅葉巴士。','定山渓 二見吊橋',['jozankei']],
+ [[10,11],'北大銀杏大道','通常 10 月下旬到 11 月初整條變金黃。','北海道大学 イチョウ並木',['jogai','odori']],
+ [[11,12],'札幌白色燈樹節、慕尼黑聖誕市集','大通公園點燈通常 11 月下旬開始，聖誕市集到 12/25。','ミュンヘン クリスマス市 札幌',['odori']]],
+'釜山':[
+ [[3,4],'賞櫻：達麥吉路','海雲台尾浦往山上的迎月路，整條櫻花隧道，通常 3 月底到 4 月初。','달맞이길',['haeundae','sealife']],
+ [[3,4],'賞櫻：南川洞櫻花路','廣安里旁邊的住宅區，兩排老櫻花樹，地鐵金蓮山站走過去。','남천동 벚꽃거리',['gwangalli']],
+ [[5],'海雲台沙雕節','通常 5 月下旬，沙灘上擺滿大型沙雕。','해운대해수욕장',['haeundae','sealife']],
+ [[11],'釜山煙火節','通常 11 月上旬的週六晚上，在廣安里放。那天下午起廣安里周邊交通管制、地鐵擠不上去，飯店很貴。','광안리해수욕장',['gwangalli']],
+ [[12,1],'海雲台燈節、光復路聖誕樹節','沙灘和龜南路、南浦洞光復路整條點燈，通常 12 月到隔年 1 月。','해운대 빛축제',['haeundae','nampo']]]};
+function seasonPicks(pid){const L=SEASON_PICK[S.city]||[],m=MON();return L.filter(x=>x[0].includes(m)&&(!pid||x[4].includes(pid)))}
+const spLink=x=>x[3]?`<a href="${gmq(x[3])}" target="_blank" rel="noopener">在地圖上看 ›</a>`:'';
+function seasonDay(pid){const L=seasonPicks(pid);return L.length?`<div class="seasp"><b>${MON()} 月限定・這天順路</b>${L.map(x=>`<p><strong>${esc(x[1])}</strong>${esc(x[2])} ${spLink(x)}</p>`).join('')}</div>`:''}
+function seasonList(){const L=seasonPicks();if(!L.length)return'';const days=plan&&plan.days||[];return `<div class="seasl"><b>${MON()} 月限定</b>${L.map(x=>{const i=days.findIndex(d=>d.p&&x[4].includes(d.p.id));return `<p><strong>${esc(x[1])}</strong>${esc(x[2])} ${i>0?`<button type="button" class="lk" data-sday="${i}">已排在 Day ${i+1}，點了去看 ›</button>`:spLink(x)}</p>`}).join('')}<p class="note" style="margin:6px 0 0;font-size:12px">花期和活動日期是歷年的時間，每年會差幾天，出發前再查一次當年公告。</p></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sday]');if(!b||!plan)return;plan.cur=+b.dataset.sday;try{savePlan()}catch(_){}screen();const t=document.getElementById('dayTop');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* ---------- 首頁車票：每個城市放一張大地標照片 ---------- */
+const HLAND={'大阪':'大阪城','京都':'清水寺','福岡':'太宰府天滿宮','熊本':'熊本城','沖繩':'首里城','北海道':'小樽運河','名古屋':'名古屋城','釜山':'廣安大橋'};
+Object.assign(WKI,{'H|大阪':'j:大坂城','H|京都':'j:清水寺','H|福岡':'j:太宰府天満宮','H|熊本':'j:熊本城','H|沖繩':'j:首里城','H|北海道':'j:小樽運河','H|名古屋':'j:名古屋城','H|釜山':'e:Gwangan Bridge'});
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -2637,7 +2732,8 @@ function screen(){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
     h=`<h1>這次想飛去哪？</h1><p class="hint">日本 8 個熱門城市＋韓國釜山都能排，點一張車票開始。</p>
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
-    <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk" data-city="${n}" style="--tc:${CITY_COLOR[n]}"><span class="tkl"><span class="code">${CT[n].code}</span><small>${CT[n].roma}</small></span><span class="tkr"><b>${n}</b><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
+    <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk tkp" data-city="${n}" style="--tc:${CITY_COLOR[n]}" aria-label="選${n}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span><span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
+    <p class="hcred">照片：${CITY_ORDER.filter(n=>n!=='東京'&&WKI['H|'+n]).map(n=>{const v=WKI['H|'+n],h=v[0]==='e'?'en':'ja',ti=v.slice(2);return `<a href="https://${h}.wikipedia.org/wiki/${encodeURIComponent(ti)}" target="_blank" rel="noopener">${esc(HLAND[n]||ti)}</a>`}).join('、')}（維基百科）</p>
     <div class="soonT">即將開航</div>
     <div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`;
   }else if(step===1){
@@ -2729,7 +2825,7 @@ function dayBody(i){
   const rk=RKEY[base],stayName=STAYS.find(x=>x.id===base).name;
   const ride=R[rk]?`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b>${isTYO()&&base==='nippori'?'日暮里到上野 JR 一站，接下來：':''}${esc(R[rk])}${R.tip&&base!=='maihama'?`<br><span style="color:var(--sub)">${esc(R.tip)}</span>`:''}<br><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看${C().mode==='driving'?'開車':'搭車'}路線 ›</a></div>`:`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看從${esc(stayName)}出發的搭車路線 ›</a></div>`;
   if(plan.small&&!park){s.splice(1,0,slot('11:30','午餐＋午睡','回飯店睡，或讓小孩在推車上睡、大人慢慢散步。','',1));s=s.slice(0,3)}
-  return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+`<div class="wk dayimg" data-wk="${esc(wkKey(p.id))}"></div>`+warn+ride+voiceCard(p.id)+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
+  return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+`<div class="wk dayimg" data-wk="${esc(wkKey(p.id))}"></div>`+warn+ride+seasonDay(p.id)+voiceCard(p.id)+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
 }
 
 function qlinks(){

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>阿康的旅遊 App｜一鍵排好日本親子・獨旅行程</title>
+<title>阿康的旅遊 App｜一鍵排好日本、釜山親子・獨旅行程</title>
 <meta name="description" content="選城市、日期、預算、旅伴，一鍵排好東京、大阪、京都、福岡、沖繩、北海道、名古屋每天的行程：直飛班機、住哪區、怎麼搭車、必吃必買、行前清單和記帳。">
-<meta property="og:title" content="阿康的旅遊 App｜一鍵排好日本行程">
+<meta property="og:title" content="阿康的旅遊 App｜一鍵排好日本、釜山行程">
 <meta property="og:description" content="東京、大阪、京都、福岡、沖繩、北海道、名古屋。選預算和旅伴，直飛班機、住宿區域、每天怎麼玩一次排好。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://goodskang.tw/trip/">
 <meta name="theme-color" content="#1E2A4A">
@@ -527,7 +527,8 @@ const dDiff=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z')
 if(!S.ret||S.ret<=S.date)S.ret=addDays(S.date,(S.days||5)-1);
 S.days=dDiff(S.date,S.ret)+1;
 const WD='日一二三四五六';const wd=x=>WD[new Date(x+'T00:00:00Z').getUTCDay()];
-const isPeak=x=>{const m=x.slice(5);return m>='12-28'||m<='01-03'||(m>='04-29'&&m<='05-05')||(m>='08-11'&&m<='08-16')};
+function KR(){try{return !!C().kr}catch(e){return false}}
+const isPeak=x=>{const m=x.slice(5);if(KR())return (x>='2027-02-05'&&x<='2027-02-09')||(x>='2027-09-14'&&x<='2027-09-16')||(m>='07-25'&&m<='08-10');return m>='12-28'||m<='01-03'||(m>='04-29'&&m<='05-05')||(m>='08-11'&&m<='08-16')};
 let calM=TODAY.slice(0,7),pickEnd=false,calMsg='';
 const MAXD=10;
 let step=0,plan=null,wentOut=false,returned=false,fromShare=false;
@@ -2108,10 +2109,10 @@ const WKR=[
 /* 機場、第一天最後一天的通用格 */
 [/抵達成田/,'成田国際空港'],[/抵達羽田/,'東京国際空港'],[/抵達關西/,'関西国際空港'],[/抵達福岡/,'福岡空港'],[/抵達熊本/,'熊本空港'],[/抵達那霸/,'那覇空港'],[/抵達新千歲/,'新千歳空港'],[/抵達中部/,'中部国際空港'],[/便利商店|直接進飯店/,'おにぎり'],[/寄放/,'コインロッカー'],[/整理行李|退稅/,'免税店'],[/睡飽|吃早餐/,'朝食'],[/居酒屋/,'居酒屋'],[/燒肉/,'焼肉'],[/拉麵|麵家|麵屋/,'ラーメン'],[/咖啡/,'喫茶店'],[/壽司/,'寿司'],[/寶可夢中心/,'ポケモンセンター'],[/唐吉訶德/,'ドン・キホーテ (企業)'],[/Outlet/,'アウトレットモール'],[/抹茶/,'抹茶'],[/烏龍/,'うどん'],[/美食街/,'フードコート'],[/購物中心/,'ショッピングセンター']];
 const WKFOOD={'東京':'寿司','大阪':'たこ焼き','京都':'おばんざい','福岡':'博多ラーメン','沖繩':'沖縄そば','北海道':'スープカレー','名古屋':'ひつまぶし'};
-function wkAuto(pre,name,note){const k=pre+name;if(WKI[k])return k;try{if(/吃第一餐/.test(name)){const kk='FOOD|'+S.city;WKI[kk]='j:'+WKFOOD[S.city];return kk}}catch(e){}
+function wkAuto(pre,name,note){const k=pre+name;if(WKI[k])return k;try{if(/吃第一餐/.test(name)){const kk='FOOD|'+S.city;WKI[kk]=/^[zec]:/.test(WKFOOD[S.city])?WKFOOD[S.city]:'j:'+WKFOOD[S.city];return kk}}catch(e){}
   try{if(pre==='S|'&&/^入住/.test(name)){const kk=S.city+'|'+baseOf()+'*';if(WKI[kk])return kk}
-    if(pre==='S|'&&/去機場|前往機場/.test(name)){const T={NRT:'成田国際空港',HND:'東京国際空港',KIX:'関西国際空港',FUK:'福岡空港',OKA:'那覇空港',CTS:'新千歳空港',NGO:'中部国際空港',KMJ:'熊本空港'},CA={'東京':'NRT','大阪':'KIX','京都':'KIX','福岡':'FUK','沖繩':'OKA','北海道':'CTS','名古屋':'NGO'},ap=(S.fb&&S.fb[2])||CA[S.city],kk='AIR|'+ap;if(T[ap]){WKI[kk]='j:'+T[ap];return kk}}}catch(e){}
-  for(const s of [name,name+' '+(note||'')])for(const [re,t] of WKR)if(re.test(s)){WKI[k]=/^z:/.test(t)?t:'j:'+t;return k}return ''}
+    if(pre==='S|'&&/去機場|前往機場/.test(name)){const T={NRT:'成田国際空港',HND:'東京国際空港',KIX:'関西国際空港',FUK:'福岡空港',OKA:'那覇空港',CTS:'新千歳空港',NGO:'中部国際空港',KMJ:'熊本空港',PUS:'金海国際空港'},CA={'東京':'NRT','大阪':'KIX','京都':'KIX','福岡':'FUK','沖繩':'OKA','北海道':'CTS','名古屋':'NGO','釜山':'PUS'},ap=(S.fb&&S.fb[2])||CA[S.city],kk='AIR|'+ap;if(T[ap]){WKI[kk]='j:'+T[ap];return kk}}}catch(e){}
+  for(const s of [name,name+' '+(note||'')])for(const [re,t] of WKR)if(re.test(s)){WKI[k]=/^[zec]:/.test(t)?t:'j:'+t;return k}return ''}
 (()=>{try{for(const c in CT)for(const g of ['family','adult'])for(const p of CT[c].pool[g]||[])for(const s of p.spots||[])if(!/^開園前|^先衝|^午餐用|^下午看|^挑排隊|^行動點餐|^按預約|^尊享卡|^下午挑|^夜間表演|^晚餐$|^回飯店|^角色餐廳|^展示大廳|^搭巴士回|^恐龍探險|^高空溜索/.test(s[0]))wkAuto('S|',s[0])}catch(e){}})();
 
 /* ===== 2026-12-01 新城市：熊本（直飛熊本機場當起點；桃園、高雄、台中都有直飛） =====
@@ -2256,6 +2257,138 @@ try{const _a=arrOf,_e=earlyOf;
 try{for(const g of ['family','adult']){const p=CT['福岡'].pool[g].find(x=>x.id==='aso');if(p){const s=p.spots.find(x=>x[0]==='阿蘇中岳火口');if(s){s[1]='平常可以走到火口邊往下看冒煙的火口湖，但 2026/11/27 氣象廳的公告仍是噴火警戒 2 級，火口周圍約 1 公里禁止進入、接駁車停駛，目前看不到火口；這段時間改去阿蘇火山博物館看火口即時影像。';s[2]='規制隨時會變，出發當天早上看「阿蘇火山火口規制情報」官網。'}}}}catch(e){}
 })();
 
+/* ===== 2026-12-01 新城市：釜山（韓國第一個城市；桃園、高雄、台中直飛金海機場） =====
+   班表：Google 航班 2026/12/14～12/20、2027/4/19～4/25 實查；來回票價：Google 航班 2027/1/12～17 實查；房價：Booking 2027/1/13 住一晚前 15 間；
+   天氣：Open-Meteo 2025/11～2026/10；匯率：台銀 2026/12/1 16:41 牌告；評論：Google 地圖、YouTube 留言 2026/12/1 */
+(()=>{
+const R4=(seo,hae,nam,gwa,tip)=>({seo,hae,nam,gwa,...(tip?{tip}:{})});
+const HAE={id:'haeundae',area:'海雲台',name:'海雲台：天空膠囊列車＋青沙浦＋五班長烤肉',sc:'sea',ic:'wave',t:['10:00','11:00','13:00','15:30','18:00','20:00'],spots:[
+  ['尾浦站搭天空膠囊列車','海雲台藍線公園把舊鐵道改成觀光路線：彩色的小車廂在離地 7～10 公尺的軌道上慢慢開，尾浦到青沙浦約 2 公里、坐 30 分鐘左右，一車只坐自己人。票價算「車」不算人：2 人 ₩40,000、3 人 ₩45,000、4 人 ₩50,000（單程）。','一定要先上網訂，現場幾乎買不到；到尾浦站後膠囊在 2 樓搭、1 樓是海岸列車，別排錯。車廂沒有冷氣只有小電扇，夏天把窗戶打開。'],
+  ['青沙浦：天空步道、紅白雙燈塔','下車的青沙浦是個小漁港，走 10 分鐘有一座伸到海上的玻璃地板展望台（免費），港口邊有紅、白兩座燈塔，海邊一排咖啡廳。','玻璃步道遇到強風、下雨會關。'],
+  ['搭海岸列車回尾浦，或走海邊步道','回程改搭 1 樓的海岸列車（一般的觀光小火車，有冷暖氣），或沿著鐵道旁的木棧道走回尾浦，一路都拍得到膠囊列車從頭上開過。','海岸列車票價各家寫的不一樣（單次 ₩7,000～8,000），以官網為準；買「膠囊單程＋海岸列車」的套票比較省。'],
+  ['海雲台海水浴場、BUSAN X the SKY','回到海雲台沙灘散步；想看高處風景就上沙灘旁 LCT 大樓 98～100 樓的展望台，99 樓有星巴克。','展望台 10:00～21:00；傍晚上去可以一次看到日落和夜景。'],
+  ['晚餐：五班長烤肉（오반장）','海雲台站 5 號出口走 5～8 分鐘的炭火烤肉店，烤盤外圈一圈蒸蛋是招牌。有中文菜單，肉是自己烤。Google 地圖寫每天 12:00～01:00。','店裡油煙大，外套和包包收進椅子下的桶子；晚餐時間要排隊，下午或晚一點去比較快。'],
+  ['逛海雲台的 Olive Young','海雲台站到沙灘這條龜南路上就有三間（海雲台站店、海雲台中央店、海雲台 Central 店），都開到 23:00，吃完烤肉走路就到。','單筆滿 ₩15,000 帶護照結帳可以當場扣掉稅金。想逛釜山最大的一間，是 2026 年 9 月在南浦洞開的「南浦 Town 店」（4 層樓）。']]};
+const MED={id:'medbeauty',area:'西面',name:'西面：醫美診所＋地下街＋田浦咖啡街',sc:'shinjuku',ic:'heart',t:['10:00','12:30','14:00','16:00','晚上'],spots:[
+  ['PPEUM Global 釜山國際店（麗芬聚）','在西面站旁邊、中央大路 691 號的 1～4 樓。官網有中文頁面，可以直接選項目、日期、時間線上預約，也能用 LINE 問；現場有中文、英文翻譯。營業時間：週一～五 10:00～20:00、週六 10:00～17:00、週日 11:00～17:00。','價格每個月的活動都不一樣，以官網當月頁面為準；記得帶護照。2026/1/1 起韓國取消醫美退稅，不能再退稅金了。'],
+  ['現場流程和注意事項','到了先填資料、諮詢，確認項目和金額後才付款、進行；不適合或不想做的項目可以當場拿掉。做完當天臉可能會紅、不能上妝，後面別排海邊曝曬、汗蒸幕和喝酒，確切的限制以診所當場的說明為準。','這裡只整理地點、預約方式和價格資訊。要不要做、做哪一種請跟醫師討論，身體狀況、過敏和正在吃的藥要主動講。'],
+  ['午餐：西面豬肉湯飯街','西面市場旁有一整條豬肉湯飯店，釜山人的日常：白色的豬骨湯配白切肉，自己加蝦醬、韭菜調味。很多店 24 小時開。',''],
+  ['西面地下街、田浦咖啡街','西面站地下有兩條很長的地下街，衣服、襪子、飾品便宜，下雨天也能逛；往東走 10 分鐘是田浦咖啡街，老工具街改成的咖啡廳和選物店。','地下街大多只收現金或韓國的卡，帶一點韓元。'],
+  ['晚上：西面美食街','西面是釜山最熱鬧的市中心，烤肉、烤腸、炸雞、布帳馬車都集中在樂天百貨後面那幾條巷子。','']]};
+const GAM={id:'gamcheon',area:'甘川洞・影島',name:'甘川洞文化村＋白淺灘文化村',sc:'asakusa',ic:'lantern',t:['09:30','12:00','14:00','16:30'],spots:[
+  ['甘川洞文化村','山坡上一整片彩色小房子，韓戰時難民蓋起來的聚落，後來畫上壁畫、開了咖啡廳和小店，被叫做「釜山的馬丘比丘」。最有名的是坐在欄杆上看海的小王子和狐狸雕像。','全程上下坡和階梯，穿好走的鞋；小王子拍照常要排 30 分鐘以上，早上去人最少。這裡還有人住，別對著住家拍、講話小聲一點。'],
+  ['午餐：村子裡的咖啡廳，或回札嘎其吃','村裡有很多看得到整片屋頂的景觀咖啡廳；想吃正餐就搭小巴下山回南浦洞。',''],
+  ['白淺灘文化村（影島）','蓋在海邊懸崖上的白色小村，沿著海有一條步道，咖啡廳二樓望出去就是大海和進出釜山港的貨輪。電影《辯護人》在這裡拍過。','從南浦站搭公車或計程車約 15 分鐘；有些路段在整修，海邊步道遇到大浪會封閉。'],
+  ['傍晚看夕陽，回南浦洞吃晚餐','白淺灘面向西南，是釜山看夕陽的好位置；看完回南浦洞逛 BIFF 廣場、吃黑糖餅。','']]};
+const NAM={id:'nampo',area:'南浦洞',name:'南浦洞：札嘎其市場＋BIFF 廣場＋國際市場',sc:'shinjuku',ic:'bag',t:['10:00','12:00','13:30','15:30','晚上'],spots:[
+  ['札嘎其市場','韓國最大的海鮮市場：一樓挑活海鮮、付錢，店家帶你上二樓的餐廳代煮（生魚片、烤、煮湯），代煮和小菜要另外算桌費。','很觀光、價格偏高，多問兩家再決定；先講好「全部多少錢、含不含二樓的費用」。'],
+  ['BIFF 廣場吃黑糖餅','釜山國際電影節的發源地，地上有明星手印。整條街都是小吃攤，必吃包了堅果的黑糖餅（씨앗호떡），還有魚糕、辣炒年糕。','小吃攤大多只收現金。'],
+  ['Olive Young 南浦 Town 店','就在 BIFF 廣場入口，2026 年 9 月搬遷擴大成 4 層樓、約 900 坪，是首爾以外最大的一間，有面膜專區、膚質檢測，營業 10:00～22:30。','單筆滿 ₩15,000 帶護照結帳可以當場扣稅；一次買齊比分好幾間買省事。'],
+  ['國際市場、富平罐頭市場、寶水洞書店街','國際市場是韓戰後發展起來的批發市場，衣服、雜貨、韓國海苔和零食都有；隔壁富平市場傍晚開始有夜市小吃。',''],
+  ['龍頭山公園、釜山塔看夜景','從光復路搭手扶梯上去就是龍頭山公園，釜山塔可以看整個釜山港的夜景。','']]};
+const GWA={id:'gwangalli',area:'廣安里・Centum City',name:'廣安里海灘＋新世界 Centum City 汗蒸幕',sc:'sea',ic:'wave',t:['11:00','13:00','16:30','19:00'],spots:[
+  ['新世界百貨 Centum City 店','曾被金氏世界紀錄認證為全世界最大的百貨公司，地下美食街、免稅店、溜冰場、書店都在裡面，地鐵 Centum City 站直通。',''],
+  ['Spa Land 汗蒸幕','百貨裡的大型汗蒸幕：十幾種不同溫度和主題的烤箱、溫泉池、戶外足湯。大人 4 小時 ₩26,000，超過每小時加 ₩5,000（2026/10 的評論）。','男女分開的浴池要全裸，汗蒸幕區穿發的衣服、男女一起；鞋子和衣服分兩個櫃子，用手環記帳，出去再結。當天做過醫美就不要來。'],
+  ['廣安里海水浴場','沙灘正對著廣安大橋，是釜山最有名的夜景；海邊一整排咖啡廳、餐廳和生魚片店，晚上有街頭表演。','從地鐵廣安站或金蓮山站走到海邊都要 10 分鐘。'],
+  ['週六晚上：無人機燈光秀','每週六晚上兩場、一場約 12 分鐘，免費，直接坐在沙灘上看。3～9 月是 20:00、22:00；10～2 月是 19:00、21:00（釜山市政府 2026 年公告）。','下雨、風大會取消或延後；節日的特別場有時只演一場，當週場次看官網。只有週六有，其他天來是看大橋夜景。']]};
+const YON={id:'yonggungsa',area:'機張',name:'海東龍宮寺＋東釜山樂天 Outlet',sc:'asakusa',ic:'lantern',t:['09:30','12:00','13:30','傍晚'],spots:[
+  ['海東龍宮寺','韓國少見蓋在海邊岩石上的佛寺，走下 108 階石梯，正殿、金色佛像和大海一起出現在眼前。免門票。','Google 地圖寫 04:30～19:20；人非常多，早上 10 點前到比較好拍。入口一整排小吃和紀念品攤，有人覺得太商業化。'],
+  ['午餐：寺門口小吃或機張海鮮','入口攤販有魚糕、黑糖餅、海鮮煎餅；機張是釜山吃帝王蟹、鰻魚的地方。',''],
+  ['東釜山樂天 Premium Outlet','離龍宮寺搭計程車 5 分鐘的大型 Outlet，白色希臘小島風格的建築，樓上有燈塔展望台；旁邊就是釜山樂天世界和 Skyline Luge。','同一天要去樂天世界的話時間會不夠，二選一。'],
+  ['回海雲台吃晚餐','從 Outlet 搭計程車回海雲台約 25 分鐘；晚餐可以排五班長烤肉或海雲台市場。','']]};
+const LOT={id:'lotteworld',area:'機張',name:'釜山樂天世界＋Skyline Luge 斜坡滑車',sc:'disney',ic:'wheel',park:1,t:['10:00','13:00','15:00','傍晚'],spots:[
+  ['釜山樂天世界（Lotte World Adventure Busan）','2022 年開幕的戶外主題樂園，童話城堡風格。最刺激的是橘色的雲霄飛車 Giant Digger 和從 45 公尺高衝進水裡的 Giant Splash；也有不少小小孩能玩的設施和遊行。','Google 地圖寫 10:00～21:00，實際依季節變動，出發前看官網；身高 120 公分以上才能玩的設施不少。戶外為主，下雨和冬天有些設施會停。'],
+  ['午餐：園內或隔壁樂天 Outlet','園內餐廳選擇普通，走去隔壁 Outlet 的美食街也可以（要先確認當天能不能再入園）。',''],
+  ['Skyline Luge 斜坡滑車','樂天世界旁邊：搭纜椅上山，坐無動力的小車沿著彎道滑下來，可以自己控制速度，看得到海。小小孩可以跟大人共乘。','10:00～18:00；買 2 次以上的票才過癮；要戴安全帽，介意的話自己帶浴帽或頭巾墊著。'],
+  ['回海雲台','從奧西利亞站搭東海線回市區，班次不多，先看好時間。','']]};
+const SON={id:'songdo',area:'松島',name:'松島海上纜車＋雲端步道',sc:'sea',ic:'ship',t:['10:00','12:00','14:00','傍晚'],spots:[
+  ['松島海上纜車','橫跨松島海灣的纜車，單程約 1.6 公里；有一般車廂和玻璃地板的水晶車廂兩種。','Google 地圖寫 09:00～20:00；建議買來回票，對面的山上計程車很少。假日要排隊，平日幾乎不用等。'],
+  ['岩南公園、龍宮雲橋','纜車終點在岩南公園，有恐龍雕像、觀景台和一座繞著小島的吊橋（龍宮雲橋，另外收費）。',''],
+  ['松島雲端散步路、松島海水浴場','回到起點，海上有一條 365 公尺長的步道伸到海中間，部分是玻璃地板，免費。松島是韓國第一座公營海水浴場。',''],
+  ['回南浦洞吃晚餐','松島到南浦洞搭公車或計程車約 15 分鐘。','']]};
+const AQU={id:'sealife',area:'海雲台',name:'SEA LIFE 釜山水族館＋海雲台沙灘＋傳統市場',sc:'ueno',ic:'fish',t:['10:00','12:30','14:00','16:00','晚上'],spots:[
+  ['SEA LIFE 釜山水族館','就在海雲台沙灘上，入口在地面、展區在地下。80 公尺長的海底隧道可以看鯊魚和魟魚從頭上游過，還有企鵝、水獺、水母。','Google 地圖寫平日 10:00～19:00、週末到 20:00。室內、有電梯，下雨天和冬天最適合；逛完約 1.5～2 小時。'],
+  ['午餐：海雲台傳統市場','水族館走 5 分鐘。一條約 200 公尺的小巷，辣炒年糕、魚糕、炸物、黑糖餅、紫菜飯捲都有，小孩也吃得到不辣的。','入口那幾攤比較貴，往裡面走比較便宜。'],
+  ['海雲台沙灘玩沙','沙灘又寬又長，夏天可以玩水，其他季節讓小孩挖沙、追海鷗。沙灘旁有廁所和沖腳的地方。','7、8 月是韓國人的暑假，沙灘和飯店都是一年最擠、最貴的時候。'],
+  ['冬柏島散步','沙灘西邊的小島，繞一圈平緩的木棧道約 30 分鐘，推車可以走，看得到廣安大橋和 APEC 世峰樓。',''],
+  ['晚餐後逛海雲台的 Olive Young','龜南路上有三間，都開到 23:00。','']]};
+const GYE={id:'gyeongju',area:'慶州',name:'慶州一日：佛國寺＋大陵苑＋皇理團路',sc:'kichijoji',ic:'train',t:['08:30','10:30','13:00','15:00','傍晚'],spots:[
+  ['搭 KTX 或巴士到慶州','慶州是新羅王朝一千年的首都，整個市區都是世界遺產。從釜山站搭 KTX 到慶州站約 30 分鐘，車站在郊外，要再轉公車進市區；或從釜山綜合巴士站（地鐵老圃站）搭市外巴士約 1 小時直接到市區。','KTX 先在 Korail 官網或 App 訂票，週末會滿；景點分散，人多的話參加釜山出發的一日團或包車比較省時間。'],
+  ['佛國寺','8 世紀新羅時代的佛寺，世界遺產。石造的青雲橋、白雲橋和兩座石塔（多寶塔、釋迦塔）是韓國課本上的畫面，秋天楓葉很有名。','Google 地圖寫 09:00～18:00；從市區搭 10 或 11 號公車約 35～45 分鐘。'],
+  ['午餐：皇理團路','傳統韓屋改成的咖啡廳、餐廳、小店街，必吃慶州的十元麵包（十圓硬幣造型、裡面是起司）和皇南麵包。',''],
+  ['大陵苑、瞻星台','皇理團路旁邊就是大陵苑：市中心一座座像小山的新羅王陵，其中天馬塚可以走進去看。再走 10 分鐘是東亞現存最古老的天文台瞻星台。',''],
+  ['東宮與月池夜景，回釜山','新羅的離宮，天黑打燈後倒映在池面上是慶州最美的一景；看完搭車回釜山。','回程的 KTX 或巴士末班車先看好。']]};
+const pool={family:[HAE,AQU,LOT,GAM,NAM,GWA,YON,SON,GYE,MED],adult:[HAE,GAM,NAM,GWA,MED,YON,SON,GYE,AQU,LOT]};
+CT['釜山']={kr:1,code:'PUS',air:'PUS',roma:'BUSAN',tag:'海雲台・膠囊列車・烤肉・醫美',bk:'釜山',roomF:0.55,dayF:0.8,car:0,mode:'transit',
+ from:{TPE:{name:'桃園',lcc:8000,fsc:12000,note:'桃園直飛釜山班次很多：廉航有台灣虎航、釜山航空、濟州航空、易斯達、真航空，來回最低約 NT$6,300～7,600（不含行李）；傳統航空星宇約 11,000、華航和長榮約 12,100、大韓約 9,100 起（2027/1/12～17）。紅眼班機半夜 2、3 點起飛、清晨 6 點到，便宜但很累。'},
+  TSA:{name:'松山',...NODIRECT(0,'釜山')},
+  RMQ:{name:'台中',lcc:8800,fsc:13500,note:'台中直飛釜山：星宇冬季班表每天一班，早上去、中午回，來回約 NT$13,500；真航空一週 5 班左右、下午去，約 7,400（不含行李）。2027/4 起的夏季班表目前只查到星宇週二、五、日。'},
+  KHH:{name:'高雄',lcc:9000,fsc:0,note:'高雄直飛釜山只有廉航：釜山航空、濟州航空冬季班表每天各一班，下午去、中午回，來回約 NT$7,600～9,100（不含行李）。2027/4 起的夏季班表目前只查到德威航空（T\'way，Google 航班上寫「泰赫航空」）一週 6 班、傍晚去下午回，釜山航空和濟州航空還沒上架。'}},
+ arrive:'金海機場離市區很近：搭輕軌到沙上站轉地鐵 2 號線，到西面約 30 分鐘（₩2,100）、到海雲台約 60 分鐘（₩2,300）；行李多或人多直接搭計程車，到西面約 20～30 分鐘、到海雲台約 40～50 分鐘',
+ early:'金海機場不大但退稅、安檢常排隊，起飛前 3 小時從市區出發；從海雲台出發再多抓 30 分鐘',ic:'T-money 交通卡，地鐵、公車、計程車、便利商店都能刷',
+ firstFam:['放行李，住的那一區吃第一餐','先到飯店放行李，在附近吃一碗豬肉湯飯或紫菜飯捲；便利商店買好 T-money 卡和小孩的水、零食。'],
+ firstAdult:['第一餐：豬肉湯飯配燒酒','放好行李先吃一碗釜山的豬肉湯飯，晚上到住的那一區逛逛：西面有地下街和美食街，海雲台有沙灘夜景。'],
+ lastFam:['最後採買：超市和 Olive Young','韓國海苔、泡麵、零食在樂天超市或便利商店買；要退稅的東西先別托運。'],
+ lastAdult:['最後採買：Olive Young、樂天超市','面膜、保養品、韓國海苔和泡麵補齊；要退稅的東西先別托運。'],
+ rec:fam=>fam?'hae':'seo',
+ stays:[ST('seo','西面','$',2000,2400,3200,'釜山的市中心：地鐵 1、2 號線交會，去南浦洞 12 分鐘、海雲台 35 分鐘、機場 30 分鐘；醫美診所、地下街、美食街都在走路範圍，房價也最便宜','看不到海；晚上酒吧多、比較吵，帶小孩選離主街遠一點的飯店','第一次來、要做醫美，或想把釜山東西兩邊都玩到'),
+  ST('hae','海雲台','$$',2800,3400,4300,'走路就到沙灘、膠囊列車、水族館、五班長烤肉和三間 Olive Young；去樂天世界、海東龍宮寺最近','離機場和南浦洞都要 1 小時；7、8 月房價翻倍','帶小孩、想住海邊，或主要玩海雲台和機張'),
+  ST('nam','南浦洞','$',2200,2800,3600,'札嘎其市場、BIFF 廣場、國際市場和釜山最大的 Olive Young 都在樓下；去甘川洞、松島、白淺灘最近，離釜山站兩站','去海雲台要 1 小時；老城區，飯店普遍比較舊','愛逛市場、吃小吃，或要搭 KTX 去慶州、首爾'),
+  ST('gwa','廣安里','$$',2600,3300,4800,'房間就看得到廣安大橋夜景，週六在沙灘上看無人機秀；去海雲台 15 分鐘、西面 20 分鐘','地鐵站走到海邊要 10 分鐘；海景房週六特別貴','情侶、想看夜景，或週六會待在釜山')],
+ bases:{seo:'釜山 西面站',hae:'釜山 海雲台站',nam:'釜山 南浦站',gwa:'釜山 廣安站'},
+ dest:{haeundae:'해운대블루라인파크 미포정거장',medbeauty:'PPEUM GLOBAL CLINIC BUSAN',gamcheon:'감천문화마을',nampo:'자갈치시장',gwangalli:'광안리해수욕장',yonggungsa:'해동용궁사',lotteworld:'롯데월드 어드벤처 부산',songdo:'송도해상케이블카',sealife:'SEA LIFE 부산아쿠아리움',gyeongju:'불국사'},
+ route:{
+  haeundae:R4('地鐵 2 號線到海雲台站約 35 分鐘，再走 15 分鐘或搭計程車到尾浦站','走路約 15 分鐘到尾浦站（沿著沙灘往東走到底）','地鐵 1 號線到西面轉 2 號線到海雲台站約 60 分鐘，再走 15 分鐘','地鐵 2 號線到海雲台站約 15 分鐘，再走 15 分鐘','從地鐵中洞站 7 號出口走過去更近（約 10 分鐘）；帶小孩或天氣熱直接搭計程車到「미포정거장」。'),
+  medbeauty:R4('走路約 5 分鐘','地鐵 2 號線到西面站，約 35 分鐘','地鐵 1 號線到西面站，約 12 分鐘','地鐵 2 號線到西面站，約 20 分鐘'),
+  gamcheon:R4('地鐵 1 號線到土城站約 17 分鐘，6 號出口轉社區小巴（사하1-1、서구2、서구2-2）上山約 10 分鐘','地鐵 2 號線到西面轉 1 號線到土城站，再轉小巴，約 75 分鐘','地鐵 1 號線到土城站 3 分鐘，轉小巴上山約 10 分鐘；或直接搭計程車約 10 分鐘','地鐵 2 號線到西面轉 1 號線到土城站，再轉小巴，約 60 分鐘','小巴很小、常客滿，三四個人搭計程車上山差不多錢；回程一路下坡可以用走的。'),
+  nampo:R4('地鐵 1 號線到札嘎其站，約 12 分鐘','地鐵 2 號線到西面轉 1 號線到札嘎其站，約 60 分鐘','走路約 5 分鐘','地鐵 2 號線到西面轉 1 號線到札嘎其站，約 40 分鐘'),
+  gwangalli:R4('地鐵 2 號線到 Centum City 站，約 25 分鐘','地鐵 2 號線到 Centum City 站，約 8 分鐘','地鐵 1 號線到西面轉 2 號線到 Centum City 站，約 50 分鐘','地鐵 2 號線到 Centum City 站，約 8 分鐘','先逛百貨、泡汗蒸幕，傍晚再搭 2 號線到廣安站（3 站）走去海邊。'),
+  yonggungsa:R4('地鐵 2 號線到海雲台站約 35 分鐘，轉 181 路公車約 40 分鐘','海雲台站前搭 181 路公車約 40 分鐘，或計程車約 25 分鐘','地鐵到海雲台站約 60 分鐘，轉 181 路公車約 40 分鐘','地鐵 2 號線到海雲台站約 15 分鐘，轉 181 路公車約 40 分鐘','公車站下車後還要走 10 分鐘；人多的話從海雲台搭計程車最省時間。'),
+  lotteworld:R4('地鐵 2 號線到 BEXCO 站轉東海線到奧西利亞站，約 60 分鐘，出站走 10 分鐘','地鐵 2 號線到 BEXCO 站轉東海線到奧西利亞站，約 35 分鐘，出站走 10 分鐘','地鐵 1 號線到教大站轉東海線到奧西利亞站，約 80 分鐘','地鐵 2 號線到 BEXCO 站轉東海線到奧西利亞站，約 45 分鐘','東海線 15～30 分鐘才一班，轉車前先看時刻。'),
+  songdo:R4('地鐵 1 號線到札嘎其站約 12 分鐘，轉公車或計程車約 15 分鐘','地鐵到札嘎其站約 60 分鐘，轉公車或計程車約 15 分鐘','南浦站前搭公車約 15 分鐘，或計程車約 10 分鐘','地鐵到札嘎其站約 40 分鐘，轉公車或計程車約 15 分鐘'),
+  sealife:R4('地鐵 2 號線到海雲台站約 35 分鐘，走 10 分鐘','走路約 10 分鐘','地鐵 1 號線到西面轉 2 號線到海雲台站約 60 分鐘，走 10 分鐘','地鐵 2 號線到海雲台站約 15 分鐘，走 10 分鐘'),
+  gyeongju:R4('地鐵 1 號線到釜山站約 10 分鐘，轉 KTX 到慶州站約 30 分鐘','地鐵到老圃站約 50 分鐘，轉市外巴士到慶州約 60 分鐘','地鐵 1 號線到釜山站 2 站，轉 KTX 到慶州站約 30 分鐘','地鐵到老圃站約 45 分鐘，轉市外巴士到慶州約 60 分鐘','KTX 慶州站在郊外，進市區還要搭公車 20～30 分鐘；巴士直接到市區，但要先搭地鐵到最北邊的老圃站。')},
+ pool};
+/* 首頁城市清單、顏色 */
+const kr=CITIES.find(g=>g.c==='韓國');if(kr){const x=kr.list.find(x=>x[0]==='釜山');if(x)x[1]=1;else kr.list.push(['釜山',1])}
+if(!CITY_ORDER.includes('釜山'))CITY_ORDER.push('釜山');
+CITY_COLOR['釜山']='#0F6E8C';ROMA['釜山']='BUSAN';APN.PUS='金海';
+FL.PUS={"TPE":{"o":[[1,"02:35","TPE","06:05","PUS","易斯達航空",1,0,[0,0,93]],[1,"02:40","TPE","06:10","PUS","易斯達航空",1,0,[0,0,127]],[1,"02:40","TPE","06:10","PUS","真航空",1,0,[127,127,0]],[1,"02:50","TPE","06:05","PUS","易斯達航空",1,0,[127,127,0]],[1,"02:50","TPE","06:10","PUS","濟州航空",1,0,[127,127,0]],[1,"03:00","TPE","06:15","PUS","易斯達航空",1,0,[127,127,0]],[1,"06:15","TPE","09:30","PUS","中華航空",0,0,[0,0,77]],[1,"07:40","TPE","10:50","PUS","中華航空",0,0,[127,127,0]],[2,"07:55","TPE","11:15","PUS","中華航空",0,0,[0,0,127]],[2,"08:15","TPE","11:30","PUS","星宇航空",0,0,[0,0,10]],[2,"08:25","TPE","11:30","PUS","星宇航空",0,0,[46,46,0]],[3,"12:00","TPE","15:30","PUS","大韓航空",0,0,[0,0,127]],[3,"12:15","TPE","15:45","PUS","濟州航空",1,0,[127,127,0]],[3,"13:25","TPE","17:00","PUS","釜山航空",1,0,[127,127,0]],[3,"14:30","TPE","17:45","PUS","長榮航空",0,0,[62,62,0]],[4,"14:40","TPE","18:00","PUS","長榮航空",0,0,[0,0,127]],[3,"14:45","TPE","17:55","PUS","星宇航空",0,0,[0,0,69]],[3,"14:50","TPE","17:55","PUS","星宇航空",0,0,[81,81,0]],[4,"15:00","TPE","18:15","PUS","長榮航空",0,0,[65,65,0]],[4,"15:40","TPE","18:50","PUS","中華航空",0,0,[127,127,0]],[4,"15:45","TPE","19:00","PUS","中華航空",0,0,[0,0,127]],[4,"16:40","TPE","19:55","PUS","台灣虎航",1,0,[0,0,127]],[4,"16:50","TPE","20:00","PUS","台灣虎航",1,0,[47,47,0]],[4,"16:50","TPE","20:05","PUS","台灣虎航",1,0,[80,80,0]],[4,"17:30","TPE","20:45","PUS","大韓航空",0,0,[127,127,0]],[4,"17:40","TPE","21:00","PUS","釜山航空",1,0,[127,127,0]]],"b":[[1,"09:00","PUS","10:30","TPE","大韓航空",0,0,[0,0,127]],[1,"09:35","PUS","11:15","TPE","濟州航空",1,0,[127,127,0]],[1,"10:30","PUS","11:55","TPE","中華航空",0,0,[0,0,77]],[1,"10:50","PUS","12:25","TPE","釜山航空",1,0,[125,125,0]],[2,"11:50","PUS","13:30","TPE","中華航空",0,0,[127,127,0]],[2,"12:15","PUS","13:40","TPE","中華航空",0,0,[0,0,127]],[2,"12:30","PUS","13:45","TPE","星宇航空",0,0,[0,0,10]],[2,"12:30","PUS","14:15","TPE","星宇航空",0,0,[46,46,0]],[3,"14:50","PUS","16:30","TPE","大韓航空",0,0,[127,127,0]],[3,"15:00","PUS","16:40","TPE","釜山航空",1,0,[127,127,0]],[4,"18:55","PUS","20:15","TPE","星宇航空",0,0,[0,0,69]],[4,"18:55","PUS","20:25","TPE","長榮航空",0,0,[62,62,0]],[4,"18:55","PUS","20:40","TPE","星宇航空",0,0,[81,81,0]],[4,"19:10","PUS","20:35","TPE","長榮航空",0,0,[0,0,127]],[4,"19:25","PUS","21:00","TPE","長榮航空",0,0,[65,65,0]],[4,"19:50","PUS","21:30","TPE","中華航空",0,0,[127,127,0]],[4,"20:00","PUS","21:20","TPE","中華航空",0,0,[0,0,127]],[4,"20:45","PUS","22:10","TPE","台灣虎航",1,0,[0,0,65]],[4,"20:50","PUS","22:30","TPE","台灣虎航",1,0,[47,47,0]],[4,"21:00","PUS","22:30","TPE","台灣虎航",1,0,[80,80,0]],[4,"21:05","PUS","22:25","TPE","台灣虎航",1,0,[0,0,62]],[4,"21:50","PUS","23:40","TPE","真航空",1,0,[127,127,0]],[4,"22:00","PUS","00:15+1","TPE","易斯達航空",1,0,[127,127,0]],[4,"22:00","PUS","00:20+1","TPE","易斯達航空",1,0,[0,0,127]],[4,"22:00","PUS","23:50","TPE","濟州航空",1,0,[127,127,0]],[4,"22:10","PUS","00:15+1","TPE","易斯達航空",1,0,[0,0,110]],[4,"22:10","PUS","00:25+1","TPE","易斯達航空",1,0,[127,127,0]]]},"KHH":{"o":[[4,"15:00","KHH","18:25","PUS","釜山航空",1,0,[127,127,0]],[4,"17:05","KHH","20:35","PUS","濟州航空",1,0,[127,127,0]],[4,"17:55","KHH","21:40","PUS","德威航空",1,0,[0,0,111]]],"b":[[2,"12:00","PUS","14:00","KHH","釜山航空",1,0,[127,127,0]],[3,"14:05","PUS","16:05","KHH","濟州航空",1,0,[127,127,0]],[3,"15:00","PUS","16:55","KHH","德威航空",1,0,[0,0,111]]]},"RMQ":{"o":[[2,"08:00","RMQ","11:15","PUS","星宇航空",0,0,[127,127,0]],[2,"08:00","RMQ","11:20","PUS","星宇航空",0,0,[0,0,37]],[4,"16:15","RMQ","19:35","PUS","真航空",1,0,[110,110,0]]],"b":[[2,"12:15","PUS","14:00","RMQ","星宇航空",0,0,[127,127,0]],[2,"12:20","PUS","13:50","RMQ","星宇航空",0,0,[0,0,37]],[3,"14:00","PUS","15:15","RMQ","真航空",1,0,[110,110,0]]]}};
+HP['釜山']={seo:[[817,1224,1544],[1463,1520,2130]],hae:[[1232,1324,2154],[1850,1995,2409]],nam:[[1128,1709,2052],[1760,1931,2467]],gwa:[[1625,1741,2375],[1671,2238,3466]]};
+WX['釜山']='6/-4/0/0,10/-1/3/3,14/3/7/0,19/10/11/0,24/14/10/0,26/18/14/0,32/24/14/0,32/24/20/0,28/20/7/0,22/13/10/0,15/4/3/0,9/-1/5/0';
+WISH['釜山']=[['haeundae','天空膠囊列車・海雲台','haeundae','haeundae'],['medbeauty','醫美診所・西面','medbeauty','medbeauty'],['gamcheon','甘川洞文化村','gamcheon','gamcheon'],['nampo','札嘎其市場・BIFF 廣場','nampo','nampo'],['gwangalli','廣安里夜景・無人機秀','gwangalli','gwangalli'],['yonggungsa','海東龍宮寺','yonggungsa','yonggungsa'],['lotteworld','釜山樂天世界','lotteworld','lotteworld'],['sealife','SEA LIFE 水族館','sealife','sealife'],['songdo','松島海上纜車','songdo','songdo'],['gyeongju','慶州一日','gyeongju','gyeongju']];
+PRESETS['釜山']=[['first','第一次來',['haeundae','gamcheon','nampo','gwangalli','yonggungsa']],['beauty','醫美＋逛街',['medbeauty','haeundae','nampo','gwangalli']],['park','帶小孩',['haeundae','sealife','lotteworld','gwangalli','nampo']],['out','遠一點',['gyeongju','yonggungsa','songdo']]];
+EATBUY['釜山']={eat:[['五班長烤肉（오반장）','haeundae','海雲台站 5 號出口，炭火烤肉配烤盤上的蒸蛋，12:00～01:00'],['海雲台傳統市場小吃','sealife','辣炒年糕、魚糕、黑糖餅，一條巷子吃完'],['古來思魚糕 海雲台店','haeundae','釜山最有名的魚糕店，海雲台站 5 號出口前'],['尾浦烤貝、醬蟹','haeundae','膠囊列車起點旁的海鮮餐廳'],['豬肉湯飯（돼지국밥）','medbeauty','釜山人的日常，西面有一整條街'],['味贊王鹽烤肉 西面店','medbeauty','西面的厚切豬五花名店'],['西面烤腸、布帳馬車','medbeauty','樂天百貨後面的巷子'],['札嘎其市場 生魚片、烤鰻魚','nampo','一樓挑、二樓吃，先講好總價'],['BIFF 廣場 黑糖餅','nampo','包堅果的씨앗호떡，釜山才有'],['富平罐頭市場夜市','nampo','傍晚開始，魚糕、餃子、炸雞'],['小麥冷麵（밀면）','nampo','釜山特有的冷麵，韓戰時用麵粉代替蕎麥'],['廣安里烤貝、生魚片','gwangalli','看著廣安大橋吃'],['機張帝王蟹、鰻魚','yonggungsa','龍宮寺附近的漁港'],['慶州十元麵包、皇南麵包','gyeongju','皇理團路邊走邊吃'],['辣炒章魚（낙지볶음）','medbeauty','釜山名物，章魚加蝦、牛腸一鍋炒（낙곱새），拌飯吃']],
+ buy:[['Olive Young 南浦 Town 店','nampo','釜山最大、4 層樓，BIFF 廣場入口，10:00～22:30'],['Olive Young 海雲台三間','haeundae','龜南路上，都開到 23:00'],['面膜、保養品、彩妝','nampo','滿 ₩15,000 帶護照當場扣稅'],['韓國海苔、泡麵、零食','nampo','樂天超市、國際市場、便利商店'],['古來思、三進魚糕禮盒','haeundae','釜山代表伴手禮，要冷藏的別買太早'],['西面地下街衣服、襪子','medbeauty','便宜，多半收現金'],['新世界 Centum City 百貨','gwangalli','全世界最大的百貨，有免稅店'],['東釜山樂天 Outlet','yonggungsa','運動品牌、韓國服飾'],['Busan Memories 釜山限定香氛','haeundae','Olive Young 海雲台站店的釜山限定系列']]};
+Object.assign(WKI,{'釜山|haeundae':'c:File:Sky Capsule train at Haeundae Blueline Park, Busan.jpg','釜山|medbeauty':'e:Seomyeon, Busan','釜山|gamcheon':'e:Gamcheon Culture Village','釜山|nampo':'e:Jagalchi Market','釜山|gwangalli':'e:Gwangan Bridge','釜山|yonggungsa':'e:Haedong Yonggungsa','釜山|lotteworld':'e:Lotte World Adventure Busan','釜山|songdo':'e:Songdo Beach','釜山|sealife':'e:Sea Life Busan Aquarium','釜山|gyeongju':'e:Bulguksa','釜山|seo*':'e:Seomyeon, Busan','釜山|hae*':'e:Haeundae Beach','釜山|nam*':'e:Nampo-dong','釜山|gwa*':'e:Gwangalli Beach',
+ 'S|尾浦站搭天空膠囊列車':'c:File:Sky Capsule train at Haeundae Blueline Park, Busan.jpg','S|青沙浦：天空步道、紅白雙燈塔':'c:File:Cheongsapo.jpg','S|搭海岸列車回尾浦，或走海邊步道':'e:Haeundae District','S|海雲台海水浴場、BUSAN X the SKY':'e:Haeundae LCT The Sharp','S|晚餐：五班長烤肉（오반장）':'e:Korean barbecue','S|逛海雲台的 Olive Young':'c:File:OliveYoung store.png',
+ 'S|PPEUM Global 釜山國際店（麗芬聚）':'e:Seomyeon station','S|現場流程和注意事項':'e:Busanjin District','S|午餐：西面豬肉湯飯街':'e:Dwaeji-gukbap','S|西面地下街、田浦咖啡街':'e:Seomyeon, Busan','S|晚上：西面美食街':'e:Samgyeopsal',
+ 'S|甘川洞文化村':'e:Gamcheon Culture Village','S|午餐：村子裡的咖啡廳，或回札嘎其吃':'e:Saha District','S|白淺灘文化村（影島）':'e:Huinnyeoul Culture Village','S|傍晚看夕陽，回南浦洞吃晚餐':'e:Yeongdo Bridge',
+ 'S|札嘎其市場':'e:Jagalchi Market','S|BIFF 廣場吃黑糖餅':'e:Hotteok','S|Olive Young 南浦 Town 店':'c:File:BIFF Square in Busan.jpg','S|國際市場、富平罐頭市場、寶水洞書店街':'e:Gukje Market','S|龍頭山公園、釜山塔看夜景':'e:Yongdusan Park',
+ 'S|新世界百貨 Centum City 店':'c:File:Shinsegye Dept store Centum city.JPG','S|Spa Land 汗蒸幕':'e:Jjimjilbang','S|廣安里海水浴場':'e:Gwangalli Beach','S|週六晚上：無人機燈光秀':'e:Gwangan Bridge',
+ 'S|海東龍宮寺':'e:Haedong Yonggungsa','S|午餐：寺門口小吃或機張海鮮':'e:Fishcake','S|東釜山樂天 Premium Outlet':'e:Gijang County','S|回海雲台吃晚餐':'e:Haeundae Beach',
+ 'S|釜山樂天世界（Lotte World Adventure Busan）':'c:File:Giant Digger, Lotte World Adventure Busan, c. June 2022,.jpg','S|午餐：園內或隔壁樂天 Outlet':'e:Gimbap','S|Skyline Luge 斜坡滑車':'e:Gijang County','S|回海雲台':'e:Donghae Line',
+ 'S|松島海上纜車':'e:Songdo Beach','S|岩南公園、龍宮雲橋':'e:Seo District, Busan','S|松島雲端散步路、松島海水浴場':'e:Songdo Beach','S|回南浦洞吃晚餐':'e:Nampo-dong',
+ 'S|SEA LIFE 釜山水族館':'e:Sea Life Busan Aquarium','S|午餐：海雲台傳統市場':'e:Haeundae Market','S|海雲台沙灘玩沙':'e:Haeundae Beach','S|冬柏島散步':'e:Dongbaekseom','S|晚餐後逛海雲台的 Olive Young':'c:File:OliveYoung store.png',
+ 'S|搭 KTX 或巴士到慶州':'e:KTX','S|佛國寺':'e:Bulguksa','S|午餐：皇理團路':'e:Hwangnidan-gil','S|大陵苑、瞻星台':'e:Cheomseongdae','S|東宮與月池夜景，回釜山':'e:Donggung Palace and Wolji Pond',
+ 'S|放行李，住的那一區吃第一餐':'e:Dwaeji-gukbap','S|第一餐：豬肉湯飯配燒酒':'e:Dwaeji-gukbap','S|最後採買：超市和 Olive Young':'c:File:OliveYoung store.png','S|最後採買：Olive Young、樂天超市':'c:File:OliveYoung store.png'});
+WKFOOD['釜山']='e:Dwaeji-gukbap';
+Object.assign(WKI,{'E|五班長烤肉（오반장）':'e:Korean barbecue','E|海雲台傳統市場小吃':'e:Haeundae Market','E|古來思魚糕 海雲台店':'e:Fishcake','E|尾浦烤貝、醬蟹':'e:Gejang','E|豬肉湯飯（돼지국밥）':'e:Dwaeji-gukbap','E|味贊王鹽烤肉 西面店':'e:Samgyeopsal','E|西面烤腸、布帳馬車':'e:Gopchang','E|札嘎其市場 生魚片、烤鰻魚':'e:Jagalchi Market','E|BIFF 廣場 黑糖餅':'e:Hotteok','E|富平罐頭市場夜市':'e:Tteokbokki','E|小麥冷麵（밀면）':'e:Milmyeon','E|廣安里烤貝、生魚片':'e:Gwangalli Beach','E|機張帝王蟹、鰻魚':'e:Gijang County','E|慶州十元麵包、皇南麵包':'e:Hwangnidan-gil','E|辣炒章魚（낙지볶음）':'e:Nakji-bokkeum','E|Olive Young 南浦 Town 店':'c:File:BIFF Square in Busan.jpg','E|Olive Young 海雲台三間':'c:File:OliveYoung store.png','E|面膜、保養品、彩妝':'e:K-beauty','E|韓國海苔、泡麵、零食':'e:Gimbap','E|古來思、三進魚糕禮盒':'e:Fishcake','E|西面地下街衣服、襪子':'e:Seomyeon, Busan','E|新世界 Centum City 百貨':'c:File:Shinsegye Dept store Centum city.JPG','E|東釜山樂天 Outlet':'e:Gijang County','E|Busan Memories 釜山限定香氛':'e:Haeundae Beach'});
+/* 去過的人怎麼說（Google 地圖評論、YouTube 留言 2026/12/1） */
+Object.assign(VOICE,{
+'釜山|haeundae':{q:'해운대블루라인파크 미포정거장',h:'膠囊列車的票要先訂：Google 評論好幾則都寫「幾週前就賣完，現場買不到」。官網約兩週前開賣，日落時段最快沒；訂不到官網就看 KKday、Klook。',v:[['g','最多人提的是訂票：膠囊常常幾週前就訂滿，沒訂到的人只能改搭 1 樓的海岸列車，海岸列車現場排 30 分鐘到 1 小時。'],['g','有人買了預售票，到站還是被帶進一間擠滿人的小房間、沒有排隊動線，當地人直接往前擠；先訂票也要提早到。'],['g','海岸列車要排在隊伍前面才有位子，不然全程站著；有人建議先沿海邊步道走一站（約 800 公尺）再上車。'],['y','夏天以外車廂不會熱，窗戶打開風很大很涼、也不吵，慢慢開正好一路拍照。'],['g','五班長烤肉：很多人說是釜山吃過最好的烤肉，推薦不醃的牛排骨肉；也有人覺得肉普通、二樓位子擠、通風不好，整間都是煙。Google 4.0 分（2,380 則）。'],['g','Olive Young 海雲台站店有免費的膚質檢測機和「Busan Memories」釜山限定香氛系列，可以當場退稅；海雲台 Central 店被說是海雲台最大、最乾淨的一間。']]},
+'釜山|medbeauty':{q:'PPEUM GLOBAL CLINIC BUSAN',h:'Google 地圖 4.9 分（3,108 則），幾乎都是好評；這裡只摘跟流程有關的內容，不代表效果。價格每月不同，以官網為準。',v:[['g','用 IG 或線上預約，回覆很快、資訊給得很清楚；到現場流程快。'],['g','現場有英文、中文翻譯全程陪同，每個步驟都會先說明。'],['g','有評論特別提到價格透明、沒有強迫推銷。'],['o','官網：週一～五 10:00～20:00、週六 10:00～17:00、週日 11:00～17:00，可線上選項目和時段預約。'],['n','2026/1/1 起韓國取消醫美退稅，結帳金額就是實付金額。']]},
+'釜山|gamcheon':{q:'감천문화마을',v:[['g','整個村子都是上下坡，最好拍的角度要爬不少階梯；慢慢走下來大約 2 小時。'],['g','越來越觀光，很多店賣的東西都一樣；往小巷子裡走才看得到原本的樣子。'],['g','白淺灘文化村被說像釜山的聖托里尼，海邊步道和咖啡廳的海景很美；最近海邊有路段在整修，拍照會拍到機具。'],['g','白淺灘建議待到夕陽；從南浦站搭 70 路公車可以到。']]},
+'釜山|nampo':{q:'자갈치시장',v:[['g','札嘎其市場：一樓選海鮮付錢，再帶到二樓餐廳料理，各家菜單照片都一樣，對觀光客很好懂。'],['g','很觀光、價格偏高，評論都建議多比幾家再決定。'],['g','BIFF 廣場的小吃有人覺得比首爾明洞好吃，堅果黑糖餅最多人推；辣炒年糕普通。晚上人很多。'],['g','Olive Young 南浦 Town 店就在 BIFF 廣場旁，逛街前後剛好在廣場吃點東西。']]},
+'釜山|gwangalli':{q:'광안리해수욕장',v:[['g','晚上比白天漂亮：廣安大橋會變換燈光，沙灘上有街頭藝人唱歌。'],['g','無人機秀免費，直接坐在沙灘上看；只有週六晚上有。'],['y','有人專程來看煙火或無人機，結果天氣不好沒看到；排週六的話要有備案。'],['g','Spa Land：平日一開門去人最少；外國觀光客在 Klook 買票會便宜一點。想按摩要一到就去二樓櫃台預約，晚幾分鐘當天就滿了。'],['g','Spa Land 樓上有自己選配料的泡麵吧和餐廳，可以待滿 4 小時。']]},
+'釜山|yonggungsa':{q:'해동용궁사',v:[['g','蓋在海邊岩石上的寺廟很少見，海景配傳統建築很壯觀；下午去人很多但還是值得。'],['g','也有人很反感：入口一整排商店、到處都在賣東西，覺得像遊樂場不像修行的地方。'],['g','可以求籤、買跟生肖有關的御守和天然石飾品。']]},
+'釜山|lotteworld':{q:'롯데월드 어드벤처 부산',v:[['g','排隊比其他大樂園短很多：有人平日傍晚 6 點後去幾乎不用排，5 小時含午餐把所有設施玩完還重複玩。'],['g','最多人推橘色的雲霄飛車；兩個水上設施會全身濕。'],['g','身高限制：大多設施要 120 公分以上，部分要 130 公分；90 公分以下的小孩要 19 歲以上的大人陪同搭兒童設施。'],['g','Visit Busan Pass 包含樂天世界和旁邊的 Skyline Luge，兩個都要去的話買 Pass 比較划算。'],['g','Skyline Luge：2 歲左右的小孩也能跟大人共乘；安全帽是共用的，介意可以在櫃台買浴帽。']]},
+'釜山|songdo':{q:'송도해상케이블카',v:[['g','有人週六去、買來回票，只等不到 5 分鐘就上車，而且一家人自己一車；旺季有人說要排 40 分鐘。'],['g','評論建議買來回票：起點這一側計程車比較多。'],['g','售票在 1 樓、搭車在 4 樓；有一般車廂和水晶車廂（部分玻璃地板）。'],['g','山上有幾個觀景台、雕像和咖啡廳；有人後悔沒待到天黑看夜景。']]},
+'釜山|sealife':{q:'SEA LIFE 부산아쿠아리움',v:[['g','帶小孩的評論都說孩子從頭逛到尾都很興奮；乾淨、動線清楚。'],['g','最大的亮點是 80 公尺的海底隧道，鯊魚和魟魚從頭上游過。'],['g','2026/11 有哆啦A夢主題活動；出口的紀念品區普通。'],['g','海雲台傳統市場其實就是一條長巷子，光走過去 30 分鐘；有現殺鰻魚的攤子，畫面比較血腥。']]},
+'釜山|gyeongju':{q:'불국사',v:[['g','從慶州市區搭 10 或 11 號公車到佛國寺約 35～45 分鐘。'],['g','評論都說是韓國最美、最寧靜的寺廟之一，秋天特別漂亮；也有人說時間不夠的話不一定要排。'],['g','有人趕在關門前 3 分鐘進去，夕陽和月亮同時出現在屋頂上；傍晚人最少。']]}
+});
+})();
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -2368,18 +2501,18 @@ function calendar(){
       const cls=[x===S.date?'s':'',x===S.ret?'e':'',S.ret&&x>S.date&&x<S.ret?'in':'',isPeak(x)?'pk':'',[0,6].includes(new Date(x+'T00:00:00Z').getUTCDay())?'we':''].join(' ');
       cells+=past?`<span class="c past">${dd}</span>`:`<button type="button" class="c ${cls}" data-cal="${x}" aria-label="${x}">${dd}</button>`}
     return `<div class="mon"><h4>${yy} 年 ${mm+1} 月</h4><div class="wk">${[...WD].map(w=>`<i>${w}</i>`).join('')}</div><div class="grid">${cells}</div></div>`};
-  return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>日本連假（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
+  return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>${KR()?'韓國春節、中秋、暑假旺季':'日本連假'}（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
 }
 /* ---------- 景點照片：維基百科（自由授權圖片） ---------- */
 let WKC={};try{WKC=JSON.parse(localStorage.getItem('wkCache3')||'{}')}catch(e){}
 function wkFill(){document.querySelectorAll('[data-wk]').forEach(el=>{const k=el.dataset.wk,v=WKC[k];if(!v||el.dataset.done)return;el.dataset.done=1;const [src,title,host]=v;
-  el.innerHTML=`<img src="${esc(src)}" alt="${esc(title)}" loading="lazy" decoding="async">${el.dataset.nocap?'':`<a class="wkcap" href="https://${host}.wikipedia.org/wiki/${encodeURIComponent(title)}" target="_blank" rel="noopener">照片：${esc(title)}・維基百科</a>`}`;el.classList.add('has')})}
+  el.innerHTML=`<img src="${esc(src)}" alt="${esc(title)}" loading="lazy" decoding="async">${el.dataset.nocap?'':`<a class="wkcap" href="https://${host==='commons'?'commons.wikimedia.org':host+'.wikipedia.org'}/wiki/${encodeURIComponent(title)}" target="_blank" rel="noopener">照片：${esc(host==='commons'?title.replace(/^File:|\.[A-Za-z]+$/g,''):title)}・${host==='commons'?'維基共享資源':'維基百科'}</a>`}`;el.classList.add('has')})}
 let wkBusy={};
 function wkLoad(){wkFill();const need={};document.querySelectorAll('[data-wk]').forEach(el=>{const k=el.dataset.wk;if(WKC[k]||wkBusy[k]||!WKI[k])return;const [h,...t]=WKI[k].split(':');(need[h]=need[h]||{})[t.join(':')]=(need[h][t.join(':')]||[]).concat(k)});
-  for(const [h,m] of Object.entries(need)){const titles=Object.keys(m);Object.values(m).flat().forEach(k=>wkBusy[k]=1);const host=h==='z'?'zh':'ja';
+  for(const [h,m] of Object.entries(need)){const titles=Object.keys(m);Object.values(m).flat().forEach(k=>wkBusy[k]=1);const host=h==='z'?'zh':h==='e'?'en':h==='c'?'commons':'ja';const api=h==='c'?'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=640&titles=':`https://${host}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&pilicense=free&titles=`;
     for(let i=0;i<titles.length;i+=40){const part=titles.slice(i,i+40);
-      fetch(`https://${host}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&pilicense=free&titles=${encodeURIComponent(part.join('|'))}`).then(r=>r.json()).then(r=>{const q=r.query||{},map={};part.forEach(t=>map[t]=t);(q.normalized||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});(q.redirects||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});
-        const pg={};(q.pages||[]).forEach(p=>pg[p.title]=p);part.forEach(t=>{const p=pg[map[t]];if(p&&p.thumbnail&&!/\.svg|logo|ロゴ|location_map|_map/i.test(p.thumbnail.source))m[t].forEach(k=>WKC[k]=[p.thumbnail.source,p.title,host])});try{localStorage.setItem('wkCache3',JSON.stringify(WKC))}catch(e){}wkFill()}).catch(()=>{})}}}
+      fetch(api+encodeURIComponent(part.join('|'))).then(r=>r.json()).then(r=>{const q=r.query||{},map={};part.forEach(t=>map[t]=t);(q.normalized||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});(q.redirects||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});
+        const pg={};(q.pages||[]).forEach(p=>pg[p.title]=p);part.forEach(t=>{const p=pg[map[t]],src=p&&(p.thumbnail?p.thumbnail.source:p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].thumburl);if(src&&!/\.svg|logo|ロゴ|location_map|_map/i.test(src))m[t].forEach(k=>WKC[k]=[src,p.title,host])});try{localStorage.setItem('wkCache3',JSON.stringify(WKC))}catch(e){}wkFill()}).catch(()=>{})}}}
 try{new MutationObserver(()=>{clearTimeout(window.__wkT);window.__wkT=setTimeout(()=>{try{wkLoad()}catch(e){}},30)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 function screen(){
   useCity();
@@ -2389,7 +2522,7 @@ function screen(){
   let h='';
   if(step===0){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
-    h=`<h1>這次想飛去哪？</h1><p class="hint">日本 8 個熱門城市都能排，點一張車票開始。</p>
+    h=`<h1>這次想飛去哪？</h1><p class="hint">日本 8 個熱門城市＋韓國釜山都能排，點一張車票開始。</p>
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
     <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk" data-city="${n}" style="--tc:${CITY_COLOR[n]}"><span class="tkl"><span class="code">${CT[n].code}</span><small>${CT[n].roma}</small></span><span class="tkr"><b>${n}</b><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
     <div class="soonT">即將開航</div>
@@ -2461,7 +2594,7 @@ function dayBody(i){
     if(S.dep==='night')return head('take','回家・白天還能玩半天','晚上的飛機，白天別浪費')+`<div class="slots">`+
       slot('上午','退房、行李寄放櫃台','大多飯店退房後可以免費寄放行李。','')+
       (plan.fam?slot('10:00',S.port==='hnd'?'品川水族館（往羽田順路）':'晴空街道或錦糸町',S.port==='hnd'?'品川站附近有室內水族館，玩完搭京急到羽田很順。':'買伴手禮、玩具，室內好逛，小孩也有地方放電。',''):slot('10:00','東京車站一番街','限定伴手禮、拉麵街都在站內，買完直接搭車去機場。',''))+
-      slot('12:00','午餐＋最後採買','吃最後一頓日本料理，藥妝、零食在這時候補齊。','')+
+      slot('12:00','午餐＋最後採買',`吃最後一頓${KR()?'韓國':'日本'}料理，藥妝、零食在這時候補齊。`,'')+
       slot(leaveAt(),`回飯店拿行李去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,early+'。','')+`</div>`;
     return head('take','回家','下午的飛機，上午在飯店附近就好')+`<div class="slots">`+
       slot('上午','退房、行李寄放櫃台','藥妝和伴手禮集中在飯店附近買完。','')+
@@ -2470,11 +2603,12 @@ function dayBody(i){
   const p=d.p,park=!!p.park||['disney','disneysea','puroland','railway'].includes(p.id),times=p.t?p.t.slice():!plan.fam?['09:00','11:00','12:30','14:30','傍晚']:['disney','disneysea'].includes(p.id)?['開園前','上午','午後']:park?['早上','上午','下午']:plan.small?['09:00','15:00','17:00']:['09:00','13:00','17:00'];if(p.id==='ueno')times[0]='09:30';
   const base=dayBase(i),R=ROUTE[p.id]||{};
   const dayISO=addDays(S.date,i),dow=new Date(dayISO+'T00:00:00Z').getUTCDay();
-  const JPH=['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'];
+  const KRH=['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-09','2027-12-25'];
+  const JPH=KR()?KRH:['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'];
   const hol=x=>JPH.includes(x),md2=dayISO.slice(5);
   const closed=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1)))||md2>='12-29'||md2==='01-01';
   const clMon=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1))),clWed=dow===3&&!hol(dayISO);const clTue=(dow===2&&!hol(dayISO))||(dow===3&&hol(addDays(dayISO,-1))),clDate=(p.id==='legoland'&&['2027-01-13','2027-01-14','2027-01-19','2027-01-20','2027-01-21'].includes(dayISO))||(p.id==='railway'&&S.city==='名古屋'&&dayISO==='2027-01-19');
-  const warn=(p.cl==='mon'&&clMon)||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${p.name.split('＋')[0]}的休館日，建議按下面「這天換別的玩法」換掉。</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館，建議按下面「這天換別的玩法」換掉。</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?'日本國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
+  const warn=(p.cl==='mon'&&clMon)||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${p.name.split('＋')[0]}的休館日，建議按下面「這天換別的玩法」換掉。</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館，建議按下面「這天換別的玩法」換掉。</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?(KR()?'韓國':'日本')+'國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
   const gm=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const noMap=t=>/^搭|^回|過去$|看夕陽|開園前|夜間表演|超級任天堂|^下午到|午餐|開園前|挑排隊|行動點餐|卡位|搭京王|出發|月台|大樹下|角色餐廳|展示大廳|尊享卡|下午挑|夜間表演|水上碰碰船|推車午睡|散步過去|兒童動物園/.test(t);
   let s=p.spots.map((x,j)=>{if(base==='kumamoto'&&/新幹線到熊本/.test(x[0]))x=['從飯店走去熊本城','前一晚已經住在熊本市區，早上不用趕新幹線，開門就進城。',''];const h=slot(times[j]||'',x[0],x[1],x[2]&&x[2]!=='—'?x[2]:'','',p.id+':'+j).replace('</p>',WKI['S|'+x[0]]?`</p><div class="wk sp" data-wk="${esc('S|'+x[0])}"></div>`:'</p>');return noMap(x[0])?h:h.replace('</p>',`</p><a class="maplink" href="${esc(gm(x[0].replace(/^午餐：/,'')+' '+p.area.split('（')[0]))}" target="_blank" rel="noopener">在地圖上看 ›</a>`)});
@@ -2548,7 +2682,7 @@ function trafficCard(){
   return `<div class="card traffic"><h2 class="sec">交通怎麼走？</h2>
   <div class="tr"><b>落地進市區</b><p>${esc(inT)}${S.fo?`（你的去程降落${APN[ap]||ap}）`:''}。${isTYO()&&airIn()?'':`先到${esc(st.name.replace(/（.*）/,''))}放行李。`}${etaTxt()}</p></div>
   <div class="tr"><b>每天出門</b><p>從${esc(BASES[base]||st.name)}出發，${rows.map(r=>`<button type="button" class="lnk" data-day="${r.i}">Day ${r.i+1} ${esc(r.d.p.area.split('（')[0])}${r.m!=null?` 約 ${r.m} 分`:''}</button>`).join('、')}。${splitOn()?'熊本那幾天是從熊本市區出發的時間。':''}每天的搭法寫在行程裡的「怎麼去」。</p></div>
-  ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用${plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''}。${/刷/.test(ic)?esc(ic)+'。':''}</p></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。${plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':''}</p></div>`}
+  ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用${plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''}。${/刷/.test(ic)?esc(ic)+'。':''}</p></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}${KR()?'實體卡在機場和市區的便利商店買（卡片本身要錢），用韓元現金儲值；iPhone 也可以用 Tmoney App 把卡加進 Apple 錢包，網友實測可以用 Mastercard、美國運通、銀聯卡儲值，Visa 還不行，一次最少 ₩10,000。地鐵 10 公里內刷卡一趟 ₩1,600。找路：Google 地圖在韓國查得到地鐵和公車，但走路和開車的導航不能用，建議另外裝 Naver Map（有中文介面）。':'Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。'+(plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':'')}</p></div>`}
   <div class="tr"><b>回程去機場</b><p>${esc(outT)}${S.fb?`（${esc(S.fb[5])} ${S.fb[1]} 起飛）`:''}。</p></div></div>`;
 }
 function tmap(){
@@ -2604,7 +2738,7 @@ function result(){
       <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${e.air===v}">${l}<b>${money(e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">${l}<b>沒有</b><small>${e.F.name}沒有${l}直飛${S.city}</small></div>`).join('')}</div>
       <div class="why"><b>機票為什麼是這個價？</b><ul>
         <li>這是<b>每人來回</b>的價格，2027/1 平日在 Google 航班實查：${esc(e.F.note)}</li>
-        <li>大家常說的「日本來回 1 萬 5 上下」，就是傳統航空平日的行情；廉航便宜幾千塊，但託運行李要另外買。</li>
+        <li>${KR()?'釜山比日本近，廉航平日來回常在 6,000～9,000 之間，但託運行李要另外買；傳統航空含行李約 1 萬 1～1 萬 3。':'大家常說的「日本來回 1 萬 5 上下」，就是傳統航空平日的行情；廉航便宜幾千塊，但託運行李要另外買。'}</li>
         <li>會比這裡貴的情況：寒暑假、過年、連假、週五去週日回，或是去回程分開買兩張單程票。</li>
         ${(pk=>pk?`<li><b style="color:var(--red)">你的日期碰到「${pk}」</b>，實際票價通常比這裡的平日行情高，訂票前先按上面「看今天票價」確認。</li>`:'')(peakOf(S.date,addDays(S.date,S.days-1)))}
         ${S.fo?`<li>你選的${esc(S.fo[5])}是${S.fo[6]?'廉航':'傳統航空'}，所以用${e.air==='lcc'?'廉航':'傳統航空'}的來回價算，共 ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></li>`:''}
@@ -2624,16 +2758,18 @@ function result(){
 
 /* ===== 黏著度：倒數、旅途中模式、行前清單、記帳、指指卡 ===== */
 const RATE0=0.2101,RATE_NOTE='台銀 2026/11/30 現金賣出價';
+const RATE_KR=0.027,RATE_KR_NOTE='台銀 2026/12/1 現金賣出價';
+const R0=()=>KR()?RATE_KR:RATE0,RNOTE=()=>KR()?RATE_KR_NOTE:RATE_NOTE,CSYM=()=>KR()?'₩':'¥',CNAME=()=>KR()?'韓元':'日圓',CTRY=()=>KR()?'韓國':'日本';
 let view='plan';try{view=localStorage.getItem('akangView')||'plan'}catch(e){}
 const ld=(k)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&v.key===tripKey()?v:null}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify({...v,key:tripKey()}))}catch(e){}};
 const getDone=()=>ld('akangDone')||{m:{}};
 const getPrep=()=>ld('akangPrep')||{m:{}};
-const getSpend=()=>{const v=ld('akangSpend')||{items:[]};if(!v.rate)v.rate=RATE0;return v};
+const getSpend=()=>{const v=ld('akangSpend')||{items:[]};if(!v.rate)v.rate=R0();return v};
 let spCur='JPY',spCat='food',spDay=null;
 const retDate=()=>addDays(S.date,S.days-1);
 function phase(){const r=retDate();if(TODAY<S.date)return{k:'before',n:dDiff(TODAY,S.date)};if(TODAY<=r)return{k:'on',i:dDiff(S.date,TODAY)};return{k:'after'}}
-const yen=n=>'¥'+Math.round(n).toLocaleString('zh-TW');
+const yen=n=>CSYM()+Math.round(n).toLocaleString('zh-TW');
 
 function countdown(){
   const ph=phase();
@@ -2669,20 +2805,22 @@ function prepItems(){
   if(S.city==='京都')g2.push({id:'kyotax',t:'京都住宿稅',sub:'2026/3/1 起依房價每人每晚 ¥200～10,000，入住時另外收，訂房時看清楚有沒有含'});
   if(ids.includes('puroland'))g1.push({tk:1,id:'puro',t:'預約三麗鷗彩虹樂園入場',sub:'要先在官網預約入場，假日容易滿',link:'https://www.puroland.jp/'});
   g1.push({id:'ins',t:'買旅遊平安險、不便險',sub:'刷卡買機票送的保險通常不包含海外突發疾病，要看清楚'});
-  g2.push({id:'vjw',t:'填 Visit Japan Web',sub:'入境和海關資料先填好，落地掃 QR Code 比較快'+(fam?'；小孩可以登記在大人的帳號下':''),link:'https://www.vjw.digital.go.jp/'});
+  if(KR()){g2.push({id:'earr',t:'填韓國電子入境卡（e-Arrival Card）',sub:'2026 年起紙本入境卡取消，抵達前 3 天內上官網免費填，送出後 72 小時有效；每個人都要填'+(fam?'，小孩的由大人代填':'')+'。台灣護照免申請 K-ETA 已延長到 2027/12/31',link:'https://www.e-arrivalcard.go.kr/'});g2.push({id:'eve',t:'檢查隨身藥品',sub:'韓國海關禁止帶含管制成分的藥入境，日本買的 EVE 止痛藥就在名單上；常備藥帶原包裝'})}
+  else g2.push({id:'vjw',t:'填 Visit Japan Web',sub:'入境和海關資料先填好，落地掃 QR Code 比較快'+(fam?'；小孩可以登記在大人的帳號下':''),link:'https://www.vjw.digital.go.jp/'});
+  if(S.city==='釜山'){if(ids.includes('haeundae'))g1.push({tk:1,id:'capsule',t:'訂海雲台天空膠囊列車',sub:'一定要先訂，現場幾乎買不到；官網約兩週前開賣，日落時段最快沒。票算車不算人：2 人 ₩40,000、3 人 ₩45,000、4 人 ₩50,000。官網訂不到就看 KKday、Klook',link:'https://www.bluelinepark.com/'});if(ids.includes('medbeauty'))g1.push({tk:1,id:'ppeum',t:'預約醫美診所（PPEUM 釜山國際店）',sub:'官網中文頁面可以選項目和時段；價格每月不同，以官網為準。2026/1/1 起醫美不能退稅',link:'https://global.ppeum20.com/front/reservation?branchMap=global_ch'});if(ids.includes('gyeongju'))g1.push({id:'ktx',t:'訂釜山↔慶州的 KTX',sub:'Korail 官網或 App 訂，週末會滿；不想轉車就參加釜山出發的一日團',link:'https://www.korail.com/'})}
   g2.push({id:'net',t:'網路：買 eSIM 或開漫遊',sub:'出發前裝好 eSIM，落地開機就能用 Google 地圖'});
-  g2.push({id:'ic',t:isTYO()?'交通卡：iPhone 錢包加 Suica 或 PASMO':C().car?'交通：租車為主':S.city==='熊本'?'交通：Suica 加一張能感應的信用卡':'交通卡：iPhone 錢包加 Suica（全日本通用）',sub:S.city==='熊本'?'熊本的 JR 和市電可以刷 Suica，但巴士（機場巴士、往阿蘇和黑川的巴士）不收 Suica，要用能感應的信用卡或現金':C().car?'那霸市區的單軌電車可以刷 Suica；其他地方都靠開車':fam?'大人用手機刷；小孩用的兒童卡要在車站窗口辦，記得帶護照':'Android 和實體卡也可以，便利商店都能儲值'});
-  g2.push({id:'cash',t:'換一些日圓現金',sub:`今天 1 日圓約 NT$ ${RATE0}（${RATE_NOTE}）；小店、神社、投幣置物櫃還是要現金`});
+  g2.push(KR()?{id:'ic',t:'交通卡：T-money',sub:'地鐵、公車、計程車、便利商店都能刷。實體卡在機場便利商店買、用韓元現金儲值；iPhone 可以用 Tmoney App 加進 Apple 錢包（網友實測 Mastercard、美國運通、銀聯可以儲值，Visa 還不行）'}:{id:'ic',t:isTYO()?'交通卡：iPhone 錢包加 Suica 或 PASMO':C().car?'交通：租車為主':S.city==='熊本'?'交通：Suica 加一張能感應的信用卡':'交通卡：iPhone 錢包加 Suica（全日本通用）',sub:S.city==='熊本'?'熊本的 JR 和市電可以刷 Suica，但巴士（機場巴士、往阿蘇和黑川的巴士）不收 Suica，要用能感應的信用卡或現金':C().car?'那霸市區的單軌電車可以刷 Suica；其他地方都靠開車':fam?'大人用手機刷；小孩用的兒童卡要在車站窗口辦，記得帶護照':'Android 和實體卡也可以，便利商店都能儲值'});
+  g2.push(KR()?{id:'cash',t:'換一些韓元現金',sub:`1 韓元約 NT$ ${RATE_KR}（${RATE_KR_NOTE}）；韓國幾乎到處能刷卡，現金主要用在小吃攤、地下街和 T-money 儲值`}:{id:'cash',t:'換一些日圓現金',sub:`今天 1 日圓約 NT$ ${RATE0}（${RATE_NOTE}）；小店、神社、投幣置物櫃還是要現金`});
   g2.push({id:'map',t:'Google 地圖把飯店存成「住家」',sub:'迷路時按一下就能導航回飯店'});
   if(fam){
     g3.push({id:'med',t:'小孩常備藥：退燒、腸胃、過敏、防蚊',sub:'就醫記得留收據和診斷書，回台可以申請健保核退'});
     if(kids.some(k=>k!=='big'))g3.push({id:'stroller',t:'推車',sub:'可以推到登機門再托運；大站都有電梯，但要找一下'});
-    if(kids.includes('baby'))g3.push({id:'milk',t:'奶粉、尿布帶前兩天的量',sub:'剩下到阿卡將、西松屋、藥妝店買就好'});
+    if(kids.includes('baby'))g3.push({id:'milk',t:'奶粉、尿布帶前兩天的量',sub:KR()?'剩下到樂天超市、emart 買就好':'剩下到阿卡將、西松屋、藥妝店買就好'});
     g3.push({id:'snack',t:'飛機上的零食、平板和耳機',sub:'起降時讓小孩喝水或吃東西，耳朵比較不會痛'});
   }
-  g4.push({id:'pb',t:'行動電源放隨身行李',sub:'不能托運；日本插座跟台灣一樣 100V 雙平腳，充電器直接插'});
-  g4.push({id:'tax',t:'回程：要退稅的東西先別托運',sub:'2026/11/1 起日本改成先付含稅價、出境時在機場確認後再退款，要在托運前去海關機台掃護照',go:'card'});
-  g4.push({id:'early',t:`回程提早到機場`,sub:(!isTYO()?earlyOf(C()):S.port==='nrt'?'成田起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發')+'；退稅新制剛上路，機場確認可能要排隊'});
+  g4.push(KR()?{id:'pb',t:'行動電源、轉接頭',sub:'行動電源不能托運、不能放頭上行李架，要隨身放在座位前；韓籍航空（大韓、釜山航空、真航空、濟州、易斯達等）機上不能用行動電源充電，充電孔要貼絕緣膠帶或單獨裝袋。韓國是 220V 圓頭兩腳插座，要帶轉接頭'}:{id:'pb',t:'行動電源放隨身行李',sub:'不能托運；日本插座跟台灣一樣 100V 雙平腳，充電器直接插'});
+  g4.push(KR()?{id:'tax',t:'回程：要退稅的東西先別托運',sub:'在店裡當場扣稅的不用再辦；拿到退稅單的，托運前先到機場退稅機掃護照和單子。金海機場退稅常大排長龍',go:'card'}:{id:'tax',t:'回程：要退稅的東西先別托運',sub:'2026/11/1 起日本改成先付含稅價、出境時在機場確認後再退款，要在托運前去海關機台掃護照',go:'card'});
+  g4.push({id:'early',t:`回程提早到機場`,sub:(!isTYO()?earlyOf(C()):S.port==='nrt'?'成田起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發')+(KR()?'':'；退稅新制剛上路，機場確認可能要排隊')});
   return [{t:'現在就做',items:g1},{t:'出發前一週',items:g2},...(g3.length?[{t:'帶小孩',items:g3}]:[]),{t:'出發前一天・回程',items:g4}];
 }
 function bookCard(){if(!plan)return'';const L=prepItems()[0].items.filter(x=>x.tk);if(!L.length)return'';const p=getPrep();
@@ -2705,25 +2843,29 @@ function spendView(){
   const byCat=CATS.map(([k,l])=>[k,l,sp.items.filter(x=>x.cat===k).reduce((a,x)=>a+tw(x),0)]).filter(x=>x[2]>0);
   const days=[...Array(S.days).keys()].map(i=>[i,sp.items.map((x,j)=>({...x,j})).filter(x=>x.d===i)]).filter(x=>x[1].length).reverse();
   const pct=Math.min(100,tot/bud*100);
-  return `<h1 style="margin-bottom:4px">旅費記帳</h1><p class="hint">在日本花的每一筆隨手記，自動換成台幣，跟你排行程時的預算比。</p>
+  return `<h1 style="margin-bottom:4px">旅費記帳</h1><p class="hint">在${CTRY()}花的每一筆隨手記，自動換成台幣，跟你排行程時的預算比。</p>
   <div class="card prog"><div class="pgtop"><b>${money(tot)}</b><span>預算 ${money(bud)}</span></div><div class="pbar ${tot>bud?'over':''}"><i style="width:${pct}%"></i></div>
    <p class="note" style="margin:8px 0 0">${tot>bud?`超過 ${money(-left)}，後面幾天可以收一點。`:dleft?`還剩 ${money(left)}，平均一天可以花 ${money(left/dleft)}。`:`還剩 ${money(left)}。`}這裡的預算是「吃喝、交通、門票」那一塊，不含機票和住宿。</p>
    ${byCat.length?`<div class="stack" style="margin-top:12px">${byCat.map(([k,,v])=>`<i style="width:${v/tot*100}%;background:${CATC[k]}"></i>`).join('')}</div><div class="cats">${byCat.map(([k,l,v])=>`<span><i style="background:${CATC[k]}"></i>${l} ${money(v)}</span>`).join('')}</div>`:''}</div>
   <div class="card addsp"><h2 class="sec" style="margin-top:0">記一筆</h2>
-   <div class="amt"><div class="seg cur">${[['JPY','¥ 日圓'],['TWD','NT$ 台幣']].map(([v,l])=>`<button type="button" data-cur="${v}" aria-pressed="${spCur===v}">${l}</button>`).join('')}</div>
-   <input id="spAmt" inputmode="decimal" placeholder="${spCur==='JPY'?'例如 1200':'例如 300'}" aria-label="金額"></div>
+   <div class="amt"><div class="seg cur">${[['JPY',CSYM()+' '+CNAME()],['TWD','NT$ 台幣']].map(([v,l])=>`<button type="button" data-cur="${v}" aria-pressed="${spCur===v}">${l}</button>`).join('')}</div>
+   <input id="spAmt" inputmode="decimal" placeholder="${spCur==='JPY'?(KR()?'例如 12000':'例如 1200'):'例如 300'}" aria-label="金額"></div>
    <p class="note" id="spConv" style="margin:6px 2px 0;min-height:1.4em"></p>
    <div class="chips">${CATS.map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${spCat===k}">${l}</button>`).join('')}</div>
    <div class="chips">${[...Array(S.days).keys()].map(i=>`<button type="button" data-spday="${i}" aria-pressed="${spDay===i}">Day ${i+1}</button>`).join('')}</div>
-   <input id="spNote" class="note-in" placeholder="備註（可不填），例如：一蘭拉麵" maxlength="30">
+   <input id="spNote" class="note-in" placeholder="備註（可不填），例如：${KR()?'豬肉湯飯':'一蘭拉麵'}" maxlength="30">
    <button type="button" class="addbtn" data-act="spAdd">＋ 記下來</button>
-   <p class="note" style="margin:10px 0 0">匯率 1 日圓 = NT$ <input id="rateIn" class="rate" inputmode="decimal" value="${sp.rate}">（預設是${RATE_NOTE}，可以改成你實際換到的）</p></div>
+   <p class="note" style="margin:10px 0 0">匯率 1 ${CNAME()} = NT$ <input id="rateIn" class="rate" inputmode="decimal" value="${sp.rate}">（預設是${RNOTE()}，可以改成你實際換到的）</p></div>
   ${days.length?days.map(([i,list])=>`<h2 class="sec2">Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）<span>${money(list.reduce((a,x)=>a+tw(x),0))}</span></h2><div class="card splist">${list.map(x=>`<div class="spi"><i style="background:${CATC[x.cat]}"></i><span>${esc(CATS.find(c=>c[0]===x.cat)[1])}${x.note?`・${esc(x.note)}`:''}</span><b>${x.cur==='JPY'?yen(x.amt):money(x.amt)}${x.cur==='JPY'?`<small>${money(x.amt*sp.rate)}</small>`:''}</b><button type="button" class="del" data-spdel="${x.j}" aria-label="刪除這筆">✕</button></div>`).join('')}</div>`).join(''):`<p class="note" style="text-align:center;margin:20px 0">還沒有記帳。出發後每花一筆就記一下，回來就知道錢花去哪。</p>`}`;
 }
 
 /* ---------- 小卡：指指日文、緊急、退稅、換算 ---------- */
 function phrases(){
   const fam=S.who==='family',a=S.who==='solo'?1:S.adults,k=fam?S.kids.length:0;
+  if(KR()){const N=['','한','두','세','네','다섯','여섯','일곱','여덟'],n=a+k;const L=[[`${a} 大${k?` ${k} 小`:''}，有位子嗎？`,`${N[n]||n} 명이에요. 자리 있어요?`]];
+    if(fam)L.push(['有兒童座椅嗎？','아기 의자 있어요?'],['有不辣的嗎？小孩要吃','안 매운 거 있어요? 아이가 먹을 거예요'],['有換尿布的地方嗎？','기저귀 갈 곳이 있어요?'],['小孩發燒了，附近有醫院嗎？','아이가 열이 나요. 근처에 병원 있어요?']);
+    L.push(['廁所在哪裡？','화장실이 어디예요?'],['可以刷卡嗎？','카드 돼요?'],['麻煩結帳','계산해 주세요'],['可以退稅嗎？（要出示護照）','택스 리펀드 돼요?'],['請不要太辣','덜 맵게 해 주세요'],['這個請給我一份','이거 하나 주세요'],['請載我到這裡（指著地圖）','여기로 가 주세요'],['請幫我叫計程車','택시 좀 불러 주세요']);
+    if(!fam)L.push(['一個人可以點嗎？','혼자인데 주문돼요?']);return L}
   const L=[[`${a} 大${k?` ${k} 小`:''}，有位子嗎？`,`大人${a}人${k?`、子ども${k}人`:''}です。席はありますか？`]];
   if(fam)L.push(['有兒童座椅嗎？','子ども用の椅子はありますか？'],['有換尿布的地方嗎？','おむつ交換台はありますか？'],['可以推嬰兒車進去嗎？','ベビーカーのまま入れますか？'],['小孩發燒了，附近有醫院嗎？','子どもが熱を出しました。近くに病院はありますか？']);
   L.push(['廁所在哪裡？','トイレはどこですか？'],['可以刷卡嗎？','カードで払えますか？'],['麻煩結帳','お会計をお願いします'],['可以辦退稅嗎？（要出示護照）','免税（タックスリファンド）の手続きはできますか？'],['請幫我叫計程車','タクシーを呼んでください'],['我要去這裡（指著地圖）','ここに行きたいです']);
@@ -2732,11 +2874,22 @@ function phrases(){
 }
 function cardView(){
   const sp=getSpend();
-  return `<h1 style="margin-bottom:4px">隨身小卡</h1><p class="hint">在日本會用到的，點一下就放大。</p>
-  <h2 class="sec2">指指日文<span>點了放大給店員看</span></h2><div class="card say">${phrases().map(([zh,ja],i)=>`<button type="button" class="sayb" data-say="${i}"><b>${esc(ja)}</b><small>${esc(zh)}</small></button>`).join('')}</div>
-  <h2 class="sec2">日圓換台幣</h2><div class="card"><div class="amt"><span class="yen">¥</span><input id="convIn" inputmode="decimal" placeholder="輸入日圓，例如 3980" aria-label="日圓金額"></div><p id="convOut" class="convout">＝ NT$ 0</p><p class="note" style="margin:0">匯率 ${sp.rate}（${sp.rate===RATE0?RATE_NOTE:'你在記帳頁設定的'}）。</p></div>
+  return `<h1 style="margin-bottom:4px">隨身小卡</h1><p class="hint">在${CTRY()}會用到的，點一下就放大。</p>
+  <h2 class="sec2">指指${KR()?'韓文':'日文'}<span>點了放大給店員看</span></h2><div class="card say">${phrases().map(([zh,ja],i)=>`<button type="button" class="sayb" data-say="${i}"><b>${esc(ja)}</b><small>${esc(zh)}</small></button>`).join('')}</div>
+  <h2 class="sec2">${CNAME()}換台幣</h2><div class="card"><div class="amt"><span class="yen">${CSYM()}</span><input id="convIn" inputmode="decimal" placeholder="輸入${CNAME()}，例如 ${KR()?'39800':'3980'}" aria-label="${CNAME()}金額"></div><p id="convOut" class="convout">＝ NT$ 0</p><p class="note" style="margin:0">匯率 ${sp.rate}（${sp.rate===R0()?RNOTE():'你在記帳頁設定的'}）。</p></div>
   <h2 class="sec2">緊急電話</h2><div class="card emer">
-   <a href="tel:110"><b>110</b><span>警察（被偷、遺失、車禍）</span></a>
+${KR()?`   <a href="tel:112"><b>112</b><span>警察（被偷、遺失、車禍）</span></a>
+   <a href="tel:119"><b>119</b><span>救護車、火災</span></a>
+   <a href="tel:1330"><b>1330</b><span>韓國旅遊諮詢熱線（24 小時，有中文，問路、翻譯、消費糾紛）</span></a>
+   <a href="tel:+886800085095"><b>+886-800-085-095</b><span>外交部旅外國人急難救助專線（護照遺失、重大意外）</span></a>
+   <p class="note" style="margin:8px 0 0">護照掉了：先到警察局報案拿遺失證明，再聯絡<a href="https://www.roc-taiwan.org/krpus/" target="_blank" rel="noopener">駐韓國台北代表部釜山辦事處</a>辦返台用的入國證明；領務櫃檯上午 09:00～11:30 不用預約。</p></div>
+  <h2 class="sec2">退稅怎麼辦</h2><div class="card taxc"><ol>
+   <li>店門口有 <b>Tax Free／Tax Refund</b> 標誌才能退；同一家店<b>單筆滿 ₩15,000</b>，結帳時出示<b>護照</b>。</li>
+   <li><b>當場扣稅</b>（Olive Young、百貨、超市大多可以）：單筆不到 ₩1,000,000 直接付扣完稅的金額，之後不用再辦，整趟上限 ₩5,000,000。</li>
+   <li>店家只給<b>退稅單</b>的：回程<b>托運行李前</b>，在機場退稅機掃護照和單子；被抽到要給海關看東西，所以先別托運、也別拆封。</li>
+   <li><b>醫美 2026/1/1 起不能退稅</b>；餐廳、交通卡儲值、門票本來就不能退。</li></ol>
+   <p class="note" style="margin:6px 0 0">買了之後 3 個月內要帶出境；金海機場退稅常排很久，多留時間。</p></div>
+`:`   <a href="tel:110"><b>110</b><span>警察（被偷、遺失、車禍）</span></a>
    <a href="tel:119"><b>119</b><span>救護車、火災</span></a>
    <a href="tel:+886800085095"><b>+886-800-085-095</b><span>外交部旅外國人急難救助專線（護照遺失、重大意外）</span></a>
    <a href="tel:0354490906"><b>03-5449-0906</b><span>訪日觀光客消費者熱線（平日 10:00～16:00，消費糾紛）</span></a>
@@ -2747,6 +2900,7 @@ function cardView(){
    <li>回程到機場，<b>托運行李前</b>先去海關機台（税関 KIOSK）掃護照，綠色就完成；紅色要給海關看東西。</li>
    <li>之後依照店家說的方式拿回稅金（退回信用卡、現金等），每家不一樣。</li></ol>
    <p class="note" style="margin:6px 0 0">要退稅的東西別先托運，買了之後 90 天內要帶出境。</p></div>
+`}
   <p class="foot">電話與規定以官方公告為準。</p>`;
 }
 function bigSay(i){const [zh,ja]=phrases()[i];const o=document.createElement('div');o.className='bigsay';o.innerHTML=`<button type="button" class="bsx" data-act="bigclose" aria-label="關閉">✕</button><b>${esc(ja)}</b><small>${esc(zh)}</small><span class="hintx">點任何地方關閉</span>`;o.dataset.act='bigclose';document.body.appendChild(o)}
@@ -2782,7 +2936,7 @@ document.addEventListener('input',ev=>{
   if(ev.target.id==='convIn'){const v=parseFloat(ev.target.value.replace(/,/g,'')),o=$('#convOut');o.textContent='＝ '+money(v>0?v*getSpend().rate:0)}
   if(ev.target.id==='spAmt'){ev.target.classList.remove('need');convSp()}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='rateIn'){const v=parseFloat(ev.target.value);if(v>0.05&&v<1){const sp=getSpend();sp.rate=v;sv('akangSpend',sp)}const y=window.scrollY;screen();window.scrollTo({top:y})}});
+document.addEventListener('change',ev=>{if(ev.target.id==='rateIn'){const v=parseFloat(ev.target.value);if(KR()?(v>0.005&&v<0.1):(v>0.05&&v<1)){const sp=getSpend();sp.rate=v;sv('akangSpend',sp)}const y=window.scrollY;screen();window.scrollTo({top:y})}});
 /* ---------- 分享：IG 限動圖、行程連結 ---------- */
 function tripCode(){const o={c:S.city,d:S.date,r:retDate(),w:S.who,a:S.adults,k:S.kids,f:S.from,b:S.budget,ar:S.arr,dp:S.dep,pt:S.port,st:S.stay||null,ai:S.air,i:plan.days.filter(d=>d.p).map(d=>d.p.id)};
   return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -2889,7 +3043,7 @@ function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filte
   const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">整理自近一年台灣旅遊 YouTuber 最常推薦的店，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-11-30 實查：Google 航班 桃園出發、12/1 去 12/5 回、直飛、1 位成人來回含稅；Booking 同日期 2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-01',LM_CHECKED='11/30';
@@ -2904,7 +3058,7 @@ const isShort=()=>S.date&&daysTo()>=0&&daysTo()<=14;
 /* 實查資料只在「桃園出發、日期在 12/1 前後 3 天內」時直接拿來算錢 */
 function lastMin(){const L=LM[C().air];if(!L||S.from!=='TPE'||!S.date||S.date<TODAY)return null;return Math.abs(dDiff(LM_DATE,S.date))<=3?L:null}
 /* 旺季：日本年底年初、黃金週、盂蘭盆、春節前後 */
-function peakOf(a,b){const P=[['12-27','01-04','日本過年'],['04-29','05-05','日本黃金週'],['08-11','08-16','日本盂蘭盆連假'],['2027-02-03','2027-02-12','農曆春節前後']];
+function peakOf(a,b){const P=KR()?[['2027-02-05','2027-02-09','韓國春節連假'],['2027-09-14','2027-09-16','韓國中秋連假'],['07-25','08-10','韓國暑假旺季（海雲台最擠、最貴）'],['2027-02-03','2027-02-12','農曆春節前後']]:[['12-27','01-04','日本過年'],['04-29','05-05','日本黃金週'],['08-11','08-16','日本盂蘭盆連假'],['2027-02-03','2027-02-12','農曆春節前後']];
   for(const [s,e,n] of P){const full=s.length>5;for(let x=a;x<=b;x=addDays(x,1)){const k=full?x:x.slice(5);if(s<=e?(k>=s&&k<=e):(k>=s||k<=e))return n}}return''}
 function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LM[C().air],ret=S.ret||addDays(S.date,S.days-1),pk=peakOf(S.date,ret),exact=lastMin();
   const when=n===0?'今天':n===1?'明天':`${n} 天後`;
@@ -2920,7 +3074,7 @@ function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LM[C().air
    <div class="lmrow"><b>臨時出發要先處理</b>
     <p>1. 先訂機票、再訂飯店：便宜的時段最先賣完，飯店選擇比較多。</p>
     <p>2. 樂園門票：迪士尼、環球影城平日通常還買得到，但一定要先上官網確認有票${/東京|名古屋/.test(S.city)?'；吉卜力美術館、吉卜力公園大多提前一個月就賣完，行程已經幫你排到最後備用':''}。</p>
-    ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>'}
+    ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':KR()?'<p>3. 電子入境卡（e-Arrival Card）抵達前 3 天內填好；膠囊列車先看還有沒有票。</p>':'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>'}
    </div>${where==='step'?'':''}</div>`}
 
 const GEN=()=>{saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};step=4;if(!S.airU)S.air=null;if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}build();if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}try{autoFlight()}catch(e){};const k=plan;build();plan.days=k.days;plan.spare=k.spare;plan.cur=0;plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}};

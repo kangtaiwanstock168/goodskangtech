@@ -274,6 +274,8 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .voice li{padding:9px 0;border-top:1px solid var(--line,#e6e1d6);line-height:1.65}
 .voice .vs{display:inline-block;font-style:normal;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:7px;background:var(--pill);color:var(--sub);white-space:nowrap}
 .voice .vs.y{color:var(--red)}
+.voice .vhead{margin:0 0 10px;padding:10px 12px;border-radius:10px;background:var(--soft);line-height:1.7;font-weight:600}
+.voice .vs.o,.voice .vs.n{color:var(--ink)}
 .voice .vfoot{font-size:12.5px;color:var(--sub);margin:4px 0 12px;line-height:1.6}
 .tip{margin-top:8px;font-size:14px;background:var(--pill);border-radius:10px;padding:8px 12px}
 .tip b{color:var(--red);font-weight:700;margin-right:6px}
@@ -2018,7 +2020,68 @@ const VSRC={g:'Google 地圖評論',y:'YouTube 留言'};
 /* 行程 id → 必去清單的 key（VOICE 用必去清單的 key 當索引） */
 function voiceOf(pid){const fam=S.who==='family',L=WISH[S.city]||[],w=L.find(x=>(fam?x[2]:x[3])===pid)||L.find(x=>x[2]===pid||x[3]===pid);return w?VOICE[S.city+'|'+w[0]]:null}
 function voiceCard(pid){let V=null;try{V=voiceOf(pid)}catch(e){}if(!V)return'';
-  return `<details class="voice" open><summary><b>去過的人怎麼說</b><span>${V.v.length} 則重點</span></summary><ul>${V.v.map(x=>`<li><i class="vs ${x[0]}">${VSRC[x[0]]}</i>${esc(x[1])}</li>`).join('')}</ul><p class="vfoot">2026/12/1 看 Google 地圖評論和 YouTube 旅遊影片留言整理的，是旅客個人經驗，價格、時間以官方為準。<a href="${esc("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(V.q))}" target="_blank" rel="noopener">自己看 Google 地圖上的評論 ›</a></p></details>`}
+  return `<details class="voice" open><summary><b>${V.h?'現在的狀況和去過的人怎麼說':'去過的人怎麼說'}</b><span>${V.v.length} 則重點</span></summary>${V.h?`<p class="vhead">${esc(V.h)}</p>`:''}<ul>${V.v.map(x=>`<li><i class="vs ${x[0]}">${VSRC[x[0]]}</i>${esc(x[1])}</li>`).join('')}</ul><p class="vfoot">2026/12/1 看 Google 地圖評論、YouTube 旅遊影片留言${V.h?'、官網和新聞報導':''}整理的；評論和留言是旅客個人經驗，價格、時間以官方為準。<a href="${esc("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(V.q))}" target="_blank" rel="noopener">自己看 Google 地圖上的評論 ›</a></p></details>`}
+
+/* ===== 2026-12-01 第二輪：JUNGLIA 現況（官網用瀏覽器實際看過＋新聞＋Google 評論＋YouTube 留言），其餘景點補 Google 評論 ===== */
+VSRC.o='官網';VSRC.n='新聞報導';
+Object.assign(VOICE,{
+'沖繩|junglia':{q:'ジャングリア沖縄',h:'現況（2026/12/1 查）：2025 年 7 月開幕時因為排隊 3～5 小時、沒遮蔭、整理券搶不到，負評很多；現在人少了大約六成，實際去的人評價明顯變好，但日本網路上的批評和經營虧損都還在。簡單說：玩的體驗反轉了，風評只反轉一半。',v:[
+ ['n','人潮：開幕時一天約 5,000 人，2026 年 8 月的現地報導說降到約 2,000 人；最熱門的恐龍 Safari 從最長 200～300 分鐘降到約 20～60 分鐘，其他大多 30 分鐘內。'],
+ ['g','最近的 Google 評論多半是好評：有人說是整趟沖繩最喜歡的一站；有人下雨天去幾乎不用排、一天把刺激型和一般設施都玩過一輪。幾乎每一則都稱讚工作人員。'],
+ ['g','評論給的訣竅：出發前先下載官方 App、把同意書填好，設鬧鐘等整理券抽籤開放的時間；午餐的景觀餐廳先訂位；穿運動服，很多設施要爬、要走、要穿安全裝備。'],
+ ['y','台灣旅客的留言也在變：有人說「之前聽說評價不好，沒想到氣氛這麼強、工作人員很投入」；也有人提醒，覺得可以接受完全是因為人少，如果人潮回到迪士尼那種程度，設施少、消化慢的問題會再出現。'],
+ ['y','日本這邊還是很兇：2026 年 11 月下旬一支兩百多萬次觀看的實測影片，留言最多人按讚的是「人這麼少，設施名額卻還要用搶的」和「只有工作人員沒被罵過」。這兩點剛好就是現況：空，但熱門的高空設施還是抽籤制。'],
+ ['y','也有 2026 年夏天的留言說全家去「什麼都沒玩到、熱到快掛」。園區幾乎都在戶外，夏天去和秋冬去是兩種體驗，留言普遍建議避開夏天。'],
+ ['o','官網現在的狀況：營業 10:00～17:00（比開幕時短很多）；2027 年 1 月起原則每週一休園（假日、旺季除外），12 月也有個別休園日，買票前看營業日曆；熱氣球「Horizon Balloon」停駛中；彈跳、人體彈弓、夜間祭典只有特定日開。'],
+ ['o','外國旅客 1 日券大人 ¥8,800、4～11 歲 ¥5,940，比日本居民價（¥6,930／¥4,950）貴。日本居民有一張 ¥2,970 的「ふらっと」短時間票（選一項設施），官網英文頁沒有列出這張票的售價，外國旅客能不能買要在購票頁確認。'],
+ ['n','經營面：第一年約 100 萬人入園（目標 150 萬），營運公司的母公司 2026 年 6 月期虧損約 173 億日圓，10 月拿到 30 億日圓過渡融資，正在找新的出資者並縮小營運規模。官網已經公布到 2027 年 2 月底的營業時間，沒有閉園公告；但買票後記得再看一次營業日曆。'],
+ ['n','交通：有報導整理提到那霸出發的直達巴士 2026/11/1～12/20 部分班次停駛；不自駕的人出發前到官網交通頁確認當天有沒有車。園內停車一台 ¥2,000，合作停車場 ¥800（接駁約 10 分鐘）。']]},
+'沖繩|shuri':{q:'首里城公園',v:[
+ ['n','正殿在 2026/11/23 重新開放（2019 年火災後重建完成）；看正殿內部改成事先預約制，門票大人 ¥1,000。Google 上寫「還在蓋、只看得到鷹架」的評論都是開放前的舊評論。'],
+ ['g','從守禮門一路往上都是坡道和石階，評論說很考驗腳力；城牆上的幾個展望點可以看整個那霸市區到海邊。'],
+ ['g','開車去的人提醒：門票之外，停車場另外收費。']]},
+'福岡|kurokawa':{q:'黒川温泉 風の舎',v:[
+ ['g','入湯手形是一塊木牌、¥1,500，可以泡三間；也可以泡兩間，第三格拿去換飲料或小點心。'],
+ ['g','買手形時會拿到當天的一覽表：哪幾間開、哪幾間休、哪幾間只開到幾點，先看完再決定順序。有人下午 4 點多才到，選擇就少很多。'],
+ ['g','有刺青的人：評論說可以進的旅館不只四間，在旅館公會「風之舍」問最清楚；門口有置物櫃可以放行李。']]},
+'福岡|htb':{q:'ハウステンボス',v:[
+ ['g','評論一致說晚上才是重點：全園點燈倒映在運河上，建議待到天黑。'],
+ ['g','也有人潑冷水：有些室內設施只是 LED 螢幕，煙火比預期短，園內餐飲偏貴。把它當成「逛歐洲街景＋看燈」會比當成遊樂園來得滿意。'],
+ ['g','好幾則都提到人不擠，比東京、大阪的大樂園舒服；米飛兔區可以拍照印成小書。']]},
+'京都|kinkaku':{q:'金閣寺',v:[
+ ['g','門票 ¥500、不用預約，票本身是一張御札，很多人當紀念品帶回家。'],
+ ['g','從市中心搭公車大約 40 分鐘；金閣不能進去，只能沿著單向步道繞一圈看，整個逛完很快。'],
+ ['g','團體客和校外教學很多，有人覺得太擠、沒有想像中感動；上午十點前後去人相對少。']]},
+'北海道|noboribetsu':{q:'登別地獄谷',v:[
+ ['g','地獄谷免費，停車一台 ¥500；只想看一眼的話，入口附近的展望台就看得到全景。'],
+ ['g','想走到大湯沼川的天然足湯要再走一段山路，評論建議留 2～3 小時、穿好走的鞋；現場有坐墊可以用。'],
+ ['g','全區都是硫磺味，但多數人說沒有想像中嗆。']]},
+'北海道|biei':{q:'白金青い池',v:[
+ ['g','停車場很大、步道是平的，走一圈大約半小時，帶小孩也輕鬆。'],
+ ['g','陰天水一樣是藍的；冬天結冰積雪後看不到藍色，變成白樺樹和雪的黑白風景，晚上有點燈。'],
+ ['g','遊覽車一到就非常擠，有評論直說「只是一個藍色的池子」，行程很趕的話可以跳過。']]},
+'大阪|shinsekai':{q:'通天閣',v:[
+ ['g','展望台和溜滑梯是分開排隊的，有人上去排一次、下來再排一次；用大阪周遊卡可以免費進展望台。'],
+ ['g','不上塔也可以：不少人只在塔下拍照、吃串炸、逛新世界的老店，覺得這樣就夠了。'],
+ ['g','從道頓堀走過來大約 30 分鐘，沿路就能感受老大阪的氣氛。']]},
+'福岡|mojiko':{q:'門司港レトロ',v:[
+ ['g','晚上建築物點燈之後最美，評論建議至少待到天黑。'],
+ ['g','31 樓的展望室 ¥600，可以邊喝咖啡邊看關門海峽和大橋。'],
+ ['g','搭船到對岸的下關單程 ¥400、幾分鐘就到；也可以走海底人行隧道過去。']]},
+'名古屋|inuyama':{q:'犬山城',v:[
+ ['g','天守是現存最古老的木造天守之一，裡面的樓梯幾乎是垂直的，穿裙子、帶小小孩、膝蓋不好的人要考慮。'],
+ ['g','假日進天守要排隊，有人等了 30 分鐘；下午 4 點半就關門。'],
+ ['g','頂樓的迴廊可以繞一圈看木曾川；城下町有很多邊走邊吃的小店，和城一起排半天剛好。']]}
+});
+/* JUNGLIA 行程內容照現況重寫；那霸行程裡的首里城說明更新 */
+(()=>{try{const K=CT['沖繩'];for(const g of ['family','adult']){const p=K.pool[g].find(x=>x.id==='junglia');if(p){p.cl='mon';p.spots=[
+  ['恐龍探險設施','入園先打開官方 App 抽整理券（高空類設施是抽籤制），再去排坐車被暴龍追的 Dinosaur Safari，這是最多人推薦的一項；要滿 95 公分、4 歲以上才能搭。','現在營業 10:00～17:00，比開幕時短；10 點開門就到，才排得完。'],
+  ['高空溜索、越野車、山原龍捲風','280 公尺的高空溜索 Sky Phoenix（體驗一趟約 90 分鐘）、自己開的越野車（駕駛要有駕照）、2026/4 新開的旋轉設施山原龍捲風（要滿 120 公分）。多數刺激型設施有身高限制，4 歲以下能玩的很少。','熱氣球目前停駛；想確保玩到指定設施，可以加買豪華通行證（單項 ¥1,870 起）。'],
+  ['傍晚去古宇利島','樂園 17:00 關門，出來開車 15～30 分鐘到古宇利島看夕陽，或回名護吃晚餐。','']];
+  if(g==='adult')p.t=['10:00','13:00','傍晚']}}
+  for(const g of ['family','adult']){const n=K.pool[g].find(x=>x.id==='naharoute');if(n){const s=n.spots.find(x=>x[0]==='首里城公園');if(s){s[1]='正殿 2026/11/23 重建完成、重新開放，看正殿內部要事先預約，大人 ¥1,000；城牆上可以看整個那霸市區。';s[2]='預約方式和開放時間看首里城公園官網。'}}}
+  WKI['S|高空溜索、越野車、山原龍捲風']=WKI['S|熱氣球、溜索']||WKI['沖繩|junglia'];
+}catch(e){}})();
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
@@ -2422,7 +2485,7 @@ function prepItems(){
   if(ids.includes('hp'))g1.push({tk:1,id:'hp',t:'買哈利波特影城門票',sub:'門票要指定日期和入場時段，熱門週末和上午時段會先賣完；3 歲以下免費'});
   if(ids.includes('ghibli'))(()=>{const di=plan.days.findIndex(d=>d.p&&d.p.id==='ghibli'),day=addDays(S.date,di),o=new Date(day+'T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-2);o.setUTCDate(10);const od=iso(o);g1.push({tk:1,id:'ghibli',t:'搶吉卜力公園門票',sub:od>TODAY?`預約制：${od.replace(/-/g,'/')} 日本時間 14:00（台灣 13:00）開賣，週末很快賣完；每週二休園`:'已經開賣了，官網 Boo-Woo 票務或便利商店 Loppi 購買；每週二休園',link:'https://ghibli-park.jp/'})})();
   if(ids.includes('legoland'))g1.push({tk:1,id:'lego',t:'買樂高樂園門票',sub:'最晚前一天上網買，當天買每張貴 ¥500～700；票價依日期浮動',link:'https://www.legoland.jp/'});
-  if(ids.includes('junglia'))g1.push({tk:1,id:'jun',t:'買 JUNGLIA 門票',sub:'大人 1 日券 ¥8,800、4～11 歲 ¥5,940，3 歲以下免費；人多時加買豪華通行證',link:'https://junglia.jp/'});
+  if(ids.includes('junglia'))g1.push({tk:1,id:'jun',t:'買 JUNGLIA 門票',sub:'外國旅客 1 日券大人 ¥8,800、4～11 歲 ¥5,940，3 歲以下免費（官網 2026/12/1）；買之前看官網營業日曆：2027/1 起原則每週一休園，12 月也有個別休園日',link:'https://junglia.jp/'});
   if(isTYO()&&ids.includes('kichijoji'))(()=>{const di=plan.days.findIndex(d=>d.p&&d.p.id==='kichijoji'),day=addDays(S.date,di),o=new Date(day.slice(0,7)+'-10T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-1);const od=iso(o);g1.push({tk:1,id:'gmuseum',t:`搶吉卜力美術館門票（Day ${di+1}）`,sub:(od>TODAY?`${od.replace(/-/g,'/')} 日本時間 10:00（台灣 09:00）開賣整個月的票`:'這個月的票已經開賣，有剩就能買')+'；只在 Lawson Ticket 網站賣、現場不賣票，要指定日期和入場時間；每週二休館',link:'https://l-tike.com/ghibli/'})})();
   if(isTYO()&&ids.includes('shibuya'))(()=>{const di=plan.days.findIndex(d=>d.p&&d.p.id==='shibuya'),od=addDays(addDays(S.date,di),-14);g1.push({tk:1,id:'sky',t:`搶 SHIBUYA SKY 日落時段（Day ${di+1}）`,sub:(od>TODAY?`${od.replace(/-/g,'/')} 日本時間 00:00（台灣前一晚 23:00）開賣`:'已經開賣了')+'，入場日前 2 週開賣、每 20 分鐘一個時段，日落前後幾分鐘就賣完；入場前一天為止可以免費取消',link:'https://www.shibuya-scramble-square.com/sky/ticket/'})})();
   if(isTYO()&&['odaiba','toyosu','azabudai'].some(x=>ids.includes(x)))g1.push({tk:1,id:'teamlab',t:'買 teamLab 門票',sub:'要先上官網買指定日期和入場時段的票，週末和下午時段容易賣完；Planets 會踩水，穿好捲的褲子',link:'https://www.teamlab.art/zh-hant/'});

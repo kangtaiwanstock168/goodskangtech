@@ -265,6 +265,7 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
 .rest .time,.rest h3{color:var(--sub)}
 .seasp,.seasl{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(214,40,57,.35);background:rgba(214,40,57,.07);font-size:14px;line-height:1.7}.seasl{margin:12px 0 0}.seasp>b,.seasl>b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}.seasp p,.seasl p{margin:4px 0 0}.seasp strong,.seasl strong{display:block}.seasp a,.seasl a,.seasl .lk{color:var(--red);font-size:13px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.fee{margin:8px 0 0;font-size:14px;line-height:1.65;padding:8px 12px;border-radius:10px;border:1px dashed var(--line)}.fee b{color:var(--red);margin-right:8px;font-size:13px}.fee a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}
 .seasn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(214,40,57,.10);font-size:14px;line-height:1.7}.seasn b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}
 .voice{margin:12px 0 4px;border:1px solid var(--line,#e6e1d6);border-radius:12px;padding:0 14px;font-size:14.5px;background:var(--card,#fff)}
 .voice summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;min-height:44px}
@@ -2597,6 +2598,29 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const HLAND={'大阪':'大阪城','京都':'清水寺','福岡':'太宰府天滿宮','熊本':'熊本城','沖繩':'首里城','北海道':'小樽運河','名古屋':'名古屋城','釜山':'廣安大橋'};
 Object.assign(WKI,{'H|大阪':'j:大坂城','H|京都':'j:清水寺','H|福岡':'j:太宰府天満宮','H|熊本':'j:熊本城','H|沖繩':'j:首里城','H|北海道':'j:小樽運河','H|名古屋':'j:名古屋城','H|釜山':'e:Gwangan Bridge'});
 
+/* ===== 2026-12-01 門票價格：逐一開官網查到的才放（查價日 2026/12/1）；價格會隨日期變動的寫「起」或區間 ===== */
+const FEE={
+'東京':[
+ [/^上野動物園/,'一般 ¥600、65 歲以上 ¥300、中學生 ¥200，小學生以下免費','https://www.tokyo-zoo.net/zoo/ueno/'],
+ [/墨田水族館/,'大人 ¥2,700、高中生 ¥2,000、中小學生 ¥1,400、3 歲以上幼兒 ¥900','https://www.sumida-aquarium.com/about/price/'],
+ [/晴空塔＋晴空街道|晴空街道商場/,'晴空塔展望台（350 樓）：15 歲以上 ¥1,800 起、6～14 歲 ¥900 起、5 歲以下免費；加 450 樓的套票 ¥3,000／¥1,500 起。官網公告 2027/2/1 起各漲 ¥100','https://www.tokyo-skytree.jp/ticket/'],
+ [/陽光水族館/,'高中生以上 ¥2,600～3,200（依日期）、中小學生 ¥1,300，4 歲以上幼兒另外收費','https://sunshinecity.jp/aquarium/ticket/'],
+ [/^新宿御苑/,'一般 ¥500、65 歲以上和高中以上學生 ¥250，中學生以下免費','https://fng.or.jp/shinjuku/guide/'],
+ [/京王線出發/,'三麗鷗彩虹樂園：18 歲以上 ¥3,900 起（假日 ¥5,600 以上）、3～17 歲和 60 歲以上 ¥2,800 起；下午 2 點後入場的午後票 ¥2,800 起。價格每天不同，先上官網看日曆','https://www.puroland.jp/passport/'],
+ [/鐵道博物館/,'一般 ¥1,600、中小學和高中生 ¥600、3 歲以上幼兒 ¥300；前一天以前先買各便宜 ¥100','https://www.railway-museum.jp/information/'],
+ [/SHIBUYA SKY/,'12 歲以上網路票：下午 3 點前入場 ¥2,700、3 點以後 ¥3,400（現場買各貴 ¥300）；6～11 歲 ¥1,200，只能當天在窗口買；未上小學免費。兩週前開賣','https://www.shibuya-scramble-square.com/sky/ticket/'],
+ [/^開園前.*門口|^開園前排隊|^開園前到門口/,'迪士尼 1 日券（2027 年 1 月）：18 歲以上 ¥8,900 起、12～17 歲 ¥7,400 起、4～11 歲 ¥5,300 起，3 歲以下免費；價格依日期變動','https://www.tokyodisneyresort.jp/ticket/'],
+ [/teamLab Planets/,'18 歲以上 ¥3,800 起、國高中生 ¥2,800、4～12 歲 ¥1,500、3 歲以下免費；變動價格、要選入場時段','https://www.teamlab.art/jp/e/planets/'],
+ [/昭和紀念公園/,'高中生以上 ¥450、65 歲以上 ¥210，中學生以下免費','https://www.showakinen-koen.jp/price/'],
+ [/^吉卜力美術館/,'大人 ¥1,000、國高中生 ¥700、小學生 ¥400、4 歲以上 ¥100；只能事先在 Lawson Ticket 買指定日期時段的票','https://l-tike.com/ghibli/']],
+'大阪':[
+ [/^海遊館/,'16 歲以上 ¥2,700～2,800（2026 年 12 月，依日期變動）、7～15 歲 ¥1,400、3～6 歲 ¥700','https://www.kaiyukan.com/info/ticket/kaiyukan/'],
+ [/大阪城天守閣/,'大人 ¥1,200、大學和高中生 ¥600，中學生以下免費','https://www.osakacastle.net/guide/'],
+ [/HARUKAS 300|阿倍野 HARUKAS/,'HARUKAS 300 展望台：15 歲以上 ¥2,200、6～14 歲 ¥900、5 歲以下免費；網路預售各便宜一成','https://www.abenoharukas-300.jp/observatory/ticket/'],
+ [/^NIFREL/,'16 歲以上 ¥2,400、中小學生 ¥1,200、3 歲以上幼兒 ¥700、2 歲以下免費','https://www.nifrel.jp/guide/admission.html'],
+ [/麵包超人博物館/,'1 歲以上大人小孩同價 ¥2,000～2,500（依日期）；要先買指定日期的網路票','https://www.kobe-anpanman.jp/guide/']]};
+function feeOf(title){const L=FEE[S.city];if(!L||!title)return'';const f=L.find(x=>x[0].test(title));return f?`<div class="fee"><b>門票</b>${esc(f[1])} <a href="${f[2]}" target="_blank" rel="noopener">官網 ›</a></div>`:''}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -2770,7 +2794,7 @@ function screen(){
 
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
-  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;

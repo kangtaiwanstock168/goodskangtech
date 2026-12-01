@@ -2614,11 +2614,24 @@ const FEE={
  [/昭和紀念公園/,'高中生以上 ¥450、65 歲以上 ¥210，中學生以下免費','https://www.showakinen-koen.jp/price/'],
  [/^吉卜力美術館/,'大人 ¥1,000、國高中生 ¥700、小學生 ¥400、4 歲以上 ¥100；只能事先在 Lawson Ticket 買指定日期時段的票','https://l-tike.com/ghibli/']],
 '大阪':[
+ [/^開園前.*門口|^開園前到門口/,'環球影城 1 日券：12 歲以上 ¥8,400 起、4～11 歲 ¥5,500 起、65 歲以上 ¥7,600 起，3 歲以下免費；下午 3 點後入場的票 ¥5,900／¥3,900 起。價格依日期變動','https://www.usj.co.jp/web/ja/jp/tickets/lineup'],
+ [/^通天閣/,'展望台：15 歲以上 ¥1,500、5～14 歲 ¥800（特定日 ¥1,800／¥900）；溜滑梯 TOWER SLIDER 另外 ¥1,100','https://www.tsutenkaku.co.jp/annai/index.html'],
  [/^海遊館/,'16 歲以上 ¥2,700～2,800（2026 年 12 月，依日期變動）、7～15 歲 ¥1,400、3～6 歲 ¥700','https://www.kaiyukan.com/info/ticket/kaiyukan/'],
  [/大阪城天守閣/,'大人 ¥1,200、大學和高中生 ¥600，中學生以下免費','https://www.osakacastle.net/guide/'],
  [/HARUKAS 300|阿倍野 HARUKAS/,'HARUKAS 300 展望台：15 歲以上 ¥2,200、6～14 歲 ¥900、5 歲以下免費；網路預售各便宜一成','https://www.abenoharukas-300.jp/observatory/ticket/'],
  [/^NIFREL/,'16 歲以上 ¥2,400、中小學生 ¥1,200、3 歲以上幼兒 ¥700、2 歲以下免費','https://www.nifrel.jp/guide/admission.html'],
  [/麵包超人博物館/,'1 歲以上大人小孩同價 ¥2,000～2,500（依日期）；要先買指定日期的網路票','https://www.kobe-anpanman.jp/guide/']]};
+FEE['京都']=[
+ [/^京都鐵道博物館/,'一般 ¥1,500、大學和高中生 ¥1,300、中小學生 ¥500、3 歲以上幼兒 ¥200；搭蒸汽火車另外 ¥300（中學生以下 ¥100）','https://www.kyotorailwaymuseum.jp/guide/'],
+ [/^京都水族館/,'大人 ¥2,600、高中生 ¥2,000、中小學生 ¥1,400、3 歲以上幼兒 ¥900','https://www.kyoto-aquarium.com/about/price/'],
+ [/^平等院/,'庭園＋鳳翔館：大人 ¥700、國高中生 ¥400、小學生 ¥300；進鳳凰堂裡面另外 ¥300，要在現場拿時段券','https://www.byodoin.or.jp/guide/']];
+FEE['沖繩']=[
+ [/美麗海水族館/,'大人 ¥2,180、高中生 ¥1,440、中小學生 ¥710，未滿 6 歲免費','https://churaumi.okinawa/guide/info/'],
+ [/沖繩世界玉泉洞/,'入園票：大人 ¥2,000、兒童 ¥1,000','https://www.gyokusendo.co.jp/okinawaworld/fee/'],
+ [/DMM Kariyushi/,'18 歲以上 ¥3,100～3,500、13～17 歲 ¥2,500～2,900、4～12 歲 ¥2,000～2,400（依日期分三種價位），3 歲以下免費','https://kariyushi-aquarium.com/fee-ticket/']];
+/* 樂園日的門票佔每日預算多少（花費明細裡說明） */
+const PARKFEE={'東京':{ids:['disney','disneyland','disneysea'],n:'迪士尼',a:8900,c:5300,k:'4～11 歲'},'大阪':{ids:['usj'],n:'環球影城',a:8400,c:5500,k:'4～11 歲'}};
+function parkNote(){const P=PARKFEE[S.city];if(!P||!plan||!plan.days)return'';const n=plan.days.filter(d=>d.p&&P.ids.includes(d.p.id)).length;if(!n)return'';const r=RATE0,tw=x=>'NT$'+(Math.round(x*r/10)*10).toLocaleString();return `<br>這趟有 ${n} 天排${P.n}：光門票大人就要 ¥${P.a.toLocaleString()} 起（約 ${tw(P.a)}）、${P.k} ¥${P.c.toLocaleString()} 起（約 ${tw(P.c)}），那天會比每天平均花得多；選省錢價位的話，總額建議自己再多抓一點。`}
 function feeOf(title){const L=FEE[S.city];if(!L||!title)return'';const f=L.find(x=>x[0].test(title));return f?`<div class="fee"><b>門票</b>${esc(f[1])} <a href="${f[2]}" target="_blank" rel="noopener">官網 ›</a></div>`:''}
 
 /* 每一區的小插圖（自繪通用造型） */
@@ -2978,7 +2991,7 @@ function result(){
       </ul></div>
       <p class="note">${esc(e.air==="fsc"?TIER_NOTE[e.tier].replace("廉航＋","傳統航空＋"):TIER_NOTE[e.tier])}</p>
       ${plan.short?`<div class="warn">${e.realF||e.realH?`用你查到的價格算，總共大約 <b>${money(e.total)}</b>。可以換便宜一點的航班或飯店、少玩一天，或預算再加一點。`:`最省的玩法也要大約 <b>${money(e.total)}</b>。可以少玩一天、避開連假和旺季，或預算再加一點。`}</div>`:''}
-      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${e.kn&&!e.realH?`${roomLabel} ×（${esc(e.stayName.replace(/（.*）/,''))} ${e.nights-e.kn} 晚 × ${money(e.roomP)} ＋ 熊本市區 ${e.kn} 晚 × ${money(e.roomPk)}），分兩段住、各用各的房價`:`${roomLabel} × ${e.nights} 晚 × ${money(e.roomP)}`}（${e.tier==='save'?'便宜價位':e.tier==='std'?'中間價位':'高價位'}，換住宿區會跟著變）<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
+      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${e.kn&&!e.realH?`${roomLabel} ×（${esc(e.stayName.replace(/（.*）/,''))} ${e.nights-e.kn} 晚 × ${money(e.roomP)} ＋ 熊本市區 ${e.kn} 晚 × ${money(e.roomPk)}），分兩段住、各用各的房價`:`${roomLabel} × ${e.nights} 晚 × ${money(e.roomP)}`}（${e.tier==='save'?'便宜價位':e.tier==='std'?'中間價位':'高價位'}，換住宿區會跟著變）<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}${parkNote()}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
     </div>
   </article>
   ${cityEatBuy()}

@@ -2659,6 +2659,21 @@ function parkNote(){const P=PARKFEE[S.city];if(!P||!plan||!plan.days)return'';co
 const KLOOK_INVITE='https://s.klook.com/c/51KY4EPB3b';
 FEE['京都'].push([/^江戶街景拍照/,'太秦映畫村入場券：Klook 賣 NT$461（定價 NT$576，2026/12/1 看到的大人價）；也有晚上入場的便宜票','https://www.klook.com/zh-TW/activity/48327-toei-kyoto-studio-park/','k']);
 FEE['福岡'].push([/^荷蘭街景/,'豪斯登堡 1 日護照：Klook 賣 NT$1,485 起（定價 NT$1,564）；下午 3 點後入場 NT$1,152 起（2026/12/1 看到的大人價）','https://www.klook.com/zh-TW/activity/7254-huis-ten-bosch-ticket-fukuoka-kumamoto/','k']);
+FEE['名古屋']=[
+ [/^開園就進去/,'樂高樂園 1 日券：Klook 賣 NT$909 起（2026/12/1 看到的最低價，依日期變動）','https://www.klook.com/zh-TW/activity/44688-legoland-japan-nagoya/','k'],
+ [/^南館：企鵝與南極/,'名古屋港水族館：大人和高中生 ¥2,030、中小學生 ¥1,010、4 歲以上幼兒 ¥500；下午 5 點後入館的夜間票 ¥1,620／¥800／¥400（只有特定期間）','https://nagoyaaqua.jp/fee/'],
+ [/^名古屋城本丸御殿/,'大人 ¥1,000，國中生以下免費','https://www.nagoyajo.city.nagoya.jp/'],
+ [/^東山動物園/,'高中生以上 ¥800；跟東山天空塔的共通券 ¥880','https://www.higashiyama.city.nagoya.jp/01_annai/01_01kaien/'],
+ [/^犬山城/,'一般 ¥1,000、中小學生 ¥200','https://inuyama-castle.jp/'],
+ [/^FUJI 名古屋科學館/,'展示室＋天象儀：一般 ¥1,000、高中和大學生 ¥600；只看展示室 ¥500／¥300；國中生以下免費','https://www.ncsm.city.nagoya.jp/visit/visitors_guide/admission.html'],
+ [/^豐田產業技術紀念館/,'大人 ¥1,000、大學生 ¥600、國高中生 ¥500、小學生 ¥300','https://www.tcmit.org/visit/admission/']];
+FEE['釜山']=[
+ [/^尾浦站搭天空膠囊列車/,'藍線公園膠囊列車、海岸列車：Klook 賣 NT$240 起（最便宜的是海岸列車，膠囊列車依人數另計；2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/133293-haeundae-blueline-park-ticket-in-busan/','k'],
+ [/^SEA LIFE 釜山水族館/,'Klook 賣 NT$478 起（定價 NT$669，2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/1251-sea-life-aquarium-busan/','k'],
+ [/^釜山樂天世界/,'Klook 賣 NT$828 起（定價 NT$1,165，2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/75094-lotte-world-busan/','k'],
+ [/^Skyline Luge/,'Klook 賣 NT$873 起（定價 NT$892，2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/95929-skyline-luge-ticket-busan/','k'],
+ [/^松島海上纜車/,'Klook 賣 NT$471 起（2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/29068-busan-air-cruise-cable-car-ticket/','k'],
+ [/^Spa Land/,'Klook 賣 NT$460 起（定價 NT$644，2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/33180-spa-land-centum-city-ticket-busan/','k']];
 function feeOf(title){const L=FEE[S.city];if(!L||!title)return'';const f=L.find(x=>x[0].test(title));if(!f)return'';const k=f[3]==='k';return `<div class="fee"><b>門票</b>${esc(f[1])} <a href="${f[2]}" target="_blank" rel="noopener">${k?'Klook':'官網'} ›</a>${k?`<span class="feek">第一次用 Klook？<a href="${KLOOK_INVITE}" target="_blank" rel="noopener sponsored">用邀請連結註冊，拿 NT$80 優惠碼 ›</a></span>`:''}</div>`}
 
 /* 每一區的小插圖（自繪通用造型） */

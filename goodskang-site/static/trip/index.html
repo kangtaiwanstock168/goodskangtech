@@ -265,7 +265,7 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
 .rest .time,.rest h3{color:var(--sub)}
 .seasp,.seasl{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(214,40,57,.35);background:rgba(214,40,57,.07);font-size:14px;line-height:1.7}.seasl{margin:12px 0 0}.seasp>b,.seasl>b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}.seasp p,.seasl p{margin:4px 0 0}.seasp strong,.seasl strong{display:block}.seasp a,.seasl a,.seasl .lk{color:var(--red);font-size:13px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
-.fee{margin:8px 0 0;font-size:14px;line-height:1.65;padding:8px 12px;border-radius:10px;border:1px dashed var(--line)}.fee b{color:var(--red);margin-right:8px;font-size:13px}.fee a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}.feek{display:block;margin-top:4px;font-size:13px;color:var(--mut,#9aa0b4)}.feek a{white-space:normal}.lmh{margin-top:16px}.lmhb{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 2px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.lmhb b{font-size:16px;min-width:3.2em}.lmhb small{opacity:.7;font-size:13px}.lmt{font-style:normal;font-size:11px;margin-left:6px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}.lmt.r{color:var(--red);border-color:var(--red)}.lmhb em{font-style:normal;font-weight:800;color:var(--red);white-space:nowrap}.pitf{margin-top:14px}.pitf summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}.pitf summary::-webkit-details-marker{display:none}.pitf summary span{font-size:13px;opacity:.7}.pitf summary::after{content:'▾';opacity:.6}.pitf[open] summary::after{content:'▴'}.pfr{padding:10px 0;border-top:1px solid var(--line);margin-top:10px}.pfr i{font-style:normal;font-weight:700;color:var(--red);font-size:13px}.pfr p{margin:4px 0 0;font-size:14px;line-height:1.6}
+.kidb{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.kidb i{font-style:normal;font-size:12.5px;line-height:1.5;padding:3px 9px;border-radius:999px;border:1px solid var(--line)}.kidb i.n{color:var(--red);border-color:var(--red)}.kidb small{flex-basis:100%;opacity:.7;font-size:12px}.fee{margin:8px 0 0;font-size:14px;line-height:1.65;padding:8px 12px;border-radius:10px;border:1px dashed var(--line)}.fee b{color:var(--red);margin-right:8px;font-size:13px}.fee a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}.feek{display:block;margin-top:4px;font-size:13px;color:var(--mut,#9aa0b4)}.feek a{white-space:normal}.lmh{margin-top:16px}.lmhb{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 2px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.lmhb b{font-size:16px;min-width:3.2em}.lmhb small{opacity:.7;font-size:13px}.lmt{font-style:normal;font-size:11px;margin-left:6px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}.lmt.r{color:var(--red);border-color:var(--red)}.lmhb em{font-style:normal;font-weight:800;color:var(--red);white-space:nowrap}.pitf{margin-top:14px}.pitf summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}.pitf summary::-webkit-details-marker{display:none}.pitf summary span{font-size:13px;opacity:.7}.pitf summary::after{content:'▾';opacity:.6}.pitf[open] summary::after{content:'▴'}.pfr{padding:10px 0;border-top:1px solid var(--line);margin-top:10px}.pfr i{font-style:normal;font-weight:700;color:var(--red);font-size:13px}.pfr p{margin:4px 0 0;font-size:14px;line-height:1.6}
 .seasn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(214,40,57,.10);font-size:14px;line-height:1.7}.seasn b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}
 .voice{margin:12px 0 4px;border:1px solid var(--line,#e6e1d6);border-radius:12px;padding:0 14px;font-size:14.5px;background:var(--card,#fff)}
 .voice summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;min-height:44px}
@@ -2818,6 +2818,41 @@ const LMK={TYO:{cheap:['捷星日本 14:00 起飛、18:30 到成田',9428],am:['
 function LMF(){return S.from==='KHH'?LMK:LM}
 function LMFROM(){return S.from==='KHH'?'高雄':'桃園'}
 
+
+/* ---------- 第四批：只有一間要去的本店（12/2 用 Google 地圖查） ---------- */
+(function(){const A=(c,o)=>{CHAIN[c]=Object.assign(CHAIN[c]||{},o)};
+ const keika={'桂花拉麵 本店':{def:'h',b:{h:['桂花拉麵 本店（花畑町）','ChIJDwJkFg30QDUR6MhVy7e24wk','11:00～24:00（五六到 1:00、日到 20:00）']},stay:{},plan:{}},
+  '黑亭拉麵':{def:'h',b:{h:['黑亭 本店（二本木）','ChIJq6oOuPX0QDURYu8_pGXuLfI','10:30～20:30（六日到 21:00）']},stay:{},plan:{}}};
+ A('熊本',keika);A('福岡',keika);
+ A('福岡',{'茅乃舍 高湯包':{d:'高湯包，博多站 1 樓伴手禮區',def:'h',b:{h:['久原本家 茅乃舍 博多站 DEITOS 店','ChIJ3971eciRQTURlMNrE-kkJTM','8:00～21:00']},stay:{},plan:{}},
+  '鈴懸 和菓子':{d:'和菓子，本店在中洲川端站旁',def:'h',b:{h:['鈴懸 本店','ChIJ6zU6eMiRQTUR7EQ8viREEcc','9:00～19:00']},stay:{},plan:{}}});
+ A('北海道',{'六花亭 札幌本店':{def:'h',b:{h:['六花亭 札幌本店','ChIJN5rQlZ8pC18RHrY67ROV2mo','10:00～17:30，週三休']},stay:{},plan:{}}});
+ A('京都',{'祇園辻利':{def:'h',b:{h:['祇園辻利 祇園本店','ChIJgUSxvcEIAWARtAne1lj8VmM','10:30～20:00']},stay:{},plan:{}}});
+ A('大阪',{'蟹道樂 道頓堀本店':{def:'h',b:{h:['蟹道樂 道頓堀本店','ChIJVVVFgBPnAGARLbCliBbVOI8','11:00～22:00']},stay:{},plan:{}}});
+ A('沖繩',{'Calbee+ 國際通':{def:'h',b:{h:['Calbee+ 沖繩國際通店','ChIJi2e1WHpp5TQRwcwyeQEO5WY','10:00～21:00']},stay:{},plan:{}}});
+})();
+
+/* ---------- 親子徽章：推車、電梯、哺乳室（12/2 查，只在有帶小孩時顯示） ---------- */
+const KIDB={
+ '東京':[[/迪士尼樂園|迪士尼海洋/,['推車可進，園內可租','有電梯','有哺乳室（嬰兒中心）']],[/^淺草寺/,['推車可進，本堂有斜坡','本堂旁有電梯','尿布台在境內廁所'],'假日人很多，推車走仲見世通兩側比較順'],[/上野動物園/,['推車可進','有電梯','有哺乳室'],'部分室內館推車要停在外面']],
+ '大阪':[[/環球影城/,['推車可進，園內可租','有電梯','有哺乳室（家庭服務中心）'],'排隊和室內劇場要把推車停在指定區'],[/^海遊館/,['推車可進','有電梯','有哺乳室'],'館內不能推車搭手扶梯，請工作人員帶你搭電梯']],
+ '沖繩':[[/美麗海水族館/,['推車可進','有電梯','有哺乳室']]],
+ '京都':[[/清水寺/,['!不建議推車','!沒有電梯','!沒有哺乳室'],'清水坂很陡、階梯多，改用背巾比較輕鬆'],[/伏見稻荷/,['推車只到本殿','!千本鳥居全是階梯','!沒有哺乳室'],'要走千本鳥居請用背巾；上山後沒有廁所']]};
+KIDB['大阪']=KIDB['大阪'].concat(KIDB['京都']);
+function kidOf(title){try{if(S.who!=='family'||!(S.kids||[]).length)return'';const L=KIDB[S.city];if(!L||!title)return'';const f=L.find(x=>x[0].test(title));if(!f)return'';return `<div class="kidb">${f[1].map(t=>t[0]==='!'?`<i class="n">${esc(t.slice(1))}</i>`:`<i>${esc(t)}</i>`).join('')}${f[2]?`<small>${esc(f[2])}</small>`:''}</div>`}catch(e){return''}}
+
+/* ---------- 交通票券回不回本（票價 12/2 對過官網或官方公告） ---------- */
+const RAILPASS={
+ '東京':[['Tokyo Subway Ticket（東京地鐵＋都營地鐵）','24 小時 ¥1,000、48 小時 ¥1,500、72 小時 ¥2,000，兒童半價（2026/3/14 起的新價格）','24 小時券一天要搭 6 趟以上才划算；72 小時券平均一天 4 趟以上才划算。不能搭 JR（山手線、去迪士尼的京葉線都是 JR）。一天只跑 2～3 個地方就直接刷 Suica。','https://www.tokyometro.jp/tst/index.html']],
+ '大阪':[['大阪周遊卡','1 日 ¥3,500、2 日 ¥5,000，只有大人票，用手機 QR 碼','車資本身賺不回來，要靠免費景點：一天進 2～3 個收費景點（大阪城天守閣、通天閣、梅田空中庭園這類）才划算。小孩沒有票，照一般票價。','https://osp.osaka-info.jp/'],
+  ['HARUKA 單程優惠票（外國旅客）','關西機場到天王寺 ¥1,600、大阪／新大阪 ¥1,900、京都 ¥2,700（2026/11/1 漲價後）','住難波、心齋橋的人搭南海電鐵比較順，不用買這張；住梅田或要直接去京都才需要。','https://www.westjr.co.jp/travel-information/tc/tickets-passes/oneway/haruka/']],
+ '京都':[['地鐵・巴士一日券','大人 ¥1,100、兒童 ¥550','市巴士一趟約 ¥230，一天搭 5 趟以上才划算；只去 2～3 個點就刷 ICOCA。','https://ja.kyoto.travel/feature/traffic/ticket.php'],
+  ['HARUKA 單程優惠票（外國旅客）','關西機場到京都 ¥2,700（2026/11/1 漲價後）；一般票自由席 ¥3,060','比一般票便宜 ¥360，在台灣先上網買、到機場換票。','https://www.westjr.co.jp/travel-information/tc/tickets-passes/oneway/haruka/']],
+ '福岡':[['福岡市地鐵一日券','大人 ¥640、兒童 ¥320','搭 3 趟以上就划算。用信用卡感應進出站，一天最多也只扣 ¥640，不用特地買票。','https://subway.city.fukuoka.lg.jp/']],
+ '沖繩':[['單軌電車 Yui Rail 自由乘車券','24 小時 ¥1,000、48 小時 ¥1,800，兒童半價','從購買時間起算 24／48 小時。只在那霸市區、沒租車的那一兩天才用得到；首里城門票可以折扣。','https://www.yui-rail.co.jp/']],
+ '北海道':[['札幌地鐵一日券','平日 ¥830；週六日和假日的 Donichika 票 ¥520','地鐵一趟 ¥210 起，週末搭 3 趟就划算，平日要 4 趟。用信用卡感應進出站，一天最多也只扣這個金額。不能搭市電和巴士。','https://www.city.sapporo.jp/st/josyaken/doni-chika/donichika.html']],
+ '名古屋':[['巴士・地鐵全線一日券','平日 ¥870；週六日、假日和每月 8 日的 Donichi Eco 票 ¥620','地鐵一趟 ¥210 起，週末搭 3 趟就划算，平日要 5 趟。去樂高樂園搭的青波線不能用。','https://www.kotsu.city.nagoya.jp/jp/pc/TICKET/TRP0000310.htm']]};
+function railPass(){try{const L=RAILPASS[S.city];if(!L)return'';const kid=(S.kids||[]).length>0;return `<details class="card pitf" id="railPass"><summary><b>交通票券要不要買？</b><span>${L.length} 張，先看回不回本</span></summary>${L.map(x=>`<div class="pfr"><i>票</i><p><b>${esc(x[0])}</b>：${esc(x[1])}</p><p>${esc(x[2])} <a href="${x[3]}" target="_blank" rel="noopener">官方頁面 ›</a></p></div>`).join('')}<p class="note" style="margin:8px 0 0">票價是 2026/12/2 對官方網站或官方公告的數字${kid?'；未上小學的小孩搭電車、地鐵多半免費（每位大人帶 2 位）':''}。</p></details>`}catch(e){return''}}
 /* ---------- 首頁：下週就出發（可切桃園／高雄；標紅眼、晚到、白天班機） ---------- */
 const LMRET={TYO:'捷星日本 08:30 起飛、11:50 到桃園',KIX:'台灣虎航 11:30 起飛、13:50 到桃園',FUK:'台灣虎航 10:55 起飛、12:40 到桃園',OKA:'台灣虎航 09:45 起飛、10:20 到桃園',CTS:'泰越捷航空 14:10 起飛、18:00 到桃園',NGO:'台灣虎航 19:40 起飛、22:15 到桃園',KMJ:'中華航空 18:35 起飛、20:10 到桃園',PUS:'真航空 21:50 起飛、23:40 到桃園'};
 function lmTags(t){const m=t.match(/(\d\d):(\d\d) 起飛、(\d\d):(\d\d)/);if(!m)return'';const dep=+m[1],arr=+m[3];return dep<6?'<i class="lmt r">紅眼班機</i>':arr>=20?'<i class="lmt">晚上才到</i>':''}
@@ -3021,7 +3056,7 @@ function screen(){
 
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
-  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${t}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;
@@ -3075,7 +3110,7 @@ function dayBody(i){
   const dir=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(BASES[base])}&destination=${encodeURIComponent(DEST[p.id]||p.area)}&travelmode=${C().mode}`;
   const rk=RKEY[base],stayName=STAYS.find(x=>x.id===base).name;
   const ride=R[rk]?`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b>${isTYO()&&base==='nippori'?'日暮里到上野 JR 一站，接下來：':''}${esc(R[rk])}${R.tip&&base!=='maihama'?`<br><span style="color:var(--sub)">${esc(R.tip)}</span>`:''}<br><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看${C().mode==='driving'?'開車':'搭車'}路線 ›</a></div>`:`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看從${esc(stayName)}出發的搭車路線 ›</a></div>`;
-  if(plan.small&&!park){s.splice(1,0,slot('11:30','午餐＋午睡','回飯店睡，或讓小孩在推車上睡、大人慢慢散步。','',1));s=s.slice(0,3)}
+  if(plan.small&&!park){s.splice(1,0,slot('11:30','午餐＋午睡（到 15:00 不排行程）','這 3 個半小時是留給小孩的：回飯店睡，或讓小孩在推車上睡、大人慢慢散步。小孩沒睡飽，下午一定鬧。','',1));s=s.slice(0,3)}
   return head(AREA_IC[p.id],p.name,`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+`<div class="wk dayimg" data-wk="${esc(wkKey(p.id))}"></div>`+warn+ride+seasonDay(p.id)+voiceCard(p.id)+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length?`<button type="button" class="alt" data-act="swap">↻ 這天換別的玩法</button>`:''}`;
 }
 
@@ -3290,7 +3325,7 @@ function prepView(){
   return `<h1 style="margin-bottom:4px">行前準備</h1><p class="hint">依照你的日期、行程和小孩年齡產生，做完就點一下打勾，這台手機會記住。</p>
   <div class="card prog"><div class="pgtop"><b>${n} / ${all.length}</b><span>${pct===100?'全部準備好了，出發吧！':`完成 ${pct}%`}</span></div><div class="pbar"><i style="width:${pct}%"></i></div></div>
   ${G.map(g=>`<h2 class="sec2">${g.t}<span>${g.items.filter(x=>p.m[x.id]).length}/${g.items.length}</span></h2><div class="card chk-list">${g.items.map(x=>`<div class="ci ${p.m[x.id]?'ok':''}"><button type="button" class="cbox" data-prep="${x.id}" aria-pressed="${!!p.m[x.id]}" aria-label="完成：${esc(x.t)}"></button><div><button type="button" class="ct" data-prep="${x.id}">${esc(x.t)}</button><p>${esc(x.sub)}</p>${x.link?`<a class="maplink" href="${esc(x.link)}" target="_blank" rel="noopener">打開官網 ›</a>`:''}${x.go==='book'?`<button type="button" class="lk" data-jump="book">去查價格 ›</button>`:''}${x.go==='card'?`<button type="button" class="lk" data-view="card">看退稅怎麼退 ›</button>`:''}</div></div>`).join('')}</div>`).join('')}
-  ${pitfalls()}
+  ${pitfalls()}${railPass()}
   <p class="foot">規定以官方公告為準。</p>`;
 }
 

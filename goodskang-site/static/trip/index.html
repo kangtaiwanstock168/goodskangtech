@@ -2706,15 +2706,15 @@ function chainDay(n,id){const c=chainOf(n);return !!(c&&id&&c.plan[id])}
 function ebBr(x,id){const c=chainOf(x[0]);const k=c&&id&&c.plan[id];return k?c.b[k]:null}
 function ebHref(x,id){const b=ebBr(x,id);return b?chLink(b):gmq(x[0])}
 function ebName(x,id){const b=ebBr(x,id);return b?b[0]:x[0]}
-function ebSub(x,id){const b=ebBr(x,id);return b?'今天這區就有・'+b[2]:(x[2]||'')}
+function ebSub(x,id){const b=ebBr(x,id);return b?['今天這區就有',b[2]].filter(Boolean).join('・'):(x[2]||'')}
 function chainRows(x,ic){ic=ic||'買';const c=chainOf(x[0]);let sid='';try{sid=baseOf()}catch(e){}const st=c.stay&&c.stay[sid],sn=((STAYS.find(s=>s.id===sid)||{}).name||'').replace(/（.*）/,'');
  const desc=(c.d!==undefined?c.d:(x[2]||'')).replace(/[，,]?\s*24 小時/,'');
  const pic=(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]));
  const one=(br,sub,first)=>`<a class="ebr" href="${esc(chLink(br))}" target="_blank" rel="noopener"><span class="ebi">${first?pic:''}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(br[0])}</b><small>${esc(sub)}</small></span><span class="chev">›</span></a>`;
  const out=[],seen=new Set();
- if(st){const br=c.b[st[0]];seen.add(st[0]);out.push(one(br,`${st[1]?'':'離你住的'+sn+'最近・'}${br[2]}${st[1]?'・'+st[1]:''}${desc?'・'+desc:''}`,true))}
- else if(c.def){const br=c.b[c.def];seen.add(c.def);out.push(one(br,`${br[2]}${desc?'・'+desc:''}`,true))}
- ((typeof plan!=='undefined'&&plan&&plan.days)||[]).forEach((d,i)=>{const k=d.p&&c.plan[d.p.id];if(k&&!seen.has(k)&&seen.size<3){seen.add(k);out.push(one(c.b[k],`行程順路：第 ${i+1} 天去${d.p.area||d.p.name}會經過・${c.b[k][2]}`,!out.length))}});
+ if(st){const br=c.b[st[0]];seen.add(st[0]);out.push(one(br,[st[1]?'':'離你住的'+sn+'最近',br[2],st[1],desc].filter(Boolean).join('・'),true))}
+ else if(c.def){const br=c.b[c.def];seen.add(c.def);out.push(one(br,[br[2],desc].filter(Boolean).join('・'),true))}
+ ((typeof plan!=='undefined'&&plan&&plan.days)||[]).forEach((d,i)=>{const k=d.p&&c.plan[d.p.id];if(k&&!seen.has(k)&&seen.size<3){seen.add(k);out.push(one(c.b[k],[`行程順路：第 ${i+1} 天去${d.p.area||d.p.name}會經過`,c.b[k][2]].filter(Boolean).join('・'),!out.length))}});
  return out.length?out.join(''):`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${pic}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`}
 CHAIN['大阪']={
  '道頓堀唐吉訶德':{d:'藥妝零食',b:{dotonbori:['唐吉訶德 道頓堀店（有摩天輪那間）','ChIJzTcpYBTnAGARRj0CBKJJsSY','24 小時'],umeda:['唐吉訶德 梅田本店','ChIJjcj6Z5PmAGARU90PonEJIls','24 小時'],shinsekai:['MEGA 唐吉訶德 新世界店','ChIJo2euN2DnAGAR8ilASZl6hR0','8:00～凌晨 5:00']},
@@ -2738,6 +2738,24 @@ CHAIN['沖繩']={
   stay:{naha:['naha'],chatan:['chatan'],onna:['nago','在名護海邊，去美麗海的路上'],motobu:['nago','在名護海邊']},plan:{naharoute:'naha',american:'chatan',churaumi:'nago',kouri:'nago'}},
  'A&W 漢堡、沙士':{d:'沖繩限定美式速食',b:{naha:['A&W 國際通松尾店','ChIJPfTajJ1p5TQRRJriQfkOYwo','9:00～21:00'],chatan:['A&W 美濱店（美國村）','ChIJlftSOwQT5TQRvGExdZxaTdg','9:00～凌晨 0:00'],nago:['A&W 名護店','ChIJ4yXi7YNV5DQRdXlsIrDFzMw','6:00～凌晨 1:00']},
   stay:{naha:['naha'],chatan:['chatan'],onna:['nago','在名護，去美麗海的路上'],motobu:['nago','在名護']},plan:{naharoute:'naha',american:'chatan',churaumi:'nago',kouri:'nago'}}};
+
+CHAIN['東京']['利久牛舌']={d:'仙台厚切牛舌',b:{tokyo:['利久牛舌 東京站 Gransta 八重洲店','ChIJw36KF0RRGGARhbogv5VxMCI','11:00～22:00'],shibuya:['利久牛舌 澀谷 Hikarie 店','ChIJc_r4wV6LGGAR6WuKXZsOKpI','11:00～23:00'],ikebukuro:['利久牛舌 Esola 池袋店','ChIJrfZ4CF2NGGARPktVtYDioVI','11:00～22:00'],shinjuku:['利久牛舌 新宿 Lumine EST 店','ChIJBZj3ptCMGGARCiLl7f3Ni-4','平日 11:00～21:00、週末到 22:00'],ueno:['利久牛舌 PARCO_ya 上野店','ChIJt7jaAKCOGGAR6LBiQNZwYUY','11:00～22:00']},
+ stay:{ueno:['ueno'],nippori:['ueno','JR 2 站到上野'],asakusa:['ueno','地鐵銀座線 3 站到上野'],kinshicho:['tokyo','JR 總武快速線到東京站'],tokyo:['tokyo'],shinjuku:['shinjuku'],ikebukuro:['ikebukuro'],hama:['tokyo','JR 到東京站'],maihama:['tokyo','JR 京葉線到東京站']},plan:{shibuya:'shibuya',ginza:'tokyo',ueno:'ueno',shinjuku:'shinjuku',ikebukuro:'ikebukuro'}};
+CHAIN['北海道']={
+ '根室花丸 迴轉壽司':{d:'迴轉壽司',b:{stellar:['根室花丸 JR Tower Stellar Place 店（札幌站）','ChIJo4R12HQpC18RMlI-QkjBrEc','11:00～22:00'],cocono:['根室花丸 COCONO SUSUKINO 店','ChIJWwgmO_YpC18RM0sWaNAfRjk','11:00～21:00'],miredo:['根室花丸 miredo 店（札幌站南邊）','ChIJHydGiMwpC18RTycKO6jR04M','11:00～22:00']},
+  stay:{sapporo:['stellar'],susukino:['cocono'],otaru:['stellar','小樽沒有，去札幌那天吃']},plan:{odori:'miredo'}},
+ 'KINOTOYA 起司塔':{d:'起司塔、霜淇淋',b:{daimaru:['KINOTOYA 大丸札幌店（札幌站）','ChIJlQ0mLnUpC18Riohyc_52D2E','10:00～20:00'],odori:['KINOTOYA Café 大通公園店','ChIJkzLD35wpC18RTxpPxh8yDgU','10:00～20:00']},
+  stay:{sapporo:['daimaru'],susukino:['odori','地鐵 1 站到大通'],otaru:['daimaru','在札幌站，去札幌那天買']},plan:{odori:'odori'}}};
+CHAIN['京都']={
+ '伊藤久右衛門':{d:'宇治抹茶甜點',b:{kyotost:['伊藤久右衛門 京都站前店','ChIJ4YuMFq8IAWARn09clZonaTo','10:30～18:30'],gion:['伊藤久右衛門 祇園四條店','ChIJqwUUUiQJAWAR4-SxiOZ8Oa4','10:30～18:30'],uji:['伊藤久右衛門 宇治本店','ChIJ0YWlmwsRAWARqE4O5igHGMs','10:00～18:00']},
+  stay:{kyotost:['kyotost'],kawara:['gion','過鴨川到祇園四條'],karasuma:['gion','在祇園四條站旁']},plan:{uji:'uji',kiyomizu:'gion'}},
+ '中村藤吉':{d:'抹茶甜點',b:{kyotost:['中村藤吉 京都站店（JR 伊勢丹 3 樓）','ChIJKRpFOpoIAWAR6-4nFaJQz5A','11:00～21:00'],uji:['中村藤吉 宇治本店','ChIJsY2yLgkRAWARRxd0gBbV7XI','10:00～17:30']},
+  stay:{kyotost:['kyotost'],kawara:['kyotost','市區只有京都站這間'],karasuma:['kyotost','市區只有京都站這間']},plan:{uji:'uji'}}};
+CHAIN['福岡']={
+ '一蘭總本店':{d:'豚骨拉麵',def:'honten',b:{honten:['一蘭 總本店（中洲）','ChIJSc8jdZORQTURu6BMwxrKbGg','24 小時'],tenjin:['一蘭 天神西通店','ChIJMY-U-oWRQTURk-QQ1fuyMFs','24 小時'],hakata:['一蘭 博多店（博多站前地下街）','ChIJw8CTf8eRQTURWPqyJLmyxkc','']},
+  stay:{hakata:['hakata'],tenjin:['tenjin'],nakasu:['honten']},plan:{canal:'honten',tenjinshop:'tenjin'}},
+ 'Shin Shin 拉麵':{d:'博多豚骨',def:'tenjin',b:{tenjin:['Shin Shin 天神本店','ChIJaVDnv46RQTURWuJE01tjUGk','11:00 開到深夜，週三休'],hakata:['Shin Shin 博多 Deitos 店（博多站）','ChIJJZ8gdsiRQTURSesMNntag-8','11:00～23:00']},
+  stay:{hakata:['hakata'],tenjin:['tenjin'],nakasu:['tenjin','地鐵 1 站到天神']},plan:{tenjinshop:'tenjin'}}};
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};

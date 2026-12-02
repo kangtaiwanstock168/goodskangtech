@@ -265,7 +265,7 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
 .rest .time,.rest h3{color:var(--sub)}
 .seasp,.seasl{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(214,40,57,.35);background:rgba(214,40,57,.07);font-size:14px;line-height:1.7}.seasl{margin:12px 0 0}.seasp>b,.seasl>b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}.seasp p,.seasl p{margin:4px 0 0}.seasp strong,.seasl strong{display:block}.seasp a,.seasl a,.seasl .lk{color:var(--red);font-size:13px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
-.fee{margin:8px 0 0;font-size:14px;line-height:1.65;padding:8px 12px;border-radius:10px;border:1px dashed var(--line)}.fee b{color:var(--red);margin-right:8px;font-size:13px}.fee a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}.feek{display:block;margin-top:4px;font-size:13px;color:var(--mut,#9aa0b4)}.feek a{white-space:normal}.pitf{margin-top:14px}.pitf summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}.pitf summary::-webkit-details-marker{display:none}.pitf summary span{font-size:13px;opacity:.7}.pitf summary::after{content:'▾';opacity:.6}.pitf[open] summary::after{content:'▴'}.pfr{padding:10px 0;border-top:1px solid var(--line);margin-top:10px}.pfr i{font-style:normal;font-weight:700;color:var(--red);font-size:13px}.pfr p{margin:4px 0 0;font-size:14px;line-height:1.6}
+.fee{margin:8px 0 0;font-size:14px;line-height:1.65;padding:8px 12px;border-radius:10px;border:1px dashed var(--line)}.fee b{color:var(--red);margin-right:8px;font-size:13px}.fee a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}.feek{display:block;margin-top:4px;font-size:13px;color:var(--mut,#9aa0b4)}.feek a{white-space:normal}.lmh{margin-top:16px}.lmhb{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 2px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;cursor:pointer}.lmhb b{font-size:16px;min-width:3.2em}.lmhb small{opacity:.7;font-size:13px}.lmhb em{font-style:normal;font-weight:800;color:var(--red);white-space:nowrap}.pitf{margin-top:14px}.pitf summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}.pitf summary::-webkit-details-marker{display:none}.pitf summary span{font-size:13px;opacity:.7}.pitf summary::after{content:'▾';opacity:.6}.pitf[open] summary::after{content:'▴'}.pfr{padding:10px 0;border-top:1px solid var(--line);margin-top:10px}.pfr i{font-style:normal;font-weight:700;color:var(--red);font-size:13px}.pfr p{margin:4px 0 0;font-size:14px;line-height:1.6}
 .seasn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(214,40,57,.10);font-size:14px;line-height:1.7}.seasn b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}
 .voice{margin:12px 0 4px;border:1px solid var(--line,#e6e1d6);border-radius:12px;padding:0 14px;font-size:14.5px;background:var(--card,#fff)}
 .voice summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;min-height:44px}
@@ -1845,7 +1845,7 @@ function wxCard(){const x=wxOf();if(!x)return'';const kid=plan&&plan.fam;
   const wear=x.hi<=3?'羽絨外套、毛帽、手套、圍巾全上，鞋子要防滑防水；室內暖氣很強，裡面穿薄的、用洋蔥式穿法':x.hi<=12?'厚外套或羽絨外套加圍巾；室內和電車暖氣強，裡面穿薄長袖，方便穿脫':x.hi<=18?'薄外套加長袖，早晚溫差大，多帶一件針織衫':x.hi<=25?'短袖或薄長袖，帶一件薄外套進冷氣房':'短袖、帽子、防曬；室外很悶熱，帶小風扇和水';
   return `<div class="card wxc" id="wxCard"><h2 class="sec">${x.m} 月的${S.city}穿什麼？</h2><div class="wxr"><div><b>${x.hi}°C</b><small>白天</small></div><div><b>${x.lo}°C</b><small>早晚</small></div><div><b>${x.rain} 天</b><small>這個月下雨</small></div>${x.snow?`<div><b>${x.snow} 天</b><small>下雪</small></div>`:''}</div>${seasonNote()?`<p class="seasn"><b>${x.m} 月去要知道</b>${esc(seasonNote())}</p>`:''}<p class="note" style="margin:10px 0 0">${wear}。${x.rain>=14?'這個月大約每兩天就有一天下雨，折傘放包包，行程裡留一天室內的當備案。':x.rain>=8?'偶爾下雨，帶一把折傘。':''}${x.snow>=5?'路面會積雪結冰，'+(kid?'推車很難推，小小孩用背巾比較實際。':'走路放慢、鞋底要有紋路。'):''}</p>${seasonList()}<p class="note" style="margin:6px 0 0;font-size:12px">數字是去年同一個月的實際平均（Open-Meteo 歷史天氣），市中心通常再高 1～3 度；出發前一週再看一次預報。</p></div>`}
 /* 區塊導覽：點了跳過去 */
-function secNav(){const L=[['dayTop','每天行程'],['bookTop','先搶的票'],['stayTop','住哪裡'],['trafTop','交通'],['wxCard','天氣穿著'],['flc','機票'],['passCard','花費明細'],['eatTop','必吃必買']];return `<div class="secnav" role="navigation" aria-label="跳到">${L.map(([id,l])=>`<button type="button" data-sec="${id}">${l}</button>`).join('')}</div>`}
+function secNav(){const L=[['dayTop','每天行程'],['bookTop','先搶的票'],['stayTop','住哪裡'],['trafTop','交通'],['wxCard','天氣穿著'],['flc','機票'],['passCard','花費明細'],['eatTop','必吃必買'],['shareCard','分享']];return `<div class="secnav" role="navigation" aria-label="跳到">${L.map(([id,l])=>`<button type="button" data-sec="${id}">${l}</button>`).join('')}</div>`}
 /* 這份行程有沒有幫到你：送 GA 事件，之後看得到數字 */
 function fbCard(){let v='';try{v=localStorage.getItem('akangFb')||''}catch(e){}return `<div class="card fbc"><h2 class="sec">這份行程有幫到你嗎？</h2>${v?`<p class="note" style="margin:0">收到了，謝謝！${v==='no'?'哪裡不好用，到下面的 LINE 社群跟阿康說一聲，會改。':'出發後覺得哪一天排得不好，也歡迎到 LINE 社群說。'}</p>`:`<div class="fbr"><button type="button" data-fb="yes">有，照這個走</button><button type="button" data-fb="some">有一點，還要自己改</button><button type="button" data-fb="no">沒有，不好用</button></div>`}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sec],[data-fb],[data-wmore],#toTop');if(!b)return;
@@ -2792,6 +2792,54 @@ function pitfalls(){const kid=(S.kids||[]).length>0,jp=!KR();
   ['網路','用 eSIM 的人，上飛機前把台灣門號的「數據漫遊」關掉。','飯店的韓文地址先截圖，計程車司機看韓文比較快。']];
  return `<details class="card pitf"><summary><b>台灣人最常踩的雷</b><span>${L.length} 類，出發前看一次</span></summary>${L.map(x=>`<div class="pfr"><i>${x[0]}</i><p>${esc(x[1])}</p><p>${esc(x[2])}</p></div>`).join('')}</details>`}
 
+/* ---------- Gemini 12/2 查的第三批分店 ---------- */
+Object.assign(CHAIN['大阪'],{
+ '神座拉麵':{d:'白菜湯頭的大阪拉麵',b:{dot:['神座拉麵 道頓堀本店','','10:00～隔天 8:00','どうとんぼり神座 道頓堀本店'],lucua:['神座拉麵 LUCUA 大阪店（梅田）','','11:00～23:00','どうとんぼり神座 ルクア大阪店'],mio:['神座拉麵 天王寺 MIO Plaza 店','','11:00～23:00','どうとんぼり神座 天王寺MIOプラザ店']},
+  stay:{namba:['dot'],umeda:['lucua'],tennoji:['mio'],usj:['lucua','在 JR 大阪站樓上，進市區那天順路去']},plan:{dotonbori:'dot',umeda:'lucua',tsuruhashi:'mio'}},
+ '京都勝牛':{d:'炸牛排',b:{namba:['京都勝牛 難波站前店','','11:00～22:00','牛カツ京都勝牛 なんば駅前店'],umeda:['京都勝牛 梅田店','','11:00～22:00','牛カツ京都勝牛 梅田']},
+  stay:{namba:['namba'],umeda:['umeda'],tennoji:['namba','地鐵御堂筋線 3 站到難波'],usj:['umeda','進市區那天順路去']},plan:{dotonbori:'namba',umeda:'umeda'}}});
+Object.assign(CHAIN['沖繩'],{
+ 'Potama 豬肉蛋飯糰':{d:'早餐排隊名店',b:{makishi:['Potama 牧志市場店（國際通旁）','','7:00～20:00','ポーたま 牧志市場店'],chatan:['Potama 北谷美國村店','','7:00～20:00','ポーたま 北谷アメリカンビレッジ店'],air:['Potama 那霸機場國際線店','','7:00～20:00','ポーたま 那覇空港国際線フードコート店']},
+  stay:{naha:['makishi'],chatan:['chatan'],onna:['chatan','往南到美國村'],motobu:['air','北部沒有分店，回程在機場吃']},plan:{naharoute:'makishi',american:'chatan',senaga:'air'}}});
+Object.assign(CHAIN['北海道'],{
+ '一幻 蝦湯拉麵':{d:'新千歲機場國內線 3 樓也有分店（9:00～21:00）',def:'honten',b:{honten:['一幻 蝦湯拉麵 總本店（薄野南邊）','','11:00～凌晨 3:00','えびそば一幻 総本店']},stay:{susukino:['honten']},plan:{}},
+ 'LeTAO 起司蛋糕':{d:'雙層起司蛋糕；新千歲機場國內線 2 樓也買得到（8:00～20:00）',def:'otaru',b:{otaru:['LeTAO 小樽本店','','9:00～18:00','小樽洋菓子舗ルタオ本店']},stay:{otaru:['otaru']},plan:{otaru:'otaru'}}});
+Object.assign(CHAIN['京都'],{
+ '茶之菓（Malebranche）':{d:'抹茶夾心餅「茶之菓」',b:{st:['Malebranche 京都站八條口店','','9:00～20:00','マールブランシュ 八条口店'],kiyo:['Malebranche 清水坂店','','9:00～18:00','マールブランシュ 清水坂店'],ara:['Malebranche 嵐山店','','10:00～17:00','マールブランシュ 嵐山店']},
+  stay:{kyotost:['st'],kawara:['st','回程在京都站買'],karasuma:['st','回程在京都站買']},plan:{kiyomizu:'kiyo',arashiyama:'ara',railway:'st'}}});
+
+/* ---------- 高雄出發的臨時出發機票（Gemini 12/2 用 Google 航班查，12/9 去 12/13 回、直飛、1 人來回含稅） ---------- */
+const LMK={TYO:{cheap:['捷星日本 14:00 起飛、18:30 到成田',9428],am:['泰國亞洲航空 08:15 起飛、12:30 到成田',10340],fsc:['中華航空 13:05 起飛、17:25 到成田',12910],h:[]},
+ KIX:{cheap:['亞洲航空 09:00 起飛、13:10 到關西',9959],am:['亞洲航空 09:00 起飛、13:10 到關西',9959],fsc:['中華航空 15:25 起飛、19:10 到關西',14193],h:[]},
+ FUK:{cheap:['台灣虎航 14:25 起飛、17:55 到福岡',23880],am:['台灣虎航 14:25 起飛、17:55 到福岡',23880],fsc:['長榮航空 15:30 起飛、18:55 到福岡',37818],h:[]},
+ OKA:{cheap:['捷星日本 14:35 起飛、17:15 到那霸',8525],am:['台灣虎航 09:45 起飛、12:30 到那霸',8715],fsc:['中華航空 15:50 起飛、18:30 到那霸',12082],h:[]},
+ KMJ:{cheap:['中華航空 07:30 起飛、10:45 到熊本',18671],am:['中華航空 07:30 起飛、10:45 到熊本',18671],fsc:['中華航空 07:30 起飛、10:45 到熊本',18671],h:[]},
+ PUS:{cheap:['濟州航空 17:05 起飛、20:35 到釜山',8781],am:['釜山航空 15:00 起飛、18:25 到釜山',9390],fsc:null,h:[]}};
+function LMF(){return S.from==='KHH'?LMK:LM}
+function LMFROM(){return S.from==='KHH'?'高雄':'桃園'}
+
+/* ---------- 首頁：下週就出發 ---------- */
+function lmHome(){try{const A2C={};CITY_ORDER.forEach(c=>{const a=CT[c].air;if(!A2C[a])A2C[a]=c});const rows=Object.keys(LM).map(a=>[A2C[a],LM[a].cheap[1],LM[a].cheap[0]]).filter(r=>r[0]).sort((a,b)=>a[1]-b[1]);
+ return `<div class="card lmh"><h2 class="sec" style="margin-top:0">下週就想出發？</h2><p class="note" style="margin:0 0 8px">${LM_CHECKED} 用 Google 航班查「${md(LM_DATE)} 出發、5 天 4 夜」桃園直飛來回最低價（1 人含稅、廉航不含托運行李）。點了直接幫你帶好日期。</p>${rows.map(r=>`<button type="button" class="lmhb" data-lmgo="${r[0]}"><b>${r[0]}</b><small>${esc(r[2])}</small><em>NT$${r[1].toLocaleString()}</em></button>`).join('')}</div>`}catch(e){return''}}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-lmgo]');if(!b)return;ev.stopPropagation();const c=b.dataset.lmgo;if(S.city!==c){S.stay=null;S.real=null;S.fo=null;S.fb=null;S.style=null;S.must=[]}S.city=c;useCity();if(!isTYO())S.port='tbd';S.from='TPE';S.date=LM_DATE;S.ret=addDays(LM_DATE,4);S.days=5;step=1;screen();window.scrollTo({top:0})},true);
+
+/* ---------- 離線小卡圖 ---------- */
+function offlineImage(){
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const F=(w,s)=>`${w} ${s}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
+ x.fillStyle='#0E1220';x.fillRect(0,0,W,H);x.fillStyle=CITY_COLOR[S.city]||'#D7263D';x.fillRect(0,0,W,18);
+ x.fillStyle='#fff';x.textBaseline='top';x.font=F(800,76);x.fillText(`${S.city} ${S.days} 天`,70,80);
+ x.font=F(500,38);x.globalAlpha=.8;x.fillText(`${md(S.date)}（${wd(S.date)}）～ ${md(retDate())}（${wd(retDate())}）・沒有網路也看得到`,70,180);x.globalAlpha=1;
+ let y=270;const line=(t,sz,wgt,al)=>{x.font=F(wgt||500,sz);x.globalAlpha=al||1;for(const l of wrapText(x,t,W-140)){x.fillText(l,70,y);y+=sz*1.42}x.globalAlpha=1};
+ const head=t=>{y+=18;x.fillStyle=CITY_COLOR[S.city]||'#D7263D';x.fillRect(70,y+8,10,40);x.fillStyle='#fff';x.font=F(800,44);x.fillText(t,96,y);y+=74};
+ head('每天去哪裡');const dd=plan.days,sz=dd.length>7?34:40;
+ dd.forEach((d,i)=>{const dt=addDays(S.date,i);line(`${md(dt)}（${wd(dt)}） ${d.p?d.p.name:d.kind==='free'?'自由安排':i===0?'抵達'+S.city:'回台灣'}`,sz,i===0||i===dd.length-1?500:700,i===0||i===dd.length-1?.75:1)});
+ let st='';try{st=(STAYS.find(s=>s.id===baseOf())||{}).name||''}catch(e){}
+ head('住哪裡');line(st?`住宿區：${st}`:'住宿區：還沒選',40,700);line('飯店名稱、地址、電話：存圖後用相簿的「標示」寫上去，計程車司機看得懂',32,500,.7);
+ head('緊急電話');(KR()?['112　警察（被偷、遺失、車禍）','119　救護車、火災','1330　韓國旅遊諮詢（有中文）']:['110　警察（被偷、遺失、車禍）','119　救護車、火災']).forEach(t=>line(t,40,700));
+ line('+886-800-085-095　外交部旅外國人急難救助（護照遺失、重大意外）',36,700);
+ x.font=F(500,30);x.globalAlpha=.55;x.fillText('阿康的旅遊 App　goodskang.tw/trip',70,H-90);x.globalAlpha=1;return cv}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -2928,6 +2976,7 @@ function screen(){
     h=`<h1>這次想飛去哪？</h1><p class="hint">日本 8 個熱門城市＋韓國釜山都能排，點一張車票開始。</p>
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
     <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk tkp" data-city="${n}" style="--tc:${CITY_COLOR[n]}" aria-label="選${n}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span><span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
+    ${lmHome()}
     <p class="hcred">照片：${CITY_ORDER.filter(n=>n!=='東京'&&WKI['H|'+n]).map(n=>{const v=WKI['H|'+n],h=v[0]==='e'?'en':'ja',ti=v.slice(2);return `<a href="https://${h}.wikipedia.org/wiki/${encodeURIComponent(ti)}" target="_blank" rel="noopener">${esc(HLAND[n]||ti)}</a>`}).join('、')}（維基百科）</p>
     <div class="soonT">即將開航</div>
     <div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`;
@@ -3349,9 +3398,10 @@ function tripLink(){return APP_URL+'#t='+tripCode()}
 function readShared(){try{const m=(location.hash||'').match(/[#&]t=([\w-]+)/);if(!m)return null;let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||!CT[o.c]||!o.d||!o.r)return null;return o}catch(e){return null}}
 function shareCard(){
   const e=plan.est;
-  return `<div class="card share"><h2 class="sec">分享這趟行程</h2><p class="note" style="margin:0 0 12px">做成限動圖丟 IG，或把連結傳給一起去的人，對方打開就是同一份行程。</p>
+  return `<div class="card share" id="shareCard"><h2 class="sec">分享這趟行程</h2><p class="note" style="margin:0 0 12px">做成限動圖丟 IG，或把連結傳給一起去的人，對方打開就是同一份行程。</p>
   <button type="button" class="storyBtn" data-act="story"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+money(S.budget-e.total):'超過 '+money(e.total-S.budget)}</small></span><span class="chev">›</span></button>
-  <div class="grid3"><a class="opt sm2" href="https://line.me/R/share?text=${encodeURIComponent(shareText().replace(APP_URL,tripLink()))}" target="_blank" rel="noopener">傳到 LINE</a><button type="button" class="opt sm2" data-act="copylink"><span id="linkLbl">複製連結</span></button><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
+  <button type="button" class="storyBtn" data-act="offimg" style="margin-top:8px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>存一張離線小卡圖</b><small>每天去哪、住哪一區、緊急電話，沒網路也看得到</small></span><span class="chev">›</span></button>
+  <div class="grid3" style="margin-top:8px"><a class="opt sm2" href="https://line.me/R/share?text=${encodeURIComponent(shareText().replace(APP_URL,tripLink()))}" target="_blank" rel="noopener">傳到 LINE</a><button type="button" class="opt sm2" data-act="copylink"><span id="linkLbl">複製連結</span></button><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
   <p class="note" style="margin:10px 0 0">這台手機也會自動記住，下次打開直接回到這裡。</p></div>`;
 }
 function wrapText(ctx,t,max){const out=[];let line='';for(const ch of t){if(ctx.measureText(line+ch).width>max){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
@@ -3377,18 +3427,19 @@ function storyImage(){
   x.globalAlpha=.85;x.font=F(700,38);x.fillText('你也排一個 → IG 搜尋 @goodskang',80,H-150);x.globalAlpha=.55;x.font=F(500,32);x.fillText('機票房價為 2027/1 實查行情估算，實際以訂購時為準',80,H-90);x.globalAlpha=1;
   return cv;
 }
-async function shareStory(){
-  const cv=storyImage(),name=`阿康旅遊_${S.city}_${S.days}天.png`;
+async function shareStory(cv0,name0,hint0){
+  const cv=cv0||storyImage(),name=name0||`阿康旅遊_${S.city}_${S.days}天.png`;
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   if(window.claude&&claude.use){let dl=null;try{dl=await claude.use('downloads')}catch(e){}
     if(dl){try{await dl.save({filename:name,data:blob});return}catch(e){if(e&&e.code==='declined')return}}}
   try{const f=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:`${S.city} ${S.days} 天行程`});return}}catch(e){if(e&&e.name==='AbortError')return}
   const url=cv.toDataURL('image/png');const o=document.createElement('div');o.className='storyov';
-  o.innerHTML=`<div class="sbox"><img src="${url}" alt="${esc(S.city)} 行程限動圖"><p>手機：長按圖片 → 儲存，再到 IG 限動選這張</p><div class="grid2">${window.claude?'':`<a class="opt sm2" href="${url}" download="${esc(name)}">下載圖片</a>`}<button type="button" class="opt sm2" data-act="storyclose" ${window.claude?'style="grid-column:1/-1"':''}>關閉</button></div></div>`;
+  o.innerHTML=`<div class="sbox"><img src="${url}" alt="${esc(S.city)} 行程限動圖"><p>${hint0||'手機：長按圖片 → 儲存，再到 IG 限動選這張'}</p><div class="grid2">${window.claude?'':`<a class="opt sm2" href="${url}" download="${esc(name)}">下載圖片</a>`}<button type="button" class="opt sm2" data-act="storyclose" ${window.claude?'style="grid-column:1/-1"':''}>關閉</button></div></div>`;
   document.body.appendChild(o);
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;
   if(b.dataset.act==='story'){shareStory()}
+  if(b.dataset.act==='offimg'){shareStory(offlineImage(),`阿康旅遊_${S.city}_離線小卡.png`,'手機：長按圖片 → 儲存到相簿，沒有網路也能看；設成鎖定畫面更快')}
   if(b.dataset.act==='storyclose'||ev.target.classList.contains('storyov')){document.querySelectorAll('.storyov').forEach(x=>x.remove())}
   if(b.dataset.act==='copylink'){const ok=()=>{const l=$('#linkLbl');if(l)l.textContent='已複製 ✓'};try{navigator.clipboard.writeText(tripLink()).then(ok,()=>{})}catch(e){}}
 });
@@ -3463,21 +3514,21 @@ const LM={TYO:{cheap:['樂桃航空 17:15 起飛、21:30 到成田',9329],am:['�
 const daysTo=()=>dDiff(TODAY,S.date);
 const isShort=()=>S.date&&daysTo()>=0&&daysTo()<=14;
 /* 實查資料只在「桃園出發、日期在 12/9 前後 3 天內」時直接拿來算錢 */
-function lastMin(){const L=LM[C().air];if(!L||S.from!=='TPE'||!S.date||S.date<TODAY)return null;return Math.abs(dDiff(LM_DATE,S.date))<=3?L:null}
+function lastMin(){const L=LMF()[C().air];if(!L||!(S.from==='TPE'||S.from==='KHH')||!S.date||S.date<TODAY)return null;return Math.abs(dDiff(LM_DATE,S.date))<=3?L:null}
 /* 旺季：日本年底年初、黃金週、盂蘭盆、春節前後 */
 function peakOf(a,b){const P=KR()?[['2027-02-05','2027-02-09','韓國春節連假'],['2027-09-14','2027-09-16','韓國中秋連假'],['07-25','08-10','韓國暑假旺季（海雲台最擠、最貴）'],['2027-02-03','2027-02-12','農曆春節前後']]:[['12-27','01-04','日本過年'],['04-29','05-05','日本黃金週'],['08-11','08-16','日本盂蘭盆連假'],['2027-02-03','2027-02-12','農曆春節前後']];
   for(const [s,e,n] of P){const full=s.length>5;for(let x=a;x<=b;x=addDays(x,1)){const k=full?x:x.slice(5);if(s<=e?(k>=s&&k<=e):(k>=s||k<=e))return n}}return''}
-function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LM[C().air],ret=S.ret||addDays(S.date,S.days-1),pk=peakOf(S.date,ret),exact=lastMin();
+function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LMF()[C().air],ret=S.ret||addDays(S.date,S.days-1),pk=peakOf(S.date,ret),exact=lastMin();
   const when=n===0?'今天':n===1?'明天':`${n} 天後`;
-  const fl=L?`<div class="lmrow"><b>機票（桃園出發來回、1 人含稅）</b>
+  const fl=L?`<div class="lmrow"><b>機票（${LMFROM()}出發來回、1 人含稅）</b>
     <p>最便宜：${L.cheap[0]}，約 <b>NT$${L.cheap[1].toLocaleString()}</b>${L.fsc&&L.fsc[0]===L.cheap[0]?'（傳統航空，含托運行李）':'（廉航不含托運行李）'}</p>
     ${L.am[0]!==L.cheap[0]?`<p>白天就落地、第一天能玩：${L.am[0]}，約 <b>NT$${L.am[1].toLocaleString()}</b>${L.am[1]>L.cheap[1]?`，比最便宜的多 NT$${(L.am[1]-L.cheap[1]).toLocaleString()}`:''}</p>`:''}
     ${L.fsc&&L.fsc[0]!==L.cheap[0]?`<p>傳統航空含行李：${L.fsc[0]}，約 <b>NT$${L.fsc[1].toLocaleString()}</b></p>`:''}
-    <p class="note" style="margin:4px 0 0">對照 1 月出發的價格：廉航 ${COST.from.TPE.lcc?`約 NT$${COST.from.TPE.lcc.toLocaleString()}`:'—'}、傳統航空約 NT$${(COST.from.TPE.fsc||0).toLocaleString()}。${L.cheap[1]<=(COST.from.TPE.lcc||1e9)?'12 月初是淡季，臨時買反而沒有比較貴。':'臨時買比 1 月貴一點。'}</p></div>
+    <p class="note" style="margin:4px 0 0">對照 1 月出發的價格：廉航 ${(COST.from[S.from]||COST.from.TPE).lcc?`約 NT$${(COST.from[S.from]||COST.from.TPE).lcc.toLocaleString()}`:'—'}、傳統航空約 NT$${((COST.from[S.from]||COST.from.TPE).fsc||0).toLocaleString()}。${L.cheap[1]<=((COST.from[S.from]||COST.from.TPE).lcc||(COST.from[S.from]||COST.from.TPE).fsc||1e9)?'12 月初是淡季，臨時買反而沒有比較貴。':'臨時買比 1 月貴一點。'}</p></div>
    ${L.h&&L.h.filter(x=>!x[3]||x[3]===S.city).length?'':'<!--'}<div class="lmrow"><b>住宿（2 人 1 房，每晚；11/30 查 12/1 入住的價格）</b>${(L.h||[]).filter(x=>!x[3]||x[3]===S.city).map(([a,now,base])=>{const r=Math.round((now-base)/base*100);return `<p>${a}：約 <b>NT$${now.toLocaleString()}</b>，${r>=8?`<span class="up">比 1 月貴約 ${r}%</span>`:r<=-8?`比 1 月便宜約 ${-r}%`:'跟 1 月差不多'}</p>`}).join('')}</div>${L.h&&L.h.filter(x=>!x[3]||x[3]===S.city).length?'':'-->'}`:'';
   return `<div class="card lmcard"><h2 class="sec" style="margin-top:0">${when}出發，老實說貴不貴？</h2>
    ${pk?`<p class="warn" style="margin:0 0 10px">這幾天碰到<b>${pk}</b>，臨時訂機票、住宿都會明顯變貴，也常常沒位子。能改日期的話，避開這段會省很多。</p>`:''}
-   ${L?`<p class="note" style="margin:0 0 8px">${exact?'':'下面是'}${LM_CHECKED} 用 Google 航班查「${md(LM_DATE)} 出發、5 天 4 夜」的價格${exact?'，你的日期就在這幾天，預算已經照這個算。':'，給你當參考；你的日期實際多少，點下面的 Google 航班、Booking 看當下價格。'}</p>${fl}`:`<p class="note">這個城市還沒有臨時出發的實查價，點下面的 Google 航班、Booking 看當下價格。</p>`}
+   ${L?`<p class="note" style="margin:0 0 8px">${exact?'':'下面是'}${LM_CHECKED} 用 Google 航班查「${md(LM_DATE)} 出發、5 天 4 夜」的價格${exact?'，你的日期就在這幾天，預算已經照這個算。':'，給你當參考；你的日期實際多少，點下面的 Google 航班、Booking 看當下價格。'}</p>${fl}`:`<p class="note">${S.from==='KHH'?'高雄沒有直飛這裡的班機（'+LM_CHECKED+' 用 Google 航班查），要改從桃園出發或轉機。':'這個城市還沒有臨時出發的實查價，點下面的 Google 航班、Booking 看當下價格。'}</p>`}
    <div class="lmrow"><b>臨時出發要先處理</b>
     <p>1. 先訂機票、再訂飯店：便宜的時段最先賣完，飯店選擇比較多。</p>
     <p>2. 樂園門票：迪士尼、環球影城平日通常還買得到，但一定要先上官網確認有票${/東京|名古屋/.test(S.city)?'；吉卜力美術館、吉卜力公園大多提前一個月就賣完，行程已經幫你排到最後備用':''}。</p>

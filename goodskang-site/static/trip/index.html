@@ -1275,7 +1275,7 @@ const EATBUY={
  '北海道':{eat:[['二條市場海鮮丼','odori','早上吃最新鮮'],['湯咖哩（奧芝商店、SHO-RIN）','moiwa','札幌名物，辣度可選'],['成吉思汗烤羊肉','beer','啤酒園吃到飽'],['札幌味噌拉麵','odori','薄野拉麵橫丁'],['はちきょう 鮭魚卵','odori','鮭魚卵滿出來'],['六花亭 判官燒','maruyama','北海道神宮茶屋'],['LeTAO 起司蛋糕','otaru','小樽本店'],['旭川拉麵','asahiyama','醬油口味'],['夜芭菲','odori','札幌流行的晚餐後甜點']],
   buy:[['狸小路商店街','odori','藥妝、伴手禮'],['白色戀人、Royce、六花亭','','新千歲機場全部買得到'],['北一硝子','otaru','玻璃工藝'],['小樽音樂盒堂','otaru','音樂盒'],['札幌站 JR Tower','odori','百貨一次逛']]},
  '名古屋':{eat:[['鰻魚飯三吃','atsuta','熱田的名店最有名'],['矢場とん 味噌豬排','sakae','名古屋代表'],['世界の山ちゃん 手羽先','sakae','胡椒炸雞翅'],['山本屋 味噌煮込烏龍','castle','紅味噌鍋燒'],['味仙 台灣拉麵','castle','名古屋才有的辣拉麵'],['Komeda 咖啡早餐','sakae','點飲料送早餐'],['犬山城下町小吃','inuyama','五平餅、飛驒牛串'],['火車便當','railway','鐵道館裡買']],
-  buy:[['大須商店街','castle','扭蛋、古著、電器'],['JR 高島屋','sakae','名古屋站上的百貨'],['MEGA 唐吉訶德','sakae','藥妝零食'],['蝦仙貝之里','tokoname','中部機場、常滑都有'],['常滑 AEON','tokoname','回機場順路']]}
+  buy:[['大須商店街','castle','扭蛋、古著、電器'],['JR 高島屋','sakae','名古屋站上的百貨'],['蝦仙貝之里','tokoname','中部機場、常滑都有'],['常滑 AEON','tokoname','回機場順路']]}
 };
 /* 經典排法：ids 依序優先排入 */
 const PRESETS={
@@ -2707,12 +2707,37 @@ function ebBr(x,id){const c=chainOf(x[0]);const k=c&&id&&c.plan[id];return k?c.b
 function ebHref(x,id){const b=ebBr(x,id);return b?chLink(b):gmq(x[0])}
 function ebName(x,id){const b=ebBr(x,id);return b?b[0]:x[0]}
 function ebSub(x,id){const b=ebBr(x,id);return b?'今天這區就有・'+b[2]:(x[2]||'')}
-function chainRows(x){const c=chainOf(x[0]);let sid='';try{sid=baseOf()}catch(e){}const st=c.stay[sid],sn=((STAYS.find(s=>s.id===sid)||{}).name||'').replace(/（.*）/,'');
+function chainRows(x,ic){ic=ic||'買';const c=chainOf(x[0]);let sid='';try{sid=baseOf()}catch(e){}const st=c.stay&&c.stay[sid],sn=((STAYS.find(s=>s.id===sid)||{}).name||'').replace(/（.*）/,'');
+ const desc=(c.d!==undefined?c.d:(x[2]||'')).replace(/[，,]?\s*24 小時/,'');
  const pic=(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]));
- const one=(br,sub,first)=>`<a class="ebr" href="${esc(chLink(br))}" target="_blank" rel="noopener"><span class="ebi">${first?pic:''}<span class="tg tb">買</span></span><span><b>${esc(br[0])}</b><small>${esc(sub)}</small></span><span class="chev">›</span></a>`;
- const out=[];if(st){const br=c.b[st[0]];out.push(one(br,`${st[1]?'':'離你住的'+sn+'最近・'}${br[2]}${st[1]?'・'+st[1]:''}${(t=>t?'・'+t:'')((x[2]||'').replace(/[，,]?\s*24 小時/,''))}`,true))}
- const seen=new Set(st?[st[0]]:[]);((typeof plan!=='undefined'&&plan&&plan.days)||[]).forEach((d,i)=>{const k=d.p&&c.plan[d.p.id];if(k&&!seen.has(k)&&seen.size<3){seen.add(k);out.push(one(c.b[k],`行程順路：第 ${i+1} 天去${d.p.area||d.p.name}會經過・${c.b[k][2]}`,!out.length))}});
- return out.length?out.join(''):`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${pic}<span class="tg tb">買</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`}
+ const one=(br,sub,first)=>`<a class="ebr" href="${esc(chLink(br))}" target="_blank" rel="noopener"><span class="ebi">${first?pic:''}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(br[0])}</b><small>${esc(sub)}</small></span><span class="chev">›</span></a>`;
+ const out=[],seen=new Set();
+ if(st){const br=c.b[st[0]];seen.add(st[0]);out.push(one(br,`${st[1]?'':'離你住的'+sn+'最近・'}${br[2]}${st[1]?'・'+st[1]:''}${desc?'・'+desc:''}`,true))}
+ else if(c.def){const br=c.b[c.def];seen.add(c.def);out.push(one(br,`${br[2]}${desc?'・'+desc:''}`,true))}
+ ((typeof plan!=='undefined'&&plan&&plan.days)||[]).forEach((d,i)=>{const k=d.p&&c.plan[d.p.id];if(k&&!seen.has(k)&&seen.size<3){seen.add(k);out.push(one(c.b[k],`行程順路：第 ${i+1} 天去${d.p.area||d.p.name}會經過・${c.b[k][2]}`,!out.length))}});
+ return out.length?out.join(''):`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${pic}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`}
+CHAIN['大阪']={
+ '道頓堀唐吉訶德':{d:'藥妝零食',b:{dotonbori:['唐吉訶德 道頓堀店（有摩天輪那間）','ChIJzTcpYBTnAGARRj0CBKJJsSY','24 小時'],umeda:['唐吉訶德 梅田本店','ChIJjcj6Z5PmAGARU90PonEJIls','24 小時'],shinsekai:['MEGA 唐吉訶德 新世界店','ChIJo2euN2DnAGAR8ilASZl6hR0','8:00～凌晨 5:00']},
+  stay:{namba:['dotonbori'],umeda:['umeda'],tennoji:['shinsekai','通天閣旁邊'],usj:['umeda','環球影城周邊沒有，進市區那天順路去']},plan:{dotonbori:'dotonbori',shinsekai:'shinsekai',umeda:'umeda'}},
+ '梅田 Yodobashi':{d:'家電、相機、玩具',b:{umeda:['友都八喜 梅田','ChIJF4pM_Y3mAGARtA_Kf1KIKPg','9:30～22:00'],namba:['Bic Camera 難波店','ChIJddTF62nnAGARhhyQ-LE9AgM','10:00～22:00']},
+  stay:{namba:['namba'],umeda:['umeda'],tennoji:['namba','地鐵御堂筋線 3 站到難波'],usj:['umeda','環球影城周邊沒有，進市區那天順路去']},plan:{umeda:'umeda',dotonbori:'namba'}},
+ '551 蓬萊肉包':{d:'大阪人的伴手禮，熱的最好吃',b:{namba:['551 蓬萊 本店（難波）','ChIJdZFNUxPnAGARewk2xIG6bR0','10:00～21:30，週二休'],umeda:['551 蓬萊 JR 大阪站中央口店','ChIJy1pGdo3mAGARdwilOj5Eezk','10:00～21:00'],tennoji:['551 蓬萊 天王寺站店','ChIJu6X6UPDdAGARg3sV2AZ_AnE','10:00～20:30']},
+  stay:{namba:['namba'],umeda:['umeda'],tennoji:['tennoji'],usj:['umeda','在 JR 大阪站轉車時買']},plan:{dotonbori:'namba',umeda:'umeda',tsuruhashi:'tennoji'}},
+ '利久牛舌':{d:'厚切牛舌',def:'umeda',b:{umeda:['利久牛舌 JR 大阪站 Eki Marché 店','ChIJ6yuRso3mAGARSgquk0iOMiA','11:00～23:00']},stay:{umeda:['umeda']},plan:{umeda:'umeda'}}};
+CHAIN['名古屋']={
+ '唐吉訶德 榮本店':{d:'藥妝零食',b:{sakae:['唐吉訶德 榮本店','ChIJg23hatRwA2ARD1FhEcQbp30','24 小時']},
+  stay:{nagoya:['sakae','名古屋站附近沒有，地鐵東山線 2 站到榮'],sakae:['sakae'],kanayama:['sakae','地鐵名城線 4 站到榮']},plan:{sakae:'sakae'}},
+ '矢場とん 味噌豬排':{d:'名古屋代表',b:{honten:['矢場とん 矢場町本店','ChIJeUhI_NNxA2ARSBP5UM663A0','11:00～21:00'],esca:['矢場とん 名古屋站 Esca 店','ChIJGbVJGuZ2A2ARbbWJAjLbez8','11:00～21:30'],kanayama:['昔の矢場とん Asunal 金山店','ChIJY2w42_V3A2ARzSpQ3Q2qCgw','11:00～23:00，平日 15:00～17:00 休息']},
+  stay:{nagoya:['esca'],sakae:['honten','地鐵名城線 1 站到矢場町'],kanayama:['kanayama']},plan:{sakae:'honten',castle:'honten'}},
+ '世界の山ちゃん 手羽先':{d:'胡椒炸雞翅',b:{honten:['世界の山ちゃん 本店（榮）','ChIJp0yes9pwA2ARC4GsdK2ts1Y','平日 16:00～23:15'],meieki:['世界の山ちゃん 名古屋站太閤通口店','ChIJ76XDklN3A2ARiq_7ijsi-JI','11:30～凌晨 0:15'],kanayama:['世界の山ちゃん 金山總本店','ChIJVSlUy61wA2ARXC5dL968IYk','平日 17:00～23:15']},
+  stay:{nagoya:['meieki'],sakae:['honten'],kanayama:['kanayama']},plan:{sakae:'honten'}}};
+CHAIN['沖繩']={
+ '唐吉訶德 國際通店':{d:'藥妝零食',b:{naha:['唐吉訶德 國際通店','ChIJNcZYDXpp5TQR022qR4dmEnw','9:00～凌晨 5:00'],ginowan:['MEGA 唐吉訶德 宜野灣店','ChIJFSWbz8ps5TQRX09N2AgEhvU','9:00～凌晨 5:00'],nago:['MEGA 唐吉訶德 名護店','ChIJv5jYhPlV5DQRSNV-E1YhtHQ','9:00～凌晨 2:00']},
+  stay:{naha:['naha'],chatan:['ginowan','從北谷往南開車，店很大'],onna:['nago','往北開到名護市區'],motobu:['nago','在名護市區']},plan:{naharoute:'naha'}},
+ 'Blue Seal 冰淇淋':{d:'紅芋、鹽金楚糕口味',b:{naha:['Blue Seal 國際通店','ChIJ69DVZ3dp5TQRIuEiLckkA1M','10:00～23:00'],chatan:['Blue Seal Depot Island 店（美國村）','ChIJReXHeAUT5TQRsRAMPjuInjM','11:00～21:00'],nago:['Blue Seal 名護店','ChIJg40VHIJV5DQR07ihYsIyF9c','10:00～21:00']},
+  stay:{naha:['naha'],chatan:['chatan'],onna:['nago','在名護海邊，去美麗海的路上'],motobu:['nago','在名護海邊']},plan:{naharoute:'naha',american:'chatan',churaumi:'nago',kouri:'nago'}},
+ 'A&W 漢堡、沙士':{d:'沖繩限定美式速食',b:{naha:['A&W 國際通松尾店','ChIJPfTajJ1p5TQRRJriQfkOYwo','9:00～21:00'],chatan:['A&W 美濱店（美國村）','ChIJlftSOwQT5TQRvGExdZxaTdg','9:00～凌晨 0:00'],nago:['A&W 名護店','ChIJ4yXi7YNV5DQRdXlsIrDFzMw','6:00～凌晨 1:00']},
+  stay:{naha:['naha'],chatan:['chatan'],onna:['nago','在名護，去美麗海的路上'],motobu:['nago','在名護']},plan:{naharoute:'naha',american:'chatan',churaumi:'nago',kouri:'nago'}}};
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
@@ -3365,11 +3390,11 @@ function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.
   <div class="stg">${(()=>{const open=window.__wAll||must.length>6,on=W.filter(w=>must.includes(w[0])),off=W.filter(w=>!must.includes(w[0])),show=open?W:[...on,...off].slice(0,Math.max(6,on.length+(on.length%2)));return show.map(card).join('')+(show.length<W.length?`<button type="button" class="wmore" data-wmore="1">再看 ${W.length-show.length} 個熱門行程 ▾</button>`:'')})()}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>
   ${P.length?`<p class="note" style="margin:12px 0 6px">剩下的天數想偏哪種玩法？</p><div class="chips">${[['','都可以'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div>`:''}</div>`}
 const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
-function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id||chainDay(x[0],id));if(!e.length&&!b.length)return'';
+function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id||chainDay(x[0],id)),b=E.buy.filter(x=>x[1]===id||chainDay(x[0],id));if(!e.length&&!b.length)return'';
   const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(ebHref(x,id))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(ebName(x,id))}</b>${ebSub(x,id)?`<small>${esc(ebSub(x,id))}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x):row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x,'買'):row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-11-30 實查：Google 航班 桃園出發、12/1 去 12/5 回、直飛、1 位成人來回含稅；Booking 同日期 2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-01',LM_CHECKED='11/30';

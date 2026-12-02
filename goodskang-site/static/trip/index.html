@@ -2676,6 +2676,44 @@ FEE['釜山']=[
  [/^Spa Land/,'Klook 賣 NT$460 起（定價 NT$644，2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/33180-spa-land-centum-city-ticket-busan/','k']];
 function feeOf(title){const L=FEE[S.city];if(!L||!title)return'';const f=L.find(x=>x[0].test(title));if(!f)return'';const k=f[3]==='k';return `<div class="fee"><b>門票</b>${esc(f[1])} <a href="${f[2]}" target="_blank" rel="noopener">${k?'Klook':'官網'} ›</a>${k?`<span class="feek">第一次用 Klook？<a href="${KLOOK_INVITE}" target="_blank" rel="noopener sponsored">用邀請連結註冊，拿 NT$80 優惠碼 ›</a></span>`:''}</div>`}
 
+/* ---------- 連鎖店：依住宿、行程挑分店（2026/12/2 Google 地圖查證分店與營業時間） ---------- */
+const CHAIN={'東京':{
+ '唐吉訶德':{b:{
+   asakusa:['唐吉訶德 淺草店','ChIJoTFLi7-OGGARzurWx-XRFYg','24 小時'],
+   ueno:['唐吉訶德 上野店','ChIJm32JTyCMGGARUkmHPgH1t5c','9:00～凌晨 4:00'],
+   akiba:['唐吉訶德 秋葉原店','ChIJ7S15lB2MGGARvsUPQb9by7c','24 小時'],
+   ginza:['唐吉訶德 銀座本館','ChIJE1wGD-iLGGARyisyYKXJcV8','24 小時'],
+   shinjuku:['唐吉訶德 新宿歌舞伎町店','ChIJPbnq29mMGGARKCnQB1AFg4U','24 小時'],
+   ikebukuro:['唐吉訶德 池袋東口站前店','ChIJn3pW72eNGGARHEb7XODgDSM','24 小時'],
+   kinshicho:['唐吉訶德 錦糸町北口店','ChIJRcKWpHOJGGARW2Sbr2Y6OBA','9:00～凌晨 4:00'],
+   uguisu:['唐吉訶德 鶯谷店','ChIJlyr4DgCPGGAR9oQABOZWzK0','8:00～凌晨 1:00'],
+   gotanda:['唐吉訶德 五反田店','ChIJoexkgEOLGGARcYPcI5CGtUE','8:00～凌晨 1:00'],
+   shibuya:['MEGA 唐吉訶德 澀谷本店','','24 小時']},
+  stay:{ueno:['ueno'],nippori:['uguisu','JR 1 站到鶯谷，店比較小；要逛大間的去上野店'],asakusa:['asakusa'],kinshicho:['kinshicho'],tokyo:['ginza'],shinjuku:['shinjuku'],ikebukuro:['ikebukuro'],hama:['gotanda','品川搭山手線 2 站；住濱松町的話去銀座本館比較近'],maihama:['ginza','舞濱附近沒有，進市區那天順路去']},
+  plan:{asakusa:'asakusa',ueno:'ueno',akiba:'akiba',ginza:'ginza',shinjuku:'shinjuku',ikebukuro:'ikebukuro',shibuya:'shibuya'}},
+ 'Bic Camera／友都八喜':{b:{
+   akiba:['友都八喜 Akiba（秋葉原）','ChIJGU_M2aeOGGARdnOLcMYXuXs','9:30～22:00'],
+   ueno:['友都八喜 上野','ChIJidcIap6OGGARutbJ2TK-8fQ','9:30～22:00'],
+   kinshicho:['友都八喜 錦糸町','ChIJfxjo-9eIGGARGm0sgkjXR6Y','9:30～22:00'],
+   yurakucho:['Bic Camera 有樂町店','ChIJ0dtyq_qLGGARUzYbCCXz1Ic','10:00～22:00'],
+   shinjuku:['友都八喜 新宿西口本店','ChIJh9EUPNGMGGAR1Q9xRKA2-TA','9:30～22:00'],
+   ikebukuro:['Bic Camera 池袋本店','ChIJXzAaDWeNGGARP_PwfI4ooXA','10:00～22:00']},
+  stay:{ueno:['ueno'],nippori:['ueno','JR 2 站到上野'],asakusa:['akiba','筑波快線 2 站到秋葉原'],kinshicho:['kinshicho'],tokyo:['yurakucho'],shinjuku:['shinjuku'],ikebukuro:['ikebukuro'],hama:['yurakucho','濱松町搭 JR 2 站到有樂町'],maihama:['yurakucho','舞濱附近沒有大型電器行，進市區那天順路去，在東京站隔壁的有樂町站']},
+  plan:{akiba:'akiba',ueno:'ueno',ginza:'yurakucho',shinjuku:'shinjuku',ikebukuro:'ikebukuro'}}}};
+function chainOf(n){const c=CHAIN[S.city];return c&&c[n]||null}
+function chLink(br){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(br[0])+(br[1]?'&query_place_id='+br[1]:'')}
+function chainDay(n,id){const c=chainOf(n);return !!(c&&id&&c.plan[id])}
+function ebBr(x,id){const c=chainOf(x[0]);const k=c&&id&&c.plan[id];return k?c.b[k]:null}
+function ebHref(x,id){const b=ebBr(x,id);return b?chLink(b):gmq(x[0])}
+function ebName(x,id){const b=ebBr(x,id);return b?b[0]:x[0]}
+function ebSub(x,id){const b=ebBr(x,id);return b?'今天這區就有・'+b[2]:(x[2]||'')}
+function chainRows(x){const c=chainOf(x[0]);let sid='';try{sid=baseOf()}catch(e){}const st=c.stay[sid],sn=((STAYS.find(s=>s.id===sid)||{}).name||'').replace(/（.*）/,'');
+ const pic=(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]));
+ const one=(br,sub,first)=>`<a class="ebr" href="${esc(chLink(br))}" target="_blank" rel="noopener"><span class="ebi">${first?pic:''}<span class="tg tb">買</span></span><span><b>${esc(br[0])}</b><small>${esc(sub)}</small></span><span class="chev">›</span></a>`;
+ const out=[];if(st){const br=c.b[st[0]];out.push(one(br,`${st[1]?'':'離你住的'+sn+'最近・'}${br[2]}${st[1]?'・'+st[1]:''}${(t=>t?'・'+t:'')((x[2]||'').replace(/[，,]?\s*24 小時/,''))}`,true))}
+ const seen=new Set(st?[st[0]]:[]);((typeof plan!=='undefined'&&plan&&plan.days)||[]).forEach((d,i)=>{const k=d.p&&c.plan[d.p.id];if(k&&!seen.has(k)&&seen.size<3){seen.add(k);out.push(one(c.b[k],`行程順路：第 ${i+1} 天去${d.p.area||d.p.name}會經過・${c.b[k][2]}`,!out.length))}});
+ return out.length?out.join(''):`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${pic}<span class="tg tb">買</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -3327,11 +3365,11 @@ function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.
   <div class="stg">${(()=>{const open=window.__wAll||must.length>6,on=W.filter(w=>must.includes(w[0])),off=W.filter(w=>!must.includes(w[0])),show=open?W:[...on,...off].slice(0,Math.max(6,on.length+(on.length%2)));return show.map(card).join('')+(show.length<W.length?`<button type="button" class="wmore" data-wmore="1">再看 ${W.length-show.length} 個熱門行程 ▾</button>`:'')})()}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>
   ${P.length?`<p class="note" style="margin:12px 0 6px">剩下的天數想偏哪種玩法？</p><div class="chips">${[['','都可以'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div>`:''}</div>`}
 const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
-function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id);if(!e.length&&!b.length)return'';
-  const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(x[0])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</a>`).join('');
+function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filter(x=>x[1]===id),b=E.buy.filter(x=>x[1]===id||chainDay(x[0],id));if(!e.length&&!b.length)return'';
+  const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(ebHref(x,id))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(ebName(x,id))}</b>${ebSub(x,id)?`<small>${esc(ebSub(x,id))}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x):row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-11-30 實查：Google 航班 桃園出發、12/1 去 12/5 回、直飛、1 位成人來回含稅；Booking 同日期 2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-01',LM_CHECKED='11/30';

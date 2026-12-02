@@ -2657,13 +2657,13 @@ FEE['北海道']=[
 const PARKFEE={'東京':{ids:['disney','disneyland','disneysea'],n:'迪士尼',a:8900,c:5300,k:'4～11 歲'},'大阪':{ids:['usj'],n:'環球影城',a:8400,c:5500,k:'4～11 歲'}};
 function parkNote(){const P=PARKFEE[S.city];if(!P||!plan||!plan.days)return'';const n=plan.days.filter(d=>d.p&&P.ids.includes(d.p.id)).length;if(!n)return'';const r=RATE0,tw=x=>'NT$'+(Math.round(x*r/10)*10).toLocaleString();return `<br>這趟有 ${n} 天排${P.n}：光門票大人就要 ¥${P.a.toLocaleString()} 起（約 ${tw(P.a)}）、${P.k} ¥${P.c.toLocaleString()} 起（約 ${tw(P.c)}），那天會比每天平均花得多；選省錢價位的話，總額建議自己再多抓一點。`}
 const KLOOK_INVITE='https://s.klook.com/c/51KY4EPB3b';
-FEE['京都'].push([/^江戶街景拍照/,'太秦映畫村入場券：Klook 賣 NT$461（定價 NT$576，2026/12/1 看到的大人價）；也有晚上入場的便宜票','https://www.klook.com/zh-TW/activity/48327-toei-kyoto-studio-park/','k']);
+FEE['京都'].push([/^江戶街景拍照/,'太秦映畫村 1 日券：國中生以上 ¥2,800、小學生和 3 歲以上幼兒 ¥1,600，未滿 3 歲免費；17:00 後入場的夜間票 ¥2,000／¥1,300。Klook 賣 NT$461（定價 NT$576，2026/12/1 看到的大人價）','https://www.klook.com/zh-TW/activity/48327-toei-kyoto-studio-park/','k']);
 FEE['福岡'].push([/^荷蘭街景/,'豪斯登堡 1 日護照：Klook 賣 NT$1,485 起（定價 NT$1,564）；下午 3 點後入場 NT$1,152 起（2026/12/1 看到的大人價）','https://www.klook.com/zh-TW/activity/7254-huis-ten-bosch-ticket-fukuoka-kumamoto/','k']);
 FEE['名古屋']=[
  [/^開園就進去/,'樂高樂園 1 日券：Klook 賣 NT$909 起（2026/12/1 看到的最低價，依日期變動）','https://www.klook.com/zh-TW/activity/44688-legoland-japan-nagoya/','k'],
  [/^南館：企鵝與南極/,'名古屋港水族館：大人和高中生 ¥2,030、中小學生 ¥1,010、4 歲以上幼兒 ¥500；下午 5 點後入館的夜間票 ¥1,620／¥800／¥400（只有特定期間）','https://nagoyaaqua.jp/fee/'],
  [/^名古屋城本丸御殿/,'大人 ¥1,000，國中生以下免費','https://www.nagoyajo.city.nagoya.jp/'],
- [/^東山動物園/,'高中生以上 ¥800；跟東山天空塔的共通券 ¥880','https://www.higashiyama.city.nagoya.jp/01_annai/01_01kaien/'],
+ [/^東山動物園/,'高中生以上 ¥800，國中生以下免費；跟東山天空塔的共通券 ¥880','https://www.higashiyama.city.nagoya.jp/01_annai/01_01kaien/'],
  [/^犬山城/,'一般 ¥1,000、中小學生 ¥200','https://inuyama-castle.jp/'],
  [/^FUJI 名古屋科學館/,'展示室＋天象儀：一般 ¥1,000、高中和大學生 ¥600；只看展示室 ¥500／¥300；國中生以下免費','https://www.ncsm.city.nagoya.jp/visit/visitors_guide/admission.html'],
  [/^豐田產業技術紀念館/,'大人 ¥1,000、大學生 ¥600、國高中生 ¥500、小學生 ¥300','https://www.tcmit.org/visit/admission/']];
@@ -2674,6 +2674,16 @@ FEE['釜山']=[
  [/^Skyline Luge/,'Klook 賣 NT$873 起（定價 NT$892，2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/95929-skyline-luge-ticket-busan/','k'],
  [/^松島海上纜車/,'Klook 賣 NT$471 起（2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/29068-busan-air-cruise-cable-car-ticket/','k'],
  [/^Spa Land/,'Klook 賣 NT$460 起（定價 NT$644，2026/12/1 看到的價格）','https://www.klook.com/zh-TW/activity/33180-spa-land-centum-city-ticket-busan/','k']];
+FEE['京都'].push([/^清水寺/,'拜觀費：高中生以上 ¥500、中小學生 ¥200，學齡前免費','https://www.kiyomizudera.or.jp/']);
+FEE['福岡'].push([/^九州國立博物館/,'常設展（文化交流展）：一般 ¥700、大學生 ¥350，高中生以下免費；特別展另外收費','https://www.kyuhaku.jp/visit/visit_top.html']);
+FEE['名古屋'].push(
+ [/^磁浮列車與新幹線/,'磁浮・鐵道館：大人 ¥1,200、中小學和高中生 ¥500、3 歲以上幼兒 ¥200，未滿 3 歲免費','https://museum.jr-central.co.jp/facilities/'],
+ [/^吉卜力大倉庫/,'只進大倉庫：大人 ¥2,000、4 歲～小學生 ¥1,000；大倉庫＋全園的大散步券平日 ¥3,300／¥1,650、假日 ¥3,800／¥1,900；3 歲以下免費。全部要先上網預約指定日期','https://ghibli-park.jp/ticket/'],
+ [/^名古屋麵包超人兒童博物館/,'1 歲以上都要票，¥2,200～2,400（依日期，大人小孩同價），未滿 1 歲免費','https://www.nagoya-anpanman.jp/guide/']);
+FEE['熊本'].push(
+ [/^熊本市動植物園/,'高中生以上 ¥500、中小學生 ¥100，學齡前免費','https://www.ezooko.jp/one_html3/pub/default.aspx?c_id=6'],
+ [/^格林主題樂園/,'只入園：國中以上 ¥2,000、小學生和 3 歲以上幼兒 ¥1,000；入園＋設施玩到飽：大人 ¥6,200、中小學生 ¥5,200、幼兒 ¥4,000；未滿 3 歲免費','https://www.greenland.co.jp/park/tickets/pass/'],
+ [/^阿蘇卡德利動物樂園/,'國中生以上平日 ¥2,600、假日 ¥2,900；小學生 ¥1,400、3 歲以上幼兒 ¥800，未滿 3 歲免費','https://www.cuddly.co.jp/schedule.html']);
 function feeOf(title){const L=FEE[S.city];if(!L||!title)return'';const f=L.find(x=>x[0].test(title));if(!f)return'';const k=f[3]==='k';return `<div class="fee"><b>門票</b>${esc(f[1])} <a href="${f[2]}" target="_blank" rel="noopener">${k?'Klook':'官網'} ›</a>${k?`<span class="feek">第一次用 Klook？<a href="${KLOOK_INVITE}" target="_blank" rel="noopener sponsored">用邀請連結註冊，拿 NT$80 優惠碼 ›</a></span>`:''}</div>`}
 
 /* ---------- 連鎖店：依住宿、行程挑分店（2026/12/2 Google 地圖查證分店與營業時間） ---------- */
@@ -2701,7 +2711,7 @@ const CHAIN={'東京':{
   stay:{ueno:['ueno'],nippori:['ueno','JR 2 站到上野'],asakusa:['akiba','筑波快線 2 站到秋葉原'],kinshicho:['kinshicho'],tokyo:['yurakucho'],shinjuku:['shinjuku'],ikebukuro:['ikebukuro'],hama:['yurakucho','濱松町搭 JR 2 站到有樂町'],maihama:['yurakucho','舞濱附近沒有大型電器行，進市區那天順路去，在東京站隔壁的有樂町站']},
   plan:{akiba:'akiba',ueno:'ueno',ginza:'yurakucho',shinjuku:'shinjuku',ikebukuro:'ikebukuro'}}}};
 function chainOf(n){const c=CHAIN[S.city];return c&&c[n]||null}
-function chLink(br){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(br[0])+(br[1]?'&query_place_id='+br[1]:'')}
+function chLink(br){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(br[3]||br[0])+(br[1]?'&query_place_id='+br[1]:'')}
 function chainDay(n,id){const c=chainOf(n);return !!(c&&id&&c.plan[id])}
 function ebBr(x,id){const c=chainOf(x[0]);const k=c&&id&&c.plan[id];return k?c.b[k]:null}
 function ebHref(x,id){const b=ebBr(x,id);return b?chLink(b):gmq(x[0])}
@@ -2756,6 +2766,14 @@ CHAIN['福岡']={
   stay:{hakata:['hakata'],tenjin:['tenjin'],nakasu:['honten']},plan:{canal:'honten',tenjinshop:'tenjin'}},
  'Shin Shin 拉麵':{d:'博多豚骨',def:'tenjin',b:{tenjin:['Shin Shin 天神本店','ChIJaVDnv46RQTURWuJE01tjUGk','11:00 開到深夜，週三休'],hakata:['Shin Shin 博多 Deitos 店（博多站）','ChIJJZ8gdsiRQTURSesMNntag-8','11:00～23:00']},
   stay:{hakata:['hakata'],tenjin:['tenjin'],nakasu:['tenjin','地鐵 1 站到天神']},plan:{tenjinshop:'tenjin'}}};
+
+CHAIN['釜山']={
+ '古來思魚糕 海雲台店':{d:'釜山最有名的魚糕店',b:{hae:['古來思魚糕 海雲台店','','9:00～21:00','고래사어묵 해운대점'],bujeon:['古來思魚糕 釜田本店（西面旁）','','7:00～19:00','고래사어묵 부전본점'],nampo:['古來思魚糕 南浦店','','平日 9:00～19:30','고래사어묵 남포점']},
+  stay:{hae:['hae'],seo:['bujeon','釜田市場旁，地鐵 1 號線釜田站'],nam:['nampo'],gwa:['hae','地鐵 2 號線到海雲台站']},plan:{haeundae:'hae',sealife:'hae',nampo:'nampo',medbeauty:'bujeon'}}};
+CHAIN['名古屋']['Komeda 咖啡早餐']={b:{esca:['Komeda 珈琲店 Esca 店（名古屋站）','','7:00～22:00','コメダ珈琲店 エスカ店'],bino:['Komeda 珈琲店 BINO 榮店','','7:30～23:00','コメダ珈琲店 BINO栄店'],kanayama:['Komeda 珈琲店 金山站北口店','','7:00～22:00','コメダ珈琲店 金山駅北口店']},
+  stay:{nagoya:['esca'],sakae:['bino'],kanayama:['kanayama']},plan:{sakae:'bino'}};
+CHAIN['名古屋']['味仙 台灣拉麵']={d:'名古屋才有的辣拉麵',b:{jr:['味仙 JR 名古屋站店','','11:00～22:30','味仙 JR名古屋駅店'],yaba:['矢場味仙（大須）','','11:30～14:00、17:00～凌晨 1:00','矢場味仙'],sumiyoshi:['味仙 住吉店（榮）','','17:30～23:30，週日休','味仙 住吉店 名古屋']},
+  stay:{nagoya:['jr'],sakae:['sumiyoshi','只開晚上；中午想吃去矢場味仙'],kanayama:['yaba','金山附近沒有，地鐵名城線 3 站到矢場町']},plan:{castle:'yaba',sakae:'sumiyoshi'}};
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};

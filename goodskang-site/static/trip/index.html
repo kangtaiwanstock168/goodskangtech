@@ -265,7 +265,7 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .rest::before{background:var(--seg2);box-shadow:0 0 0 4px var(--pill)}
 .rest .time,.rest h3{color:var(--sub)}
 .seasp,.seasl{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(214,40,57,.35);background:rgba(214,40,57,.07);font-size:14px;line-height:1.7}.seasl{margin:12px 0 0}.seasp>b,.seasl>b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}.seasp p,.seasl p{margin:4px 0 0}.seasp strong,.seasl strong{display:block}.seasp a,.seasl a,.seasl .lk{color:var(--red);font-size:13px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
-.fee{margin:8px 0 0;font-size:14px;line-height:1.65;padding:8px 12px;border-radius:10px;border:1px dashed var(--line)}.fee b{color:var(--red);margin-right:8px;font-size:13px}.fee a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}.feek{display:block;margin-top:4px;font-size:13px;color:var(--mut,#9aa0b4)}.feek a{white-space:normal}
+.fee{margin:8px 0 0;font-size:14px;line-height:1.65;padding:8px 12px;border-radius:10px;border:1px dashed var(--line)}.fee b{color:var(--red);margin-right:8px;font-size:13px}.fee a{color:var(--red);font-size:13px;text-decoration:none;white-space:nowrap}.feek{display:block;margin-top:4px;font-size:13px;color:var(--mut,#9aa0b4)}.feek a{white-space:normal}.pitf{margin-top:14px}.pitf summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}.pitf summary::-webkit-details-marker{display:none}.pitf summary span{font-size:13px;opacity:.7}.pitf summary::after{content:'▾';opacity:.6}.pitf[open] summary::after{content:'▴'}.pfr{padding:10px 0;border-top:1px solid var(--line);margin-top:10px}.pfr i{font-style:normal;font-weight:700;color:var(--red);font-size:13px}.pfr p{margin:4px 0 0;font-size:14px;line-height:1.6}
 .seasn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(214,40,57,.10);font-size:14px;line-height:1.7}.seasn b{display:block;color:var(--red);font-size:13px;margin-bottom:2px}
 .voice{margin:12px 0 4px;border:1px solid var(--line,#e6e1d6);border-radius:12px;padding:0 14px;font-size:14.5px;background:var(--card,#fff)}
 .voice summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;min-height:44px}
@@ -2775,6 +2775,23 @@ CHAIN['名古屋']['Komeda 咖啡早餐']={b:{esca:['Komeda 珈琲店 Esca 店�
 CHAIN['名古屋']['味仙 台灣拉麵']={d:'名古屋才有的辣拉麵',b:{jr:['味仙 JR 名古屋站店','','11:00～22:30','味仙 JR名古屋駅店'],yaba:['矢場味仙（大須）','','11:30～14:00、17:00～凌晨 1:00','矢場味仙'],sumiyoshi:['味仙 住吉店（榮）','','17:30～23:30，週日休','味仙 住吉店 名古屋']},
   stay:{nagoya:['jr'],sakae:['sumiyoshi','只開晚上；中午想吃去矢場味仙'],kanayama:['yaba','金山附近沒有，地鐵名城線 3 站到矢場町']},plan:{castle:'yaba',sakae:'sumiyoshi'}};
 
+/* ---------- 最常踩的雷（行前準備頁） ---------- */
+function pitfalls(){const kid=(S.kids||[]).length>0,jp=!KR();
+ const L=jp?[
+  ['訂位','吉卜力美術館、吉卜力公園、迪士尼和環球影城的票都要先上網買指定日期，熱門日子現場買不到。','4 個人以上吃晚餐（燒肉、居酒屋）先訂位，日本店小，現場等很久。'],
+  ['交通','一落地先把交通卡儲值 ¥3,000 以上，或用 iPhone 的 Apple Pay 加值，免得卡在閘門。','地鐵一日券不能搭 JR 和私鐵；特急列車要另外買特急券。'],
+  ['行李','新幹線帶三邊合計超過 160 公分的行李，要先訂「附特大行李放置處」的座位，沒訂會加收 ¥1,000。','回程手提行李的液體每瓶不能超過 100ml：化妝水、布丁、果凍、味噌都要放托運。'],
+  ['現金','拉麵店的食券機、寺廟拜觀費、路邊小店很多只收現金。','公車和很多售票機不收萬圓鈔，先在超商買東西找開，身上留幾張千圓鈔和零錢。'],
+  ['網路','用 eSIM 的人，上飛機前把台灣門號的「數據漫遊」關掉，回來才不會收到漫遊帳單。','人多的車站（新宿、梅田）訊號會變慢，飯店地址和訂房資料先截圖。'],
+  ['排隊','全部的人到齊才能排，不能一個人先排、其他人晚點再插進來。','拉麵店常常是先在店裡買食券再出來排，先看門口的告示。'],
+  ...(kid?[['帶小孩','冬天室內和電車暖氣很強，穿薄長袖加好脫的外套，不要穿厚毛衣。','餐廳不能自己拿外食出來吃，副食品和小孩零食先問店員。']]:[])
+ ]:[
+  ['交通','T-money 交通卡只能用現金儲值，一落地先換一點韓元。','Google 地圖在韓國的導航不完整，另外裝 Naver Map 或 Kakao Map 比較準。'],
+  ['現金','傳統市場、地下街小店和路邊攤多半只收現金。','百貨、餐廳、便利商店幾乎都能刷卡。'],
+  ['行李','回程手提行李的液體每瓶不能超過 100ml：化妝水、精華液、面膜要放托運。','辣醬、泡菜算液體和膏狀，一樣要托運。'],
+  ['網路','用 eSIM 的人，上飛機前把台灣門號的「數據漫遊」關掉。','飯店的韓文地址先截圖，計程車司機看韓文比較快。']];
+ return `<details class="card pitf"><summary><b>台灣人最常踩的雷</b><span>${L.length} 類，出發前看一次</span></summary>${L.map(x=>`<div class="pfr"><i>${x[0]}</i><p>${esc(x[1])}</p><p>${esc(x[2])}</p></div>`).join('')}</details>`}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -3217,6 +3234,7 @@ function prepView(){
   return `<h1 style="margin-bottom:4px">行前準備</h1><p class="hint">依照你的日期、行程和小孩年齡產生，做完就點一下打勾，這台手機會記住。</p>
   <div class="card prog"><div class="pgtop"><b>${n} / ${all.length}</b><span>${pct===100?'全部準備好了，出發吧！':`完成 ${pct}%`}</span></div><div class="pbar"><i style="width:${pct}%"></i></div></div>
   ${G.map(g=>`<h2 class="sec2">${g.t}<span>${g.items.filter(x=>p.m[x.id]).length}/${g.items.length}</span></h2><div class="card chk-list">${g.items.map(x=>`<div class="ci ${p.m[x.id]?'ok':''}"><button type="button" class="cbox" data-prep="${x.id}" aria-pressed="${!!p.m[x.id]}" aria-label="完成：${esc(x.t)}"></button><div><button type="button" class="ct" data-prep="${x.id}">${esc(x.t)}</button><p>${esc(x.sub)}</p>${x.link?`<a class="maplink" href="${esc(x.link)}" target="_blank" rel="noopener">打開官網 ›</a>`:''}${x.go==='book'?`<button type="button" class="lk" data-jump="book">去查價格 ›</button>`:''}${x.go==='card'?`<button type="button" class="lk" data-view="card">看退稅怎麼退 ›</button>`:''}</div></div>`).join('')}</div>`).join('')}
+  ${pitfalls()}
   <p class="foot">規定以官方公告為準。</p>`;
 }
 
@@ -3430,7 +3448,7 @@ function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filte
   const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(ebHref(x,id))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(ebName(x,id))}</b>${ebSub(x,id)?`<small>${esc(ebSub(x,id))}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x,'買'):row(x,'買')).join('')}</details><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x,'買'):row(x,'買')).join('')}</details><p class="wkc">有好幾間分店的店，會挑離你住的地方或行程最近的那一間；分店和營業時間是 2026/12/2 查的，出發前點進地圖再看一次。清單沒有收任何店家的錢。</p><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-12-02 Gemini 用 Google 航班查：桃園出發、12/9 去 12/13 回、直飛、1 位成人來回含稅。住宿是 11/30 在 Booking 查 12/1 入住、2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-09',LM_CHECKED='12/2';

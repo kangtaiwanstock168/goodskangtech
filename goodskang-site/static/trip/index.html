@@ -2591,7 +2591,7 @@ const SEASON_PICK={
 function seasonPicks(pid){const L=SEASON_PICK[S.city]||[],m=MON();return L.filter(x=>x[0].includes(m)&&(!pid||x[4].includes(pid)))}
 const spLink=x=>x[3]?`<a href="${gmq(x[3])}" target="_blank" rel="noopener">在地圖上看 ›</a>`:'';
 function seasonDay(pid){const L=seasonPicks(pid);return L.length?`<div class="seasp"><b>${MON()} 月限定・這天順路</b>${L.map(x=>`<p><strong>${esc(x[1])}</strong>${esc(x[2])} ${spLink(x)}</p>`).join('')}</div>`:''}
-function seasonList(){const L=seasonPicks();if(!L.length)return'';const days=plan&&plan.days||[];return `<div class="seasl"><b>${MON()} 月限定</b>${L.map(x=>{const i=days.findIndex(d=>d.p&&x[4].includes(d.p.id));return `<p><strong>${esc(x[1])}</strong>${esc(x[2])} ${i>0?`<button type="button" class="lk" data-sday="${i}">已排在 Day ${i+1}，點了去看 ›</button>`:spLink(x)}</p>`}).join('')}<p class="note" style="margin:6px 0 0;font-size:12px">花期和活動日期是歷年的時間，每年會差幾天，出發前再查一次當年公告。</p></div>`}
+function seasonList(){const L=seasonPicks();if(!L.length)return'';const days=plan&&plan.days||[];return `<div class="seasl"><b>${MON()} 月限定</b>${L.map(x=>{const i=days.findIndex(d=>d.p&&x[4].includes(d.p.id));return `<p><strong>${esc(x[1])}</strong>${esc(x[2])} ${i>=0?`<button type="button" class="lk" data-sday="${i}">已排在 Day ${i+1}，點了去看 ›</button>`:spLink(x)}</p>`}).join('')}<p class="note" style="margin:6px 0 0;font-size:12px">花期和活動日期是歷年的時間，每年會差幾天，出發前再查一次當年公告。</p></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sday]');if(!b||!plan)return;plan.cur=+b.dataset.sday;try{savePlan()}catch(_){}screen();const t=document.getElementById('dayTop');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 
 /* ---------- 首頁車票：每個城市放一張大地標照片 ---------- */
@@ -2855,6 +2855,13 @@ function railPass(){try{const L=RAILPASS[S.city];if(!L)return'';const kid=(S.kid
 
 /* ---------- 一個人：時間改成上午／下午／晚上（班機、去機場、開園時間照原樣） ---------- */
 function flexT(t,title){try{if(S.who!=='solo')return t;const m=/^(\d\d):(\d\d)$/.exec(t||'');if(!m||/機場|起飛|抵達|開園|開門|開館|班機|末班/.test(title||''))return t;const h=+m[1];return h<12?'上午':h<17?'下午':'晚上'}catch(e){return t}}
+
+/* ---------- 必去卡片寫的位置要跟行程表一致：排成一整天、抵達或回家那天順路、或真的排不下 ---------- */
+function wishSide(label){try{const keys=String(label).split(/[・、＋\/（）()]/).map(x=>x.trim()).filter(x=>x.length>=2);const hit=t=>keys.some(k=>String(t||'').includes(k));
+ for(let i=0;i<plan.days.length;i++){const p=plan.days[i].p;if(!p)continue;const isPark=!!p.park||['disney','disneysea','puroland','railway'].includes(p.id);const shown=(plan.small&&!isPark)?(p.spots||[]).slice(0,2):(p.spots||[]);if(shown.some(x=>hit(x&&x[0])))return [i+1,'mid']}
+ if(isTYO())return null;const c=C(),fam=plan.fam,F=fam?c.firstFam:c.firstAdult,L=fam?c.lastFam:c.lastAdult;
+ if(S.arr!=='night'&&F&&hit(F[0]))return [1,'arr'];if(S.dep!=='am'&&L&&hit(L[0]))return [plan.days.length,'dep'];return null}catch(e){return null}}
+function wishWhere(w,day){if(day>=0)return `排在 Day ${day+1}`;const sd=wishSide(w[1]);if(sd)return `沒有排成一整天，但 Day ${sd[0]} ${sd[1]==='arr'?'抵達那天':sd[1]==='dep'?'回家那天':'那天'}會順路去`;return '天數不夠，還沒排進去'}
 /* ---------- 首頁：下週就出發（可切桃園／高雄；標紅眼、晚到、白天班機） ---------- */
 const LMRET={TYO:'捷星日本 08:30 起飛、11:50 到桃園',KIX:'台灣虎航 11:30 起飛、13:50 到桃園',FUK:'台灣虎航 10:55 起飛、12:40 到桃園',OKA:'台灣虎航 09:45 起飛、10:20 到桃園',CTS:'泰越捷航空 14:10 起飛、18:00 到桃園',NGO:'台灣虎航 19:40 起飛、22:15 到桃園',KMJ:'中華航空 18:35 起飛、20:10 到桃園',PUS:'真航空 21:50 起飛、23:40 到桃園'};
 function lmTags(t){const m=t.match(/(\d\d):(\d\d) 起飛、(\d\d):(\d\d)/);if(!m)return'';const dep=+m[1],arr=+m[3];return dep<6?'<i class="lmt r">紅眼班機</i>':arr>=20?'<i class="lmt">晚上才到</i>':''}
@@ -3534,7 +3541,7 @@ function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
 /* ---------- 排法、必吃必買 ---------- */
 function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.city]||[]).filter(w=>all.some(p=>p.id===(fam?w[2]:w[3]))),P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>all.some(p=>p.id===id)));
   const must=S.must||[],mid=Math.max(1,S.days-2),n=wishIds().length,over=n-mid;
-  const card=w=>{const id=fam?w[2]:w[3],on=must.includes(w[0]),day=plan.days.findIndex(d=>d.p&&d.p.id===id);return `<button type="button" class="stc wsh" data-wish="${w[0]}" aria-pressed="${on}"><span class="wk" data-wk="${esc(WKI['W|'+S.city+'|'+w[0]]?'W|'+S.city+'|'+w[0]:wkKey(id))}" data-nocap="1"></span><span class="stt"><b>${on?'✓ ':''}${esc(w[1])}</b>${on?`<small>${day>0?`排在 Day ${day+1}`:'天數不夠，還沒排進去'}</small>`:''}</span></button>`};
+  const card=w=>{const id=fam?w[2]:w[3],on=must.includes(w[0]),day=plan.days.findIndex(d=>d.p&&d.p.id===id);return `<button type="button" class="stc wsh" data-wish="${w[0]}" aria-pressed="${on}"><span class="wk" data-wk="${esc(WKI['W|'+S.city+'|'+w[0]]?'W|'+S.city+'|'+w[0]:wkKey(id))}" data-nocap="1"></span><span class="stt"><b>${on?'✓ ':''}${esc(w[1])}</b>${on?`<small>${wishWhere(w,day)}</small>`:''}</span></button>`};
   return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">這趟一定要去哪？</h2><p class="note" style="margin:0 0 10px">可以勾好幾個，勾了就排進行程；每個大約玩一整天。這趟扣掉抵達和回家，有 <b style="color:var(--ink)">${mid} 天</b>可以排${n?`，你勾了 ${n} 個`:''}。</p>
   ${over>0?`<div class="warn" style="margin:0 0 10px">勾了 ${n} 個，但只有 ${mid} 天可以玩，後面 ${over} 個排不進去。<button type="button" class="mini lnk" data-go="1">多玩幾天 ›</button></div>`:''}
   <div class="stg">${(()=>{const open=window.__wAll||must.length>6,on=W.filter(w=>must.includes(w[0])),off=W.filter(w=>!must.includes(w[0])),show=open?W:[...on,...off].slice(0,Math.max(6,on.length+(on.length%2)));return show.map(card).join('')+(show.length<W.length?`<button type="button" class="wmore" data-wmore="1">再看 ${W.length-show.length} 個熱門行程 ▾</button>`:'')})()}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>

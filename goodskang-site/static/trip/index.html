@@ -933,7 +933,7 @@ CT['沖繩']={code:'OKA',air:'OKA',roma:'OKINAWA',tag:'美麗海水族館・古�
   RMQ:{name:'台中',lcc:0,fsc:8500,note:'台中直飛沖繩查到星宇約 NT$8,500，比桃園的傳統航空還便宜。'},
   KHH:{name:'高雄',lcc:9300,fsc:10300,note:'高雄有直飛：捷星日本約 NT$7,400（不含行李），星宇約 10,300。'}},
  arrive:'那霸機場出來先去租車公司取車（多半有接駁車）；不租車的話搭單軌電車到縣廳前約 12 分鐘',
- early:'還車要先回租車公司再搭接駁車到機場，起飛前 3 小時半開始還車',ic:'單軌電車可以刷 Suica 等交通卡，巴士部分路線不行',
+ early:'還車要先回租車公司再搭接駁車到機場，起飛前 3 小時半開始還車',ic:'單軌電車可以刷 Suica 等交通卡，巴士有些路線不能刷卡、要準備零錢',
  firstFam:['國際通＋超市補貨','國際通走走，晚餐吃沖繩麵；大型超市補尿布、飲料。'],
  firstAdult:['國際通＋居酒屋','第一晚在國際通喝 Orion 啤酒、吃苦瓜炒。'],
  lastFam:['來客夢 AEON 最後採買','大型購物中心，有兒童遊戲區，伴手禮、零食一次買齊。'],
@@ -2861,7 +2861,7 @@ function wishSide(label){try{const keys=String(label).split(/[・、＋\/（）(
  for(let i=0;i<plan.days.length;i++){const p=plan.days[i].p;if(!p)continue;const isPark=!!p.park||['disney','disneysea','puroland','railway'].includes(p.id);const shown=(plan.small&&!isPark)?(p.spots||[]).slice(0,2):(p.spots||[]);if(shown.some(x=>hit(x&&x[0])))return [i+1,'mid']}
  if(isTYO())return null;const c=C(),fam=plan.fam,F=fam?c.firstFam:c.firstAdult,L=fam?c.lastFam:c.lastAdult;
  if(S.arr!=='night'&&F&&hit(F[0]))return [1,'arr'];if(S.dep!=='am'&&L&&hit(L[0]))return [plan.days.length,'dep'];return null}catch(e){return null}}
-function wishWhere(w,day){if(day>=0)return `排在 Day ${day+1}`;const sd=wishSide(w[1]);if(sd)return `沒有排成一整天，但 Day ${sd[0]} ${sd[1]==='arr'?'抵達那天':sd[1]==='dep'?'回家那天':'那天'}會順路去`;return '天數不夠，還沒排進去'}
+function wishWhere(w,day){if(day>=0)return `排在 Day ${day+1}`;const sd=wishSide(w[1]);if(sd)return `沒有排成一整天，但 Day ${sd[0]} ${sd[1]==='arr'?'抵達那天':sd[1]==='dep'?'回家那天':'那天'}會順路去`;const n=Math.max(0,S.days-2);return `天數不夠：只有 ${n} 天可排，取消別的一個或多玩幾天`}
 
 /* ---------- 預算頁寫的金額＝點下去後真的會用的預算（先試排一次，再把狀態還原） ---------- */
 function tierFinal(t,v){const s0=JSON.stringify(S),p0=plan,sv0=saved,st0=step,vw0=view,ls={};['akangPlan','akangView','akangTrip'].forEach(k=>{try{ls[k]=localStorage.getItem(k)}catch(e){}});let out=v;
@@ -2870,6 +2870,9 @@ function tierFinal(t,v){const s0=JSON.stringify(S),p0=plan,sv0=saved,st0=step,vw
   out=S.budget}catch(e){out=v}
  try{const o=JSON.parse(s0);Object.keys(S).forEach(k=>{delete S[k]});Object.assign(S,o)}catch(e){}
  plan=p0;saved=sv0;step=st0;view=vw0;Object.keys(ls).forEach(k=>{try{if(ls[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,ls[k])}catch(e){}});return out}
+
+/* ---------- 小孩都滿 3 歲時，行程文字不提奶粉、尿布 ---------- */
+function ageTxt(s){try{if(typeof s!=='string'||S.who!=='family'||(S.kids||[]).includes('baby'))return s;return s.replace('牛奶、尿布和明天的早餐','牛奶和明天的早餐').replace('補奶粉、尿布','補小孩的零食和用品').replace('奶粉、尿布不夠','小孩用品不夠').replace('補尿布、飲料','補零食、飲料').replace('補尿布和零食','補零食').replace('吃飯、補尿布都方便','吃飯、補貨都方便')}catch(e){return s}}
 /* ---------- 首頁：下週就出發（可切桃園／高雄；標紅眼、晚到、白天班機） ---------- */
 const LMRET={TYO:'捷星日本 08:30 起飛、11:50 到桃園',KIX:'台灣虎航 11:30 起飛、13:50 到桃園',FUK:'台灣虎航 10:55 起飛、12:40 到桃園',OKA:'台灣虎航 09:45 起飛、10:20 到桃園',CTS:'泰越捷航空 14:10 起飛、18:00 到桃園',NGO:'台灣虎航 19:40 起飛、22:15 到桃園',KMJ:'中華航空 18:35 起飛、20:10 到桃園',PUS:'真航空 21:50 起飛、23:40 到桃園'};
 function lmTags(t){const m=t.match(/(\d\d):(\d\d) 起飛、(\d\d):(\d\d)/);if(!m)return'';const dep=+m[1],arr=+m[3];return dep<6?'<i class="lmt r">紅眼班機</i>':arr>=20?'<i class="lmt">晚上才到</i>':''}
@@ -3073,7 +3076,8 @@ function screen(){
 
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
-  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>{title=ageTxt(title);body=ageTxt(body);tip=ageTxt(tip);return slot0(t,title,body,tip,rest,dk)};
+const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;
@@ -3193,7 +3197,7 @@ function trafficCard(){
   const ic=isTYO()?'Suica 或 PASMO':c.ic;
   return `<div class="card traffic"><h2 class="sec">交通怎麼走？</h2>
   <div class="tr"><b>落地進市區</b><p>${esc(inT)}${S.fo?`（你的去程降落${APN[ap]||ap}）`:''}。${isTYO()&&airIn()?'':`先到${esc(st.name.replace(/（.*）/,''))}放行李。`}${etaTxt()}</p></div>
-  <div class="tr"><b>每天出門</b><p>從${esc(BASES[base]||st.name)}出發，${rows.map(r=>`<button type="button" class="lnk" data-day="${r.i}">Day ${r.i+1} ${esc(r.d.p.area.split('（')[0])}${r.m!=null?` 約 ${r.m} 分`:''}</button>`).join('、')}。${splitOn()?'熊本那幾天是從熊本市區出發的時間。':''}每天的搭法寫在行程裡的「怎麼去」。</p></div>
+  <div class="tr"><b>每天出門</b><p>從${esc(BASES[base]||st.name)}出發，${rows.map(r=>`<button type="button" class="lnk" data-day="${r.i}">Day ${r.i+1} ${esc(r.d.p.area.split('（')[0])}${r.m!=null?` ${C().mode==='driving'?'開車':'搭車'}約 ${r.m} 分`:''}</button>`).join('、')}。${splitOn()?'熊本那幾天是從熊本市區出發的時間。':''}每天的搭法寫在行程裡的「怎麼去」。</p></div>
   ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用${plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''}。不開車的話，市區以外的景點改報當地一日巴士團比較實際（Klook、KKday 搜「${S.city} 一日遊」）。${/刷/.test(ic)?esc(ic)+'。':''}</p></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}${KR()?'實體卡在機場和市區的便利商店買（卡片本身要錢），用韓元現金儲值；iPhone 也可以用 Tmoney App 把卡加進 Apple 錢包，網友實測可以用 Mastercard、美國運通、銀聯卡儲值，Visa 還不行，一次最少 ₩10,000。地鐵 10 公里內刷卡一趟 ₩1,600。找路：Google 地圖在韓國查得到地鐵和公車，但走路和開車的導航不能用，建議另外裝 Naver Map（有中文介面）。':'Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。'+(plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':'')}</p></div>`}
   <div class="tr"><b>回程去機場</b><p>${esc(outT)}${S.fb?`（${esc(S.fb[5])} ${S.fb[1]} 起飛）`:''}。</p></div></div>`;
 }
@@ -3358,7 +3362,7 @@ function spendView(){
   const pct=Math.min(100,tot/bud*100);
   return `<h1 style="margin-bottom:4px">旅費記帳</h1><p class="hint">在${CTRY()}花的每一筆隨手記，自動換成台幣，跟你排行程時的預算比。</p>
   <div class="card prog"><div class="pgtop"><b>${money(tot)}</b><span>預算 ${money(bud)}</span></div><div class="pbar ${tot>bud?'over':''}"><i style="width:${pct}%"></i></div>
-   <p class="note" style="margin:8px 0 0">${tot>bud?`超過 ${money(-left)}，後面幾天可以收一點。`:dleft?`還剩 ${money(left)}，平均一天可以花 ${money(left/dleft)}。`:`還剩 ${money(left)}。`}這裡的預算是你總預算 ${money(S.budget)} 裡「吃喝、交通、門票」那一塊；預估機票 ${money(plan.est.flight)}、住宿 ${money(plan.est.hotel)} 另外算，不在這裡面。</p>
+   <p class="note" style="margin:8px 0 0">${tot>bud?`超過 ${money(-left)}，後面幾天可以收一點。`:dleft?`還剩 ${money(left)}，平均一天可以花 ${money(left/dleft)}。`:`還剩 ${money(left)}。`}這趟預估總花費 ${money(plan.est.total)}＝機票 ${money(plan.est.flight)}＋住宿 ${money(plan.est.hotel)}＋吃喝交通門票 ${money(plan.est.local)}（你抓的總預算是 ${money(S.budget)}）。這一頁記的是最後那一塊。</p>
    ${byCat.length?`<div class="stack" style="margin-top:12px">${byCat.map(([k,,v])=>`<i style="width:${v/tot*100}%;background:${CATC[k]}"></i>`).join('')}</div><div class="cats">${byCat.map(([k,l,v])=>`<span><i style="background:${CATC[k]}"></i>${l} ${money(v)}</span>`).join('')}</div>`:''}</div>
   <div class="card addsp"><h2 class="sec" style="margin-top:0">記一筆</h2>
    <div class="amt"><div class="seg cur">${[['JPY',CSYM()+' '+CNAME()],['TWD','NT$ 台幣']].map(([v,l])=>`<button type="button" data-cur="${v}" aria-pressed="${spCur===v}">${l}</button>`).join('')}</div>

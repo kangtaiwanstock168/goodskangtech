@@ -3296,12 +3296,12 @@ function prepItems(){
   const fam=S.who==='family',kids=fam?S.kids:[],ids=plan?plan.days.filter(d=>d.p).map(d=>d.p.id):[];
   const g1=[],g2=[],g3=[],g4=[];
   g1.push({id:'flight',t:'訂機票',sub:'按「行程」頁的查機票，日期幫你帶好了',go:'book'});
-  g1.push({id:'hotel',t:`訂飯店（${STAYS.find(x=>x.id===baseOf()).name}）`,sub:'按「行程」頁的查飯店，人數和小孩年齡都帶好了',go:'book'});
+  g1.push({id:'hotel',t:`訂飯店（${STAYS.find(x=>x.id===baseOf()).name}）`,sub:fam?'按「行程」頁的查飯店，人數和小孩年齡都帶好了':'按「行程」頁的查飯店，日期和人數都帶好了',go:'book'});
   g1.push({id:'pass',t:'檢查護照效期',sub:'至少要涵蓋整趟旅程；還有 6 個月以上最保險'+(fam?'，小孩的也要看':'')});
   plan&&plan.days.forEach((d,i)=>{if(!d.p||!isTYO()||!['disney','disneysea','disneyland'].includes(d.p.id))return;const day=addDays(S.date,i),o=new Date(day+'T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-2);const od=iso(o);
     g1.push({tk:1,id:'tk_'+d.p.id,t:`買${/海洋/.test(d.p.name)?'迪士尼海洋':'迪士尼樂園'}門票（Day ${i+1}）`,sub:od>TODAY?`${od.replace(/-/g,'/')} 日本時間 14:00（台灣 13:00）開賣，熱門日子很快賣完；3 歲以下免費`:'已經開賣了，官網或官方 App 現在就能買；3 歲以下免費',link:'https://www.tokyodisneyresort.jp/tc/index.html'})});
   if(ids.includes('usj'))g1.push({tk:1,id:'usj',t:'買日本環球影城門票',sub:'門票要指定日期，熱門日子會賣完；3 歲以下免費。超級任天堂世界人多時要區域入場保證券，或當天用官方 App 抽號碼券',link:'https://www.usj.co.jp/tw/'});
-  if(C().car){g1.push({id:'car',t:'訂租車＋兒童安全座椅',sub:'6 歲以下在日本坐車一定要用安全座椅，訂車時一起加訂；旺季車子會租完，越早訂越好'});g1.push({id:'lic',t:'申請駕照日文譯本',sub:'台灣駕照不能直接開，要帶「駕照正本＋日文譯本＋護照」；譯本可以在台灣監理站辦'});}
+  if(C().car){g1.push(fam?{id:'car',t:'訂租車＋兒童安全座椅',sub:'6 歲以下在日本坐車一定要用安全座椅，訂車時一起加訂；旺季車子會租完，越早訂越好'}:{id:'car',t:'訂租車',sub:'旺季車子會租完，越早訂越好；取車要帶台灣駕照正本＋日文譯本＋護照'});g1.push({id:'lic',t:'申請駕照日文譯本',sub:'台灣駕照不能直接開，要帶「駕照正本＋日文譯本＋護照」；譯本可以在台灣監理站辦'});}
   if(S.city==='北海道'&&[11,12,1,2,3].includes(+S.date.slice(5,7))){g2.push({id:'snow',t:'雪地裝備：防滑雪靴、發熱衣、手套帽子',sub:'人行道結冰很滑，鞋底一定要防滑；當地藥妝店也買得到冰爪'});}
   if(ids.includes('hp'))g1.push({tk:1,id:'hp',t:'買哈利波特影城門票',sub:'門票要指定日期和入場時段，熱門週末和上午時段會先賣完；3 歲以下免費'});
   if(ids.includes('ghibli'))(()=>{const di=plan.days.findIndex(d=>d.p&&d.p.id==='ghibli'),day=addDays(S.date,di),o=new Date(day+'T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-2);o.setUTCDate(10);const od=iso(o);g1.push({tk:1,id:'ghibli',t:'搶吉卜力公園門票',sub:od>TODAY?`預約制：${od.replace(/-/g,'/')} 日本時間 14:00（台灣 13:00）開賣，週末很快賣完；每週二休園`:'已經開賣了，官網 Boo-Woo 票務或便利商店 Loppi 購買；每週二休園',link:'https://ghibli-park.jp/'})})();
@@ -3339,7 +3339,7 @@ function bookCard(){if(!plan)return'';const L=prepItems()[0].items.filter(x=>x.t
   return `<div class="card bookc"><h2 class="sec">這趟要先搶的票</h2><p class="note" style="margin:0 0 6px">這幾個不先買，當天去可能進不去。買好點一下打勾。</p>${L.map(x=>`<div class="ci ${p.m[x.id]?'ok':''}"><button type="button" class="cbox" data-prep="${x.id}" aria-pressed="${!!p.m[x.id]}" aria-label="完成：${esc(x.t)}"></button><div><b>${esc(x.t)}</b><p>${esc(x.sub)}</p>${x.link?`<a class="maplink" href="${esc(x.link)}" target="_blank" rel="noopener">打開官網 ›</a>`:''}</div></div>`).join('')}<button type="button" class="mini lnk" data-view="prep" style="margin-top:8px">看完整行前準備清單 ›</button></div>`}
 function prepView(){
   const p=getPrep(),G=prepItems(),all=G.flatMap(g=>g.items),n=all.filter(x=>p.m[x.id]).length,pct=Math.round(n/all.length*100);
-  return `<h1 style="margin-bottom:4px">行前準備</h1><p class="hint">依照你的日期、行程和小孩年齡產生，做完就點一下打勾，這台手機會記住。</p>
+  return `<h1 style="margin-bottom:4px">行前準備</h1><p class="hint">依照你的日期、行程${S.who==='family'?'和小孩年齡':''}產生，做完就點一下打勾，這台手機會記住。</p>
   <div class="card prog"><div class="pgtop"><b>${n} / ${all.length}</b><span>${pct===100?'全部準備好了，出發吧！':`完成 ${pct}%`}</span></div><div class="pbar"><i style="width:${pct}%"></i></div></div>
   ${G.map(g=>`<h2 class="sec2">${g.t}<span>${g.items.filter(x=>p.m[x.id]).length}/${g.items.length}</span></h2><div class="card chk-list">${g.items.map(x=>`<div class="ci ${p.m[x.id]?'ok':''}"><button type="button" class="cbox" data-prep="${x.id}" aria-pressed="${!!p.m[x.id]}" aria-label="完成：${esc(x.t)}"></button><div><button type="button" class="ct" data-prep="${x.id}">${esc(x.t)}</button><p>${esc(x.sub)}</p>${x.link?`<a class="maplink" href="${esc(x.link)}" target="_blank" rel="noopener">打開官網 ›</a>`:''}${x.go==='book'?`<button type="button" class="lk" data-jump="book">去查價格 ›</button>`:''}${x.go==='card'?`<button type="button" class="lk" data-view="card">看退稅怎麼退 ›</button>`:''}</div></div>`).join('')}</div>`).join('')}
   ${pitfalls()}${railPass()}
@@ -3379,7 +3379,7 @@ function phrases(){
     if(fam)L.push(['有兒童座椅嗎？','아기 의자 있어요?'],['有不辣的嗎？小孩要吃','안 매운 거 있어요? 아이가 먹을 거예요'],['有換尿布的地方嗎？','기저귀 갈 곳이 있어요?'],['小孩發燒了，附近有醫院嗎？','아이가 열이 나요. 근처에 병원 있어요?']);
     L.push(['廁所在哪裡？','화장실이 어디예요?'],['可以刷卡嗎？','카드 돼요?'],['麻煩結帳','계산해 주세요'],['可以退稅嗎？（要出示護照）','택스 리펀드 돼요?'],['請不要太辣','덜 맵게 해 주세요'],['這個請給我一份','이거 하나 주세요'],['請載我到這裡（指著地圖）','여기로 가 주세요'],['請幫我叫計程車','택시 좀 불러 주세요']);
     if(!fam)L.push(['一個人可以點嗎？','혼자인데 주문돼요?']);return L}
-  const L=[[`${a} 大${k?` ${k} 小`:''}，有位子嗎？`,`大人${a}人${k?`、子ども${k}人`:''}です。席はありますか？`]];
+  const L=[k?[`${a} 大 ${k} 小，有位子嗎？`,`大人${a}人、子ども${k}人です。席はありますか？`]:[`${a} 位，有位子嗎？`,`${a}人です。席はありますか？`]];
   if(fam)L.push(['有兒童座椅嗎？','子ども用の椅子はありますか？'],['有換尿布的地方嗎？','おむつ交換台はありますか？'],['可以推嬰兒車進去嗎？','ベビーカーのまま入れますか？'],['小孩發燒了，附近有醫院嗎？','子どもが熱を出しました。近くに病院はありますか？']);
   L.push(['廁所在哪裡？','トイレはどこですか？'],['可以刷卡嗎？','カードで払えますか？'],['麻煩結帳','お会計をお願いします'],['可以辦退稅嗎？（要出示護照）','免税（タックスリファンド）の手続きはできますか？'],['請幫我叫計程車','タクシーを呼んでください'],['我要去這裡（指著地圖）','ここに行きたいです']);
   if(!fam)L.push(['可以只點一份嗎？','一人前だけ注文できますか？']);

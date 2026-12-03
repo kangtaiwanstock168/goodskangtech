@@ -3064,7 +3064,7 @@ function calendar(){
   return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>${KR()?'韓國春節、中秋、暑假旺季':'日本連假'}（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
 }
 /* ---------- 景點照片：維基百科（自由授權圖片） ---------- */
-let WKC={};try{WKC=JSON.parse(localStorage.getItem('wkCache4')||'{}')}catch(e){}
+let WKC={};try{WKC=JSON.parse(localStorage.getItem('wkCache5')||'{}')}catch(e){}
 function wkFill(){document.querySelectorAll('[data-wk]').forEach(el=>{const k=el.dataset.wk,v=WKC[k];if(!v||el.dataset.done)return;el.dataset.done=1;const [src,title,host]=v;
   el.innerHTML=`<img src="${esc(src)}" alt="${esc(title)}" loading="lazy" decoding="async">${el.dataset.nocap?'':`<a class="wkcap" href="https://${host==='commons'?'commons.wikimedia.org':host+'.wikipedia.org'}/wiki/${encodeURIComponent(title)}" target="_blank" rel="noopener">照片：${esc(host==='commons'?title.replace(/^File:|\.[A-Za-z]+$/g,''):title)}・${host==='commons'?'維基共享資源':'維基百科'}</a>`}`;el.classList.add('has')})}
 let wkBusy={};
@@ -3072,7 +3072,7 @@ function wkLoad(){wkFill();const need={};document.querySelectorAll('[data-wk]').
   for(const [h,m] of Object.entries(need)){const titles=Object.keys(m);Object.values(m).flat().forEach(k=>wkBusy[k]=1);const host=h==='z'?'zh':h==='e'?'en':h==='c'?'commons':'ja';const api=h==='c'?'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=640&titles=':`https://${host}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&pilicense=free&titles=`;
     for(let i=0;i<titles.length;i+=40){const part=titles.slice(i,i+40);
       fetch(api+encodeURIComponent(part.join('|'))).then(r=>r.json()).then(r=>{const q=r.query||{},map={};part.forEach(t=>map[t]=t);(q.normalized||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});(q.redirects||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});
-        const pg={};(q.pages||[]).forEach(p=>pg[p.title]=p);part.forEach(t=>{const p=pg[map[t]],src=p&&(p.thumbnail?p.thumbnail.source:p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].thumburl);if(src&&!/\.svg|logo|ロゴ|location_map|_map/i.test(src))m[t].forEach(k=>WKC[k]=[src,p.title,host])});try{localStorage.setItem('wkCache4',JSON.stringify(WKC))}catch(e){}wkFill()}).catch(()=>{})}}}
+        const pg={};(q.pages||[]).forEach(p=>pg[p.title]=p);part.forEach(t=>{const p=pg[map[t]],src=p&&(p.thumbnail?p.thumbnail.source:p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].thumburl);if(src&&!/\.svg|logo|ロゴ|location_map|_map/i.test(src))m[t].forEach(k=>WKC[k]=[src,p.title,host])});try{localStorage.setItem('wkCache5',JSON.stringify(WKC))}catch(e){}wkFill()}).catch(()=>{})}}}
 try{new MutationObserver(()=>{clearTimeout(window.__wkT);window.__wkT=setTimeout(()=>{try{wkLoad()}catch(e){}},30)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 function screen(){
   useCity();
@@ -3136,7 +3136,7 @@ const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk
     return head('land',`抵達${S.city}`,'下午才到，第一天輕鬆走')+`<div class="slots">`+go+slot('傍晚',F1[0],F1[1],'')+`</div>`;}
   if(!isTYO()&&d.kind==='leave'){const c=C(),L=plan.fam?c.lastFam:c.lastAdult;
     if(S.dep==='am')return head('take','回家',depWord()+'的飛機，這天不排行程')+`<div class="slots">`+slot('前一晚','打包、伴手禮買完','前一天晚上把行李整理好。','')+slot(leaveAt(),`直接去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,earlyOf(c)+(plan.fam?'；帶小孩再多抓半小時。':'。'),plan.fam?'推車可以一路推到登機門再托運。':'')+`</div>`;
-    if(S.dep==='night')return head('take','回家・白天還能玩半天',depWord()+'的飛機，白天別浪費')+`<div class="slots">`+slot('上午','退房、行李寄放櫃台','大多飯店退房後可以免費寄放行李。','')+slot('10:00',L[0],L[1],'')+slot(leaveAt(),`回飯店拿行李去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,earlyOf(c)+'。','')+`</div>`;
+    if(S.dep==='night')return head('take','回家・白天還能玩半天',depWord()+'的飛機，白天別浪費')+`<div class="slots">`+(c.mode==='driving'?slot('上午','退房、行李放車上','開車的話行李直接放後車廂，玩完不用再繞回住宿。',''):slot('上午','退房、行李寄放櫃台','大多飯店退房後可以免費寄放行李。',''))+slot('10:00',L[0],L[1],'')+slot(leaveAt(),`${c.mode==='driving'?'還車、去機場':'回飯店拿行李去機場'}${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,earlyOf(c)+'。','')+`</div>`;
     return head('take','回家',depWord()+'的飛機，上午在飯店附近就好')+`<div class="slots">`+slot('上午',L[0],L[1],'')+slot(leaveAt(),`前往機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,earlyOf(c)+(plan.fam?'；帶小孩再多抓半小時。':'。'),'')+`</div>`;}
   if(d.kind==='arrive'){
     const go=slot(S.fo?S.fo[3].replace('+1',''):S.arr==='am'?'上午':S.arr==='pm'?'下午':'晚上',S.fo?`${S.fo[5]} 抵達${APN[S.fo[4]]||''}機場`:'落地、進市區',`${(airIn()||{txt:PORT[S.port]}).txt}。${etaTxt()}這趟住${STAY}（想換區域，看下面的「住哪裡？」）。`,plan.fam?'交通卡用 PASMO 或 Suica 就夠；學齡前的小孩搭電車，一個大人可以帶兩個免費。':'');

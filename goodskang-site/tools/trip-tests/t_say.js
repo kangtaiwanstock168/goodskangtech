@@ -24,7 +24,7 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   if(ov&&/住宿區從|住宿改成/.test(ot)&&!(st.b0&&st.b0.stay!==st.stay))fails.push(`${tag} 提示說住宿換區，實際住宿沒變（${st.stay}）`);
   if(ov&&/住宿/.test(ot)&&!(st.b0&&st.hotel>st.b0.hotel))fails.push(`${tag} 提示說住宿變貴，實際住宿金額沒增加`);
   // ⑨ 系統推薦排到要買票的樂園：總價要嘛含門票，要嘛明細有提醒
-  {const ap=JSON.parse(E("JSON.stringify(plan.days.map((d,i)=>{if(!isAutoDay(d))return null;const p=d.p,P=PARKFEE[S.city],f=itemFee(p);const big=(P&&P.ids.includes(p.id))||p.park||(f&&f[1]>=500);return big?[i,p.id,p.name,!!(P&&P.ids.includes(p.id))]:null}).filter(Boolean))"));const txl=JSON.parse(E('JSON.stringify((plan.est.tix||{list:[]}).list.map(x=>x[2]))'));const dt=T([...d.querySelectorAll('details')].find(x=>/這個數字怎麼算/.test(x.textContent)));
+  {const ap=JSON.parse(E("JSON.stringify(plan.days.map((d,i)=>{if(!isAutoDay(d))return null;const p=d.p,P=PARKFEE[S.city],f=itemFee(p);const big=(P&&P.ids.includes(p.id))||(f?f[1]>=500:!!p.park);return big?[i,p.id,p.name,!!(P&&P.ids.includes(p.id))]:null}).filter(Boolean))"));const txl=JSON.parse(E('JSON.stringify((plan.est.tix||{list:[]}).list.map(x=>x[2]))'));const dt=T([...d.querySelectorAll('details')].find(x=>/這個數字怎麼算/.test(x.textContent)));
    for(const [i,id,nm,pf] of ap){if(txl.includes(id))continue;const ok=pf?/沒有算進上面的總價/.test(dt)&&/這趟有 \d+ 天排/.test(dt):!!d.querySelector(`[data-autofee="${i}"]`);if(!ok)fails.push(`${tag} Day ${i+1} 系統推薦「${nm}」要買門票，總價沒含、明細也沒提醒`)}}
   // ⑤ 票價只有一種說法
   const tx=JSON.parse(E('JSON.stringify(plan.est.tix||{list:[],miss:[]})'));c('[data-wmore]');

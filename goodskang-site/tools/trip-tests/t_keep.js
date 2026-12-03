@@ -20,7 +20,7 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   if(who!=='family')days.forEach((x,i)=>{if(x.h.some(h=>/樂高/.test(h)))fails.push(`${tag} Day ${i+1} 大人行程出現樂高`)});
   // 3 併天要有說明
   c('[data-wmore]');const wc=T([...d.querySelectorAll('h2')].find(h=>/一定要去/.test(h.textContent)).parentElement);
-  if(merged&&!(/怎麼排進去的/.test(wc)&&/同一區/.test(wc)))fails.push(`${tag} 有併天，必去區沒有「怎麼排進去的」說明`);
+  if(merged&&!(/怎麼排進去的/.test(wc)&&/離得近（/.test(wc)))fails.push(`${tag} 有併天，必去區沒有「怎麼排進去的」說明`);
   // 4 系統推薦和換一個
   if(auto>0){if(!/系統推薦/.test(wc))fails.push(`${tag} 有 ${auto} 天是系統排的，卻沒有標「系統推薦」`);const sw=d.querySelector('[data-swap]');if(!sw)fails.push(`${tag} 系統推薦的天沒有「換一個」`);else if(!cur.length&&set===sets[0]){const before=E('JSON.stringify(plan.days.map(x=>x.p&&x.p.id))');sw.click();await tick();const after=E('JSON.stringify(plan.days.map(x=>x.p&&x.p.id))');if(before===after)fails.push(`${tag} 按了「換一個」行程沒有變`)}}
   // 6 住宿單價對得上

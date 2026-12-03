@@ -2948,6 +2948,28 @@ function adultText(t){if(!KIDRE.test(t))return t;return t.split(/(?<=[。！？]
 function adultSweep(){try{if(S.who==='family')return;const app=document.getElementById('app');if(!app||!app.querySelector('.dock,.tabs,.stylebar,[data-view]'))return;const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);for(const n of L){const v=n.nodeValue;if(!v||!KIDRE.test(v))continue;const pe=n.parentElement;if(!pe||pe.closest('script,style,input,textarea,[data-who],[data-kid],.wsh,h1,h2,h3,.sth'))continue;const nv=adultText(v);if(nv===v)continue;if(nv.trim()){n.nodeValue=nv}else{n.nodeValue='';let e=pe;while(e&&e!==app&&!e.textContent.trim()&&!e.querySelector('img,svg,input,button')){const up=e.parentElement;e.remove();e=up}}}}catch(e){}}
 try{new MutationObserver(()=>{if(window.__asw)return;window.__asw=1;Promise.resolve().then(()=>{try{adultSweep()}finally{window.__asw=0}})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 
+/* ---------- GA 事件：每一格誰怎麼點、卡在哪（不記任何個人資料；我們自己測試用的網址不記） ---------- */
+(function(){try{
+ const off=/[?&]v=q|[?&]notrack/.test(location.search)||!window.gtag;
+ const ev=(name,p)=>{try{if(off)return;gtag('event',name,Object.assign({city:S.city||'',who:S.who||'',days:S.days||0,tier:(typeof plan!=='undefined'&&plan&&plan.est&&plan.est.tier)||'',step:typeof step!=='undefined'?step:-1,view:typeof view!=='undefined'?view:''},p||{}))}catch(e){}};
+ window.__ev=ev;let lastStep=-2,built='';
+ const seen=()=>{try{if(typeof step==='undefined')return;if(step!==lastStep){lastStep=step;ev('trip_step',{to_step:step})}
+   if(step===4&&typeof plan!=='undefined'&&plan&&plan.days){const k=[S.city,S.who,S.days,(S.must||[]).join('+'),baseOf()].join('|');if(k!==built){built=k;ev('trip_plan',{musts:(S.must||[]).join('+')||'none',must_n:(S.must||[]).length,base:baseOf(),order:plan.days.filter(d=>d.p).map(d=>d.p.id).join('>'),budget:S.budget||0,total:Math.round(plan.est.total||0)})}}}catch(e){}};
+ document.addEventListener('click',e=>{try{const t=e.target&&e.target.closest?e.target:null;if(!t)return;
+   const a=t.closest('a[href]');if(a&&/^https?:/.test(a.href)&&a.host!==location.host){ev('trip_outbound',{host:a.host,label:(a.textContent||'').trim().slice(0,40)});return}
+   const b=t.closest('[data-city],[data-who],[data-budget],[data-wish],[data-wmore],[data-day],[data-view],[data-stay],[data-go],[data-fb],[data-done],[data-from],[data-cal],[data-lmgo],[data-jump],[data-style],#goBtn,#goBtn2,button');if(!b)return;const d=b.dataset||{};
+   let kind='button',value=(b.id||b.textContent||'').trim().slice(0,40);
+   for(const k of ['city','who','budget','wish','wmore','day','view','stay','go','fb','done','from','cal','lmgo','jump','style'])if(d[k]!==undefined){kind=k;value=String(d[k]||(k==='wish'?'auto':'1'));break}
+   if(b.id==='goBtn'||b.id==='goBtn2'){kind='next';value=b.id}
+   if(kind==='budget')value=d.tier||'custom';
+   const was=kind==='wish'?b.getAttribute('aria-pressed'):'';
+   setTimeout(()=>{try{const p={kind,value};if(kind==='wish'){p.result=was==='true'?'off':(window.__wFull?'blocked_full':'on');p.must_n=(S.must||[]).length}ev('trip_click',p);seen()}catch(e){}},0)}catch(e){}},true);
+ window.addEventListener('error',e=>{ev('trip_error',{msg:String(e.message||'').slice(0,90),line:e.lineno||0})});
+ window.addEventListener('unhandledrejection',e=>{ev('trip_error',{msg:('promise '+String(e.reason&&e.reason.message||e.reason||'')).slice(0,90)})});
+ let maxScroll=0;window.addEventListener('scroll',()=>{try{const h=document.documentElement,pc=Math.round((h.scrollTop+innerHeight)/h.scrollHeight*4)*25;if(pc>maxScroll){maxScroll=pc;if(pc>=50)ev('trip_scroll',{pct:pc})}}catch(e){}},{passive:true});
+ setTimeout(seen,800);
+}catch(e){}})();
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){

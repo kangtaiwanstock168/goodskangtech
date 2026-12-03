@@ -2920,6 +2920,23 @@ const __build0=build;build=function(){capMust();return __build0.apply(this,argum
 /* 獨旅的時段標籤：同一天連續兩個一樣的（上午、上午）第二個改成「接著」 */
 let __ftLast='';function flexT2(t,title){const r=flexT(t,title);if(r===t){__ftLast='';return r}if(r===__ftLast)return '接著';__ftLast=r;return r}
 
+/* ---------- 排順序時的地理分區：同一區的日子要連在一起（迪士尼樂園和海洋、阿蘇和黑川、美麗海和古宇利…） ---------- */
+const GEO={'東京':{disney:'舞濱',disneysea:'舞濱',disneyland:'舞濱',ueno:'上野淺草',asakusa:'上野淺草',akiba:'上野淺草',odaiba:'灣岸',toyosu:'灣岸',kamakura:'湘南',misaki:'湘南',atami:'湘南'},
+ '大阪':{usj:'灣區',kaiyukan:'灣區',dotonbori:'南區',shinsekai:'南區',tennoji:'南區',tsuruhashi:'南區',rinku:'南邊',wakayama:'南邊'},
+ '京都':{fushimi:'南',uji:'南',nara:'南',arashiyama:'西',eigamura:'西',kinkaku:'西',kiyomizu:'東',ginkaku:'東',nishiki:'東',shimogamo:'東',kibune:'北'},
+ '福岡':{mojiko:'北九州',kokura:'北九州',marine:'海之中道',canal:'市區',anpanman:'市區',tenjinshop:'市區',ohori:'市區',momochi:'市區'},
+ '沖繩':{churaumi:'北部',junglia:'北部',kouri:'北部',busena:'北部',american:'中部',botanical:'中部',kaichu:'中部',minatogawa:'中部',manzamo:'中部',naharoute:'南部',south:'南部',senaga:'南部',shuri:'南部'},
+ '北海道':{asahiyama:'旭川',biei:'旭川',otaru:'小樽方向',shakotan:'小樽方向',teine:'小樽方向',shiroi:'小樽方向',odori:'札幌市區',maruyama:'札幌市區',moiwa:'札幌市區',beer:'札幌市區',jogai:'札幌市區'},
+ '名古屋':{legoland:'港區',railway:'港區',aquarium:'港區',castle:'市區',sakae:'市區',science:'市區',atsuta:'市區',toyota:'市區'},
+ '熊本':{aso:'阿蘇',cuddly:'阿蘇',minamiaso:'阿蘇',kurokawa:'阿蘇',daikanbo:'阿蘇',takachiho:'阿蘇',castle:'熊本市區',kumamon:'熊本市區',zoo:'熊本市區',onepiece:'熊本市區'},
+ '釜山':{haeundae:'東邊',sealife:'東邊',lotteworld:'東邊',yonggungsa:'東邊',gwangalli:'東邊',gamcheon:'南邊',nampo:'南邊',songdo:'南邊'}};
+
+/* ---------- 必去卡片與當天主圖：指定「一看就知道是那裡」的照片（維基共享資源），不用條目的第一張圖 ---------- */
+try{const PH={'東京|disneysea':'Mount Prometheus.jpg','W|東京|tds':'Mount Prometheus.jpg','W|東京|slam':'江ノ電2001F 鎌倉高校前.jpg','東京|hp':'Warner Bros Studio Tour Tokyo 2024-11-03.jpg','W|東京|ginza':'Ginza 4-Chome Crossing 2020-04-19.jpg','W|東京|teamlab':'Odaiba Statue of Liberty & Rainbow Bridge 4.jpg','東京|akiba':'Akihabara Night.jpg','東京|puroland':'2024 Sanrio Puroland (1).jpg',
+ '大阪|nara':'2008-10-11 deer near a stand selling deer cookies in Nara.jpg','京都|nara':'2008-10-11 deer near a stand selling deer cookies in Nara.jpg','W|京都|fushimi':'Fushimi-Inari-Shrine-Senbon-Torii-2016-Luka-Peternel.jpg','W|京都|arashiyama':'Arashiyama-Bamboo-Grove-Sunset.jpg','W|福岡|canal':'Nakasu Yatai Stalls (19979437930).jpg',
+ '沖繩|american':'Depot Island - panoramio.jpg','沖繩|junglia':'Subtropical Forest of Yanbaru National Park Okinawa 2018.jpg','北海道|asahiyama':'Asahiyama zoo Penguin.jpg','北海道|noboribetsu':'Jigokudani (Hell Valley), Noboribetsu Onsen, Hokkaido, April 2023 09.jpg','W|北海道|moiwa':'City nightscape of Sapporo from Mt. Moiwa 20260703b.jpg','北海道|moiwa':'City nightscape of Sapporo from Mt. Moiwa 20260703b.jpg','北海道|royce':"ROYCE' Town Station - Station Sign.jpg",
+ '名古屋|legoland':'View of LEGOLAND Japan Hotel (2), Kinjofuto Minato Ward Nagoya 2022.jpg','熊本|minamiaso':'上色見熊野座神社 (35456238636).jpg','熊本|onepiece':'Kumamoto Prefectural office new.jpg','釜山|sealife':'Busan Aquarium.jpg'};for(const k in PH)WKI[k]='c:File:'+PH[k]}catch(e){}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -2991,8 +3008,8 @@ function build0(){
     const pick=pool.slice(0,mid),PARK=['disney','disneysea','disneyland','puroland','usj','hp','legoland','junglia','htb','ghibli'],FAR=['fuji','karuizawa','atami','kamakura','misaki','amanohashidate','shirakawa','biei','asahiyama','kumamoto','yufuin','htb','noboribetsu','kyoto','wakayama'];
     const dowOf=i=>new Date(addDays(S.date,i+1)+'T00:00:00Z').getUTCDay();
     const pen=(p,i)=>{const w=dowOf(i);let s=0;if((p.park||PARK.includes(p.id))&&(w===0||w===6))s+=10;if(p.cl==='mon'&&w===1||p.cl==='tue'&&w===2||p.cl==='wed'&&w===3)s+=50;if(p.off&&offNote(p,addDays(S.date,i+1)))s+=80;if(p.clx&&p.clx(addDays(S.date,i+1)))s+=50;if(CLDATE(p,addDays(S.date,i+1)))s+=50;if(S.city==='東京'&&p.id==='ueno'&&w===1)s+=50;if(FAR.includes(p.id)&&i===0&&S.arr==='night')s+=6;return s};const ksPen=a=>{if(S.city!=='福岡')return 0;let s=0,seen=0;const n=a.filter(p=>KS.includes(p.id)).length;if(n<2)return 0;a.forEach((p,i)=>{if(KS.includes(p.id)){seen++}else if(seen>0)s+=40});return s};
-    if(pick.length>1&&pick.length<=6){let best=pick,bs=pick.reduce((a,p,i)=>a+pen(p,i),0)+ksPen(pick);
-      if(bs>0){const perm=(a,n=a.length)=>{if(n===1){const sc=a.reduce((x,p,i)=>x+pen(p,i)+(pick.indexOf(p)!==i?0.01:0),0)+ksPen(a);if(sc<bs){bs=sc;best=a.slice()}return}for(let i=0;i<n;i++){perm(a,n-1);const j=n%2?0:i;[a[j],a[n-1]]=[a[n-1],a[j]]}};perm(pick.slice());pool=[...best,...pool.slice(mid)]}}}
+    const geoPen=a=>{try{const G=(typeof GEO!=='undefined'&&GEO[S.city])||{},r=a.map(p=>G[p.id]||p.area||p.id),seen={};let s=0;r.forEach((x,i)=>{if(i&&r[i-1]===x)return;if(seen[x])s+=30;seen[x]=1});return s}catch(e){return 0}};if(pick.length>1&&pick.length<=6){let best=pick,bs=pick.reduce((a,p,i)=>a+pen(p,i),0)+ksPen(pick)+geoPen(pick);
+      if(bs>0){const perm=(a,n=a.length)=>{if(n===1){const sc=a.reduce((x,p,i)=>x+pen(p,i)+(pick.indexOf(p)!==i?0.01:0),0)+ksPen(a)+geoPen(a);if(sc<bs){bs=sc;best=a.slice()}return}for(let i=0;i<n;i++){perm(a,n-1);const j=n%2?0:i;[a[j],a[n-1]]=[a[n-1],a[j]]}};perm(pick.slice());pool=[...best,...pool.slice(mid)]}}}
   pool.slice(0,mid).forEach(p=>plan.days.push({kind:'play',p}));
   while(plan.days.length<mid+1)plan.days.push({kind:'free'});
   plan.days.push({kind:'leave'});
@@ -3035,7 +3052,7 @@ function calendar(){
   return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>${KR()?'韓國春節、中秋、暑假旺季':'日本連假'}（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
 }
 /* ---------- 景點照片：維基百科（自由授權圖片） ---------- */
-let WKC={};try{WKC=JSON.parse(localStorage.getItem('wkCache3')||'{}')}catch(e){}
+let WKC={};try{WKC=JSON.parse(localStorage.getItem('wkCache4')||'{}')}catch(e){}
 function wkFill(){document.querySelectorAll('[data-wk]').forEach(el=>{const k=el.dataset.wk,v=WKC[k];if(!v||el.dataset.done)return;el.dataset.done=1;const [src,title,host]=v;
   el.innerHTML=`<img src="${esc(src)}" alt="${esc(title)}" loading="lazy" decoding="async">${el.dataset.nocap?'':`<a class="wkcap" href="https://${host==='commons'?'commons.wikimedia.org':host+'.wikipedia.org'}/wiki/${encodeURIComponent(title)}" target="_blank" rel="noopener">照片：${esc(host==='commons'?title.replace(/^File:|\.[A-Za-z]+$/g,''):title)}・${host==='commons'?'維基共享資源':'維基百科'}</a>`}`;el.classList.add('has')})}
 let wkBusy={};
@@ -3043,7 +3060,7 @@ function wkLoad(){wkFill();const need={};document.querySelectorAll('[data-wk]').
   for(const [h,m] of Object.entries(need)){const titles=Object.keys(m);Object.values(m).flat().forEach(k=>wkBusy[k]=1);const host=h==='z'?'zh':h==='e'?'en':h==='c'?'commons':'ja';const api=h==='c'?'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=640&titles=':`https://${host}.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&pilicense=free&titles=`;
     for(let i=0;i<titles.length;i+=40){const part=titles.slice(i,i+40);
       fetch(api+encodeURIComponent(part.join('|'))).then(r=>r.json()).then(r=>{const q=r.query||{},map={};part.forEach(t=>map[t]=t);(q.normalized||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});(q.redirects||[]).forEach(n=>{for(const t in map)if(map[t]===n.from)map[t]=n.to});
-        const pg={};(q.pages||[]).forEach(p=>pg[p.title]=p);part.forEach(t=>{const p=pg[map[t]],src=p&&(p.thumbnail?p.thumbnail.source:p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].thumburl);if(src&&!/\.svg|logo|ロゴ|location_map|_map/i.test(src))m[t].forEach(k=>WKC[k]=[src,p.title,host])});try{localStorage.setItem('wkCache3',JSON.stringify(WKC))}catch(e){}wkFill()}).catch(()=>{})}}}
+        const pg={};(q.pages||[]).forEach(p=>pg[p.title]=p);part.forEach(t=>{const p=pg[map[t]],src=p&&(p.thumbnail?p.thumbnail.source:p.imageinfo&&p.imageinfo[0]&&p.imageinfo[0].thumburl);if(src&&!/\.svg|logo|ロゴ|location_map|_map/i.test(src))m[t].forEach(k=>WKC[k]=[src,p.title,host])});try{localStorage.setItem('wkCache4',JSON.stringify(WKC))}catch(e){}wkFill()}).catch(()=>{})}}}
 try{new MutationObserver(()=>{clearTimeout(window.__wkT);window.__wkT=setTimeout(()=>{try{wkLoad()}catch(e){}},30)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 function screen(){
   useCity();

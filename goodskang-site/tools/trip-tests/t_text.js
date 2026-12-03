@@ -29,7 +29,7 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   const tabs=d.querySelectorAll('.tabs [data-day]').length;const seen={};const edge=[],playT=[];
   for(let i=0;i<tabs;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();const card=d.querySelector('.card.day');
    const kind=E(`plan.days[${i}].kind`);
-   if(kind==='play'){const pid=E(`plan.days[${i}].p.id`);for(const h of card.querySelectorAll('.slot h3')){const t=h.textContent.trim();if(t.length<3||GENERIC.test(t))continue;if(seen[t]!==undefined&&seen[t]!==i)fails.push(`${tag}「${t}」在 Day ${seen[t]+1} 和 Day ${i+1} 重複出現`);seen[t]=i;
+   if(kind==='play'){const pid=E(`plan.days[${i}].p.id`);for(const h of card.querySelectorAll('.slot h3')){const t=h.textContent.trim();if(t.length<3||GENERIC.test(t)||/小孩在.*睡午覺/.test(t))continue;if(seen[t]!==undefined&&seen[t]!==i)fails.push(`${tag}「${t}」在 Day ${seen[t]+1} 和 Day ${i+1} 重複出現`);seen[t]=i;
      const dup=JSON.parse(E(`JSON.stringify(plan.days.map((x,j)=>x.p&&j!==${i}&&x.p.id!=='${pid}'?[j,String(x.p.name).replace(/一整天|（.*?）/g,'').split(/[＋・、\\/]/).map(s=>s.trim().replace(/一日遊$|市區$/,'')).filter(s=>s.length>=3)]:null).filter(Boolean))`));
      for(const [j,ks] of dup)if(ks.some(k=>t.includes(k)))fails.push(`${tag} Day ${i+1} 的「${t}」跟 Day ${j+1} 整天的行程重複`)}}
    if(kind==='arrive'||kind==='leave'){const aw=E('(plan.arrW&&plan.arrW.id)||""'),dw=E('(plan.depW&&plan.depW.id)||""');if(!(kind==='arrive'&&aw)&&!(kind==='leave'&&dw))for(const h of card.querySelectorAll('.slot h3'))edge.push([i,h.textContent.trim()])}

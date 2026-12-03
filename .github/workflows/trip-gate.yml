@@ -1,0 +1,45 @@
+# 🚦 旅遊 App 上線關卡：新版放到 trip-staging/index.html → 這裡自動跑三組測試（9 城市 × 身分 × 天數）
+# 全部通過 → 自動複製到 goodskang-site/static/trip/index.html 並寫 PASSED.json → Netlify 才會部署
+# 任何一項沒過 → 這個流程失敗、線上版本不動。Netlify 建站時還會再核對一次 PASSED.json（tools/trip-tests/verify-stamp.js）
+name: trip-gate
+on:
+  push:
+    branches: [main]
+    paths: ["trip-staging/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: trip-gate
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        city: ["東京", "大阪", "京都", "福岡", "熊本", "沖繩", "北海道", "名古屋", "釜山"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 安裝 jsdom
+        run: cd goodskang-site/tools/trip-tests && npm init -y >/dev/null && npm i jsdom@31.0.1 --no-audit --no-fund
+      - name: 三組測試（${{ matrix.city }}）
+        run: TRIP_HTML="$GITHUB_WORKSPACE/trip-staging/index.html" bash goodskang-site/tools/trip-tests/run-city.sh "${{ matrix.city }}"
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 測試全過 → 發布到線上位置並寫通過紀錄
+        run: |
+          cp trip-staging/index.html goodskang-site/static/trip/index.html
+          SHA=$(sha256sum goodskang-site/static/trip/index.html | cut -d' ' -f1)
+          printf '{"sha256":"%s","run":"%s","commit":"%s","time":"%s"}\n' "$SHA" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > goodskang-site/tools/trip-tests/PASSED.json
+          git config user.name "trip-gate"
+          git config user.email "actions@users.noreply.github.com"
+          git add goodskang-site/static/trip/index.html goodskang-site/tools/trip-tests/PASSED.json
+          git commit -m "旅遊 App：通過自動測試，發布 ${SHA:0:12}" || { echo "沒有變動"; exit 0; }
+          git pull --rebase origin main
+          git push origin HEAD:main

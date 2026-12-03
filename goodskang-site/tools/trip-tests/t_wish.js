@@ -47,8 +47,14 @@ for(const city of cities)for(const who of WHO)for(let n=3;n<=8;n++){if(WF.length
  for(const k of keys){L.c(`[data-wish="${k}"]`);check([k]);L.c(`[data-wish="${k}"]`)}          // 一次勾一個
  const multi=keys.slice(0,Math.min(mid,keys.length));if(multi.length>1){for(const k of multi)L.c(`[data-wish="${k}"]`);check(multi);for(const k of multi)L.c(`[data-wish="${k}"]`)}  // 勾到剛好排滿
  const multi2=keys.slice(-Math.min(mid,keys.length));if(multi2.length>1&&keys.length>mid){for(const k of multi2)L.c(`[data-wish="${k}"]`);check(multi2)}
- {const cur=[...L.d.querySelectorAll('[data-wish][aria-pressed="true"]')].map(x=>x.dataset.wish).filter(Boolean);for(const k of cur)L.c(`[data-wish="${k}"]`);const all=keys.slice(0,mid+3);for(const k of all)L.c(`[data-wish="${k}"]`);check(all);
-  const ov=L.d.querySelector('.stylebar .warn');if(all.length>mid&&!ov)fails.push(`${tag} 勾了 ${all.length} 個超過 ${mid} 天，卻沒有出現「排不進去」的提醒`)}
+ {const cur=[...L.d.querySelectorAll('[data-wish][aria-pressed="true"]')].map(x=>x.dataset.wish).filter(Boolean);for(const k of cur)L.c(`[data-wish="${k}"]`);const all=keys.slice(0,mid+3);for(const k of all)L.c(`[data-wish="${k}"]`);
+  const on=[...L.d.querySelectorAll('[data-wish][aria-pressed="true"]')].map(x=>x.dataset.wish).filter(Boolean);checks++;
+  if(on.length>mid)fails.push(`${tag} 只有 ${mid} 天可排，卻勾得進 ${on.length} 個（應該擋住）`);
+  if(all.length>mid){const exp=all.slice(0,mid);if(on.join('|')!==exp.join('|'))fails.push(`${tag} 勾滿後被擋的結果不對：畫面 ${on.join(',')}，應為 ${exp.join(',')}`);
+   const ov=L.d.querySelector('.stylebar .warn');if(!ov||!/不能再勾/.test(ov.textContent))fails.push(`${tag} 勾滿 ${mid} 個後再勾，沒有出現「不能再勾」的提示`);
+   if(E('(S.must||[]).length')>mid)fails.push(`${tag} 資料裡的必去超過 ${mid} 個`);
+   if(/天數不夠/.test(L.d.querySelector('.stylebar').textContent))fails.push(`${tag} 已擋住超選，卡片卻還出現「天數不夠」`)}
+  check(on)}
  L.w.close();
 }
 console.log(JSON.stringify({combos,checks,fails:fails.length,skipped:skipped.length}));

@@ -41,6 +41,15 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
    for(const [pn,wn] of cl){if(!wn)continue;const cand=wn.split(/[・、＋]/).map(x=>x.replace(/（.*$/,'').trim()).filter(Boolean);if(!cand.some(x=>wt.includes(x)))fails.push(`${tag} Day ${i+1}（${iso}）休館警告沒有用勾選的名稱「${wn}」（警告：${wt.slice(0,60)}）`)}
   }
  }
+ // ⑥ 上方清單的「換一個」只能換那一天
+ {for(const k of cur)c(`[data-wish="${k}"]`);c('[data-wmore]');c(`[data-wish="${keys[0]}"]`);await tick();const names=()=>JSON.parse(E('JSON.stringify(plan.days.map(x=>x.p?x.p.name:""))'));
+  for(let r=0;r<3;r++){const sw=[...d.querySelectorAll('[data-swap]')];if(!sw.length)break;const b=sw[r%sw.length],id=b.dataset.swap,a=names(),di=JSON.parse(E(`plan.days.findIndex(x=>x.p&&x.p.id===${JSON.stringify(id)})`));b.click();await tick();const n2=names();const ch=n2.map((x,j)=>x!==a[j]?j:-1).filter(j=>j>=0);n++;if(ch.some(j=>j!==di))fails.push(`${city}/${who}/${d1.slice(5)} 上方清單在 Day ${di+1} 按「換一個」，Day ${ch.map(j=>j+1).join('、')} 都變了`)}}
+ // ⑦ 去回程不同航空：照兩張單程票算，數字和說明一致
+ if(bi===1){const ok=E("(()=>{const o=flList('o'),b=flList('b');for(const x of o)for(const y of b)if(x[5]!==y[5]&&!!x[6]!==!!y[6]){S.autoO=0;S.autoB=0;pickFlight('o',x);pickFlight('b',y);build();screen();return 1}return 0})()");await tick();
+  if(ok){n++;const e=JSON.parse(E('JSON.stringify({m:plan.est.mix,p:plan.est.seatP,f:plan.est.flight,s:plan.est.seats,l:plan.est.laps})'));const tag=`${city}/${who}/${d1.slice(5)} 混搭航空`;const det=T([...d.querySelectorAll('details')].find(x=>/這個數字怎麼算/.test(x.textContent)));const why=T(d.querySelector('.why'));
+   if(!e.m)fails.push(`${tag} 沒有照兩張單程票算`);else{if(e.p!==e.m.o.ow+e.m.b.ow)fails.push(`${tag} 每人票價 ${e.p} ≠ 去程 ${e.m.o.ow}＋回程 ${e.m.b.ow}`);if(!/兩張單程票/.test(det))fails.push(`${tag} 明細沒有寫兩張單程票`);if(/所以用(廉航|傳統航空)的來回價算/.test(why))fails.push(`${tag} 說明還寫用來回價算`);if(d.querySelector('[data-air][aria-pressed="true"]'))fails.push(`${tag} 還把其中一種航空標成已選`);
+    for(const b of d.querySelectorAll('[data-air]')){const v=b.dataset.air,rt=e.m.rt[v];if(rt&&!num(T(b)).includes(String(rt)))fails.push(`${tag} ${v} 那格的價格跟說明用的來回行情 ${rt} 不一樣`)}
+    if(!num(T(d.querySelector('[data-mix]'))).includes(String(e.p)))fails.push(`${tag} 混搭說明沒有寫每人 ${e.p}`)}}}
  dom.window.close();
 }
 console.log(JSON.stringify({n,fails:fails.length}));[...new Set(fails)].slice(0,30).forEach(f=>console.log('FAIL',f));process.exit(fails.length?1:0);

@@ -13,7 +13,7 @@ for(const city of CITIES)for(const [d1,d2] of [['2027-01-18','2027-01-22'],['202
    const tab=d.querySelectorAll('.tabs [data-day]')[i];tab.click();await tick();const tabTxt=T(d.querySelectorAll('.tabs [data-day]')[i].querySelector('small'));const card=d.querySelector('.card.day');const tag=`${city}/${d1.slice(5)}/${what} Day ${i+1}「${info.name}」`;
    const slots=[...card.querySelectorAll('.slot')].map(s=>({t:T(s.querySelector('.time')),h:T(s.querySelector('h3')),all:T(s)}));const hs=slots.map(s=>s.h);
    // ② 午餐
-   const lunch=slots.filter(s=>/午餐/.test(s.h));if(lunch.length>1)fails.push(`${tag} 同一天有 ${lunch.length} 格午餐（${lunch.map(s=>s.t+' '+s.h).join('、')}）`);
+   const lunch=slots.filter(s=>/(^|[^早])午餐/.test(s.h));if(lunch.length>1)fails.push(`${tag} 同一天有 ${lunch.length} 格午餐（${lunch.map(s=>s.t+' '+s.h).join('、')}）`);
    for(const s of slots)if(s.t==='15:00'&&/^午餐/.test(s.h))fails.push(`${tag} 15:00 那格是「${s.h}」`);
    // ③ 郊外一日遊
    if(info.out){if(/回飯店睡/.test(T(card)))fails.push(`${tag} 郊外一日遊還寫「回飯店睡」`);if(hs.some(h=>/午餐＋午睡/.test(h)))fails.push(`${tag} 郊外一日遊還有固定的午餐＋午睡格`);
@@ -22,7 +22,7 @@ for(const city of CITIES)for(const [d1,d2] of [['2027-01-18','2027-01-22'],['202
    // ① 被拿掉的景點不能出現在清單名稱、分頁、主圖、評論重點
    if(info.auto&&!info.park&&!info.parts){const h2=T(card.querySelector('h2'));const li=list.find(x=>x.startsWith(`Day ${i+1}：`));if(li&&li.replace(`Day ${i+1}：`,'').trim()!==h2.replace(/一整天/,'').trim())fails.push(`${tag} 清單寫「${li}」，卡片標題是「${h2}」`);
     const sd=card.querySelector('.slots[data-drop]');const drop=sd&&sd.dataset.drop?sd.dataset.drop.split('|'):[],shn=sd&&sd.dataset.shown?sd.dataset.shown.split('|'):hs;const KS=[...hs,...shn].flatMap(tok),KD=drop.flatMap(tok).filter(k=>!KS.some(s=>s.includes(k)||k.includes(s)));
-    for(const t of info.spots){if(!hs.includes(t)&&!shn.includes(t)&&!drop.includes(t)&&!(/午餐/.test(t)&&!/＋/.test(t))&&!/^(晚餐|早餐|晚上|傍晚)/.test(t)&&!/回|下山/.test(t))fails.push(`${tag} 「${t}」沒排在卡片上，也沒被記成拿掉的景點`)}
+    for(const t of info.spots){if(!hs.includes(t)&&!shn.includes(t)&&!drop.includes(t)&&!(/(^|[^早])午餐/.test(t)&&!/＋/.test(t))&&!/^(晚餐|早餐|晚上|傍晚)/.test(t)&&!/回|下山/.test(t))fails.push(`${tag} 「${t}」沒排在卡片上，也沒被記成拿掉的景點`)}
     if(drop.length){const hit=(part,list)=>{const A=tok(part).map(x=>x.replace(/一日遊|一日團|一日|一整天/,'')).filter(x=>x.length>=2),B=list.flatMap(tok);return A.some(x=>B.some(y=>x.includes(y)||y.includes(x)))};{const ps=h2.split('＋'),bad=ps.filter(part=>hit(part,drop)&&!hit(part,[...hs,...shn]));if(bad.length&&bad.length<ps.length)fails.push(`${tag} 標題的「${bad.join('、')}」是被拿掉的景點`);const ts=tabTxt.split('・✓')[0].split(/[・＋]/).filter(Boolean),tb=ts.filter(part=>hit(part,drop)&&!hit(part,[...hs,...shn]));if(tb.length&&tb.length<ts.length)fails.push(`${tag} 分頁的「${tb.join('、')}」是被拿掉的景點`)}for(const k of KD){for(const v of card.querySelectorAll('.voice li')){const vt=T(v);if(vt.includes(k)&&!KS.some(s=>vt.includes(s)))fails.push(`${tag} 卡片沒排「${k}」，「去過的人怎麼說」還在講（${vt.slice(0,30)}）`)}}
      const im=card.querySelector('.dayimg');if(im&&!/^S\|/.test(im.dataset.wk||''))fails.push(`${tag} 有景點被拿掉，主圖卻還是整天的圖（${im.dataset.wk}）`);if(im&&/^S\|/.test(im.dataset.wk)&&drop.includes(im.dataset.wk.slice(2)))fails.push(`${tag} 主圖是卡片上沒排的「${im.dataset.wk.slice(2)}」`);
      const vk=JSON.parse(E(`JSON.stringify((()=>{try{const V=voiceOf(${JSON.stringify(info.id)});return V&&V.k||''}catch(e){return ''}})())`));if(vk&&!hs.some(h=>h.includes(vk))&&card.querySelector('.voice li'))fails.push(`${tag} 評論重點是講「${vk}」的，卡片沒排這一格卻還顯示`)}}

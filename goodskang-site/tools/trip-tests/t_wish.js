@@ -52,7 +52,7 @@ for(const city of cities)for(const who of WHO)for(let n=3;n<=8;n++){if(WF.length
   const st2=JSON.parse(E('JSON.stringify({must:(S.must||[]).length,days:plan.days.length,want:S.days,cap:paceCap(),merged:plan.days.filter(d=>d.p&&d.p.ids).map(d=>d.p.ids.map(id=>halfG(id)))})'));
   if(st2.must!==on.length)fails.push(`${tag} 畫面勾了 ${on.length} 個，資料裡是 ${st2.must} 個`);
   if(st2.days!==st2.want)fails.push(`${tag} 行程天數 ${st2.days} ≠ 選的 ${st2.want} 天`);
-  {const hrs=JSON.parse(E('JSON.stringify(plan.days.filter(d=>d.p&&d.p.parts).map(d=>[Math.round(dayHours(d.p.parts)*10)/10,paceHours()]))'));for(const [h,c] of hrs)if(h>c)fails.push(`${tag} 併在同一天的景點要 ${h} 小時，超過上限 ${c} 小時`);const nt=(L.d.querySelector('.stylebar').textContent);if(st2.merged.length&&!/在同一區（/.test(nt))fails.push(`${tag} 有景點被併在同一天，必去區卻沒有說明`)}
+  {const hrs=JSON.parse(E('JSON.stringify(plan.days.filter(d=>d.p&&d.p.parts).map(d=>[Math.round(dayHours(d.p.parts)*10)/10,paceHours()]))'));for(const [h,c] of hrs)if(h>c)fails.push(`${tag} 併在同一天的景點要 ${h} 小時，超過上限 ${c} 小時`);const nt=(L.d.querySelector('.stylebar').textContent);if(st2.merged.length&&!/離得近（都在/.test(nt))fails.push(`${tag} 有景點被併在同一天，必去區卻沒有說明`)}
   for(const g of st2.merged){if(g.length>st2.cap)fails.push(`${tag} 同一天排了 ${g.length} 個景點，超過上限 ${st2.cap}`);if(!g[0]||!g.every(x=>x===g[0]))fails.push(`${tag} 不同區的景點被排在同一天：${g.join('／')}`)}
   if(/天數不夠/.test(L.d.querySelector('.stylebar').textContent))fails.push(`${tag} 卡片還出現「天數不夠」`);
   check(on)}

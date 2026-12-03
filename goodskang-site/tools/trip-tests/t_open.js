@@ -26,7 +26,7 @@ for(const city of CITIES)for(const who of ['solo','family'])for(const [d1,d2] of
   for(const it of tx.list){if(!det.includes(who==='family'?it[0]:it[0].replace(/兒童|親子/g,'')))fails.push(`${tag} 明細沒有列出「${it[0]}」的門票`);if(it[3].length!==kids.length)fails.push(`${tag}「${it[0]}」小孩票只算了 ${it[3].length} 個，實際 ${kids.length} 個小孩`)}
   if(tx.list.length&&kids.length&&!/小孩/.test(det))fails.push(`${tag} 親子行程的門票明細沒有寫小孩票`);
   if(who==='solo'&&/小孩 |兒童票/.test(det.slice(det.indexOf('你勾的景點門票'))))fails.push(`${tag} 獨旅的門票明細出現小孩票`);
-  if(tx.list.length){const loc=+E('plan.est.local'),base=+E('(()=>{const t=plan.est.tix.total;return plan.est.local-t})()');if(!(loc-base===tx.total))fails.push(`${tag} 門票沒有加進總價`)}
+  if(tx.list.length){const e=JSON.parse(E('JSON.stringify({t:plan.est.total,f:plan.est.flight,h:plan.est.hotel,l:plan.est.local,x:plan.est.tixT})'));if(e.x!==tx.total||e.t!==e.f+e.h+e.l+e.x)fails.push(`${tag} 門票沒有加進總價（總額 ${e.t} ≠ 機票 ${e.f}＋住宿 ${e.h}＋當地 ${e.l}＋門票 ${e.x}，門票合計 ${tx.total}）`);const row=T(d.querySelector('[data-tixrow]'));if(!row.replace(/,/g,'').includes(String(tx.total)))fails.push(`${tag} 總額卡沒有單獨列出門票小計 ${tx.total}`)}
   c('[data-wmore]');for(const m of (tx.miss||[])){const w=W.find(x=>x[who==='family'?2:3]===m[1]&&cur.includes(x[0]));if(!w)continue;const el=d.querySelector(`[data-wish="${w[0]}"]`);if(el&&!/門票未計入/.test(el.textContent))fails.push(`${tag}「${w[1]}」沒有票價資料，卡片沒有寫「門票未計入」`);if(!/門票未計入/.test(det))fails.push(`${tag} 明細沒有寫「門票未計入」`)}
  }
  dom.window.close();

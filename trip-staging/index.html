@@ -394,6 +394,11 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .sharedbar button{margin-top:8px;border:0;border-radius:10px;background:var(--red);color:#fff;font:inherit;font-weight:700;min-height:44px;padding:0 16px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .wtag{display:inline-block;font-size:12px;font-weight:700;color:var(--red,#d7263d);border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin:0 0 4px}[data-swap],.autod .lnk,.warn .lnk{min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+
+.chips button,button[data-go],button[data-sec],button[data-pace],button[data-style],button[data-day]:not(.lnk),button.dchk,button.redo{min-height:44px}
+details>summary{min-height:44px;padding-top:11px;padding-bottom:11px;box-sizing:border-box}
+a.maplink,a.mini,button.mini,button.lk,.slot a:not(.wkcap),a[data-kaff],.fee a,button.lnk[data-day],.klist a{display:inline-block;padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:-12px;min-height:44px;box-sizing:border-box}
+a.wkcap{padding-top:24px;background-clip:content-box;min-height:44px;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1246,7 +1251,7 @@ CT['京都'].route.kibune.karasuma='地鐵東西線到三條京阪，轉京阪�
 const JUN={id:'junglia',area:'今歸仁',name:'JUNGLIA 叢林樂園',sc:'kichijoji',ic:'burst',park:1,spots:[
   ['恐龍探險設施','2025 年開幕的大型樂園，坐車被暴龍追的 Dinosaur Safari 最熱門；大人 1 日券 ¥8,800、4～11 歲 ¥5,940。','3 歲以下免費；營業時間依日期變動，先看官網。'],
   ['熱氣球、溜索','直徑 23 公尺的大氣球、280 公尺的高空溜索，有身高限制。','人多時加買豪華通行證可以少排隊。'],
-  ['傍晚去古宇利島','就在旁邊，開車 15 分鐘。','']]};
+  ['古宇利島看夕陽','就在旁邊，開車 15 分鐘。','']]};
 CT['沖繩'].pool.family.splice(1,0,JUN);CT['沖繩'].pool.adult.push({...JUN,t:['09:00','12:00','14:30','傍晚']});
 CT['沖繩'].route.junglia={naha:'開車約 1 小時 30 分',chatan:'開車約 1 小時 10 分',onna:'開車約 45 分鐘',motobu:'開車約 20 分鐘'};CT['沖繩'].dest.junglia='JUNGLIA OKINAWA';
 CT['福岡'].pool.family.push({id:'lalaport',area:'那珂川',name:'LaLaport 福岡＋等身大鋼彈',sc:'shinjuku',ic:'bag',spots:[
@@ -2060,7 +2065,7 @@ Object.assign(VOICE,{
  ['y','台灣旅客的留言也在變：有人說「之前聽說評價不好，沒想到氣氛這麼強、工作人員很投入」；也有人提醒，覺得可以接受完全是因為人少，如果人潮回到迪士尼那種程度，設施少、消化慢的問題會再出現。'],
  ['y','日本這邊還是很兇：2026 年 11 月下旬一支兩百多萬次觀看的實測影片，留言最多人按讚的是「人這麼少，設施名額卻還要用搶的」和「只有工作人員沒被罵過」。這兩點剛好就是現況：空，但熱門的高空設施還是抽籤制。'],
  ['y','也有 2026 年夏天的留言說全家去「什麼都沒玩到、熱到快掛」。園區幾乎都在戶外，夏天去和秋冬去是兩種體驗，留言普遍建議避開夏天。'],
- ['o','官網現在的狀況：營業 10:00～17:00（比開幕時短很多）；2027 年 1 月起原則每週一休園（假日、旺季除外），12 月也有個別休園日，買票前看營業日曆；熱氣球「Horizon Balloon」停駛中；彈跳、人體彈弓、夜間祭典只有特定日開。'],
+ ['o','現在的狀況：營業 10:00～17:00（比開幕時短很多）；2027 年 1 月起原則每週一休園（假日、旺季除外），12 月也有個別休園日，買票前看營業日曆；熱氣球「Horizon Balloon」停駛中；彈跳、人體彈弓、夜間祭典只有特定日開。'],
  ['o','外國旅客 1 日券大人 ¥8,800、4～11 歲 ¥5,940，比日本居民價（¥6,930／¥4,950）貴。日本居民有一張 ¥2,970 的「ふらっと」短時間票（選一項設施），官網英文頁沒有列出這張票的售價，外國旅客能不能買要在購票頁確認。'],
  ['n','經營面：第一年約 100 萬人入園（目標 150 萬），營運公司的母公司 2026 年 6 月期虧損約 173 億日圓，10 月拿到 30 億日圓過渡融資，正在找新的出資者並縮小營運規模。官網已經公布到 2027 年 2 月底的營業時間，沒有閉園公告；但買票後記得再看一次營業日曆。'],
  ['n','交通：有報導整理提到那霸出發的直達巴士 2026/11/1～12/20 部分班次停駛；不自駕的人出發前到官網交通頁確認當天有沒有車。園內停車一台 ¥2,000，合作停車場 ¥800（接駁約 10 分鐘）。']]},
@@ -2102,10 +2107,10 @@ Object.assign(VOICE,{
  ['g','頂樓的迴廊可以繞一圈看木曾川；城下町有很多邊走邊吃的小店，和城一起排半天剛好。']]}
 });
 /* JUNGLIA 行程內容照現況重寫；那霸行程裡的首里城說明更新 */
-(()=>{try{const K=CT['沖繩'];for(const g of ['family','adult']){const p=K.pool[g].find(x=>x.id==='junglia');if(p){p.cl='mon';p.spots=[
+(()=>{try{const K=CT['沖繩'];for(const g of ['family','adult']){const p=K.pool[g].find(x=>x.id==='junglia');if(p){p.cl='mon';p.clSoft='沒有固定公休，2026 年 11/9、12/21 兩次維護休園都排在週一；2027 年 1 月的營業日曆還沒查到，訂票前先看官網';p.spots=[
   ['恐龍探險設施','入園先打開官方 App 抽整理券（高空類設施是抽籤制），再去排坐車被暴龍追的 Dinosaur Safari，這是最多人推薦的一項；要滿 95 公分、4 歲以上才能搭。','現在營業 10:00～17:00，比開幕時短；10 點開門就到，才排得完。'],
   ['高空溜索、越野車、山原龍捲風','280 公尺的高空溜索 Sky Phoenix（體驗一趟約 90 分鐘）、自己開的越野車（駕駛要有駕照）、2026/4 新開的旋轉設施山原龍捲風（要滿 120 公分）。多數刺激型設施有身高限制，4 歲以下能玩的很少。','熱氣球目前停駛；想確保玩到指定設施，可以加買豪華通行證（單項 ¥1,870 起）。'],
-  ['傍晚去古宇利島','樂園 17:00 關門，出來開車 15～30 分鐘到古宇利島看夕陽，或回名護吃晚餐。','']];
+  ['古宇利島看夕陽','樂園 17:00 關門，出來開車 15～30 分鐘到古宇利島看夕陽，或回名護吃晚餐。','']];
   if(g==='adult')p.t=['10:00','13:00','傍晚']}}
   for(const g of ['family','adult']){const n=K.pool[g].find(x=>x.id==='naharoute');if(n){const s=n.spots.find(x=>x[0]==='首里城公園');if(s){s[1]='正殿 2026/11/23 重建完成、重新開放，看正殿內部要事先預約，大人 ¥1,000；城牆上可以看整個那霸市區。';s[2]='預約方式和開放時間看首里城公園官網。'}}}
 }catch(e){}})();
@@ -2518,9 +2523,9 @@ function seasonNote(){const L=SEASON_NOTE[S.city];if(!L||!S.date)return'';return
 /* ---------- 休館日補齊：文字裡早就寫了，但排行程時沒避開 ---------- */
 (()=>{const set=(city,id,f)=>{const c=CT[city];if(!c)return;[...c.pool.family,...c.pool.adult].filter(p=>p.id===id).forEach(f)};
 set('名古屋','science',p=>p.cl='mon');set('名古屋','toyota',p=>p.cl='mon');
-set('大阪','nakanoshima',p=>p.cl='mon');set('大阪','castle',p=>p.off=[['12-28','01-01']]);set('東京','ueno',p=>{p.clx=iso=>{const H=['2027-01-11','2027-03-22','2027-05-03','2027-07-19','2027-09-20','2027-10-11'],d=new Date(iso+'T00:00:00Z').getUTCDay(),md=iso.slice(5),pv=new Date(new Date(iso+'T00:00:00Z')-864e5).toISOString().slice(0,10);return (d===1&&!H.includes(iso))||(d===2&&H.includes(pv))||md>='12-29'||md==='01-01'}});set('大阪','kaiyukan',p=>p.clx=iso=>['2027-01-13','2027-01-14'].includes(iso));set('大阪','kidsplaza',p=>p.clx=iso=>nthDow(iso,1,[2,3]));
-set('東京','kichijoji',p=>{p.cl='tue';const s=p.spots.find(x=>/吉卜力/.test(x[0]));if(s&&!/週二/.test(s[2]||''))s[2]=((s[2]||'')+(s[2]?'；':'')+'每週二休館，另外有長期的換展休館，訂票時看得到。').replace(/。；/,'；')});
-set('東京','railway',p=>{p.cl='tue';const s=p.spots.find(x=>/鐵道博物館/.test(x[0]));if(s&&!/週二/.test(s.join('')))s[2]=((s[2]||'')+(s[2]?'；':'')+'每週二和年底年初休館。').replace(/。；/,'；')});
+set('大阪','nakanoshima',p=>p.cl='mon');set('大阪','castle',p=>p.off=[['12-28','01-01']]);set('東京','ueno',p=>{p.clName='上野動物園';p.clx=iso=>{const H=['2027-01-11','2027-03-22','2027-05-03','2027-07-19','2027-09-20','2027-10-11'],d=new Date(iso+'T00:00:00Z').getUTCDay(),md=iso.slice(5),pv=new Date(new Date(iso+'T00:00:00Z')-864e5).toISOString().slice(0,10);return (d===1&&!H.includes(iso))||(d===2&&H.includes(pv))||md>='12-29'||md==='01-01'}});set('大阪','kaiyukan',p=>p.clx=iso=>['2027-01-13','2027-01-14'].includes(iso));set('大阪','kidsplaza',p=>p.clx=iso=>nthDow(iso,1,[2,3]));
+set('東京','kichijoji',p=>{p.cl='tue';p.clName='吉卜力美術館';const s=p.spots.find(x=>/吉卜力/.test(x[0]));if(s&&!/週二/.test(s[2]||''))s[2]=((s[2]||'')+(s[2]?'；':'')+'每週二休館，另外有長期的換展休館，訂票時看得到。').replace(/。；/,'；')});
+set('東京','railway',p=>{p.cl='tue';p.clName='鐵道博物館';const s=p.spots.find(x=>/鐵道博物館/.test(x[0]));if(s&&!/週二/.test(s.join('')))s[2]=((s[2]||'')+(s[2]?'；':'')+'每週二和年底年初休館。').replace(/。；/,'；')});
 })();
 
 /* ---------- 其他城市：只在冬天成立的提醒，其他月份換掉 ---------- */
@@ -3032,7 +3037,7 @@ function wishKeep(x){const W=wishesOf(x);if(!W.length)return null;const m=mainSp
 function chipOf(title,i){try{const d=plan.days[i];const items=d.p?(d.p.parts||[d.p]):d.kind==='arrive'&&plan.arrW?[plan.arrW]:d.kind==='leave'&&plan.depW?[plan.depW]:[];for(const x of items)for(const w of wishesOf(x)){const m=wishMain(x,w);if(m&&m[0]===title)return w[1]}for(const x of items)for(const w of wishesOf(x))for(const p of wparts(w[1]))if(fzS(title,p))return p}catch(e){}return ''}
 function arrWord(){try{if(S.fo){const h=+S.fo[3].slice(0,2);return h<6?'清晨':h<12?'早上':h<17?'下午':'晚上'}}catch(e){}return S.arr==='am'?'早上':S.arr==='night'?'晚上':'下午'}
 function halfTxt(){const a=S.arr==='am',b=S.dep==='night';return a&&b?'，加上抵達日下午和回程日白天，各可以再排半天景點':a?'，加上抵達日下午可以再排半天景點':b?'，加上回程日白天可以再排半天景點':''}
-function fullTxt(mid){const a=S.arr==='am',b=S.dep==='night';if(!(a||b))return `${mid} 個整天已經排滿了`;const used=(!a||plan.arrW)&&(!b||plan.depW);return used?`${mid} 個整天排滿了，抵達日、回程日的半天也排滿了`:`${mid} 個整天已經排滿了，這個景點要玩大半天，放不進抵達日或回程日的半天`}
+function fullTxt(mid){const a=S.arr==='am',b=S.dep==='night';if(!(a||b))return `${mid} 個整天已經排滿了（這趟的抵達日和回程日時間不夠，排不了景點）`;const hv=a&&b?'抵達日、回程日的半天':a?'抵達日的半天（回程日時間不夠排景點）':'回程日的半天（抵達日時間不夠排景點）';const used=(!a||plan.arrW)&&(!b||plan.depW);return used?`${mid} 個整天排滿了，${hv}也排滿了`:`${mid} 個整天已經排滿了，這個景點要玩大半天，放不進${hv}`}
 function mergeItems(g){const small0=S.who==='family'&&(S.kids||[]).some(k=>k!=='big');if(small0&&g.length>1){try{const lastOf=x=>Math.min(...wishTagged(x).map(sp=>{const o=openOf(sp[0]);return o?o.last:9999}),9999);const e=g.slice().sort((a,b)=>lastOf(a)-lastOf(b))[0];if(lastOf(e)<=990&&e!==g[0])g=[e,...g.filter(x=>x!==e)]}catch(e){}}const A=g[0],small=S.who==='family'&&(S.kids||[]).some(k=>k!=='big');const mins=HALFMIN[S.city]||25;const hop=(x,sp)=>[sp[0],sp[1],(sp[2]&&sp[2]!=='—'?sp[2]+' ':'')+`從上一個點過來${C().mode==='driving'?'開車':'搭車'}大約 ${mins} 分鐘。`];const HEAVY=/浮潛|潛水|獨木舟|SUP|體驗|溫泉|泡湯|夜景|晚餐|居酒屋|午餐|早餐/;
  const pk=(x,n)=>{const k=wishKeep(x);if(k)return k;const m=mainSpot(x);if(n<2||small)return [m];const L=x.spots.filter(sp=>sp!==m&&!/^回|回市區|回飯店/.test(sp[0])&&!HEAVY.test(sp[0])&&!(S.who!=='family'&&KIDRE.test(sp[0]+sp[1]+sp[2])));return stayH(x.id)>2.5&&L.length?[m,L[0]]:[m]};
  const f=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+(m%60<30?'00':'30');const start=small?570:540;let cur=start,spots=[],t=[];
@@ -3040,6 +3045,7 @@ function mergeItems(g){const small0=S.who==='family'&&(S.kids||[]).some(k=>k!=='
  const picks=g.map(x=>{const b=pk(x,g.length===2?2:1);const own=wishesOf(x).map(w=>wishMain(x,w));const b2=b.filter(sp=>own.includes(sp)||!g.some(y=>y!==x&&wishesOf(y).some(w=>wparts(w[1]).some(p=>fzS(sp[0],p)))));return b2.length?b2:b});
  if(small){const all=[];picks.forEach((b,gi)=>{const x=g[gi],tg=wishTagged(x);let nb=b.filter(sp=>!MEALX.test(sp[0])&&(!tg.length||tg.includes(sp)));if(!nb.length)nb=b.slice(0,1);nb.forEach(sp=>all.push({sp,gi,x}))});const first=all[0],rest=all.slice(1);rest.sort((a,b)=>(DAYRE.test(b.sp[0])?1:0)-(DAYRE.test(a.sp[0])?1:0));const step=rest.length<=3?90:60;spots.push(first.sp);t.push('09:30');let pg=first.gi;rest.forEach((o,k)=>{spots.push(o.gi!==pg?hop(o.x,o.sp):o.sp);pg=o.gi;t.push(f(900+k*step))});cur=900+Math.max(1,rest.length)*step}
  else g.forEach((x,gi)=>{const b=picks[gi];if(gi)cur+=(gi===1?60:0)+mins;b.forEach((sp,j)=>{spots.push(gi&&j===0?hop(x,sp):sp);t.push(f(cur));cur+=Math.round(stayH(x.id)*60/b.length)})});
+ if(!small&&!spots.some(sp=>/午餐|早午餐/.test(sp[0]))){const mm=t.map(x=>{const m=/^(\d\d):(\d\d)$/.exec(x);return m?+m[1]*60+ +m[2]:null});const k=mm.findIndex((v,i)=>i>0&&v!=null&&v>=720);if(k>0&&mm[k-1]!=null&&mm[k-1]<780){let lt;if(mm[k]-mm[k-1]>=120)lt=Math.max(690,Math.min(750,mm[k]-60));else{lt=Math.max(690,mm[k-1]+60);const sh=lt+60-mm[k];if(sh>0){for(let q=k;q<t.length;q++)if(mm[q]!=null)t[q]=f(mm[q]+sh);cur+=sh}}spots.splice(k,0,['午餐：在上午那一區吃完再移動','附近吃什麼，看這一頁下面的「這區吃什麼、買什麼」。','']);t.splice(k,0,f(lt))}}
  if(!small){for(const x of g){const ev=x.spots.find(sp=>/^晚上：|居酒屋$/.test(sp[0]));if(ev&&!spots.includes(ev)){spots.push(ev);t.push('晚上');break}}}
  return Object.assign({},A,{ids:g.map(x=>x.id),parts:g,merged:1,park:0,hours:(cur-start)/60,area:[...new Set(g.map(x=>String(x.area).replace(/（.*）/,'')))].join('＋'),name:g.map(x=>{const w=wishesOf(x)[0];return w?w[1]:String(x.name).replace(/一整天|＋.*$/g,'')}).join('＋'),spots,t,cl:undefined,off:undefined,clx:undefined})}
 function capMust(){try{const L=WISH[S.city]||[];if(!L.length||!S.must||!S.must.length)return;let m=S.must.filter(k=>L.some(w=>w[0]===k));const cut=[];while(m.length&&!packWith(m).ok)cut.unshift(m.pop());if(cut.length||m.length!==S.must.length){S.must=m;if(cut.length)window.__wCut=cut.map(k=>(L.find(w=>w[0]===k)||[])[1]).filter(Boolean)}}catch(e){}}
@@ -3056,7 +3062,7 @@ function isAutoDay(d){try{if(!d||!d.p||d.p.ids)return false;return !wishItemsOf(
 
 /* ---------- 勾選景點的門票加進總價（大人票，照門票表第一個價格）；總價變低時說原因 ---------- */
 function feeAdultTW(str){const m=String(str).match(/(¥|NT\$|₩)\s*([\d,]+)/);if(!m)return 0;const v=+m[2].replace(/,/g,'');return Math.round((m[1]==='¥'?v*RATE0:m[1]==='₩'?v*RATE_KR:v)/10)*10}
-const KIDAGE={baby:1,small:4,big:9},KIDLB={baby:'0–2 歲',small:'3–5 歲',big:'6–12 歲'};
+const KIDAGE={baby:0,small:3,big:6},KIDLB={baby:'0–2 歲',small:'3–5 歲',big:'6–12 歲'};
 function feeTW(sym,v){return Math.round((sym==='¥'?v*RATE0:sym==='₩'?v*RATE_KR:v)/10)*10}
 /* 從門票文字讀出年齡分級：回傳 [最小歲,最大歲,台幣] */
 function feeRules(str){const all=String(str),s=all.split(/[；。]/)[0],R=[],C='(¥|NT\\$|₩)\\s*([\\d,]+)',n=x=>+String(x).replace(/,/g,'');let m;
@@ -3071,9 +3077,9 @@ function feeRules(str){const all=String(str),s=all.split(/[；。]/)[0],R=[],C='
 /* 小孩票：有對到年齡分級就用那一級；比所有分級都小算免費（0）；完全沒有年齡資料就照大人票算 */
 function kidFee(str,kind,adultP){const a=KIDAGE[kind]||9,R=feeRules(str);const c=R.filter(r=>a>=r[0]&&a<=r[1]).sort((x,y)=>(x[1]-x[0])-(y[1]-y[0]))[0];if(c)return [c[2],c[2]?'r':'f'];const priced=R.filter(r=>r[2]>0&&r[1]<90);if(priced.length&&a<Math.min(...priced.map(r=>r[0])))return [0,'f'];return [adultP,'a']}
 function tixName(f,sp,x){const lm=String(f[1]).match(/^([^：，、¥$]{2,24})：/);const gen=lm&&/^(展望台|參拜費|拜觀費|入園票|付費區|只|白天|常設展|庭園|纜車|展示室|大人)/.test(lm[1]);return lm&&!gen?lm[1].replace(/（.*）/,''):gen?sp[0].replace(/（.*）/,''):/^開園|^搭|^先去|^按預約/.test(sp[0])?String(x.name).replace(/一整天|＋.*$/g,''):sp[0].replace(/（.*）/,'')}
-const PAIDRE2=/門票|入園券|入場券|1 日券|買票/,NOFEE_IDS=['junglia','everland','legoland','hirakata','harrypotter','teamlab','puroland','ghiblipark'];
+const PAIDRE2=/門票|入園券|入場券|1 日券|買票/,NOFEE_IDS=['everland','legoland','hirakata','harrypotter','teamlab','puroland','ghiblipark'];
 function wishTickets(){try{const fam=S.who==='family',adults=S.who==='solo'?1:S.adults,kids=fam?(S.kids||[]):[],L=FEE[S.city]||[],out=[],miss=[],seen=new Set();
- const got=new Set(),pend=[],items=wishItemsOf(S.must||[]);for(const x of items){if(!wishesOf(x).length)continue;for(const sp of wishTagged(x)){if(!sp||seen.has(sp[0]))continue;seen.add(sp[0]);const f=L.find(r=>r[0].test(sp[0]));const p=f?feeAdultTW(f[1]):0;
+ const got=new Set(),pend=[],items=wishItemsOf(S.must||[]);for(const x of items){if(!wishesOf(x).length)continue;const sm=fam&&(S.kids||[]).some(k=>k!=='big'),tg=wishTagged(x);for(const sp of (sm?tg:[...new Set([...tg,...(wishKeep(x)||[])])])){if(!sp||seen.has(sp[0]))continue;seen.add(sp[0]);const f=L.find(r=>r[0].test(sp[0]));const p=f?feeAdultTW(f[1]):0;
    if(!p){if(f)pend.push([sp[0].replace(/（.*）/,''),x.id]);continue}got.add(x.id);
    const ks=kids.map(k=>{const r=kidFee(f[1],k,p);return [k,r[0],r[1]]});out.push([tixName(f,sp,x),p,x.id,ks])}}
  pend.forEach(m=>{if(!got.has(m[1]))miss.push(m)});for(const x of items){if(got.has(x.id)||miss.some(m=>m[1]===x.id)||!wishesOf(x).length)continue;const txt=x.spots.map(sp=>sp.join(' ')).join(' ')+x.name;if(NOFEE_IDS.includes(x.id)||(x.park&&PAIDRE2.test(txt)))miss.push([wishesOf(x)[0][1],x.id])}
@@ -3081,12 +3087,12 @@ function wishTickets(){try{const fam=S.who==='family',adults=S.who==='solo'?1:S.
 function wishNoFee(w){try{const id=(S.who==='family')?w[2]:w[3];return wishTickets().miss.some(m=>m[1]===id)}catch(e){return false}}
 function tixLine(e){try{const t=e.tix;if(!t||(!t.list.length&&!(t.miss||[]).length))return'';let h='';
  if(t.list.length){const nmf=v=>S.who==='family'?v:String(v).replace(/兒童|親子/g,'');const rows=t.list.map(x=>{const kp=x[3].map(k=>`${KIDLB[k[0]]} ${k[1]?money(k[1]):'免費 0'}${k[2]==='a'?'（查不到兒童票，照大人票算）':''}`);const sub=x[1]*t.adults+x[3].reduce((c,k)=>c+k[1],0);return `・${esc(nmf(x[0]))}：大人 ${t.adults} 人 × ${money(x[1])}${kp.length?'；小孩 '+kp.join('、'):''}＝${money(sub)}`});
-  h+=`<br>你勾的景點門票（已經加在上面「吃喝交通門票」這一項裡）：<br>${rows.join('<br>')}<br>門票合計 ${money(t.total)}。大人用查到的最低票價${t.kids?'；小孩照各景點的年齡分級算（0–2 歲用 1 歲、3–5 歲用 4 歲、6–12 歲用 9 歲去對），免費的寫 0':''}。`}
+  h+=`<br>你勾的景點門票（另外一項，沒有包在上面「吃喝交通」裡）：<br>${rows.join('<br>')}<br>門票合計 ${money(t.total)}。大人用查到的最低票價${t.kids?'；小孩照各景點的年齡分級算，每一格用最小的年齡去對（0–2 歲用 0 歲、3–5 歲用 3 歲、6–12 歲用 6 歲），免費的寫 0；小孩年紀比較大時，實際票價可能高一級':''}。`}
  if((t.miss||[]).length)h+=`<br><b>門票未計入</b>：${[...new Set(t.miss.map(m=>esc(m[0])))].join('、')}（沒有可靠的票價資料，要自己另外抓）。`;return h}catch(x){return''}}
 function lowerWhy(){try{const e=plan.est,W=window,key=[S.city,S.who,S.days,S.adults,(S.kids||[]).join(''),S.from,S.date].join('|'),sig=(S.must||[]).slice().sort().join('+');if(W.__ec&&W.__ec.key!==key){W.__ep=null}else if(W.__ec&&W.__ec.sig!==sig){W.__ep=W.__ec}W.__ec={key,sig,total:e.total,stay:e.stayName,roomP:e.roomP,air:e.air,seatP:e.seatP,tier:e.tier,hotel:e.hotel,flight:e.flight,local:e.local};const p=W.__ep;if(!p||p.key!==key||e.total>=p.total)return'';const nNow=(S.must||[]).length,nPrev=p.sig?p.sig.split('+').length:0;if(!nNow||nNow<nPrev)return'';const r=[],nm=x=>String(x).replace(/（.*）/,'');if(e.tier!==p.tier)r.push(`價位從「${TIER[p.tier]}」變成「${TIER[e.tier]}」`);if(e.hotel<p.hotel)r.push(p.stay!==e.stayName?`住宿區從${nm(p.stay)}換成${nm(e.stayName)}，每晚房價 ${money(p.roomP)} → ${money(e.roomP)}`:`住宿每晚房價 ${money(p.roomP)} → ${money(e.roomP)}`);if(e.flight<p.flight)r.push(`機票改用${e.air==='lcc'?'廉航':'傳統航空'}，每人來回 ${money(p.seatP)} → ${money(e.seatP)}`);if(e.local<p.local)r.push('勾選景點的門票變少了');if(!r.length)return'';return `<p class="note" style="margin:6px 0 0"><b>總價比你改勾選景點之前少 ${money(p.total-e.total)}</b>，原因：${r.join('；')}。</p>`}catch(x){return''}}
 /* 海遊館開館時間（官網月曆 2026/12/3 看的）：2027/1 平日 10:00、週末 9:30，1/13、1/14 休館 */
 const KAI_OPEN={'2027-01':{1:'09:00',2:'08:30',3:'08:30',9:'09:30',10:'09:00',11:'09:00',16:'09:30',17:'09:30',23:'09:30',24:'09:30',30:'09:30',31:'09:30'}};
-function kaiOpen(iso){const m=KAI_OPEN[String(iso).slice(0,7)];if(!m)return'';if(['2027-01-13','2027-01-14'].includes(iso))return'';return m[+iso.slice(8)]||'10:00'}
+function kaiOpen(iso){const m=KAI_OPEN[String(iso).slice(0,7)];if(!m)return'';return m[+iso.slice(8)]||'10:00'}
 
 /* ---------- 每天的標題照實際排的寫：標題裡某一段（例：啤酒博物館＋「藻岩山」）如果是你勾的景點、而且已經排在別天，這天就不再排、標題也拿掉那一段 ---------- */
 function trimDupNames(){if(!plan||!plan.days)return;const ck=s=>String(s).replace(/一整天|（.*?）/g,'').trim();plan.days.forEach(d=>{const p=d.p;if(!p||p.merged||p.parts||p.park)return;const parts=String(p.name).split('＋');if(parts.length<2)return;const own=(wishesOf(p).length?wishKeep(p):[]).map(sp=>sp[0]);const T=[];plan.days.forEach(e=>{if(!e.p||e.p===p)return;(e.p.parts||[e.p]).forEach(q=>{if(q.id!==p.id&&wishesOf(q).length)wishKeep(q).forEach(sp=>T.push(String(sp[0])))})});if(!T.length)return;const drop=parts.filter((k,i)=>i>0&&ck(k).length>=2&&T.some(t=>t.includes(ck(k)))&&!own.some(t=>t.includes(ck(k))));if(!drop.length)return;const keys=drop.map(ck);const spots=p.spots.filter(sp=>!keys.some(k=>String(sp[0]).includes(k)));if(spots.length<2)return;const q=Object.assign({},p,{name:parts.filter(k=>!drop.includes(k)).join('＋'),spots});if(p.t&&p.t.length===p.spots.length)q.t=p.t.filter((_,j)=>!keys.some(k=>String(p.spots[j][0]).includes(k)));d.p=q})}
@@ -3109,10 +3115,18 @@ function openOf(title,iso){const r=OPENT.find(r=>r[0].test(String(title)));if(!r
 function openFix(title,tm,iso){try{const o=openOf(title,iso),m=/^(\d\d):(\d\d)$/.exec(String(tm));if(!o||!m)return tm;const v=+m[1]*60+ +m[2];if(v<o.open)return String(Math.floor(o.open/60)).padStart(2,'0')+':'+String(o.open%60).padStart(2,'0');return tm}catch(e){return tm}}
 function openTip(title,iso){const o=openOf(title,iso);return o?`開館時間（官網 2026/12/3 查）：${o.txt}。`:''}
 const HOLJP=['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'];
-function partClosed(q,iso){try{if(!q||!iso)return false;const hol=x=>!KR()&&HOLJP.includes(x),dow=new Date(iso+'T00:00:00Z').getUTCDay(),prev=addDays(iso,-1);const on=k=>({mon:1,tue:2,wed:3})[k];if(offNote(q,iso))return true;if(q.cl&&((dow===on(q.cl)&&!hol(iso))||(dow===(on(q.cl)%7)+1&&hol(prev)&&new Date(prev+'T00:00:00Z').getUTCDay()===on(q.cl))))return true;if(CLDATE(q,iso))return true;if(q.clx&&q.clx(iso))return true}catch(e){}return false}
+function partClosed(q,iso){try{if(!q||!iso)return false;const hol=x=>!KR()&&HOLJP.includes(x),dow=new Date(iso+'T00:00:00Z').getUTCDay(),prev=addDays(iso,-1);const on=k=>({mon:1,tue:2,wed:3})[k];if(offNote(q,iso))return true;if(q.cl&&((dow===on(q.cl)&&!hol(iso))||(!q.clSoft&&dow===(on(q.cl)%7)+1&&hol(prev)&&new Date(prev+'T00:00:00Z').getUTCDay()===on(q.cl))))return true;if(CLDATE(q,iso))return true;if(q.clx&&q.clx(iso))return true}catch(e){}return false}
 
 /* 樂園營業時間（官網 2026/12/3 查）：USJ 行事曆 2027/1/13～16 是 9:00～20:00；迪士尼 12/3 當天 9:00～21:00，1 月的官網還沒公布 */
 const PARKH={usj:iso=>(iso>='2027-01-13'&&iso<='2027-01-16')?'官網行事曆：這天營業 9:00～20:00；全年無休。':'營業時間每天不同，出發前看官網行事曆；全年無休。',disney:()=>'官網 2026/12/3 當天是 9:00～21:00，1 月的時間還沒公布，出發前再看官網；全年無休。',disneyland:()=>'官網 2026/12/3 當天是 9:00～21:00，1 月的時間還沒公布，出發前再看官網；全年無休。'};
+
+/* ---------- 超出預算照實寫（不替使用者改預算）、休館警告的名稱和下一步 ---------- */
+function overInfo(){try{const e=plan.est;if(!plan.short||plan.short<=0)return null;const b=plan.b0,tix=e.tixT||0,r=[];let stayChanged=false;if(tix>0)r.push(`勾選景點的門票共 ${money(tix)}`);if(b&&e.hotel>b.hotel){stayChanged=b.stay!==e.stayName;r.push(stayChanged?`住宿區從${String(b.stay).replace(/（.*）/,'')}換成${String(e.stayName).replace(/（.*）/,'')}，每晚 ${money(b.roomP)} → ${money(e.roomP)}，${e.nights} 晚多 ${money(e.hotel-b.hotel)}`:`住宿每晚 ${money(b.roomP)} → ${money(e.roomP)}，多 ${money(e.hotel-b.hotel)}`)}if(b&&e.flight>b.flight)r.push(`機票多 ${money(e.flight-b.flight)}`);return{over:plan.short,budget:S.budget,total:e.total,tix,reasons:r,stayChanged,stay0:b?b.stay:'',stay:e.stayName}}catch(x){return null}}
+function overNote(){const o=overInfo();if(!o||!S.tier)return'';return `<div class="warn" data-over="1" style="margin:0 0 10px">你選的預算是 ${money(o.budget)}，照現在的行程預估 ${money(o.total)}，<b>超出 ${money(o.over)}</b>。${o.reasons.length?'多出來的是：'+o.reasons.join('；')+'。':''}預算沒有幫你改：要調高請點最上面的「預算」，或取消一個要門票的景點。</div>`}
+function closeName(p){try{const w=wishesOf(p)[0];if(w)return w[1]}catch(e){}return p.clName||String(p.name).split('＋')[0].split('：')[0]}
+function closeTail(d){try{if(isAutoDay(d)&&plan.spare.length)return '建議按下面「↻ 這天是系統推薦的，換一個」換掉。'}catch(e){}return '這是你勾的景點：建議改出發日期，或<button type="button" class="mini lnk" data-jump="wishTop">回上面「這趟一定要去哪？」取消它 ›</button>'}
+
+function closeWord(q){return q&&q.clSoft?'可能遇到的維護休園日（'+q.clSoft+'）':'的休館日'}
 
 /* ===== 2026-12-03 新城市：首爾（桃園、高雄、台中飛仁川；松山、高雄飛金浦） =====
    班表：Google 航班 2026/12/14～12/20、2027/4/19～4/25 實查；來回票價：Google 航班 2027/1/13～17（另對照 1/12～16、1/19～23）；
@@ -3279,6 +3293,8 @@ seasonPicks=function(pid){const L=__sp0(pid);if(!S.date)return L;const a=S.date.
 FEE['沖繩'].push([/^首里城正殿/,'大人 ¥1,000、高中生 ¥760、中小學生 ¥370，未滿 6 歲免費']);
 FEE['首爾'].push([/^景福宮/,'大人（19～64 歲）₩3,000，18 歲以下免費；穿韓服也免費']);
 
+FEE['沖繩'].push([/^恐龍探險設施/,'JUNGLIA 1 日券（外國旅客票價）：12 歲以上 ¥8,800、4～11 歲 ¥5,940，3 歲以下免費']);
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -3323,24 +3339,23 @@ function estimate(tier){
   const air=S.air==='lcc'||S.air==='fsc'?S.air:(tier==='save'?'lcc':'fsc');
   const F=COST.from[S.from]||COST.from.TPE;
   const air2=air==='lcc'&&!F.lcc?'fsc':air==='fsc'&&!F.fsc?'lcc':air;
-  const LMx=lastMin(),picked=S.fo?(S.fo[6]&&F.lcc?'lcc':F.fsc?'fsc':'lcc'):'';const air3=picked||air2;const seatP=LMx?(air3==='lcc'||!LMx.fsc?LMx.cheap[1]:LMx.fsc[1]):F[air3];
+  const LMx=lastMin(),picked=S.fo?(S.fo[6]&&F.lcc?'lcc':F.fsc?'fsc':'lcc'):'';const air3=picked||air2;let seatP=LMx?(air3==='lcc'||!LMx.fsc?LMx.cheap[1]:LMx.fsc[1]):F[air3],seatBy='';try{if(!LMx&&S.fo&&S.fo[5]){const nm=String(S.fo[5]).replace(/航空$/,'');const m=new RegExp(nm+'[^0-9、；，。（）]{0,10}?([0-9]{1,2},[0-9]{3})').exec(String(F.note||''));if(m){const v=+m[1].replace(',','');if(v>0&&Math.abs(v-seatP)<=3000){seatP=v;seatBy=S.fo[5]}}}}catch(e){}
   const flight=seats*seatP+laps*COST.lap;
   let st=null;try{st=STAYS.find(x=>x.id===baseOf())}catch(e){}st=st||STAYS[0];const sp=stayP(st),rooms2=Math.max(1,Math.ceil(beds/sp.per));
   const roomP=Math.round(tier==='save'?sp.lo:tier==='std'?sp.med:sp.hi*1.6);
   let kn=0,roomPk=0;try{if(splitOn()){const k=ksDays(),ku=STAYS.find(x=>x.id==='kumamoto'),pk=stayP(ku);kn=Math.min(nights,S.fb&&S.fb[2]==='KMJ'?k.length+1:k.length);roomPk=Math.round(tier==='save'?pk.lo:tier==='std'?pk.med:pk.hi*1.6)}}catch(e){kn=0}
   const hotel=rooms2*((nights-kn)*roomP+kn*roomPk);
-  const tixW=(typeof wishTickets==='function')?wishTickets():{total:0,list:[]};const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days+tixW.total;
-  return {tix:tixW,tier,air:picked||air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local,rooms:rooms2,roomP,kn,roomPk,stayName:st.name,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
+  const tixW=(typeof wishTickets==='function')?wishTickets():{total:0,list:[]};const local=(adults+kids.length*0.6)*S.days*COST.day[tier]*cc.dayF+cc.car*S.days,tixT=tixW.total||0;
+  return {seatBy,tix:tixW,tixT,tier,air:picked||air2,seatP,picked,F,flight,hotel,local,total:flight+hotel+local+tixT,rooms:rooms2,roomP,kn,roomPk,stayName:st.name,fam,people:adults+kids.length,seats,laps,beds,nights,roomFactor,adults,kidsN:kids.length};
 }
 function build(){build0();try{const k=plan;build0();plan.days=k.days;plan.spare=k.spare;plan.cur=k.cur}catch(e){}try{trimDupNames()}catch(e){}}
 function build0(){
   useCity();
   const fam=S.who==='family';
   const real=S.real&&S.real.key===tripKey()?S.real:null;
-  const est=['lux','std','save'].map(estimate).map(e=>{if(!real)return e;if(real.f>0){e.flight=real.f;e.realF=1}if(real.h>0){e.hotel=real.h;e.realH=1}e.total=e.flight+e.hotel+e.local;return e});
-  if(S.tier&&S.budget0&&!real)S.budget=S.budget0;const tp=S.tier&&!real?est.find(e=>e.tier===S.tier):null;if(tp&&tp.total>S.budget)S.budget=Math.ceil(tp.total/5000)*5000;
-  const fit=tp&&tp.total<=S.budget?tp:est.find(e=>e.total<=S.budget);
-  const pick=fit||est[2];
+  const est=['lux','std','save'].map(estimate).map(e=>{if(!real)return e;if(real.f>0){e.flight=real.f;e.realF=1}if(real.h>0){e.hotel=real.h;e.realH=1}e.total=e.flight+e.hotel+e.local+(e.tixT||0);return e});
+  if(S.tier&&S.budget0&&!real)S.budget=S.budget0;const tp=S.tier&&!real?est.find(e=>e.tier===S.tier):null;const fit=tp?(tp.total<=S.budget?tp:null):est.find(e=>e.total<=S.budget);
+  const pick=fit||tp||est[2];
   let pool=(fam?POOL.family:POOL.adult).slice();
   const pr=(PRESETS[S.city]||[]).find(x=>x[0]===S.style);if(pr){const ids=pr[2];pool=[...ids.map(id=>pool.find(p=>p.id===id)).filter(Boolean),...pool.filter(p=>!ids.includes(p.id))]}
   {const ids=wishIds().filter((v,i,a)=>a.indexOf(v)===i);if(ids.length)pool=[...ids.map(id=>pool.find(p=>p.id===id)).filter(Boolean),...pool.filter(p=>!ids.includes(p.id))]}
@@ -3348,7 +3363,7 @@ function build0(){
   try{if(wishIds().length){const pk=wishPack();window.__pkx=pk.ok?{arr:pk.arr,dep:pk.dep}:{};if(pk.ok&&(pk.groups.some(g=>g.length>1)||pk.arr||pk.dep)){const used=new Set(pk.groups.flat().map(x=>x.id));if(pk.arr)used.add(pk.arr.id);if(pk.dep)used.add(pk.dep.id);const ex=[pk.arr,pk.dep].filter(Boolean);pool=[...pk.groups.map(g=>g.length>1?mergeItems(g):g[0]),...pool.filter(p=>!used.has(p.id)),...ex]}}else window.__pkx={}
    if(S.skip&&S.skip.length){const Wd=new Set(wishIds());const sk=p=>!p.ids&&!Wd.has(p.id)&&S.skip.includes(p.id);pool=[...pool.filter(p=>!sk(p)),...pool.filter(sk)]}}catch(e){}
   const mid=Math.max(0,S.days-2);
-  plan={est:pick,short:fit?0:pick.total-S.budget,small:fam&&S.kids.some(k=>k!=='big'),fam,days:[{kind:'arrive'}],spare:pool.slice(mid),cur:0};try{const x=window.__pkx||{};plan.arrW=x.arr||null;plan.depW=x.dep||null;plan.spare=plan.spare.filter(p=>p!==plan.arrW&&p!==plan.depW)}catch(e){}
+  plan={est:pick,short:fit?0:pick.total-S.budget,small:fam&&S.kids.some(k=>k!=='big'),fam,days:[{kind:'arrive'}],spare:pool.slice(mid),cur:0};try{const k0=[S.city,S.who,S.days,S.adults,(S.kids||[]).join(''),S.from,S.date,pick.tier,S.stay||''].join('|');window.__b0=window.__b0||{};if(!(S.must||[]).length)window.__b0[k0]={stay:pick.stayName,roomP:pick.roomP,hotel:pick.hotel,flight:pick.flight,total:pick.total};plan.b0=window.__b0[k0]||null}catch(e){}try{const x=window.__pkx||{};plan.arrW=x.arr||null;plan.depW=x.dep||null;plan.spare=plan.spare.filter(p=>p!==plan.arrW&&p!==plan.depW)}catch(e){}
   {/* 同一批景點，挑一個順序：樂園避開週末、休館日避開、遠的一日遊不排在抵達隔天以外的…只調順序不換景點 */
     const pick=pool.slice(0,mid),PARK=['disney','disneysea','disneyland','puroland','usj','hp','legoland','junglia','htb','ghibli'],FAR=['fuji','karuizawa','atami','kamakura','misaki','amanohashidate','shirakawa','biei','asahiyama','kumamoto','yufuin','htb','noboribetsu','kyoto','wakayama'];
     const dowOf=i=>new Date(addDays(S.date,i+1)+'T00:00:00Z').getUTCDay();
@@ -3504,7 +3519,7 @@ const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk
   const hol=x=>JPH.includes(x),md2=dayISO.slice(5);
   const closed=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1)))||md2>='12-29'||md2==='01-01';
   const clMon=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1))),clWed=dow===3&&!hol(dayISO);const clTue=(dow===2&&!hol(dayISO))||(dow===3&&hol(addDays(dayISO,-1))),clDate=CLDATE(p,dayISO);
-  const PCL=p.parts?p.parts.filter(q=>partClosed(q,dayISO)):[];const warn=PCL.length?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${PCL.map(q=>{const w=wishesOf(q)[0];return w?w[1]:String(q.name).split('＋')[0]}).join('、')}的休館日，建議取消別的勾選讓它換到別天，或按下面「這天換別的玩法」換掉。</div>`:offNote(p,dayISO)?`<div class="warn" style="margin:0 0 10px">${p.name.split('＋')[0].split('：')[0]}${offNote(p,dayISO)}</div>`:(p.cl==='mon'&&clMon)||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate||(p.clx&&p.clx(dayISO))?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${p.name.split('＋')[0]}的休館日，建議按下面「這天換別的玩法」換掉。</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館，建議按下面「這天換別的玩法」換掉。</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?(KR()?'韓國':'日本')+'國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
+  const PCL=p.parts?p.parts.filter(q=>partClosed(q,dayISO)):[];const warn=PCL.length?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${PCL.map(q=>{const w=wishesOf(q)[0];return w?w[1]:String(q.name).split('＋')[0]}).join('、')}${PCL.length===1?closeWord(PCL[0]):'的休館日'}，建議改出發日期，或<button type="button" class="mini lnk" data-jump="wishTop">回上面「這趟一定要去哪？」取消其中一個 ›</button></div>`:offNote(p,dayISO)?`<div class="warn" style="margin:0 0 10px">${closeName(p)}${offNote(p,dayISO).replace(/請把這個行程換到別天或換別的玩法。$/,'')}${closeTail(d)}</div>`:(p.cl==='mon'&&(p.clSoft?dow===1&&!hol(dayISO):clMon))||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate||(p.clx&&p.clx(dayISO))?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${closeName(p)}${closeWord(p)}。${closeTail(d)}</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館。${closeTail(d)}</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?(KR()?'韓國':'日本')+'國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
   const gm=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const noMap=t=>/^搭|^回|過去$|看夕陽|開園前|夜間表演|超級任天堂|^下午到|午餐|開園前|挑排隊|行動點餐|卡位|搭京王|出發|月台|大樹下|角色餐廳|展示大廳|尊享卡|下午挑|夜間表演|水上碰碰船|推車午睡|散步過去|兒童動物園/.test(t);
   const MEALRE=/^(午餐|晚餐|早餐|晚上|傍晚)/;const PS=(plan.small&&!park&&!p.merged&&wishesOf(p).length)?(()=>{const k=wishKeep(p).filter(sp=>!MEALRE.test(sp[0]));return [...k,...p.spots.filter(sp=>!k.includes(sp))]})():p.spots,KN=PS!==p.spots?wishKeep(p).filter(sp=>!MEALRE.test(sp[0])).length:0;const ADSW={kaiyukan:{1:['午餐：天保山 Market Place','海遊館旁邊的購物中心，裡面的「浪花美食橫丁」集合了大阪燒、章魚燒、串炸的老店，逛完水族館走過來 2 分鐘。','']},ueno:{1:['上野公園、國立科學博物館','動物園出來就是上野公園，不忍池、東照宮走一圈；想看展就去旁邊的國立科學博物館或東京國立博物館。','博物館和動物園都是週一休館。'],2:['阿美橫町逛街、吃晚餐','上野站到御徒町站的高架橋下，零食、藥妝、海鮮丼、立食居酒屋都有。','']}};const adultSwap0=(x,j)=>(!plan.fam&&!p.merged&&ADSW[p.id]&&ADSW[p.id][j])?ADSW[p.id][j]:x;const KOU=x=>{if(S.city==='沖繩'&&/古宇利/.test(x[0])&&!(p.parts||[p]).some(q=>q.id==='kouri')&&plan.days.some((e2,k)=>e2.p&&e2.p!==p&&((e2.p.parts||[e2.p]).some(q=>q.id==='kouri')||(k<i&&(e2.p.parts||[e2.p]).some(q=>q.spots.some(sp=>/古宇利/.test(sp[0]))))))){x=(p.parts||[p]).some(q=>q.id==='churaumi')?['翡翠海灘看夕陽','就在水族館所在的海洋博公園裡，從水族館走過去就到，不用再開車。','古宇利島已經排在別天，這天不重複去。']:['回名護吃晚餐','古宇利島已經排在別天，這天不重複去；樂園出來直接開車回名護市區吃晚餐。','']}return x};const adultSwap=(x,j)=>KOU(adultSwap0(x,j));const WK=(p.parts||[p]).flatMap(q=>wishesOf(q).length?wishKeep(q).map(sp=>sp[0]):[]);const OT=new Set(plan.days.filter(e2=>e2.p&&e2.p!==p).flatMap(e2=>(e2.p.parts||[e2.p]).filter(q=>q.id!==p.id&&wishesOf(q).length).flatMap(q=>wishKeep(q).map(sp=>String(sp[0]).replace(/（.*?）/g,'').trim()))));const OTW=p.merged?[]:plan.days.filter(e2=>e2.p&&e2.p!==p).flatMap(e2=>(e2.p.parts||[e2.p]).filter(q=>q.id!==p.id&&wishesOf(q).length).flatMap(q=>wishesOf(q).flatMap(w=>wparts(w[1])))).filter(k=>String(k).length>=3);const otHit=(x,j)=>!WK.includes(x[0])&&((j>0&&OT.has(String(x[0]).replace(/（.*?）/g,'').trim()))||(!/^搭|^回/.test(x[0])&&OTW.some(k=>String(x[0]).includes(k))));const skip0=(x,j)=>(dupSpot(p,x[0])&&!WK.includes(x[0]))||(!plan.fam&&j>0&&KIDRE.test(x[0])&&!WK.includes(x[0]))||(!plan.fam&&/不能單獨入場/.test(x[0]+x[1]+x[2]));const useOT=(()=>{let n=0,h=0;PS.forEach((x,j)=>{x=adultSwap(x,j);if(skip0(x,j))return;n++;if(otHit(x,j))h++});return n-h>=2})();const skipSp=(x,j)=>skip0(x,j)||(useOT&&otHit(x,j));const VIS=PS.map((x,j)=>skipSp(adultSwap(x,j),j)?-1:j).filter(j=>j>=0);const TV=VIS.length<PS.length&&!p.merged&&!park?({1:['10:00'],2:['10:00','14:00'],3:['09:30','13:00','16:00'],4:['09:00','11:30','14:00','傍晚']}[VIS.length]||times):null;try{if(TV&&p.id==='kaiyukan'&&kaiOpen(dayISO))TV[0]=kaiOpen(dayISO)}catch(e){}
@@ -3514,7 +3529,7 @@ const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk
   const ride=R[rk]?`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b>${isTYO()&&base==='nippori'?'日暮里到上野 JR 一站，接下來：':''}${esc(R[rk])}${R.tip&&base!=='maihama'?`<br><span style="color:var(--sub)">${esc(R.tip)}</span>`:''}<br><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看${C().mode==='driving'?'開車':'搭車'}路線 ›</a></div>`:`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看從${esc(stayName)}出發的搭車路線 ›</a></div>`;
   if(plan.small&&!park){s=s.filter(Boolean);s.splice(1,0,slot('11:30','午餐＋午睡（到 15:00 不排行程）','這 3 個半小時是留給小孩的：回飯店睡，或讓小孩在推車上睡、大人慢慢散步。小孩沒睡飽，下午一定鬧。','',1));s=s.slice(0,p.merged?99:Math.max(3,KN+1))}
   const shownT=(plan.small&&!park&&!p.merged)?TT.slice(0,Math.max(3,KN+1)-1):TT;const nz=v=>String(v).replace(/[\s　（）()]/g,'');const dispName=(p.merged||park)?p.name:(()=>{const ps=String(p.name).split('＋');const keep=ps.filter((k,ix)=>{if(ix===0)return true;const q=nz(k.replace(/一整天/,''));if(q.length<2)return true;return shownT.some(tt=>{const h=nz(tt);return h.includes(q.slice(0,2))||q.includes(h.slice(0,2))})});return keep.join('＋')})();
-  return head(AREA_IC[p.id],dispName,(p.parts?`${p.area}・兩區之間${C().mode==='driving'?'開車':'搭車'}約 ${HALFMIN[S.city]||25} 分・這天大約 ${Math.round(p.hours||dayHours(p.parts))} 小時`:`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+(isAutoDay(d)?'・系統推薦':''))+`<div class="wk dayimg" data-wk="${esc(wkKey(p.id))}"></div>`+warn+ride+seasonDay(p.id)+voiceCard(p.id)+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length&&isAutoDay(d)?`<button type="button" class="alt" data-act="swap">↻ 這天是系統推薦的，換一個</button>`:''}`;
+  return head(AREA_IC[p.id],dispName,(p.parts?`${p.area}・${String(p.area).split('＋').length>2?String(p.area).split('＋').length+' 區之間每段':'兩區之間'}${C().mode==='driving'?'開車':'搭車'}約 ${HALFMIN[S.city]||25} 分・這天大約 ${Math.round(p.hours||dayHours(p.parts))} 小時`:`${p.area}・整天在同一區${plan.small?'・小小孩慢慢玩':plan.fam?'・一天 2～3 個點':'・排滿一整天'}`)+(isAutoDay(d)?'・系統推薦':''))+`<div class="wk dayimg" data-wk="${esc(wkKey(p.id))}"></div>`+warn+ride+seasonDay(p.id)+voiceCard(p.id)+`<div class="slots">${s.join('')}</div>${dayEatBuy(p.id)}${plan.spare.length&&isAutoDay(d)?`<button type="button" class="alt" data-act="swap">↻ 這天是系統推薦的，換一個</button>`:''}`;
 }
 
 function qlinks(){
@@ -3557,10 +3572,10 @@ function baseOf(){return S.stay&&STAYS.some(x=>x.id===S.stay)?S.stay:recStay()}
 function recWhy(){const id=recStay(),r=STAYS.find(x=>x.id===id);if(!r)return'';
   const who=S.who==='family'?'帶小孩':S.who==='solo'?'一個人':'朋友出遊',b0=recStay0()===id;
   const ap=S.fo?(APN[S.fo[4]]||''):'',port=ap?`${ap}進出`:'機場進出';
-  const rk=stayRank(),me=rk.find(z=>z.x.id===id),nx=rk.find(z=>z.x.id!==id);const nm=x=>esc(x.name.replace(/（.*）/,''));
+  const rk=stayRank(),me=rk.find(z=>z.x.id===id),nx=rk.filter(z=>z.x.id!==id).sort((a,b)=>a.m.avg-b.m.avg)[0];const nm=x=>esc(x.name.replace(/（.*）/,''));
   const kidRe=/阿卡將|西松屋|奶粉|尿布|小孩|親子|推車|兒童/,good=(r.good.split(/[；，]/).find(g=>(b0||!/成田|羽田|機場|關西|新千歲|中部/.test(g))&&(S.who==='family'||!kidRe.test(g)))||r.good.split(/[；，]/).find(g=>S.who==='family'||!kidRe.test(g))||'');
   if(me){let cmp='';if(nx){const dm=me.m.avg-nx.m.avg,dp=stayP(r).med-stayP(nx.x).med;
-      cmp=dm>0?`（${nm(nx.x)}平均約 ${nx.m.avg} 分鐘稍近，但${b0?`${port}從${nm(r)}比較順`:dp<0?`每晚貴約 NT$${(-dp).toLocaleString()}`:'綜合房價和適合度比較不划算'}）`:`（第二名${nm(nx.x)}約 ${nx.m.avg} 分鐘${dp>0?`，每晚便宜約 NT$${dp.toLocaleString()}`:''}）`}
+      cmp=dm>0?`（${nm(nx.x)}平均約 ${nx.m.avg} 分鐘稍近，但${b0?`${port}從${nm(r)}比較順`:dp<0?`每晚貴約 NT$${(-dp).toLocaleString()}`:(nx.m.max>75&&nx.m.max>me.m.max?`最遠的那天單程要約 ${nx.m.max} 分鐘，${nm(r)}最遠只要約 ${me.m.max} 分鐘`:dp>0?`每晚便宜約 NT$${dp.toLocaleString()}、差距不大，綜合車程和進出機場還是${nm(r)}順`:`綜合進出機場還是${nm(r)}順`)}）`:`（其他區平均都比較遠，最近的是${nm(nx.x)}約 ${nx.m.avg} 分鐘${dp>0?`，每晚便宜約 NT$${dp.toLocaleString()}`:''}）`}
     return `依你這 ${me.m.n} 天排的景點算：建議住<b>${nm(r)}</b>，每天到景點單程平均約 <b>${me.m.avg} 分鐘</b>${cmp}。${good?(b0?`${who}、${port}也順：`:`${who}適合：`)+esc(good)+'。':''}`}
   return `建議住<b>${nm(r)}</b>：${who}${b0?`、${port}`:''}最順，${esc(good)}。`}
 function stayCard(){
@@ -3626,24 +3641,24 @@ function result(){
       <span class="tier">${esc(TIER[e.tier])}</span>
       <div class="total">${money(e.total)}</div>
       <div class="under">${plan.short?`超過預算 ${money(plan.short)}`:`預算內，還剩 ${money(S.budget-e.total)}`}</div>${lowerWhy()}
-      <div class="stack" role="img" aria-label="預算分配">${[e.flight,e.hotel,e.local].map((v,i)=>`<i style="width:${pc(v)};background:${CL[i]}"></i>`).join('')}<span class="mark" style="left:calc(${pc(S.budget)} - 1px)"></span></div>
+      <div class="stack" role="img" aria-label="預算分配">${[e.flight,e.hotel,e.local,e.tixT||0].map((v,i)=>v?`<i style="width:${pc(v)};background:${CL[i]||'#C9A227'}"></i>`:'').join('')}<span class="mark" style="left:calc(${pc(S.budget)} - 1px)"></span></div>
       <div class="legend">
         <div><span><span class="dot" style="background:${CL[0]}"></span>機票${e.realF?'（你查到的）':''}</span><span>${money(e.flight)}</span></div>
         <div><span><span class="dot" style="background:${CL[1]}"></span>住宿 ${e.nights} 晚${e.realH?'（你查到的）':'・'+roomLabel+(e.kn?`・福岡 ${e.nights-e.kn} 晚＋熊本 ${e.kn} 晚`:'')}</span><span>${money(e.hotel)}</span></div>
-        <div><span><span class="dot" style="background:${CL[2]}"></span>吃喝、交通、門票${C().car?'、租車':''}</span><span>${money(e.local)}</span></div>
+        <div><span><span class="dot" style="background:${CL[2]}"></span>吃喝、交通、零星小門票${C().car?'、租車':''}</span><span>${money(e.local)}</span></div>${e.tixT?`<div data-tixrow="1"><span><span class="dot" style="background:#C9A227"></span>你勾的景點門票</span><span>${money(e.tixT)}</span></div>`:''}
         <div><span><span class="dot" style="background:var(--red);width:3px"></span>你的預算</span><span>${money(S.budget)}</span></div>
       </div>
-      <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${e.air===v}">${l}<b>${money(e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">${l}<b>沒有</b><small>${e.F.name}沒有${l}直飛${S.city}</small></div>`).join('')}</div>
+      <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${e.air===v}">${l}<b>${money(e.air===v?e.seatP:e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">${l}<b>沒有</b><small>${e.F.name}沒有${l}直飛${S.city}</small></div>`).join('')}</div>
       <div class="why"><b>機票為什麼是這個價？</b><ul>
         <li>這是<b>每人來回</b>的價格，2027/1 平日在 Google 航班實查：${esc(e.F.note)}</li>
         <li>${S.city==='首爾'?'首爾 1 月是滑雪旺季，廉航來回約 9,000 起、傳統航空約 1 萬到 1 萬 5；廉航的託運行李要另外買。':KR()?'釜山比日本近，廉航平日來回常在 6,000～9,000 之間，但託運行李要另外買；傳統航空含行李約 1 萬 1～1 萬 3。':'大家常說的「日本來回 1 萬 5 上下」，就是傳統航空平日的行情；廉航便宜幾千塊，但託運行李要另外買。'}</li>
         <li>會比這裡貴的情況：寒暑假、過年、連假、週五去週日回，或是去回程分開買兩張單程票。</li>
         ${(pk=>pk?`<li><b style="color:var(--red)">你的日期碰到「${pk}」</b>，實際票價通常比這裡的平日行情高，訂票前先按上面「看今天票價」確認。</li>`:'')(peakOf(S.date,addDays(S.date,S.days-1)))}
-        ${S.fo?`<li>你選的${esc(S.fo[5])}是${S.fo[6]?'廉航':'傳統航空'}，所以用${e.air==='lcc'?'廉航':'傳統航空'}的來回價算，共 ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></li>`:''}
+        ${S.fo?`<li>你選的${esc(S.fo[5])}是${S.fo[6]?'廉航':'傳統航空'}，${e.seatBy?`用上面查到的${esc(e.seatBy)}來回價 ${money(e.seatP)} 算`:`所以用${e.air==='lcc'?'廉航':'傳統航空'}的來回價算`}，共 ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></li>`:''}
       </ul></div>
       <p class="note">${esc(e.air==="fsc"?TIER_NOTE[e.tier].replace("廉航＋","傳統航空＋"):TIER_NOTE[e.tier])}</p>
-      ${plan.short?`<div class="warn">${e.realF||e.realH?`用你查到的價格算，總共大約 <b>${money(e.total)}</b>。可以換便宜一點的航班或飯店、少玩一天，或預算再加一點。`:`最省的玩法也要大約 <b>${money(e.total)}</b>。可以少玩一天、避開連假和旺季，或預算再加一點。`}</div>`:''}
-      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${e.kn&&!e.realH?`${roomLabel} ×（${esc(e.stayName.replace(/（.*）/,''))} ${e.nights-e.kn} 晚 × ${money(e.roomP)} ＋ 熊本市區 ${e.kn} 晚 × ${money(e.roomPk)}），分兩段住、各用各的房價`:`${roomLabel} × ${e.nights} 晚 × ${money(e.roomP)}`}（${e.tier==='save'?'便宜價位':e.tier==='std'?'中間價位':'高價位'}，換住宿區會跟著變）<br>吃喝交通門票：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}${parkNote()}${tixLine(e)}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
+      ${plan.short?`<div class="warn">${e.realF||e.realH?`用你查到的價格算，總共大約 <b>${money(e.total)}</b>。可以換便宜一點的航班或飯店、少玩一天，或預算再加一點。`:(S.tier&&overInfo()&&overInfo().reasons.length?`照你選的「${TIER[e.tier]}」加上勾的景點，預估 <b>${money(e.total)}</b>，超出預算 ${money(plan.short)}。多出來的是：${overInfo().reasons.join('；')}。預算沒有幫你改。`:`最省的玩法也要大約 <b>${money(e.total)}</b>。可以少玩一天、避開連假和旺季，或預算再加一點。`)}</div>`:''}
+      <details><summary>這個數字怎麼算的？${e.realF||e.realH?'（有用你查到的價格）':'（行情估算，不是即時報價）'}</summary><p>機票：${e.seats} 人佔位 × ${money(e.seatP)}（${e.air==='lcc'?'廉航':'傳統航空'}）${e.laps?`＋${e.laps} 個嬰兒 × ${money(COST.lap)}`:''}<br>住宿：${e.kn&&!e.realH?`${roomLabel} ×（${esc(e.stayName.replace(/（.*）/,''))} ${e.nights-e.kn} 晚 × ${money(e.roomP)} ＋ 熊本市區 ${e.kn} 晚 × ${money(e.roomPk)}），分兩段住、各用各的房價`:`${roomLabel} × ${e.nights} 晚 × ${money(e.roomP)}`}（${e.tier==='save'?'便宜價位':e.tier==='std'?'中間價位':'高價位'}，換住宿區會跟著變）<br>吃喝交通：${e.adults} 個大人${e.kidsN?`＋${e.kidsN} 個小孩（算 6 成）`:''} × ${S.days} 天 × ${money(COST.day[e.tier]*C().dayF)}${C().car?`＋租車 ${S.days} 天 × ${money(C().car)}（含油錢、高速公路）`:''}${parkNote()}${tixLine(e)}<br>單價是一般行情，出發日的實際票價和房價，按上面機票時間、住哪裡旁邊的小連結看。</p></details>
     </div>
   </article>
   ${cityEatBuy()}
@@ -3936,8 +3951,8 @@ function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
 function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.city]||[]).filter(w=>all.some(p=>p.id===(fam?w[2]:w[3]))),P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>all.some(p=>p.id===id)));
   const must=S.must||[],mid=Math.max(1,S.days-2),n=wishIds().length,over=n-mid,canAdd=k=>{try{return packWith([...must,k]).ok}catch(e){return true}},AD=autoDays();
   const card=w=>{const id=fam?w[2]:w[3],on=must.includes(w[0]),day=dayOfId(id),full=!on&&!canAdd(w[0]);return `<button type="button" class="stc wsh${full?' wfull':''}" data-wish="${w[0]}" aria-pressed="${on}"${full?' aria-disabled="true"':''}><span class="wk" data-wk="${esc(WKI['W|'+S.city+'|'+w[0]]?'W|'+S.city+'|'+w[0]:wkKey(id))}" data-nocap="1"></span><span class="stt"><b>${on?'✓ ':''}${esc(w[1])}</b>${on?`<small>${wishWhere(w,day)}${on&&wishNoFee(w)?'・門票未計入':''}</small>`:''}</span></button>`};
-  return `<div class="card stylebar"><h2 class="sec" style="margin-top:0">這趟一定要去哪？</h2><p class="note" style="margin:0 0 10px">勾了就排進行程。樂園和郊外一日遊算一整天；市區景點大約半天，同一區的兩個會幫你排在同一天（上午一個、下午一個）。這趟有 <b style="color:var(--ink)">${mid} 個整天</b>${halfTxt()}${n?`；你勾了 ${n} 個`:''}。沒勾滿的天數會自動幫你排。</p><div class="chips" style="margin:0 0 10px"><button type="button" data-pace="easy" aria-pressed="${S.pace!=='tight'}">玩鬆一點（一天最多 2 個點）</button>${S.who==='family'?'':`<button type="button" data-pace="tight" aria-pressed="${S.pace==='tight'}">玩緊一點（一天最多 3 個點）</button>`}</div><p class="note" style="margin:-4px 0 10px;font-size:12px">${S.who==='family'?'親子行程一天最多排 2 個你勾的景點；沒勾景點時不受影響。':'只限制你勾的景點同一天最多幾個；沒勾景點時兩種一樣。'}</p><p style="display:none"></p>
-  ${window.__wFull&&window.__wFull.name?`<div class="warn" style="margin:0 0 10px">「${esc(window.__wFull.name)}」這趟排不下：${fullTxt(mid)}，也沒辦法跟別的景點併在同一天。${window.__wFull.tight?`<button type="button" class="mini lnk" data-pace="tight" data-padd="${esc(window.__wFull.key)}">改成玩緊一點就排得下 ›</button> `:''}<button type="button" class="mini lnk" data-go="1">多玩 ${window.__wFull.more} 天就排得下 ›</button> 或先點掉一個已經勾的。</div>`:''}${S.tier&&S.budget0&&S.budget>S.budget0?`<div class="warn" style="margin:0 0 10px">照你勾的地方，住宿改成${esc(String(plan.est.stayName).replace(/（.*）/,''))}比較順，那邊房價比較高：${TIER[plan.est.tier]}的預估變成 ${money(plan.est.total)}，總預算從 ${money(S.budget0)} 幫你調成 ${money(S.budget)}。想省一點，可以在下面「住哪裡？」換一區。</div>`:''}${window.__wCut&&window.__wCut.length?`<div class="warn" style="margin:0 0 10px">天數改短了，只有 ${mid} 天可以排，已經自動拿掉：${window.__wCut.map(esc).join('、')}。</div>`:''}
+  return `<div class="card stylebar" id="wishTop"><h2 class="sec" style="margin-top:0">這趟一定要去哪？</h2><p class="note" style="margin:0 0 10px">勾了就排進行程。樂園和郊外一日遊算一整天；市區景點大約半天，同一區的兩個會幫你排在同一天（上午一個、下午一個）。這趟有 <b style="color:var(--ink)">${mid} 個整天</b>${halfTxt()}${n?`；你勾了 ${n} 個`:''}。沒勾滿的天數會自動幫你排。</p><div class="chips" style="margin:0 0 10px"><button type="button" data-pace="easy" aria-pressed="${S.pace!=='tight'}">玩鬆一點（一天最多 2 個點）</button>${S.who==='family'?'':`<button type="button" data-pace="tight" aria-pressed="${S.pace==='tight'}">玩緊一點（一天最多 3 個點）</button>`}</div><p class="note" style="margin:-4px 0 10px;font-size:12px">${S.who==='family'?'親子行程一天最多排 2 個你勾的景點；沒勾景點時不受影響。':'只限制你勾的景點同一天最多幾個；沒勾景點時兩種一樣。'}</p><p style="display:none"></p>
+  ${window.__wFull&&window.__wFull.name?`<div class="warn" style="margin:0 0 10px">「${esc(window.__wFull.name)}」這趟排不下：${fullTxt(mid)}，也沒辦法跟別的景點併在同一天。${window.__wFull.tight?`<button type="button" class="mini lnk" data-pace="tight" data-padd="${esc(window.__wFull.key)}">改成玩緊一點就排得下 ›</button> `:''}<button type="button" class="mini lnk" data-go="1">多玩 ${window.__wFull.more} 天就排得下 ›</button> 或先點掉一個已經勾的。</div>`:''}${overNote()}${window.__wCut&&window.__wCut.length?`<div class="warn" style="margin:0 0 10px">天數改短了，只有 ${mid} 天可以排，已經自動拿掉：${window.__wCut.map(esc).join('、')}。</div>`:''}
   <div class="stg">${(()=>{const open=window.__wAll||must.length>6,on=W.filter(w=>must.includes(w[0])),off=W.filter(w=>!must.includes(w[0])),show=open?W:[...on,...off].slice(0,Math.max(6,on.length+(on.length%2)));return show.map(card).join('')+(show.length<W.length?`<button type="button" class="wmore" data-wmore="1">再看 ${W.length-show.length} 個熱門行程 ▾</button>`:'')})()}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>
   ${(MN=>MN.length?`<div class="autod"><b>怎麼排進去的</b>${MN.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'')(mergeNotes())}${!AD.length&&n?`<div class="autod"><b>系統推薦</b><span>這趟每一天都是你勾的，沒有系統幫你排的天數。</span></div>`:''}${AD.length?`<div class="autod"><b>${n?'其餘':'這'} ${AD.length} 天幫你排的（系統推薦，含餐廳、散步，不受上面「一天最多幾個」的限制）</b>${AD.map(([i,p])=>`<span>Day ${i+1}：${esc(String(p.name).replace(/一整天/,''))} <button type="button" class="mini lnk" data-swap="${esc(p.id)}">換一個 ›</button></span>`).join('')}</div>`:''}${P.length?`<p class="note" style="margin:12px 0 6px">幫你排的那幾天想偏哪種玩法？</p><div class="chips">${[['','都可以'],...P.map(x=>[x[0],x[1]])].map(([v,l])=>`<button type="button" data-style="${v}" aria-pressed="${(S.style||'')===v}">${l}</button>`).join('')}</div>`:''}</div>`}
 const gmq=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+' '+(C().bk||S.city))}`;
@@ -4017,7 +4032,7 @@ document.addEventListener('click',ev=>{
   else if(d.go!==undefined){step=+d.go;fromShare=false}
   else if(d.act==='back'){step=Math.max(0,step-1)}
   else if(d.day!==undefined){plan.cur=+d.day;savePlan();const y=window.scrollY;screen();window.scrollTo({top:y});return}
-  else if(d.act==='swap'){const day=plan.days[plan.cur];if(!isAutoDay(day))return;S.skip=[...(S.skip||[]),day.p.id];const P0=(S.who==='family'?POOL.family:POOL.adult)||[];if(S.skip.length>=P0.length-3)S.skip=[day.p.id];saved=null;build();plan.fresh=true;savePlan();save();{const y=window.scrollY;screen();window.scrollTo({top:y})}return;const n=plan.spare.shift();plan.spare.push(day.p);day.p=n;savePlan();const y=window.scrollY;screen();window.scrollTo({top:y});return}
+  else if(d.act==='swap'){const day=plan.days[plan.cur];if(!isAutoDay(day))return;const iso=addDays(S.date,plan.cur),used=new Set(plan.days.filter(x=>x.p).flatMap(x=>x.p.ids||[x.p.id]));let k=plan.spare.findIndex(n=>!used.has(n.id)&&!n.ids&&!(typeof partClosed==='function'&&partClosed(n,iso))&&!(typeof inPlanDup==='function'&&inPlanDup(String(n.name).split('＋')[0])));if(k<0)k=plan.spare.findIndex(n=>!used.has(n.id)&&!n.ids);if(k<0)return;const n=plan.spare.splice(k,1)[0];plan.spare.push(day.p);day.p=n;try{trimDupNames()}catch(e){}plan.fresh=true;savePlan();save();{const y=window.scrollY;screen();window.scrollTo({top:y})}return}
   else if(d.act==='real'){const f=+$('#realF').value||0,h=+$('#realH').value||0;S.real={key:tripKey(),f,h};const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;returned=false;save();screen();return}
   else if(d.act==='copy'){const t=shareText();const ok=()=>{$('#copyLbl').textContent='已複製 ✓'};try{navigator.clipboard.writeText(t).then(ok,()=>{$('#copyLbl').textContent='無法複製'})}catch(e){$('#copyLbl').textContent='無法複製'}return}
   else if(b.id==='goBtn'||b.id==='goBtn2'){

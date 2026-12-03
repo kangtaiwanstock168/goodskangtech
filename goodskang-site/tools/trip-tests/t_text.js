@@ -20,7 +20,7 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   const est=JSON.parse(E('JSON.stringify({tier:plan.est.tier,hotel:plan.est.hotel,rooms:plan.est.rooms,roomP:plan.est.roomP,nights:plan.est.nights,kn:plan.est.kn,roomPk:plan.est.roomPk,total:plan.est.total,budget:S.budget,pick:S.tier,short:plan.short,label:TIER[plan.est.tier],stay:plan.est.stayName,base:(STAYS.find(x=>x.id===baseOf())||{}).name})'));
   if(est.pick!==tierPick)fails.push(`${tag} 記下的玩法 ${est.pick} 不是點的 ${tierPick}`);
   if(est.tier!==tierPick)fails.push(`${tag} 點的是 ${tierPick}，行程卻用 ${est.tier}（${est.label}）`);
-  if(est.total>est.budget)fails.push(`${tag} 預估 ${est.total} 超過預算 ${est.budget}`);
+  if(est.total>est.budget&&!(set.length&&d.querySelector('[data-over]')))fails.push(`${tag} 預估 ${est.total} 超過預算 ${est.budget}，畫面沒有照實寫超出`);
   if(est.stay!==est.base)fails.push(`${tag} 預估用的住宿「${est.stay}」不是推薦／選的「${est.base}」`);
   if(Math.abs(est.hotel-est.rooms*((est.nights-est.kn)*est.roomP+est.kn*est.roomPk))>1)fails.push(`${tag} 住宿總額 ${est.hotel} ≠ 間數×晚數×單價`);
   const stayTxt=(d.querySelector('.card.stay')||{textContent:''}).textContent;if(!stayTxt.includes('NT$ '+Math.round(est.roomP).toLocaleString('en-US')))fails.push(`${tag} 住哪裡卡片沒有寫預估用的單價 ${Math.round(est.roomP)}`);

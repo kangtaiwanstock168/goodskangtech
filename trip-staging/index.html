@@ -2045,7 +2045,7 @@ const VSRC={g:'Google 地圖評論',y:'YouTube 留言',o:'官網'};
 /* 行程 id → 必去清單的 key（VOICE 用必去清單的 key 當索引） */
 function voiceOf(pid){const fam=S.who==='family',L=WISH[S.city]||[],w=L.find(x=>(fam?x[2]:x[3])===pid)||L.find(x=>x[2]===pid||x[3]===pid);return w?VOICE[S.city+'|'+w[0]]:null}
 function voiceCard(pid){let V=null;try{V=voiceOf(pid)}catch(e){}if(!V)return'';
-  return `<details class="voice" open><summary><b>${V.h?'現在的狀況和去過的人怎麼說':'去過的人怎麼說'}</b><span>${V.v.length} 則重點</span></summary>${V.h?`<p class="vhead">${esc(V.h)}</p>`:''}<ul>${V.v.map(x=>`<li><i class="vs ${x[0]}">${VSRC[x[0]]}</i>${esc(x[1])}</li>`).join('')}</ul><p class="vfoot">2026/12/1 看 Google 地圖評論、YouTube 旅遊影片留言${V.h?'、官網和新聞報導':''}整理的；評論和留言是旅客個人經驗，價格、時間以官方為準。<a href="${esc("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(V.q))}" target="_blank" rel="noopener">自己看 Google 地圖上的評論 ›</a></p></details>`}
+  return `<details class="voice" open><summary><b>${V.h?'現在的狀況和去過的人怎麼說':'去過的人怎麼說'}</b><span>${V.v.length} 則重點</span></summary>${V.h?`<p class="vhead">${esc(V.h)}</p>`:''}<ul>${V.v.map(x=>`<li><i class="vs ${x[0]}">${VSRC[x[0]]}</i>${esc(x[1])}</li>`).join('')}</ul><p class="vfoot">${V.v.every(x=>x[0]==='o'||x[0]==='n')?'2026/12/3 開官網看的；價格、時間之後可能調整，以官方最新公告為準。':`2026/12/1 看 Google 地圖評論、YouTube 旅遊影片留言${V.h?'、官網和新聞報導':''}整理的；評論和留言是旅客個人經驗，價格、時間以官方為準。`}<a href="${esc("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(V.q))}" target="_blank" rel="noopener">自己看 Google 地圖上的評論 ›</a></p></details>`}
 
 /* ===== 2026-12-01 第二輪：JUNGLIA 現況（官網用瀏覽器實際看過＋新聞＋Google 評論＋YouTube 留言），其餘景點補 Google 評論 ===== */
 VSRC.o='官網';VSRC.n='新聞報導';
@@ -2944,7 +2944,7 @@ function depWord(){try{if(S.fb){const h=+S.fb[1].slice(0,2);return h<12?'早上'
 function dupSpot(p,title){try{for(const d of plan.days){const q=d.p;if(!q||q===p||q.id===p.id)continue;const ks=String(q.name).replace(/一整天|（.*?）/g,'').split(/[＋・、\/]/).map(x=>x.trim().replace(/一日遊$|市區$/,'')).filter(x=>x.length>=3);if(ks.some(k=>String(title).includes(k)))return true}}catch(e){}return false}
 /* ---------- 獨旅／朋友：畫面上不出現小孩、親子的句子（景點名稱和必去清單的名字不動） ---------- */
 const KIDRE=/小小孩|小孩|小朋友|孩子|親子|兒童|幼兒|嬰兒|寶寶|推車|尿布|哺乳|奶粉|學齡前|帶小|中小學生|小學生|中學生以下|未滿\s*\d+\s*歲|\d+\s*歲以下|\d+\s*～\s*\d+\s*歲/;
-function adultText(t){if(!KIDRE.test(t))return t;return t.split(/(?<=[。！？])/).map(sen=>{if(!KIDRE.test(sen))return sen;const end=(sen.match(/[。！？]$/)||[''])[0];const parts=sen.replace(/[。！？]$/,'').split(/(?<=[；;])/).map(seg=>{if(!KIDRE.test(seg))return seg;const e2=(seg.match(/[；;]$/)||[''])[0];const tk=seg.replace(/[；;]$/,'').split(/([，,、])/);let out='';for(let i=0;i<tk.length;i+=2){if(KIDRE.test(tk[i]))continue;out+=(out?(tk[i-1]||'，'):'')+tk[i]}return out.trim()?out+e2:''}).filter(Boolean);if(!parts.length)return '';let r=parts.join('').replace(/[；;]$/,'');return r?r+end:''}).join('')}
+function adultText(t){if(!KIDRE.test(t))return t;return t.split(/(?<=[。！？])/).map(sen=>{if(!KIDRE.test(sen))return sen;const end=(sen.match(/[。！？]$/)||[''])[0];const parts=sen.replace(/[。！？]$/,'').split(/(?<=[；;])/).map(seg=>{if(!KIDRE.test(seg))return seg;const e2=(seg.match(/[；;]$/)||[''])[0];const tk=seg.replace(/[；;]$/,'').split(/([，、]|,(?!\d))/);let out='';for(let i=0;i<tk.length;i+=2){if(KIDRE.test(tk[i]))continue;out+=(out?(tk[i-1]||'，'):'')+tk[i]}return out.trim()?out+e2:''}).filter(Boolean);if(!parts.length)return '';let r=parts.join('').replace(/[；;]$/,'');return r?r+end:''}).join('')}
 function adultSweep(){try{if(S.who==='family')return;const app=document.getElementById('app');if(!app||!app.querySelector('.dock,.tabs,.stylebar,[data-view]'))return;const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);for(const n of L){const v=n.nodeValue;if(!v||!KIDRE.test(v))continue;const pe=n.parentElement;if(!pe||pe.closest('script,style,input,textarea,[data-who],[data-kid],.wsh,h1,h2,h3,.sth'))continue;const nv=adultText(v);if(nv===v)continue;if(nv.trim()){n.nodeValue=nv}else{n.nodeValue='';let e=pe;while(e&&e!==app&&!e.textContent.trim()&&!e.querySelector('img,svg,input,button')){const up=e.parentElement;e.remove();e=up}}}}catch(e){}}
 try{new MutationObserver(()=>{if(window.__asw)return;window.__asw=1;Promise.resolve().then(()=>{try{adultSweep()}finally{window.__asw=0}})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 
@@ -3092,7 +3092,7 @@ CT['首爾']={kr:1,code:'SEL',air:'SEL',roma:'SEOUL',tag:'景福宮・明洞・�
   ST('hon','弘大','$$',2300,2900,4200,'機場快線普通車直達（仁川約 55 分鐘、金浦約 15 分鐘），不用轉車；咖啡廳、餐廳、夜生活最多，地鐵 2 號線去明洞、東大門、聖水洞都方便','去江南、蠶室要 40～50 分鐘；週末晚上街上很吵','朋友出遊、愛逛街吃宵夜，或搭很早、很晚的班機'),
   ST('ddm','東大門','$',1700,2500,3300,'房價最便宜的一區；2、4、5 號線交會，去明洞 8 分鐘、聖水洞 11 分鐘、蠶室 21 分鐘，東西兩邊都不遠','周邊是批發商場，白天亂、晚上有些路段比較暗','想省住宿費，或要去廣藏市場、東大門批發'),
   ST('gan','江南','$$$',3400,3900,4500,'去 COEX 6 分鐘、樂天世界 12 分鐘；往愛寶樂園的巴士在江南站搭；飯店新、房間比較大','去景福宮、弘大要 40 分鐘以上；房價最貴','帶小孩主要玩樂天世界、愛寶樂園，或要逛狎鷗亭、新沙洞')],
- bases:{myd:'서울 명동역',hon:'서울 홍대입구역',ddm:'서울 동대문역사문화공원역',gan:'서울 강남역'},
+ bases:{myd:'首爾 明洞站',hon:'首爾 弘大入口站',ddm:'首爾 東大門歷史文化公園站',gan:'首爾 江南站'},
  dest:{gyeongbok:'경복궁',myeongdong:'명동거리',hongdae:'홍대입구역',seongsu:'올리브영N 성수',coex:'별마당 도서관',lotteworld:'롯데월드 어드벤처',everland:'에버랜드',nami:'남이섬',ddp:'동대문디자인플라자',hangang:'더현대 서울',medbeauty:'PPEUM GLOBAL CLINIC MYEONGDONG'},
  route:{
   gyeongbok:R4('地鐵 4 號線到忠武路轉 3 號線到景福宮站，約 18 分','地鐵 2 號線轉 3 號線到景福宮站，約 27 分','地鐵 5 號線到光化門站再走過去，約 23 分','地鐵 2 號線到教大轉 3 號線到景福宮站，約 42 分'),
@@ -3153,7 +3153,7 @@ Object.assign(WKI,{'H|首爾':'e:Gyeongbokgung','首爾|gyeongbok':'e:Gyeongbokg
 WKFOOD['首爾']='e:Samgyeopsal';
 Object.assign(VOICE,{
 '首爾|gyeongbok':{q:'경복궁',v:[['o','官網：每週二休宮；11～2 月 09:00～17:00（16:00 停止入場），3～5 月、9～10 月到 18:00，6～8 月到 18:30。'],['o','官網：四大宮加宗廟的通票 ₩6,000，買了 6 個月內有效（不含昌德宮後苑）。']]},
-'首爾|myeongdong':{q:'남산서울타워',v:[['o','N 首爾塔官網：展望台大人（13 歲以上）₩29,000、3～12 歲 ₩23,000，36 個月以下免費。']]},
+'首爾|myeongdong':{q:'남산서울타워',v:[['o','N 首爾塔官網：展望台大人（13 歲以上）₩29,000。']]},
 '首爾|lotteworld':{q:'롯데월드 어드벤처',v:[['o','官網：1 日券大人 ₩67,000、青少年 ₩58,000、兒童 ₩50,000；After4（下午 4 點後入場）大人 ₩55,000。'],['o','官網：票包含民俗博物館（最後入場 18:00）；不能用手機截圖入場。']]},
 '首爾|everland':{q:'에버랜드',v:[['o','官網 2026/9/4 公告：10/6 起調漲，大人 10 月 ₩71,000、11 月 ₩65,000、12 月 ₩55,000，每個月不同。']]},
 '首爾|nami':{q:'남이섬',v:[['o','官網：入場費含來回船票，一般 ₩19,000、國高中生和 70 歲以上 ₩16,000、36 個月～小學生 ₩13,000；全年無休。']]},

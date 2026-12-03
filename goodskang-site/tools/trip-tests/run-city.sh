@@ -1,5 +1,5 @@
 #!/bin/bash
-# 跑一個城市的七組測試（名稱一致：勾的景點要用同一個名字出現在時間軸、時數與空檔、必去卡片一致性、預算一致、身分／時間順序／休館日、同一區的日子要連在一起、文字品質：獨旅不出現小孩字樣／景點不重複／回程說法／玩法與住宿金額一致）。任何一項失敗回傳非 0。
+# 跑一個城市的九組測試（開館與門票：開館前／停止入場後不排、休館日有警告、門票大人小孩加總與「門票未計入」；回歸：道頓堀黑門不重複、大人不排樂高、併天說明、系統推薦與換一個、沖繩北谷恩納、住宿單價、預算進位、獨旅不列兒童票；名稱一致：勾的景點要用同一個名字出現在時間軸、時數與空檔、必去卡片一致性、預算一致、身分／時間順序／休館日、同一區的日子要連在一起、文字品質：獨旅不出現小孩字樣／景點不重複／回程說法／玩法與住宿金額一致）。任何一項失敗回傳非 0。
 # 用法：TRIP_HTML=/絕對路徑/index.html bash run-city.sh 沖繩
 T="$(cd "$(dirname "$0")" && pwd)"; c="$1"; rc=0
 for w in solo friends family; do
@@ -11,5 +11,7 @@ CITIES=$c node --max-old-space-size=3500 "$T/t_geo.js" 2>&1 | grep -E '^\{|^FAIL
 CITIES=$c node --max-old-space-size=3500 "$T/t_text.js" 2>/dev/null | grep -E '^\{|^FAIL|Error|Cannot find' | sed "s/^/文字品質 $c /"; [ "${PIPESTATUS[0]}" != "0" ] && rc=1
 CITIES=$c node --max-old-space-size=3000 "$T/t_hours.js" 2>/dev/null | grep -E '^\{|^FAIL|Error|Cannot find' | sed "s/^/時數與空檔 $c /"; [ "${PIPESTATUS[0]}" != "0" ] && rc=1
 CITIES=$c node --max-old-space-size=3000 "$T/t_name.js" 2>/dev/null | grep -E '^\{|^FAIL|Error|Cannot find' | sed "s/^/名稱一致 $c /"; [ "${PIPESTATUS[0]}" != "0" ] && rc=1
+CITIES=$c node --max-old-space-size=3000 "$T/t_open.js" 2>/dev/null | grep -E '^\{|^FAIL|Error|Cannot find' | sed "s/^/開館與門票 $c /"; [ "${PIPESTATUS[0]}" != "0" ] && rc=1
+CITIES=$c node --max-old-space-size=3000 "$T/t_keep.js" 2>/dev/null | grep -E '^\{|^FAIL|Error|Cannot find' | sed "s/^/回歸八項 $c /"; [ "${PIPESTATUS[0]}" != "0" ] && rc=1
 [ $rc = 0 ] && echo "$c 全部通過" || echo "$c 有不一致，擋下"
 exit $rc

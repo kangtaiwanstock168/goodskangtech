@@ -1,5 +1,5 @@
 [build]
-  command = "node build.js"
+  command = "node tools/trip-tests/verify-stamp.js && node build.js"   # 先核對旅遊 App 是通過自動測試的版本，不是就不部署
   publish = "dist"
   functions = "netlify/functions"
   # 只有 goodskang-site/ 裡有東西改才重建;kdh-site 的 commit 不再讓這個站白跑一次(每次部署 15 點)

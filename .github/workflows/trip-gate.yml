@@ -25,7 +25,7 @@ jobs:
           node-version: 22
       - name: 安裝 jsdom
         run: cd goodskang-site/tools/trip-tests && npm init -y >/dev/null && npm i jsdom@31.0.1 --no-audit --no-fund
-      - name: 三組測試（${{ matrix.city }}）
+      - name: 四組測試（${{ matrix.city }}）
         run: TRIP_HTML="$GITHUB_WORKSPACE/trip-staging/index.html" bash goodskang-site/tools/trip-tests/run-city.sh "${{ matrix.city }}"
   publish:
     needs: test

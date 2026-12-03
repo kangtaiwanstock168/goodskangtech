@@ -3120,7 +3120,7 @@ const OPENT=[
  [/^COEX 星空圖書館/,630,1290,'COEX 商場 10:30～22:00；免費'],
  [/^海遊館$/,0,0,'']
 ];
-function openOf(title,iso){const r=OPENT.find(r=>r[0].test(String(title)));if(!r||!r[3])return null;const mo=+String(iso||'2027-01-15').slice(5,7);return{open:r[1],last:typeof r[2]==='function'?r[2](mo):r[2],txt:r[3]}}
+function openOf(title,iso){if(/^(搭車去|開車去|搭團體巴士)/.test(String(arguments[0])))return null;const r=OPENT.find(r=>r[0].test(String(title)));if(!r||!r[3])return null;const mo=+String(iso||'2027-01-15').slice(5,7);return{open:r[1],last:typeof r[2]==='function'?r[2](mo):r[2],txt:r[3]}}
 function openFix(title,tm,iso){try{if(TR_RE.test(String(title)))return tm;const m0=/^(\d\d):(\d\d)$/.exec(String(tm));if(m0&&iso){let ex=0;for(const r of OUT_OPEN)if(r[0].test(String(title)))ex=Math.max(ex,r[1](iso));if(ex&&(+m0[1]*60+ +m0[2])<ex)tm=String(Math.floor(ex/60)).padStart(2,'0')+':'+String(ex%60).padStart(2,'0')}const o=openOf(title,iso),m=/^(\d\d):(\d\d)$/.exec(String(tm));if(!o||!m)return tm;const v=+m[1]*60+ +m[2];if(v<o.open)return String(Math.floor(o.open/60)).padStart(2,'0')+':'+String(o.open%60).padStart(2,'0');return tm}catch(e){return tm}}
 function openTip(title,iso){const o=openOf(title,iso);return o?`開館時間（官網 2026/12/3 查）：${o.txt}。`:''}
 const HOLJP=['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'];

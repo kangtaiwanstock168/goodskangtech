@@ -49,7 +49,8 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
    for(const [pn,wn] of cl){if(!wn)continue;const cand=wn.split(/[・、＋]/).map(x=>x.replace(/（.*$/,'').trim()).filter(Boolean);if(!cand.some(x=>wt.includes(x)))fails.push(`${tag} Day ${i+1}（${iso}）休館警告沒有用勾選的名稱「${wn}」（警告：${wt.slice(0,60)}）`)}
   }
   // ⑪ 算進去的票，一定要是行程卡片上有排的那一格
-  for(const it of (tx.list||[])){const st=String(it[4]||'').replace(/（.*?）/g,'');if(!st)continue;if(!allH.some(h=>h.includes(st)||st.includes(h)||h.replace(/^你勾的：/,'').includes(st.slice(0,6))))fails.push(`${tag} 門票算了「${it[0]}」，但行程卡片上沒有排「${st}」這一格`)}
+  for(const af of d.querySelectorAll('[data-autofee][data-src]')){const src=af.dataset.src;if(!src)continue;if(/^(搭車去|開車去|開車回|搭車回|搭團體巴士)/.test(src))fails.push(`${tag} 明細提醒的票價是從交通格「${src}」比對來的`)}
+  for(const it of (tx.list||[])){const st=String(it[4]||'').replace(/（.*?）/g,'');if(!st)continue;if(/^(搭車去|開車去|開車回|搭車回|搭團體巴士)/.test(st))fails.push(`${tag} 門票「${it[0]}」是從交通格「${st}」比對來的`);if(!allH.some(h=>h.includes(st)||st.includes(h)||h.replace(/^你勾的：/,'').includes(st.slice(0,6))))fails.push(`${tag} 門票算了「${it[0]}」，但行程卡片上沒有排「${st}」這一格`)}
 
  }
  // ⑧ 推薦住宿區＝被選起來的卡＝計價用的每晚價（換一個兩顆按鈕、勾選、取消之後都要成立）

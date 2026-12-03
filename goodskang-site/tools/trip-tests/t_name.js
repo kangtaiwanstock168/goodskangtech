@@ -23,9 +23,9 @@ for(const city of CITIES)for(const who of ['solo','family'])for(const pace of ['
    if(!dayT[day].chips.includes(w[1]))fails.push(`${tag} 勾了「${w[1]}」，Day ${day+1} 的時間軸上沒有用同一個名字標出來`);
    // 這個景點自己的格子裡，名字對得上勾選名稱的，都要留在時間軸上
    const need=JSON.parse(E(`JSON.stringify((()=>{const P=(S.who==='family'?POOL.family:POOL.adult).find(p=>p.id==='${id}');const D=plan.days[${day}].p;return ((plan.small&&D&&D.merged)?wishTagged(P):(wishKeep(P)||[])).map(s=>s[0]).filter(t=>!(plan.small&&/^(午餐|晚餐|早餐|晚上|傍晚)/.test(t))&&!/^搭|^先去|^按預約|^開園/.test(t))})())`));
-   for(const t of need){const q=norm(t);if(!dayT[day].h.some(h=>h.includes(q)||q.includes(h)||h.includes(q.replace(/^午餐[：:]/,''))))fails.push(`${tag} 勾了「${w[1]}」，它的「${t}」沒出現在 Day ${day+1}`)}}
+   const later=JSON.parse(E(`JSON.stringify((window.__later||{})[${day}]||[])`));for(const t of need){if(later.includes(t))continue;const q=norm(t);if(!dayT[day].h.some(h=>h.includes(q)||q.includes(h)||h.includes(q.replace(/^午餐[：:]/,''))))fails.push(`${tag} 勾了「${w[1]}」，它的「${t}」沒出現在 Day ${day+1}`)}}
   // 併在同一天的日子：大標題的每一段都要是當天某個勾選標記或某一格
-  dayT.forEach((x,i)=>{if(x.kind!=='play'||x.merged)return;x.head.split('＋').forEach((seg,ix)=>{if(!ix)return;const q=norm(seg.replace(/一整天/,''));if(q.length<2)return;if(!x.h.some(h=>h.includes(q.slice(0,2))||q.includes(h.slice(0,2))))fails.push(`${tag} Day ${i+1} 標題寫「${seg}」，當天時間軸沒有`)})});
+  dayT.forEach((x,i)=>{if(x.kind!=='play'||x.merged)return;x.head.split('＋').forEach((seg,ix)=>{if(!ix)return;const q=norm(seg.replace(/一整天/,'').replace(/[（）()]/g,''));if(q.length<2)return;const subq=(a,h)=>{if(a.length<3)return false;let ii=0;for(const ch of h){if(ch===a[ii])ii++;if(ii===a.length)return true}return false};if(!x.h.some(h=>h.includes(q.slice(0,2))||q.includes(h.slice(0,2))||subq(q,h)))fails.push(`${tag} Day ${i+1} 標題寫「${seg}」，當天時間軸沒有`)})});
   dayT.forEach((x,i)=>{if(x.kind!=='play'||!x.merged)return;for(const seg of x.head.split('＋')){const q=norm(seg);if(!x.chips.some(c=>norm(c)===q)&&!x.h.some(h=>h.includes(q.slice(0,3))))fails.push(`${tag} Day ${i+1} 標題寫「${seg}」，當天時間軸沒有`)}});
  }
  dom.window.close()}

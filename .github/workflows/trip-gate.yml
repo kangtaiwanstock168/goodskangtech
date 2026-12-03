@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: 安裝 jsdom
         run: cd goodskang-site/tools/trip-tests && npm init -y >/dev/null && npm i jsdom@31.0.1 --no-audit --no-fund
       - name: 三組測試（${{ matrix.city }}）

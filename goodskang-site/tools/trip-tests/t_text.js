@@ -1,7 +1,7 @@
 // 文字品質測試：①獨旅／朋友整個 App 不出現小孩、親子字樣 ②同一景點不在不同天重複 ③回家那天的說法跟起飛時間一致 ④選的玩法、住宿單價、住宿總額三者一致
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const src=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8').replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
-const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,釜山').split(',');
+const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山').split(',');
 const KID=/小小孩|小孩|小朋友|孩子|親子|兒童|幼兒|嬰兒|寶寶|推車|尿布|哺乳|奶粉|學齡前|中小學生|小學生|未滿\s*\d+\s*歲|\d+\s*歲以下|\d+\s*～\s*\d+\s*歲|不能單獨入場/;const GEN2=/一番街|午餐|晚餐|早餐|早午餐|商店街|動物園|水族館|博物館|美術館|公園散步|購物中心|溫泉街|展望台|伴手禮|吃第一餐|飯店附近|行李|機場|起飛|抵達|入住|休息|住宿附近|住的地方/g;const share=(a,b)=>{a=a.replace(GEN2,'|');b=b.replace(GEN2,'#');for(let i=0;i+3<=a.length;i++){const t=a.slice(i,i+3);if(/[|\s＋・、，。：（）0-9:]/.test(t))continue;if(b.includes(t))return t}return ''};
 const GENERIC=/午餐|晚餐|早餐|入住|休息|機場|飯店|回市區|出發|抵達|自由|逛街|買伴手禮|午睡|吃第一餐|退房|打包/;
 let n=0;const fails=[];const tick=()=>new Promise(r=>setTimeout(r,0));

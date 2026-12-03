@@ -1,7 +1,7 @@
 // 地理順序測試：同一區的日子必須連在一起（除非休館日把它們拆開）。每城市 × 身分 × 勾選組合
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const src=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8').replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
-const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,釜山').split(',');let n=0,fails=[];
+const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山').split(',');let n=0,fails=[];
 for(const city of CITIES)for(const who of ['solo','family']){
  const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;const c=s=>{const e=d.querySelector(s);if(e)e.click()};
  c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector('[data-cal="2027-01-13"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-13"]');c('[data-cal="2027-01-18"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');d.querySelectorAll('[data-budget]')[1].click();

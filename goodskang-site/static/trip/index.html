@@ -2591,7 +2591,7 @@ const SEASON_PICK={
  [[12,1],'海雲台燈節、光復路聖誕樹節','沙灘和龜南路、南浦洞光復路整條點燈，通常 12 月到隔年 1 月。','해운대 빛축제',['haeundae','nampo']]]};
 function seasonPicks(pid){const L=SEASON_PICK[S.city]||[],m=MON();return L.filter(x=>x[0].includes(m)&&(!pid||x[4].includes(pid)))}
 const spLink=x=>x[3]?`<a href="${gmq(x[3])}" target="_blank" rel="noopener">在地圖上看 ›</a>`:'';
-function seasonDay(pid){const L=seasonPicks(pid);return L.length?`<div class="seasp"><b>${MON()} 月限定・這天順路</b>${L.map(x=>`<p><strong>${esc(x[1])}</strong>${esc(x[2])} ${spLink(x)}</p>`).join('')}</div>`:''}
+function seasonDay(pid){const L=seasonPicks(pid);return L.length?`<div class="seasp"><b>${MON()} 月限定・這天順路</b>${L.map(x=>`<p><strong>${esc(x[1])}</strong>${esc(plan&&plan.fam?x[2]:String(x[2]).replace(/[，；、]\s*小小孩[^。；]*/g,''))} ${spLink(x)}</p>`).join('')}</div>`:''}
 function seasonList(){const L=seasonPicks();if(!L.length)return'';const days=plan&&plan.days||[];return `<div class="seasl"><b>${MON()} 月限定</b>${L.map(x=>{const i=days.findIndex(d=>d.p&&x[4].includes(d.p.id));return `<p><strong>${esc(x[1])}</strong>${esc(x[2])} ${i>=0?`<button type="button" class="lk" data-sday="${i}">已排在 Day ${i+1}，點了去看 ›</button>`:spLink(x)}</p>`}).join('')}<p class="note" style="margin:6px 0 0;font-size:12px">花期和活動日期是歷年的時間，每年會差幾天，出發前再查一次當年公告。</p></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sday]');if(!b||!plan)return;plan.cur=+b.dataset.sday;try{savePlan()}catch(_){}screen();const t=document.getElementById('dayTop');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 

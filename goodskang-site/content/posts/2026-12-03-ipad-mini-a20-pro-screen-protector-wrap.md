@@ -1,18 +1,32 @@
 ---
-title: iPad mini A20 Pro 裸機用出刮痕，小豪包膜店長研判傷在抗反射塗層，阿康建議常裸機拿的人先包膜
-seo_title: iPad mini A20 Pro 保護貼與包膜實測：裸機刮傷原因、亮面貼畫質差異
+title: iPad mini 8 保護貼與包膜實測：亮面貼看黑畫面只差一點，阿康建議常裸機拿的人先包膜
+seo_title: iPad mini 8 保護貼怎麼選？亮面、霧面、包膜實測，mini 7 的貼能不能用
 date: 2026-12-03
 category: 科技新聞
-tags: iPad mini A20 Pro, iPad mini 8, iPad mini 保護貼, 包膜, 抗反射塗層, OLED, 小豪包膜
+tags: iPad mini 8 保護貼, iPad mini 8, iPad mini A20 Pro, iPad mini 保護貼, 包膜, 奈米紋理, 小豪包膜
 youtube: https://www.youtube.com/watch?v=Tjax5FmB0r0
 cover: /img/ipm-film-cover.jpg
 stats: NT$22,900｜Wi-Fi 128GB 起價; 5.4 公釐｜比上一代薄 0.9 公釐; 255 公克｜比上一代輕 38 公克; NT$2,590｜原廠聰穎雙面夾
-summary: iPad mini A20 Pro 剪輯機裸用出現刮痕，小豪包膜店長研判傷在抗反射塗層；阿康實測包膜後機身好抓、手汗較不沾，亮面保護貼看黑畫面略有差別，他認為不影響使用。
+summary: iPad mini 8（A20 Pro）保護貼要買 8.5 吋專用，mini 7、mini 6 的 8.3 吋貼不能沿用。阿康實測亮面保護貼看黑畫面只差一點、不影響使用；常裸機拿在手上的人，建議先做機身包膜。
 ---
 
-Apple 台灣官網 Wi-Fi 128GB 起價 NT$22,900 的 iPad mini A20 Pro 換上 8.5 吋 OLED、機身薄到 5.4 公釐，阿康團隊剪輯的那台裸機用了一段時間，螢幕就出現明顯刮痕，小豪包膜台中文心秀泰店店長研判傷在螢幕表面的抗反射塗層。阿康的結論是：習慣不裝殼、直接拿在手上的人，機身包膜最該先做；亮面保護貼看白畫面幾乎沒差，黑畫面會看出一點分別，他覺得不影響使用。
+iPad mini 8 保護貼要先認尺寸：Apple 台灣官網 Wi-Fi 128GB 起價 NT$22,900 的 iPad mini 8（A20 Pro）換上 8.5 吋 OLED、機身薄到 5.4 公釐，阿康團隊剪輯的那台裸機用了一段時間，螢幕就出現明顯刮痕，小豪包膜台中文心秀泰店店長研判傷在螢幕表面的抗反射塗層。阿康的結論是：習慣不裝殼、直接拿在手上的人，機身包膜最該先做；亮面保護貼看白畫面幾乎沒差，黑畫面會看出一點分別，他覺得不影響使用。
 
 這一代起價比上一代 iPad mini（A17 Pro）的 NT$16,900 貴 NT$6,000，多出來的錢比一支 NT$4,390 的 Apple Pencil Pro 還多。阿康在影片裡說拍攝當天是 12 月 1 日，他帶著兩台同款 iPad mini 到門市，一台給店家包膜，另一台維持裸機當對照。
+
+## iPad mini 8 保護貼怎麼選？先看這 4 點
+
+1. **買 8.5 吋 iPad mini 8（A20 Pro）專用款**：Apple 規格頁列出 iPad mini（第 6 代）和 iPad mini（A17 Pro）都是 8.3 吋、機身寬 134.8 公釐；iPad mini 8 是 8.5 吋、寬 132.6 公釐，邊框窄了 24%，前相機也改成橫向。尺寸和開孔都不同，mini 6、mini 7 的保護貼不能沿用。
+2. **想保住 OLED 色彩，選亮面（透明）**：小豪包膜店長說客人大多選亮面，霧面會「破壞它的視覺」。阿康把亮面貼和原廠螢幕並排比，白畫面看不出差別，黑畫面差一點，他覺得不影響使用。
+3. **奈米紋理版先想清楚再貼**：Apple 說明奈米紋理玻璃是把環境光線分散開來減少眩光。再貼一層保護貼，光線和手指碰到的就變成保護貼表面，這層紋理的效果等於被蓋住。
+4. **常裸機拿在手上，機身包膜比螢幕貼更優先**：這一代薄到 5.4 公釐，阿康說原廠以外還沒有包覆完整的殼；包膜擋機身刮傷，抓起來也比較好握。
+
+| 選項 | 適合誰 | 影片裡看到的 |
+|---|---|---|
+| 亮面保護貼 | 追劇、看照片、想保留 OLED 色彩 | 白畫面幾乎沒差，黑畫面差一點；手指滑動比原廠螢幕順 |
+| 霧面、類紙膜 | 很在意反光，或常用 Apple Pencil 寫字 | 店長說選的人是少數，會犧牲畫面 |
+| 機身包膜 | 不裝殼、習慣直接拿著用 | 機身比較好抓，手汗和污漬較不沾 |
+| 原廠聰穎雙面夾 | 要正反面都包住、可接受變厚 | NT$2,590，阿康說原廠以外還沒有包覆完整的殼 |
 
 ## 重點速覽
 
@@ -43,7 +57,7 @@ Apple 台灣官網 Wi-Fi 128GB 起價 NT$22,900 的 iPad mini A20 Pro 換上 8.5
 
 店長也提到，很多客人在意新機拿到手的完美感，所以選在 Apple 直營店或 Apple 官網購買，開箱不滿意可以退貨或更換。Apple 台灣官網的退貨規定是符合條件的產品在收到後 14 個日曆天內可申請，大約兩個星期。(2:40–2:53)
 
-## 今年 iPad mini 裸機族變多，店長說包膜跟著增加
+## 今年 iPad mini 8 裸機族變多，店長說包膜跟著增加
 
 ![阿康與店長站在櫃台兩側，字幕寫著裸機用的客戶偏多了](/img/ipm-film-customers.jpg)
 
@@ -53,7 +67,7 @@ Apple 台灣官網 Wi-Fi 128GB 起價 NT$22,900 的 iPad mini A20 Pro 換上 8.5
 
 Apple 原廠的聰穎雙面夾 11 月 6 日開始供貨，售價 NT$2,590，大約是 iPad mini 起價的一成一。阿康在片頭說，截至 12 月 1 日還沒有其他品牌推出包覆完整的 iPad mini 保護殼，他相信多數買家要嘛用原廠雙面夾，要嘛裸機。(0:31–0:45)
 
-## iPad mini 保護貼以亮面為主，客人想保住 OLED 畫質
+## iPad mini 8 保護貼以亮面為主，客人想保住 OLED 畫質
 
 ![阿康與店長站在櫃台前，字幕問保護貼是否以亮面為主](/img/ipm-film-gloss.jpg)
 
@@ -61,7 +75,7 @@ Apple 原廠的聰穎雙面夾 11 月 6 日開始供貨，售價 NT$2,590，大�
 
 Apple 規格頁列出這片 8.5 吋 OLED 為 2316 x 1512 像素、SDR 最大亮度 600 尼特；上一代是 8.3 吋 IPS 螢幕、500 尼特，新款螢幕大 0.2 吋，亮度高了兩成。
 
-## 包膜讓 iPad mini 機身好抓，手汗和污漬比較不沾
+## 包膜讓 iPad mini 8 機身好抓，手汗和污漬比較不沾
 
 ![兩台 iPad mini 背面特寫，左邊標示裸機、右邊標示有包膜](/img/ipm-film-wrap.jpg)
 
@@ -87,6 +101,20 @@ Apple 規格頁在新、舊兩代 iPad mini 都列出防指印疏油外膜與抗
 
 店長說他們家主打保護和強度抗壓，自家品牌的抗壓保護貼上有防偽標誌，對著螢幕呵一口氣就會浮現 Logo。(7:45–7:58)
 
+## 常見問題
+
+### Q1. iPad mini 7（A17 Pro）的保護貼可以貼 iPad mini 8 嗎？
+
+不行。Apple 規格頁列出 iPad mini（A17 Pro）是 8.3 吋、寬 134.8 公釐，iPad mini 8（A20 Pro）是 8.5 吋、寬 132.6 公釐，前相機也從直向改到橫向，舊貼的尺寸和開孔都對不上。
+
+### Q2. iPad mini 8 奈米紋理版還要貼保護貼嗎？
+
+奈米紋理只有 256GB、512GB 可以選配，台灣 NT$29,900 起。它靠玻璃表面分散光線來減少眩光，貼上保護貼就會把這層效果蓋住；怕刮可以先做機身包膜，螢幕用盒內附的擦拭布清潔。
+
+### Q3. Wi-Fi 版和行動網路版要買不同的保護貼嗎？
+
+不用。Apple 規格頁兩個版本的長、寬、厚都一樣，只有重量不同（Wi-Fi 255 公克、行動網路 263 公克）。
+
 ## 阿康怎麼看
 
 阿康把保護分成兩件事看。機身方面，新款 iPad mini 薄到 5.4 公釐，他說原廠以外還沒有包覆完整的殼，常裸機拿在手上的人先包膜，能擋刮傷，手感也比較好。
@@ -97,4 +125,4 @@ Apple 規格頁在新、舊兩代 iPad mini 都列出防指印疏油外膜與抗
 
 你的 iPad mini 會裸機用、包膜，還是等原廠以外的保護殼？
 
-資料來源：引號內為影片字幕原話；刮痕研判、門市客人觀察與保護貼選擇為小豪包膜台中文心秀泰店店長在影片中的說法，包膜手感、指紋與黑畫面對照為阿康影片內容與畫面（2026-12-02，https://youtu.be/Tjax5FmB0r0 ）。售價、尺寸、重量、螢幕與塗層規格為 Apple 台灣購買頁 https://www.apple.com/tw/shop/buy-ipad/ipad-mini 、技術規格頁 https://www.apple.com/tw/ipad-mini/specs/ 、Newsroom https://www.apple.com/tw/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/ ；上一代規格與起價為 https://support.apple.com/zh-tw/121456 與 https://www.apple.com/tw/newsroom/2024/10/apple-introduces-powerful-new-ipad-mini-with-a17-pro-and-support-for-apple-pencil-pro/ ；退貨期限為 https://www.apple.com/tw/shop/help/returns_refund ；門市資訊為 https://siouhao.com/ ，查詢日 2026-12-03。比例與差價由官方數字計算。
+資料來源：引號內為影片字幕原話；刮痕研判、門市客人觀察與保護貼選擇為小豪包膜台中文心秀泰店店長在影片中的說法，包膜手感、指紋與黑畫面對照為阿康影片內容與畫面（2026-12-02，https://youtu.be/Tjax5FmB0r0 ）。售價、尺寸、重量、螢幕與塗層規格為 Apple 台灣購買頁 https://www.apple.com/tw/shop/buy-ipad/ipad-mini 、技術規格頁 https://www.apple.com/tw/ipad-mini/specs/ 、Newsroom https://www.apple.com/tw/newsroom/2026/10/apple-gives-ipad-mini-its-biggest-update-ever/ ；iPad mini 產品頁 https://www.apple.com/tw/ipad-mini/ （邊框窄 24%、奈米紋理說明）、機型比較頁 https://www.apple.com/tw/ipad/compare/ （第 6 代、A17 Pro、A20 Pro 尺寸與前相機位置）；上一代規格與起價為 https://support.apple.com/zh-tw/121456 與 https://www.apple.com/tw/newsroom/2024/10/apple-introduces-powerful-new-ipad-mini-with-a17-pro-and-support-for-apple-pencil-pro/ ；退貨期限為 https://www.apple.com/tw/shop/help/returns_refund ；門市資訊為 https://siouhao.com/ ，查詢日 2026-12-03。比例與差價由官方數字計算。

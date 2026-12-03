@@ -2,7 +2,7 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const src=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8').replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
 const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,釜山').split(',');
-const KID=/小小孩|小孩|小朋友|孩子|親子|兒童|幼兒|嬰兒|寶寶|推車|尿布|哺乳|奶粉|學齡前/;
+const KID=/小小孩|小孩|小朋友|孩子|親子|兒童|幼兒|嬰兒|寶寶|推車|尿布|哺乳|奶粉|學齡前|中小學生|小學生|未滿\s*\d+\s*歲|\d+\s*歲以下|\d+\s*～\s*\d+\s*歲|不能單獨入場/;const GEN2=/一番街|午餐|晚餐|早餐|早午餐|商店街|動物園|水族館|博物館|美術館|公園散步|購物中心|溫泉街|展望台|伴手禮|吃第一餐|飯店附近|行李|機場|起飛|抵達|入住|休息|住宿附近|住的地方/g;const share=(a,b)=>{a=a.replace(GEN2,'|');b=b.replace(GEN2,'#');for(let i=0;i+3<=a.length;i++){const t=a.slice(i,i+3);if(/[|\s＋・、，。：（）0-9:]/.test(t))continue;if(b.includes(t))return t}return ''};
 const GENERIC=/午餐|晚餐|早餐|入住|休息|機場|飯店|回市區|出發|抵達|自由|逛街|買伴手禮|午睡|吃第一餐|退房|打包/;
 let n=0;const fails=[];const tick=()=>new Promise(r=>setTimeout(r,0));
 (async()=>{
@@ -26,14 +26,18 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   const stayTxt=(d.querySelector('.card.stay')||{textContent:''}).textContent;if(!stayTxt.includes('NT$ '+Math.round(est.roomP).toLocaleString('en-US')))fails.push(`${tag} 住哪裡卡片沒有寫預估用的單價 ${Math.round(est.roomP)}`);
   const tierEl=d.querySelector('.tier');if(tierEl&&tierEl.textContent.trim()!==est.label)fails.push(`${tag} 明細上的玩法標籤「${tierEl.textContent.trim()}」≠ ${est.label}`);
   // ②③① 逐天
-  const tabs=d.querySelectorAll('.tabs [data-day]').length;const seen={};
+  const tabs=d.querySelectorAll('.tabs [data-day]').length;const seen={};const edge=[],playT=[];
   for(let i=0;i<tabs;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();const card=d.querySelector('.card.day');
    const kind=E(`plan.days[${i}].kind`);
    if(kind==='play'){const pid=E(`plan.days[${i}].p.id`);for(const h of card.querySelectorAll('.slot h3')){const t=h.textContent.trim();if(t.length<3||GENERIC.test(t))continue;if(seen[t]!==undefined&&seen[t]!==i)fails.push(`${tag}「${t}」在 Day ${seen[t]+1} 和 Day ${i+1} 重複出現`);seen[t]=i;
      const dup=JSON.parse(E(`JSON.stringify(plan.days.map((x,j)=>x.p&&j!==${i}&&x.p.id!=='${pid}'?[j,String(x.p.name).replace(/一整天|（.*?）/g,'').split(/[＋・、\\/]/).map(s=>s.trim().replace(/一日遊$|市區$/,'')).filter(s=>s.length>=3)]:null).filter(Boolean))`));
      for(const [j,ks] of dup)if(ks.some(k=>t.includes(k)))fails.push(`${tag} Day ${i+1} 的「${t}」跟 Day ${j+1} 整天的行程重複`)}}
+   if(kind==='arrive'||kind==='leave'){const aw=E('(plan.arrW&&plan.arrW.id)||""'),dw=E('(plan.depW&&plan.depW.id)||""');if(!(kind==='arrive'&&aw)&&!(kind==='leave'&&dw))for(const h of card.querySelectorAll('.slot h3'))edge.push([i,h.textContent.trim()])}
+   if(kind==='play')for(const h of card.querySelectorAll('.slot h3'))playT.push([i,h.textContent.trim()]);
    if(kind==='leave'){const tx=card.textContent;const m=/(\d\d):(\d\d) 起飛/.exec(tx);const sub=(card.querySelector('.area')||{textContent:''}).textContent;if(m){const h=+m[1];const want=h<12?'早上':h<17?'下午':h<19?'傍晚':'晚上';if(!sub.includes(want+'的飛機'))fails.push(`${tag} 回程 ${m[0]}，標題卻寫「${sub}」`)}}
    if(who!=='family'){const app=d.getElementById('app').cloneNode(true);app.querySelectorAll('.wsh').forEach(x=>x.remove());{const f=app.querySelector('.card.day .slot h3');if(f&&kind==='play')f.remove()}const tx=app.textContent;const mm=KID.exec(tx);if(mm)fails.push(`${tag} Day ${i+1} 畫面出現「${tx.slice(Math.max(0,mm.index-14),mm.index+14).replace(/\s+/g,' ')}」`)}}
+  for(const [i,t] of edge)for(const [j,u] of playT){const sh=share(t,u);if(sh){fails.push(`${tag} Day ${i+1} 的「${t}」跟 Day ${j+1} 的「${u}」重複（${sh}）`);break}}
+  {const chip=[...d.querySelectorAll('[data-go="3"]')].map(x=>x.textContent).join(' ');const want=(Math.round(est.budget/1000)/10).toFixed(1).replace('.0','');if(chip&&!chip.includes('預算 '+want+' 萬'))fails.push(`${tag} 預算標籤「${chip.trim()}」不是 ${want} 萬`);if(est.budget%5000)fails.push(`${tag} 預算 ${est.budget} 不是 5 千的整數倍，會跟預算頁寫法不一致`);const cur=d.querySelector('.opt.st[aria-pressed="true"] .pm');if(cur&&!cur.textContent.includes(Math.round(est.roomP).toLocaleString('en-US')))fails.push(`${tag} 住宿清單上選的那一區寫「${cur.textContent}」，預估卻用每晚 ${Math.round(est.roomP)}`);const sub=[...d.querySelectorAll('.tabs [data-day]')].length;}
   if(who!=='family'&&set.length!==1)for(const v of ['prep','spend','card']){const b=[...d.querySelectorAll(`[data-view="${v}"]`)].pop();if(!b)continue;b.click();await tick();const tx=d.getElementById('app').textContent;const mm=KID.exec(tx);if(mm)fails.push(`${tag} ${v} 頁出現「${tx.slice(Math.max(0,mm.index-14),mm.index+14).replace(/\s+/g,' ')}」`);}
   {const b=d.querySelector('[data-view="plan"]');if(b){b.click();await tick()}c('[data-wmore]')}
  }

@@ -21,7 +21,7 @@ for(const city of CITIES)for(const who of ['solo','family'])for(const [d1,d2] of
    if(cl.length&&!/休館日|休園|休館/.test(T(card.querySelector('.warn'))))fails.push(`${tag} Day ${i+1}（${iso}）排到「${cl.join('、')}」的休館日，畫面沒有警告`)}
   // 門票
   const tx=JSON.parse(E('JSON.stringify(plan.est.tix||{list:[],miss:[],total:0,adults:0})'));const kids=JSON.parse(E('JSON.stringify(S.who==="family"?S.kids:[])'));
-  const sum=tx.list.reduce((a,b)=>a+b[1]*tx.adults+b[3].reduce((x,k)=>x+k[1],0),0);if(sum!==tx.total)fails.push(`${tag} 門票合計 ${tx.total} ≠ 逐項加總 ${sum}`);
+  const sum=tx.list.reduce((a,b)=>a+(b[6]!=null?b[6]:b[1]*tx.adults+b[3].reduce((x,k)=>x+k[1],0)),0);if(sum!==tx.total)fails.push(`${tag} 門票合計 ${tx.total} ≠ 逐項加總 ${sum}`);
   const det=T([...d.querySelectorAll('details')].find(x=>/這個數字怎麼算/.test(x.textContent)));
   for(const it of tx.list){if(!det.includes(who==='family'?it[0]:it[0].replace(/兒童|親子/g,'')))fails.push(`${tag} 明細沒有列出「${it[0]}」的門票`);if(it[3].length!==kids.length)fails.push(`${tag}「${it[0]}」小孩票只算了 ${it[3].length} 個，實際 ${kids.length} 個小孩`)}
   if(tx.list.length&&kids.length&&!/小孩/.test(det))fails.push(`${tag} 親子行程的門票明細沒有寫小孩票`);

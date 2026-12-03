@@ -29,6 +29,7 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   const tabs=d.querySelectorAll('.tabs [data-day]').length;
   for(let i=0;i<tabs;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();const card=d.querySelector('.card.day');const iso=E(`addDays(S.date,${i})`);
    for(const m of (tx.miss||[]))for(const sl of card.querySelectorAll('.slot')){const h=T(sl.querySelector('h3'));if(m[1]&&h&&h.includes(String(m[1]).split(/[＋：]/)[0])&&/[¥₩]\s?[\d,]{3,}/.test(T(sl)))fails.push(`${tag} Day ${i+1}「${h}」明細寫門票未計入，時間軸卻寫了票價`)}
+   {const wtx=[...card.querySelectorAll('.warn')].map(T).join(' ');if(/休館日|休園日/.test(wtx))for(const sl of card.querySelectorAll('.slot')){if(/這天 \d\d:\d\d 開館/.test(T(sl)))fails.push(`${tag} Day ${i+1} 卡片上面說休館，下面「${T(sl.querySelector('h3'))}」卻寫這天開館`)}}
    // ③ 警告提到的按鈕要存在
    for(const wn of card.querySelectorAll('.warn')){const t=T(wn);
     if(/換一個/.test(t)&&!card.querySelector('[data-act="swap"]'))fails.push(`${tag} Day ${i+1} 警告叫人按「換一個」，這天沒有這顆按鈕`);
@@ -41,6 +42,15 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
    for(const [pn,wn] of cl){if(!wn)continue;const cand=wn.split(/[・、＋]/).map(x=>x.replace(/（.*$/,'').trim()).filter(Boolean);if(!cand.some(x=>wt.includes(x)))fails.push(`${tag} Day ${i+1}（${iso}）休館警告沒有用勾選的名稱「${wn}」（警告：${wt.slice(0,60)}）`)}
   }
  }
+ // ⑧ 推薦住宿區＝被選起來的卡＝計價用的每晚價（換一個兩顆按鈕、勾選、取消之後都要成立）
+ const stayChk=async(what)=>{await tick();n++;const o=JSON.parse(E('JSON.stringify((()=>{const st=STAYS.find(x=>x.id===baseOf());const e=plan.est;return {b:st.id,n:st.name,en:e.stayName,rp:e.roomP,tp:stayTierP(st),t:e.total,sum:e.flight+e.hotel+e.local+(e.tixT||0),kn:e.kn||0,real:!!e.realH,short:plan.short,bud:S.budget}})())'));const tg=`${city}/${who}/${d1.slice(5)}/預算${bi} ${what}`;
+  if(o.n!==o.en)fails.push(`${tg}：推薦住「${o.n}」，計價卻用「${o.en}」`);if(!o.real&&o.rp!==o.tp)fails.push(`${tg}：住${o.n}每晚應該 ${o.tp}，計價用 ${o.rp}`);if(o.t!==o.sum)fails.push(`${tg}：總額 ${o.t} ≠ 各項相加 ${o.sum}`);if(o.short!==Math.max(0,o.t-o.bud))fails.push(`${tg}：超出金額 ${o.short} 跟總額、預算對不上`);
+  const sel=[...d.querySelectorAll('[data-stay][aria-pressed="true"]')].map(x=>x.dataset.stay);if(sel.length&&!sel.includes(o.b))fails.push(`${tg}：被選起來的住宿卡是 ${sel.join('、')}，推薦的是 ${o.b}`);
+  const det=T([...d.querySelectorAll('details')].find(x=>/這個數字怎麼算/.test(x.textContent)));if(!o.real&&!o.kn&&!num(det).includes('× NT$ '+o.tp)&&!num(det).includes('× NT$'+o.tp))fails.push(`${tg}：明細的每晚房價不是 ${o.tp}`)};
+ {for(const k of cur)c(`[data-wish="${k}"]`);cur=[];await stayChk('取消全部勾選後');
+  for(let r=0;r<4;r++){const sw=[...d.querySelectorAll('[data-swap]')];if(!sw.length)break;sw[r%sw.length].click();await stayChk(`上方清單換一個第 ${r+1} 次後`)}
+  const tabs=d.querySelectorAll('.tabs [data-day]').length;for(let i=0;i<tabs;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();const b=d.querySelector('.card.day [data-act="swap"]');if(b){b.click();await stayChk(`Day ${i+1} 卡片換一個後`)}}
+  c('[data-wmore]');c(`[data-wish="${keys[keys.length-1]}"]`);await stayChk('換完再勾一個景點後');c('[data-wmore]');c(`[data-wish="${keys[keys.length-1]}"]`);await stayChk('再取消後')}
  // ⑥ 上方清單的「換一個」只能換那一天
  {for(const k of cur)c(`[data-wish="${k}"]`);c('[data-wmore]');c(`[data-wish="${keys[0]}"]`);await tick();const names=()=>JSON.parse(E('JSON.stringify(plan.days.map(x=>x.p?x.p.name:""))'));
   for(let r=0;r<3;r++){const sw=[...d.querySelectorAll('[data-swap]')];if(!sw.length)break;const b=sw[r%sw.length],id=b.dataset.swap,a=names(),di=JSON.parse(E(`plan.days.findIndex(x=>x.p&&x.p.id===${JSON.stringify(id)})`));b.click();await tick();const n2=names();const ch=n2.map((x,j)=>x!==a[j]?j:-1).filter(j=>j>=0);n++;if(ch.some(j=>j!==di))fails.push(`${city}/${who}/${d1.slice(5)} 上方清單在 Day ${di+1} 按「換一個」，Day ${ch.map(j=>j+1).join('、')} 都變了`)}}
@@ -49,7 +59,7 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   if(ok){n++;const e=JSON.parse(E('JSON.stringify({m:plan.est.mix,p:plan.est.seatP,f:plan.est.flight,s:plan.est.seats,l:plan.est.laps})'));const tag=`${city}/${who}/${d1.slice(5)} 混搭航空`;const det=T([...d.querySelectorAll('details')].find(x=>/這個數字怎麼算/.test(x.textContent)));const why=T(d.querySelector('.why'));
    if(!e.m)fails.push(`${tag} 沒有照兩張單程票算`);else{if(e.p!==e.m.o.ow+e.m.b.ow)fails.push(`${tag} 每人票價 ${e.p} ≠ 去程 ${e.m.o.ow}＋回程 ${e.m.b.ow}`);if(!/兩張單程票/.test(det))fails.push(`${tag} 明細沒有寫兩張單程票`);if(/所以用(廉航|傳統航空)的來回價算/.test(why))fails.push(`${tag} 說明還寫用來回價算`);if(d.querySelector('[data-air][aria-pressed="true"]'))fails.push(`${tag} 還把其中一種航空標成已選`);
     for(const b of d.querySelectorAll('[data-air]')){const v=b.dataset.air,rt=e.m.rt[v];if(rt&&!num(T(b)).includes(String(rt)))fails.push(`${tag} ${v} 那格的價格跟說明用的來回行情 ${rt} 不一樣`)}
-    if(!num(T(d.querySelector('[data-mix]'))).includes(String(e.p)))fails.push(`${tag} 混搭說明沒有寫每人 ${e.p}`)}}}
+    if(/或是去回程分開買兩張單程票/.test(why))fails.push(`${tag} 已經照兩張單程票算，說明還寫分開買會比較貴`);{const nt=T(d.querySelector('#passCard .why+p.note'))||T(d.querySelector('.why+p.note'));if((e.m.o.k==='lcc'||e.m.b.k==='lcc')&&/^傳統航空（含託運行李和餐）/.test(nt))fails.push(`${tag} 方案說明還寫傳統航空含行李和餐，但有一段是廉航`)}if(!num(T(d.querySelector('[data-mix]'))).includes(String(e.p)))fails.push(`${tag} 混搭說明沒有寫每人 ${e.p}`)}}}
  dom.window.close();
 }
 console.log(JSON.stringify({n,fails:fails.length}));[...new Set(fails)].slice(0,30).forEach(f=>console.log('FAIL',f));process.exit(fails.length?1:0);

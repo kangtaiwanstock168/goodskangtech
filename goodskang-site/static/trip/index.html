@@ -3084,13 +3084,14 @@ function feeRules(str){const all=String(str),s=all.split(/[；。]/)[0],R=[],C='
  return R}
 /* 小孩票：有對到年齡分級就用那一級；比所有分級都小算免費（0）；完全沒有年齡資料就照大人票算 */
 function kidFee(str,kind,adultP){const a=(kind in KIDAGE)?KIDAGE[kind]:9,R=feeRules(str);const c=R.filter(r=>a>=r[0]&&a<=r[1]).sort((x,y)=>(x[1]-x[0])-(y[1]-y[0]))[0];if(c)return [c[2],c[2]?'r':'f'];const priced=R.filter(r=>r[2]>0&&r[1]<90);if(priced.length&&a<Math.min(...priced.map(r=>r[0])))return [0,'f'];return [adultP,'a']}
-function tixName(f,sp,x){const lm=String(f[1]).match(/^([^：，、¥$]{2,24})：/);const gen=lm&&/^(展望台|參拜費|拜觀費|入園票|付費區|只|白天|常設展|庭園|纜車|展示室|大人)/.test(lm[1]);return lm&&!gen?lm[1].replace(/（.*）/,''):gen?sp[0].replace(/（.*）/,''):/^開園|^搭|^先去|^按預約/.test(sp[0])?String(x.name).replace(/一整天|＋.*$/g,''):sp[0].replace(/（.*）/,'')}
-const PAIDRE2=/門票|入園券|入場券|1 日券|買票/,NOFEE_IDS=['everland','legoland','hirakata','harrypotter','teamlab','puroland','ghiblipark'];
+function tixName(f,sp,x){const lm=String(f[1]).match(/^([^：，、¥$]{2,24})：/);const gen=lm&&/^(展望台|參拜費|拜觀費|入園票|付費區|只|白天|常設展|庭園|纜車|展示室|大人|\d+ 歲以上|網路票)/.test(lm[1]);return lm&&!gen?lm[1].replace(/（.*）/,''):gen?sp[0].replace(/（.*）/,''):/^開園|^搭|^先去|^按預約/.test(sp[0])?String(x.name).replace(/一整天|＋.*$/g,''):sp[0].replace(/（.*）/,'')}
+const PAIDRE2=/門票|入園券|入場券|1 日券|買票/,NOFEE_IDS=['everland','legoland','hirakata','hp','puroland'];
 function wishTickets(){try{const fam=S.who==='family',adults=S.who==='solo'?1:S.adults,kids=fam?(S.kids||[]):[],L=FEE[S.city]||[],out=[],miss=[],seen=new Set();
  const got=new Set(),pend=[],items=wishItemsOf(S.must||[]);for(const x of items){if(!wishesOf(x).length)continue;const sm=fam&&(S.kids||[]).some(k=>k!=='big'),tg=wishTagged(x);for(const sp of (sm?tg:[...new Set([...tg,...(wishKeep(x)||[])])])){if(!sp||seen.has(sp[0]))continue;seen.add(sp[0]);const f=L.find(r=>r[0].test(sp[0]));const p=f?feeAdultTW(f[1]):0;
    if(!p){if(f)pend.push([sp[0].replace(/（.*）/,''),x.id]);continue}got.add(x.id);
    const ks=kids.map(k=>{let r=kidFee(f[1],k,p);if(k==='baby'){const r3=kidFee(f[1],'small',p);if(r[0]>r3[0])r=[r3[0],r3[1]]}return [k,r[0],r[1]]});out.push([tixName(f,sp,x),p,x.id,ks])}}
- pend.forEach(m=>{if(!got.has(m[1]))miss.push(m)});for(const x of items){if(got.has(x.id)||miss.some(m=>m[1]===x.id)||!wishesOf(x).length)continue;const txt=x.spots.map(sp=>sp.join(' ')).join(' ')+x.name;if(NOFEE_IDS.includes(x.id)||(x.park&&PAIDRE2.test(txt)))miss.push([wishesOf(x)[0][1],x.id])}
+ for(const x of items){if(got.has(x.id)||!wishesOf(x).length)continue;if(!plan.days.some(d=>d.p&&(d.p.parts||[d.p]).some(q=>q.id===x.id)))continue;const sm=fam&&(S.kids||[]).some(k=>k!=='big');const sps=(sm&&!x.park)?(x.spots||[]).slice(0,2):(x.spots||[]);let best=null;for(const sp of sps){if(seen.has(sp[0]))continue;const f=L.find(r=>r[0].test(sp[0]));if(!f)continue;const p=feeAdultTW(f[1]);if(p&&(!best||p>best[2]))best=[f,sp,p]}if(best){const [f,sp,p]=best;seen.add(sp[0]);got.add(x.id);const ks=kids.map(k=>{let r=kidFee(f[1],k,p);if(k==='baby'){const r3=kidFee(f[1],'small',p);if(r[0]>r3[0])r=[r3[0],r3[1]]}return [k,r[0],r[1]]});out.push([tixName(f,sp,x),p,x.id,ks])}}
+pend.forEach(m=>{if(!got.has(m[1]))miss.push(m)});for(const x of items){if(got.has(x.id)||miss.some(m=>m[1]===x.id)||!wishesOf(x).length)continue;const txt=x.spots.map(sp=>sp.join(' ')).join(' ')+x.name;if(NOFEE_IDS.includes(x.id)||(x.park&&PAIDRE2.test(txt)))miss.push([wishesOf(x)[0][1],x.id])}
  const total=out.reduce((a,b)=>a+b[1]*adults+b[3].reduce((c,k)=>c+k[1],0),0);return{list:out,miss,adults,kids:kids.length,total}}catch(e){return{list:[],miss:[],adults:0,kids:0,total:0}}}
 function wishNoFee(w){try{const id=(S.who==='family')?w[2]:w[3];return wishTickets().miss.some(m=>m[1]===id)}catch(e){return false}}
 function tixLine(e){try{const t=e.tix;if(!t||(!t.list.length&&!(t.miss||[]).length))return'';let h='';
@@ -3142,9 +3143,10 @@ function closedDayOf(id){try{for(let i=0;i<plan.days.length;i++){const p=plan.da
 
 /* 系統推薦排到要買票的樂園或大景點（門票約 NT$500 以上）：門票沒有算進總價，明細要講清楚 */
 function itemFee(x){try{const L=FEE[S.city]||[];let best=null;for(const sp of (x.spots||[])){const f=L.find(r=>r[0].test(sp[0]));if(!f)continue;const p=feeAdultTW(f[1]);if(p&&(!best||p>best[1]))best=[tixName(f,sp,x),p,(String(f[1]).match(/(¥|₩)\s*[\d,]+/)||[''])[0].replace(/\s/g,'')]}return best}catch(e){return null}}
-function autoFeeDays(){try{const P=PARKFEE[S.city],out=[];plan.days.forEach((d,i)=>{if(!isAutoDay(d))return;const p=d.p;if(P&&P.ids.includes(p.id))return;const f=itemFee(p);if(f&&f[1]>=500)out.push([i,String(p.name).replace(/一整天/,''),f]);else if(!f&&(p.park||NOFEE_IDS.includes(p.id)))out.push([i,String(p.name).replace(/一整天/,''),null])});return out}catch(e){return []}}
-function autoFeeNote(){try{const A=autoFeeDays();if(!A.length)return'';const nm=v=>S.who==='family'?v:String(v).replace(/兒童|親子/g,'');return A.map(([i,n,f])=>`<br><span data-autofee="${i}">Day ${i+1} 系統幫你排了${esc(n)}：${f?`${esc(nm(f[0]))}大人${f[2]?' '+f[2]+'（約 '+money(f[1])+'）':'約 '+money(f[1])}，`:'要另外買門票（沒有可靠的票價資料），'}這筆<b>沒有算進上面的總價</b>，那天會比每天平均花得多，請自己多抓；在上面「這趟一定要去哪？」勾它，門票就會算進去。</span>`).join('')}catch(e){return''}}
-function closedFix(p,x,iso){try{if(!p||p.parts||!partClosed(p,iso))return x;const cn=p.clName||closeName(p);const cut=t=>String(t||'').split('。').filter(z=>z&&!/不要排在週|都是週.休館|國立科學博物館|開門就進去/.test(z)).map(z=>z+'。').join('');if(cn&&String(x[0]).includes(String(cn).replace(/（.*$/,''))&&p.id!=='kaiyukan')return [x[0],'這天休館，要換日期才進得去。',''];return [x[0],cut(x[1])||x[1],cut(x[2])]}catch(e){return x}}
+function autoFeeDays(){try{const P=PARKFEE[S.city],out=[];plan.days.forEach((d,i)=>{if(!isAutoDay(d))return;const p=d.p;if(P&&P.ids.includes(p.id))return;const f=itemFee(p),cm=cardMax(p);if(f&&f[1]>=500)out.push([i,String(p.name).replace(/一整天/,''),f]);else if(cm>=500)out.push([i,String(p.name).replace(/一整天/,''),['卡片上寫的票價',cm,'',1]]);else if(!f&&(p.park||NOFEE_IDS.includes(p.id)))out.push([i,String(p.name).replace(/一整天/,''),null])});return out}catch(e){return []}}
+function cardMax(p){try{const txt=(p.spots||[]).map(s=>s.join(' ')).join(' ');const pr=[...txt.matchAll(/(大人|門票|入場|入園|一般|票)[^。；，]{0,14}?(¥|₩)\s?([\d,]+)/g)].map(m=>feeAdultTW(m[2]+m[3]));return Math.max(0,...pr)}catch(e){return 0}}
+function autoFeeNote(){try{const A=autoFeeDays();if(!A.length)return'';const nm=v=>S.who==='family'?v:String(v).replace(/兒童|親子/g,'');return A.map(([i,n,f])=>`<br><span data-autofee="${i}">Day ${i+1} 系統幫你排了${esc(n)}：${f&&f[3]?`這天卡片上寫的票價最高約 ${money(f[1])}（看你選哪一種），`:f?`${esc(nm(f[0]))}大人${f[2]?' '+f[2]+'（約 '+money(f[1])+'）':'約 '+money(f[1])}，`:'要另外買門票（沒有可靠的票價資料），'}這筆<b>沒有算進上面的總價</b>，那天會比每天平均花得多，請自己多抓；在上面「這趟一定要去哪？」勾它，門票就會算進去。</span>`).join('')}catch(e){return''}}
+function closedFix(p,x,iso){try{if(!p||p.parts||!partClosed(p,iso))return x;const cn=p.clName||closeName(p);const cut=t=>String(t||'').split('。').filter(z=>z&&!/不要排在週|都是週.休館|國立科學博物館|開門就進去/.test(z)).map(z=>z+'。').join('');if(cn&&String(x[0]).includes(String(cn).replace(/（.*$/,''))&&p.id!=='kaiyukan')return [x[0],'這天休館，要換日期才進得去。',''];if(p.id==='ueno'&&/兒童動物園/.test(x[0]))return ['上野公園放電','動物園今天休館，園內的兒童動物園也沒開；到上野公園空地讓小孩跑，常常會跟日本小朋友玩在一起。',''];return [x[0],cut(x[1])||x[1],cut(x[2])]}catch(e){return x}}
 
 /* ===== 2026-12-03 新城市：首爾（桃園、高雄、台中飛仁川；松山、高雄飛金浦） =====
    班表：Google 航班 2026/12/14～12/20、2027/4/19～4/25 實查；來回票價：Google 航班 2027/1/13～17（另對照 1/12～16、1/19～23）；
@@ -3312,6 +3314,10 @@ FEE['沖繩'].push([/^首里城正殿/,'大人 ¥1,000、高中生 ¥760、中�
 FEE['首爾'].push([/^景福宮/,'大人（19～64 歲）₩3,000，18 歲以下免費；穿韓服也免費']);
 
 FEE['沖繩'].push([/^恐龍探險設施/,'JUNGLIA 1 日券（外國旅客票價）：12 歲以上 ¥8,800、4～11 歲 ¥5,940，3 歲以下免費']);
+
+try{FEE['東京'].push([/^按預約時段入場$|^哈利波特影城$/,'哈利波特影城門票：18 歲以上 ¥6,600 起、12～17 歲 ¥5,500 起、4～11 歲 ¥4,000 起，3 歲以下免費；依日期浮動，這裡用最低價（官網票價頁 2026/12/4 查，頁面只寫大人、Junior、Child 三種，年齡分級照一般公告）','https://www.wbstudiotour.jp/en/tickets/'])}catch(e){}
+
+try{FEE['東京'].push([/^teamLab Borderless/,'teamLab Borderless 門票：大人 ¥3,800 起（依日期浮動）、4～12 歲 ¥1,500、3 歲以下免費'])}catch(e){}
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};

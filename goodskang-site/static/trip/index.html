@@ -2859,7 +2859,7 @@ function flexT(t,title){try{if(S.who!=='solo')return t;const m=/^(\d\d):(\d\d)$/
 /* ---------- 必去卡片寫的位置要跟行程表一致：排成一整天、抵達或回家那天順路、或真的排不下 ---------- */
 function wishSide(label){try{const keys=String(label).split(/[・、＋\/（）()]/).map(x=>x.trim()).filter(x=>x.length>=2);const hit=t=>keys.some(k=>String(t||'').includes(k));
  for(let i=0;i<plan.days.length;i++){const p=plan.days[i].p;if(!p)continue;const isPark=!!p.park||['disney','disneysea','puroland','railway'].includes(p.id);const shown=(plan.small&&!isPark)?(p.spots||[]).slice(0,2):(p.spots||[]);if(shown.some(x=>hit(x&&x[0])))return [i+1,'mid']}
- if(isTYO())return null;const c=C(),fam=plan.fam,F=fam?c.firstFam:c.firstAdult,L=fam?c.lastFam:c.lastAdult;
+ if(isTYO())return null;const c=C(),fam=plan.fam,F=F1of(),L=fam?c.lastFam:c.lastAdult;
  if(S.arr!=='night'&&F&&hit(F[0]))return [1,'arr'];if(S.dep!=='am'&&L&&hit(L[0]))return [plan.days.length,'dep'];return null}catch(e){return null}}
 function wishWhere(w,day){if(day>=0)return `排在 Day ${day+1}`;const sd=wishSide(w[1]);if(sd)return `沒有排成一整天，但 Day ${sd[0]} ${sd[1]==='arr'?'抵達那天':sd[1]==='dep'?'回家那天':'那天'}會順路去`;const n=Math.max(0,S.days-2);return `天數不夠：只有 ${n} 天可排，取消別的一個或多玩幾天`}
 
@@ -2873,6 +2873,16 @@ function tierFinal(t,v){const s0=JSON.stringify(S),p0=plan,sv0=saved,st0=step,vw
 
 /* ---------- 小孩都滿 3 歲時，行程文字不提奶粉、尿布 ---------- */
 function ageTxt(s){try{if(typeof s!=='string'||S.who!=='family'||(S.kids||[]).includes('baby'))return s;return s.replace('牛奶、尿布和明天的早餐','牛奶和明天的早餐').replace('補奶粉、尿布','補小孩的零食和用品').replace('奶粉、尿布不夠','小孩用品不夠').replace('補尿布、飲料','補零食、飲料').replace('補尿布和零食','補零食').replace('吃飯、補尿布都方便','吃飯、補貨都方便')}catch(e){return s}}
+
+/* ---------- 指定日期休園（排順序和當天提醒共用） ---------- */
+function CLDATE(p,iso){return (p.id==='legoland'&&['2027-01-13','2027-01-14','2027-01-19','2027-01-20','2027-01-21'].includes(iso))||(p.id==='railway'&&S.city==='名古屋'&&iso==='2027-01-19')}
+/* ---------- 有午睡時段的那天：第一個點排在午睡前，第二個點排在 15:00 之後 ---------- */
+function napT(times,j,park){const t=times[j]||'';try{if(!plan.small||park)return t;const m=/^(\d\d):(\d\d)$/.exec(t);if(j===0)return m&&(+m[1]>11||(+m[1]===11&&+m[2]>=30))?'09:30':t;if(j===1)return m&&+m[1]>=15?t:'15:00';return t}catch(e){return t}}
+/* ---------- 住得離機場和市區遠時，抵達那天不排市區行程 ---------- */
+const FARBASE={'熊本':['aso'],'沖繩':['onna','motobu'],'北海道':['otaru']};
+function F1of(){const c=C(),F=plan.fam?c.firstFam:c.firstAdult;try{const b=baseOf();if((FARBASE[S.city]||[]).includes(b)){const n=((STAYS.find(x=>x.id===b)||{}).name||'').replace(/（.*）/,'');return [`直接到${n}，住宿附近走走`,`這趟住${n}，離機場和市區有一段路。第一天不進市區，到住宿放行李，在附近吃晚餐、買好明天的早餐就好。`]}}catch(e){}return F}
+/* ---------- 補三張必去卡片的照片 ---------- */
+try{[['福岡|lalaport','S|等身大 ν 鋼彈立像'],['北海道|moiwa','S|藻岩山夜景'],['北海道|royce','S|ROYCE Cacao & Chocolate Town']].forEach(([a,b])=>{if(!WKI[a]&&WKI[b])WKI[a]=WKI[b]})}catch(e){}
 /* ---------- 首頁：下週就出發（可切桃園／高雄；標紅眼、晚到、白天班機） ---------- */
 const LMRET={TYO:'捷星日本 08:30 起飛、11:50 到桃園',KIX:'台灣虎航 11:30 起飛、13:50 到桃園',FUK:'台灣虎航 10:55 起飛、12:40 到桃園',OKA:'台灣虎航 09:45 起飛、10:20 到桃園',CTS:'泰越捷航空 14:10 起飛、18:00 到桃園',NGO:'台灣虎航 19:40 起飛、22:15 到桃園',KMJ:'中華航空 18:35 起飛、20:10 到桃園',PUS:'真航空 21:50 起飛、23:40 到桃園'};
 function lmTags(t){const m=t.match(/(\d\d):(\d\d) 起飛、(\d\d):(\d\d)/);if(!m)return'';const dep=+m[1],arr=+m[3];return dep<6?'<i class="lmt r">紅眼班機</i>':arr>=20?'<i class="lmt">晚上才到</i>':''}
@@ -2972,7 +2982,7 @@ function build0(){
   {/* 同一批景點，挑一個順序：樂園避開週末、休館日避開、遠的一日遊不排在抵達隔天以外的…只調順序不換景點 */
     const pick=pool.slice(0,mid),PARK=['disney','disneysea','disneyland','puroland','usj','hp','legoland','junglia','htb','ghibli'],FAR=['fuji','karuizawa','atami','kamakura','misaki','amanohashidate','shirakawa','biei','asahiyama','kumamoto','yufuin','htb','noboribetsu','kyoto','wakayama'];
     const dowOf=i=>new Date(addDays(S.date,i+1)+'T00:00:00Z').getUTCDay();
-    const pen=(p,i)=>{const w=dowOf(i);let s=0;if((p.park||PARK.includes(p.id))&&(w===0||w===6))s+=10;if(p.cl==='mon'&&w===1||p.cl==='tue'&&w===2||p.cl==='wed'&&w===3)s+=50;if(p.off&&offNote(p,addDays(S.date,i+1)))s+=80;if(p.clx&&p.clx(addDays(S.date,i+1)))s+=50;if(S.city==='東京'&&p.id==='ueno'&&w===1)s+=50;if(FAR.includes(p.id)&&i===0&&S.arr==='night')s+=6;return s};const ksPen=a=>{if(S.city!=='福岡')return 0;let s=0,seen=0;const n=a.filter(p=>KS.includes(p.id)).length;if(n<2)return 0;a.forEach((p,i)=>{if(KS.includes(p.id)){seen++}else if(seen>0)s+=40});return s};
+    const pen=(p,i)=>{const w=dowOf(i);let s=0;if((p.park||PARK.includes(p.id))&&(w===0||w===6))s+=10;if(p.cl==='mon'&&w===1||p.cl==='tue'&&w===2||p.cl==='wed'&&w===3)s+=50;if(p.off&&offNote(p,addDays(S.date,i+1)))s+=80;if(p.clx&&p.clx(addDays(S.date,i+1)))s+=50;if(CLDATE(p,addDays(S.date,i+1)))s+=50;if(S.city==='東京'&&p.id==='ueno'&&w===1)s+=50;if(FAR.includes(p.id)&&i===0&&S.arr==='night')s+=6;return s};const ksPen=a=>{if(S.city!=='福岡')return 0;let s=0,seen=0;const n=a.filter(p=>KS.includes(p.id)).length;if(n<2)return 0;a.forEach((p,i)=>{if(KS.includes(p.id)){seen++}else if(seen>0)s+=40});return s};
     if(pick.length>1&&pick.length<=6){let best=pick,bs=pick.reduce((a,p,i)=>a+pen(p,i),0)+ksPen(pick);
       if(bs>0){const perm=(a,n=a.length)=>{if(n===1){const sc=a.reduce((x,p,i)=>x+pen(p,i)+(pick.indexOf(p)!==i?0.01:0),0)+ksPen(a);if(sc<bs){bs=sc;best=a.slice()}return}for(let i=0;i<n;i++){perm(a,n-1);const j=n%2?0:i;[a[j],a[n-1]]=[a[n-1],a[j]]}};perm(pick.slice());pool=[...best,...pool.slice(mid)]}}}
   pool.slice(0,mid).forEach(p=>plan.days.push({kind:'play',p}));
@@ -3082,7 +3092,7 @@ const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;
   if(d.kind==='free'){return head('city','自由安排・慢活一天',`${S.city}・行程排滿了，這天給自己`)+`<div class="slots">`+slot('上午','睡飽、飯店附近吃早餐','前幾天走很多，今天不設鬧鐘。','')+slot('下午',plan.fam?'商場或公園放電':'回頭去最喜歡的那一區',plan.fam?'找有兒童遊戲區的購物中心，大人順便買東西。':'前幾天沒逛完的店、想再吃一次的餐廳。','')+slot('晚上','整理行李、伴手禮','把要退稅的東西放隨身行李。','')+`</div>`}
-  if(!isTYO()&&d.kind==='arrive'){const c=C(),F1=plan.fam?c.firstFam:c.firstAdult;
+  if(!isTYO()&&d.kind==='arrive'){const c=C(),F1=F1of();
     const go=slot(S.fo?S.fo[3].replace('+1',''):S.arr==='am'?'上午':S.arr==='pm'?'下午':'晚上',S.fo?`${S.fo[5]} 抵達${APN[S.fo[4]]||''}機場`:'落地、進市區',`${arrOf(c)}。${etaTxt()}這趟住${STAY}（想換區域，看下面的「住哪裡？」）。`,plan.fam?`交通卡用 ${c.ic}；小孩的兒童票規則各家不同，學齡前大多免費。`:'');
     if(S.arr==='am')return head('land',`抵達${S.city}・下午先玩半天`,'早上就到，下午排一個輕鬆的點')+`<div class="slots">`+go+slot('中午','飯店寄放行李、吃第一餐','大多飯店入住前可以先寄放行李。','')+slot('14:00',F1[0],F1[1],'第一天別排要預約的景點，航班延誤也不影響。')+slot('18:00','入住、早點休息','明天開始才是重頭戲。','')+`</div>`;
     if(S.arr==='night')return head('land',`抵達${S.city}`,'晚上才到，進飯店就好')+`<div class="slots">`+go+slot('入住','直接進飯店休息','便利商店買好明天的早餐，早點睡。','')+`</div>`;
@@ -3123,11 +3133,11 @@ const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk
   const JPH=KR()?KRH:['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'];
   const hol=x=>JPH.includes(x),md2=dayISO.slice(5);
   const closed=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1)))||md2>='12-29'||md2==='01-01';
-  const clMon=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1))),clWed=dow===3&&!hol(dayISO);const clTue=(dow===2&&!hol(dayISO))||(dow===3&&hol(addDays(dayISO,-1))),clDate=(p.id==='legoland'&&['2027-01-13','2027-01-14','2027-01-19','2027-01-20','2027-01-21'].includes(dayISO))||(p.id==='railway'&&S.city==='名古屋'&&dayISO==='2027-01-19');
+  const clMon=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1))),clWed=dow===3&&!hol(dayISO);const clTue=(dow===2&&!hol(dayISO))||(dow===3&&hol(addDays(dayISO,-1))),clDate=CLDATE(p,dayISO);
   const warn=offNote(p,dayISO)?`<div class="warn" style="margin:0 0 10px">${p.name.split('＋')[0].split('：')[0]}${offNote(p,dayISO)}</div>`:(p.cl==='mon'&&clMon)||(p.cl==='wed'&&clWed)||(p.cl==='tue'&&clTue)||clDate||(p.clx&&p.clx(dayISO))?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）是${p.name.split('＋')[0]}的休館日，建議按下面「這天換別的玩法」換掉。</div>`:isTYO()&&p.id==='ueno'&&closed?`<div class="warn" style="margin:0 0 10px">${md(dayISO)}（${wd(dayISO)}）上野動物園和科學博物館休館，建議按下面「這天換別的玩法」換掉。</div>`:['disney','disneysea','puroland','usj'].includes(p.id)&&(dow===0||dow===6||hol(dayISO))?`<p class="note" style="margin:0 0 10px;color:var(--red)">${md(dayISO)}（${wd(dayISO)}）是${hol(dayISO)?(KR()?'韓國':'日本')+'國定假日':'週末'}，樂園人最多；可以的話跟平日那天對調。</p>`:p.id==='ueno'&&dow===1?`<p class="note" style="margin:0 0 10px">${md(dayISO)} 是週一但遇到日本國定假日，動物園照常開，隔天才休。</p>`:'';
   const gm=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   const noMap=t=>/^搭|^回|過去$|看夕陽|開園前|夜間表演|超級任天堂|^下午到|午餐|開園前|挑排隊|行動點餐|卡位|搭京王|出發|月台|大樹下|角色餐廳|展示大廳|尊享卡|下午挑|夜間表演|水上碰碰船|推車午睡|散步過去|兒童動物園/.test(t);
-  let s=p.spots.map((x,j)=>{if(base==='kumamoto'&&/新幹線到熊本/.test(x[0]))x=['從飯店走去熊本城','前一晚已經住在熊本市區，早上不用趕新幹線，開門就進城。',''];const h=slot(times[j]||'',x[0],x[1],x[2]&&x[2]!=='—'?x[2]:'','',p.id+':'+j).replace('</p>',WKI['S|'+x[0]]?`</p><div class="wk sp" data-wk="${esc('S|'+x[0])}"></div>`:'</p>');return noMap(x[0])?h:h.replace('</p>',`</p><a class="maplink" href="${esc(gm(x[0].replace(/^午餐：/,'')+' '+p.area.split('（')[0]))}" target="_blank" rel="noopener">在地圖上看 ›</a>`)});
+  let s=p.spots.map((x,j)=>{if(base==='kumamoto'&&/新幹線到熊本/.test(x[0]))x=['從飯店走去熊本城','前一晚已經住在熊本市區，早上不用趕新幹線，開門就進城。',''];const h=slot(napT(times,j,park),x[0],x[1],x[2]&&x[2]!=='—'?x[2]:'','',p.id+':'+j).replace('</p>',WKI['S|'+x[0]]?`</p><div class="wk sp" data-wk="${esc('S|'+x[0])}"></div>`:'</p>');return noMap(x[0])?h:h.replace('</p>',`</p><a class="maplink" href="${esc(gm(x[0].replace(/^午餐：/,'')+' '+p.area.split('（')[0]))}" target="_blank" rel="noopener">在地圖上看 ›</a>`)});
   const dir=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(BASES[base])}&destination=${encodeURIComponent(DEST[p.id]||p.area)}&travelmode=${C().mode}`;
   const rk=RKEY[base],stayName=STAYS.find(x=>x.id===base).name;
   const ride=R[rk]?`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b>${isTYO()&&base==='nippori'?'日暮里到上野 JR 一站，接下來：':''}${esc(R[rk])}${R.tip&&base!=='maihama'?`<br><span style="color:var(--sub)">${esc(R.tip)}</span>`:''}<br><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看${C().mode==='driving'?'開車':'搭車'}路線 ›</a></div>`:`<div class="ride"><b>怎麼去（從${BASES[base]}出發）</b><a href="${esc(dir)}" target="_blank" rel="noopener">用 Google 地圖看從${esc(stayName)}出發的搭車路線 ›</a></div>`;

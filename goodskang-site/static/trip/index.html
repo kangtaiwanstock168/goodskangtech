@@ -943,7 +943,7 @@ CT['沖繩']={code:'OKA',air:'OKA',roma:'OKINAWA',tag:'美麗海水族館・古�
   ST('chatan','北谷（美國村）','$$',3500,5000,5900,'在本島中間，往南往北都順；美國村、海邊夕陽走路就到','停車場多半要另外付錢','親子、想住海邊又方便'),
   ST('onna','恩納（海景度假村）','$$$',5000,7000,8900,'度假村有泳池、海灘，小孩可以待一整天','房價最高，附近吃的少','想放空、度假型'),
   ST('motobu','本部（美麗海附近）','$',2600,3400,4700,'美麗海水族館、古宇利島都在 30 分鐘內','離機場最遠，晚上很安靜','要玩北部兩天')],
- bases:{naha:'縣廳前站',chatan:'美國村',onna:'恩納村',motobu:'本部町'},
+ bases:{naha:'那霸 縣廳前站',chatan:'美國村',onna:'恩納村',motobu:'本部町'},
  dest:{churaumi:'沖繩美麗海水族館',kouri:'古宇利大橋',american:'美國村',naharoute:'國際通',south:'沖繩世界',botanical:'東南植物樂園',rycom:'永旺夢樂城沖繩來客夢',manzamo:'萬座毛',kaichu:'海中道路',pineapple:'名護鳳梨園'},
  route:{
   churaumi:{naha:'開車約 1 小時 40 分（走沖繩自動車道到許田）',chatan:'開車約 1 小時 20 分',onna:'開車約 50 分鐘',motobu:'開車約 10 分鐘',tip:'停車場免費，最近水族館的是 P7。'},
@@ -3194,7 +3194,7 @@ function trafficCard(){
   return `<div class="card traffic"><h2 class="sec">交通怎麼走？</h2>
   <div class="tr"><b>落地進市區</b><p>${esc(inT)}${S.fo?`（你的去程降落${APN[ap]||ap}）`:''}。${isTYO()&&airIn()?'':`先到${esc(st.name.replace(/（.*）/,''))}放行李。`}${etaTxt()}</p></div>
   <div class="tr"><b>每天出門</b><p>從${esc(BASES[base]||st.name)}出發，${rows.map(r=>`<button type="button" class="lnk" data-day="${r.i}">Day ${r.i+1} ${esc(r.d.p.area.split('（')[0])}${r.m!=null?` 約 ${r.m} 分`:''}</button>`).join('、')}。${splitOn()?'熊本那幾天是從熊本市區出發的時間。':''}每天的搭法寫在行程裡的「怎麼去」。</p></div>
-  ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用${plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''}。${/刷/.test(ic)?esc(ic)+'。':''}</p></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}${KR()?'實體卡在機場和市區的便利商店買（卡片本身要錢），用韓元現金儲值；iPhone 也可以用 Tmoney App 把卡加進 Apple 錢包，網友實測可以用 Mastercard、美國運通、銀聯卡儲值，Visa 還不行，一次最少 ₩10,000。地鐵 10 公里內刷卡一趟 ₩1,600。找路：Google 地圖在韓國查得到地鐵和公車，但走路和開車的導航不能用，建議另外裝 Naver Map（有中文介面）。':'Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。'+(plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':'')}</p></div>`}
+  ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用${plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''}。不開車的話，市區以外的景點改報當地一日巴士團比較實際（Klook、KKday 搜「${S.city} 一日遊」）。${/刷/.test(ic)?esc(ic)+'。':''}</p></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}${KR()?'實體卡在機場和市區的便利商店買（卡片本身要錢），用韓元現金儲值；iPhone 也可以用 Tmoney App 把卡加進 Apple 錢包，網友實測可以用 Mastercard、美國運通、銀聯卡儲值，Visa 還不行，一次最少 ₩10,000。地鐵 10 公里內刷卡一趟 ₩1,600。找路：Google 地圖在韓國查得到地鐵和公車，但走路和開車的導航不能用，建議另外裝 Naver Map（有中文介面）。':'Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。'+(plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':'')}</p></div>`}
   <div class="tr"><b>回程去機場</b><p>${esc(outT)}${S.fb?`（${esc(S.fb[5])} ${S.fb[1]} 起飛）`:''}。</p></div></div>`;
 }
 function tmap(){
@@ -3358,7 +3358,7 @@ function spendView(){
   const pct=Math.min(100,tot/bud*100);
   return `<h1 style="margin-bottom:4px">旅費記帳</h1><p class="hint">在${CTRY()}花的每一筆隨手記，自動換成台幣，跟你排行程時的預算比。</p>
   <div class="card prog"><div class="pgtop"><b>${money(tot)}</b><span>預算 ${money(bud)}</span></div><div class="pbar ${tot>bud?'over':''}"><i style="width:${pct}%"></i></div>
-   <p class="note" style="margin:8px 0 0">${tot>bud?`超過 ${money(-left)}，後面幾天可以收一點。`:dleft?`還剩 ${money(left)}，平均一天可以花 ${money(left/dleft)}。`:`還剩 ${money(left)}。`}這裡的預算是「吃喝、交通、門票」那一塊，不含機票和住宿。</p>
+   <p class="note" style="margin:8px 0 0">${tot>bud?`超過 ${money(-left)}，後面幾天可以收一點。`:dleft?`還剩 ${money(left)}，平均一天可以花 ${money(left/dleft)}。`:`還剩 ${money(left)}。`}這裡的預算是你總預算 ${money(S.budget)} 裡「吃喝、交通、門票」那一塊；預估機票 ${money(plan.est.flight)}、住宿 ${money(plan.est.hotel)} 另外算，不在這裡面。</p>
    ${byCat.length?`<div class="stack" style="margin-top:12px">${byCat.map(([k,,v])=>`<i style="width:${v/tot*100}%;background:${CATC[k]}"></i>`).join('')}</div><div class="cats">${byCat.map(([k,l,v])=>`<span><i style="background:${CATC[k]}"></i>${l} ${money(v)}</span>`).join('')}</div>`:''}</div>
   <div class="card addsp"><h2 class="sec" style="margin-top:0">記一筆</h2>
    <div class="amt"><div class="seg cur">${[['JPY',CSYM()+' '+CNAME()],['TWD','NT$ 台幣']].map(([v,l])=>`<button type="button" data-cur="${v}" aria-pressed="${spCur===v}">${l}</button>`).join('')}</div>
@@ -3376,12 +3376,12 @@ function spendView(){
 function phrases(){
   const fam=S.who==='family',a=S.who==='solo'?1:S.adults,k=fam?S.kids.length:0;
   if(KR()){const N=['','한','두','세','네','다섯','여섯','일곱','여덟'],n=a+k;const L=[[k?`${a} 大 ${k} 小，有位子嗎？`:`${a} 位，有位子嗎？`,`${N[n]||n} 명이에요. 자리 있어요?`]];
-    if(fam)L.push(['有兒童座椅嗎？','아기 의자 있어요?'],['有不辣的嗎？小孩要吃','안 매운 거 있어요? 아이가 먹을 거예요'],['有換尿布的地方嗎？','기저귀 갈 곳이 있어요?'],['小孩發燒了，附近有醫院嗎？','아이가 열이 나요. 근처에 병원 있어요?']);
+    if(fam&&S.kids.includes('baby'))L.push(['有換尿布的地方嗎？','기저귀 갈 곳이 있어요?']);if(fam)L.push(['有兒童座椅嗎？','아기 의자 있어요?'],['有不辣的嗎？小孩要吃','안 매운 거 있어요? 아이가 먹을 거예요'],['小孩發燒了，附近有醫院嗎？','아이가 열이 나요. 근처에 병원 있어요?']);
     L.push(['廁所在哪裡？','화장실이 어디예요?'],['可以刷卡嗎？','카드 돼요?'],['麻煩結帳','계산해 주세요'],['可以退稅嗎？（要出示護照）','택스 리펀드 돼요?'],['請不要太辣','덜 맵게 해 주세요'],['這個請給我一份','이거 하나 주세요'],['請載我到這裡（指著地圖）','여기로 가 주세요'],['請幫我叫計程車','택시 좀 불러 주세요']);
     if(!fam)L.push(['一個人可以點嗎？','혼자인데 주문돼요?']);return L}
   const L=[k?[`${a} 大 ${k} 小，有位子嗎？`,`大人${a}人、子ども${k}人です。席はありますか？`]:[`${a} 位，有位子嗎？`,`${a}人です。席はありますか？`]];
-  if(fam)L.push(['有兒童座椅嗎？','子ども用の椅子はありますか？'],['有換尿布的地方嗎？','おむつ交換台はありますか？'],['可以推嬰兒車進去嗎？','ベビーカーのまま入れますか？'],['小孩發燒了，附近有醫院嗎？','子どもが熱を出しました。近くに病院はありますか？']);
-  L.push(['廁所在哪裡？','トイレはどこですか？'],['可以刷卡嗎？','カードで払えますか？'],['麻煩結帳','お会計をお願いします'],['可以辦退稅嗎？（要出示護照）','免税（タックスリファンド）の手続きはできますか？'],['請幫我叫計程車','タクシーを呼んでください'],['我要去這裡（指著地圖）','ここに行きたいです']);
+  if(fam&&S.kids.includes('baby'))L.push(['有換尿布的地方嗎？','おむつ交換台はありますか？']);if(fam&&S.kids.some(x=>x!=='big'))L.push(['可以推嬰兒車進去嗎？','ベビーカーのまま入れますか？']);if(fam)L.push(['有兒童座椅嗎？','子ども用の椅子はありますか？'],['有兒童餐具嗎？','子ども用の食器はありますか？'],['小孩發燒了，附近有醫院嗎？','子どもが熱を出しました。近くに病院はありますか？']);
+  L.push(['廁所在哪裡？','トイレはどこですか？'],['可以刷卡嗎？','カードで払えますか？'],['麻煩結帳','お会計をお願いします'],['這間可以辦免稅嗎？（出示護照；稅金先付，出境時在機場退）','免税（タックスリファンド）の手続きはできますか？'],['請幫我叫計程車','タクシーを呼んでください'],['我要去這裡（指著地圖）','ここに行きたいです']);
   if(!fam)L.push(['可以只點一份嗎？','一人前だけ注文できますか？']);
   return L;
 }

@@ -21,7 +21,7 @@ for(const city of CITIES)for(const who of ['solo','family'])for(const pace of ['
   const tabs=d.querySelectorAll('.tabs [data-day]').length;
   for(let i=0;i<tabs;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();const card=d.querySelector('.card.day');const di=info.days[i];
    if(di.h>cap+0.01)fails.push(`${tag} Day ${i+1}「${di.nm}」排了 ${di.h.toFixed(1)} 小時，超過上限 ${cap}`);
-   if(di.k==='play'){const ts=[...card.querySelectorAll('.slot .time')].map(x=>mins(x.textContent.trim())).filter(x=>x!=null);const nap=!!card.querySelector('.slot.rest');for(let k=1;k<ts.length;k++)if(ts[k]-ts[k-1]>(nap?390:300))fails.push(`${tag} Day ${i+1}「${di.nm}」中間空了 ${((ts[k]-ts[k-1])/60).toFixed(1)} 小時`);if(card.querySelectorAll('.slot h3').length<2)fails.push(`${tag} Day ${i+1}「${di.nm}」整天只有一格`)}
+   if(di.k==='play'){const ts=[...card.querySelectorAll('.slot .time')].map(x=>mins(x.textContent.trim())).filter(x=>x!=null);const nap=!!card.querySelector('.slot.rest');for(let k=1;k<ts.length;k++)if(ts[k]<ts[k-1])fails.push(`${tag} Day ${i+1}「${di.nm}」時間順序倒退（${ts[k-1]}→${ts[k]} 分）`);for(let k=1;k<ts.length;k++)if(ts[k]-ts[k-1]>(nap?390:300))fails.push(`${tag} Day ${i+1}「${di.nm}」中間空了 ${((ts[k]-ts[k-1])/60).toFixed(1)} 小時`);if(card.querySelectorAll('.slot h3').length<2)fails.push(`${tag} Day ${i+1}「${di.nm}」整天只有一格`)}
    const tx=card.textContent;
    if(di.k==='arrive'&&info.aw&&!tx.includes(info.aw.slice(0,6)))fails.push(`${tag} 抵達日應該有「${info.aw}」但畫面沒有`);
    if(di.k==='leave'&&info.dw&&!tx.includes(info.dw.slice(0,6)))fails.push(`${tag} 回家日應該有「${info.dw}」但畫面沒有`)}

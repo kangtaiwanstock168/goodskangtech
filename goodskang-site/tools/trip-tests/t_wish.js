@@ -39,7 +39,7 @@ for(const city of cities)for(const who of WHO)for(let n=3;n<=8;n++){if(WF.length
    if(real<0&&st.says===0){const di=texts.findIndex(x=>lk.some(k=>x.h.includes(k)));if(di>=0)fails.push(`${tag}「${wrow[1]}」卡片寫天數不夠，但 Day ${di+1} 的行程標題裡有它（${texts[di].h.slice(0,60)}）`)}
    if(real<0&&st.says===-2){const x=texts[st.sideDay-1];if(!x||!lk.some(k=>x.h.includes(k)))fails.push(`${tag}「${wrow[1]}」卡片寫「${st.small}」，但那天標題找不到它`)}
    if(real<0&&st.says===-1)fails.push(`${tag}「${wrow[1]}」卡片文字看不懂：「${st.small}」`);
-   if(real>=0&&names[real]&&!texts[real].t.includes(names[real].slice(0,4)))fails.push(`${tag}「${wrow[1]}」說在 Day ${real+1}，但那天畫面找不到「${names[real]}」`);
+   if(real>=0&&names[real]&&!texts[real].t.includes(names[real].split('＋')[0].slice(0,4)))fails.push(`${tag}「${wrow[1]}」說在 Day ${real+1}，但那天畫面找不到「${names[real]}」`);
    if(real<0)fails.push(`${tag}「${wrow[1]}」已經勾上，行程表裡卻沒有它`);
   }
   if(L.errs.length)fails.push(`${tag} 執行錯誤 ${L.errs[0]}`);

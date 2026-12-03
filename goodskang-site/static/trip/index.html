@@ -2862,6 +2862,14 @@ function wishSide(label){try{const keys=String(label).split(/[・、＋\/（）(
  if(isTYO())return null;const c=C(),fam=plan.fam,F=fam?c.firstFam:c.firstAdult,L=fam?c.lastFam:c.lastAdult;
  if(S.arr!=='night'&&F&&hit(F[0]))return [1,'arr'];if(S.dep!=='am'&&L&&hit(L[0]))return [plan.days.length,'dep'];return null}catch(e){return null}}
 function wishWhere(w,day){if(day>=0)return `排在 Day ${day+1}`;const sd=wishSide(w[1]);if(sd)return `沒有排成一整天，但 Day ${sd[0]} ${sd[1]==='arr'?'抵達那天':sd[1]==='dep'?'回家那天':'那天'}會順路去`;return '天數不夠，還沒排進去'}
+
+/* ---------- 預算頁寫的金額＝點下去後真的會用的預算（先試排一次，再把狀態還原） ---------- */
+function tierFinal(t,v){const s0=JSON.stringify(S),p0=plan,sv0=saved,st0=step,vw0=view,ls={};['akangPlan','akangView','akangTrip'].forEach(k=>{try{ls[k]=localStorage.getItem(k)}catch(e){}});let out=v;
+ try{S.budget=v;GEN();if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}
+  if(t!=='save'){for(let k=0;k<3;k++){const e=plan.est;if(e.air==='fsc'||!e.F.fsc||!e.F.lcc)break;S.budget+=Math.ceil((e.F.fsc-e.F.lcc)*e.seats/5000)*5000;GEN()}if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}}
+  out=S.budget}catch(e){out=v}
+ try{const o=JSON.parse(s0);Object.keys(S).forEach(k=>{delete S[k]});Object.assign(S,o)}catch(e){}
+ plan=p0;saved=sv0;step=st0;view=vw0;Object.keys(ls).forEach(k=>{try{if(ls[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,ls[k])}catch(e){}});return out}
 /* ---------- 首頁：下週就出發（可切桃園／高雄；標紅眼、晚到、白天班機） ---------- */
 const LMRET={TYO:'捷星日本 08:30 起飛、11:50 到桃園',KIX:'台灣虎航 11:30 起飛、13:50 到桃園',FUK:'台灣虎航 10:55 起飛、12:40 到桃園',OKA:'台灣虎航 09:45 起飛、10:20 到桃園',CTS:'泰越捷航空 14:10 起飛、18:00 到桃園',NGO:'台灣虎航 19:40 起飛、22:15 到桃園',KMJ:'中華航空 18:35 起飛、20:10 到桃園',PUS:'真航空 21:50 起飛、23:40 到桃園'};
 function lmTags(t){const m=t.match(/(\d\d):(\d\d) 起飛、(\d\d):(\d\d)/);if(!m)return'';const dep=+m[1],arr=+m[3];return dep<6?'<i class="lmt r">紅眼班機</i>':arr>=20?'<i class="lmt">晚上才到</i>':''}
@@ -3052,7 +3060,7 @@ function screen(){
     go.hidden=true;gb.textContent='下一步';
   }else if(step===3){
     const ppl=S.who==='solo'?'1 個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
-    const R=v=>Math.ceil(v/5000)*5000,opts=['save','std','lux'].map(t=>{const e=estimate(t);return [t,R(e.total)]});
+    const R=v=>Math.ceil(v/5000)*5000,opts=['save','std','lux'].map(t=>{const e=estimate(t);return [t,tierFinal(t,R(e.total))]});
     h=`<h1>預算抓多少？</h1><p class="hint">${ppl}、${S.days} 天 ${S.days-1} 夜去${S.city}，機票、住宿、吃喝交通都算進去，大概要這樣：</p>
     <div class="list">${opts.map(([t,v])=>`<button type="button" class="opt" data-budget="${v}" data-tier="${t}" aria-pressed="${v===S.budget}"><span>${TIER[t]}<b class="bv">約 ${(v/10000).toFixed(1).replace('.0','')} 萬</b><small>${esc(TIER_NOTE[t])}</small></span><span class="chev">›</span></button>`).join('')}</div>
     <label class="field"><span>自己填</span><input id="budgetIn" type="number" inputmode="numeric" min="5000" step="1000" placeholder="例如 80000" aria-label="自己輸入預算"><span>元</span></label>

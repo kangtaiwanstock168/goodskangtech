@@ -3441,7 +3441,7 @@ const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk
       slot('上午','退房、行李寄放櫃台','藥妝和伴手禮集中在飯店附近買完。','')+
       slot(leaveAt(),`前往機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,early+(plan.fam?'；帶小孩再多抓半小時。':'。'),plan.fam?'推車可以一路推到登機門再托運。':'')+`</div>`;
   }
-  const p=d.p,park=!!p.park||['disney','disneysea','puroland','railway'].includes(p.id),times=p.t?p.t.slice():!plan.fam?['09:00','11:00','12:30','14:30','傍晚']:['disney','disneysea'].includes(p.id)?['開園前','上午','午後']:park?['早上','上午','下午']:plan.small?['09:00','15:00','17:00']:['09:00','13:00','17:00'];if(p.id==='ueno')times[0]='09:30';try{if(p.id==='kaiyukan'&&kaiOpen(addDays(S.date,i))){const o=kaiOpen(addDays(S.date,i));if(times[0]<o||/^\d/.test(times[0]))times[0]=o}}catch(e){}
+  const p=d.p,park=!!p.park||(!p.merged&&['disney','disneysea','puroland','railway'].includes(p.id)),times=p.t?p.t.slice():!plan.fam?['09:00','11:00','12:30','14:30','傍晚']:['disney','disneysea'].includes(p.id)?['開園前','上午','午後']:park?['早上','上午','下午']:plan.small?['09:00','15:00','17:00']:['09:00','13:00','17:00'];if(p.id==='ueno')times[0]='09:30';try{if(p.id==='kaiyukan'&&kaiOpen(addDays(S.date,i))){const o=kaiOpen(addDays(S.date,i));if(times[0]<o||/^\d/.test(times[0]))times[0]=o}}catch(e){}
   const base=dayBase(i),R=ROUTE[p.id]||{};
   const dayISO=addDays(S.date,i),dow=new Date(dayISO+'T00:00:00Z').getUTCDay();
   const KRH=['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-09','2027-12-25'];

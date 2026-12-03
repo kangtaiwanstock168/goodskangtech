@@ -29,7 +29,7 @@ for(const city of cities)for(const who of WHO)for(let n=3;n<=8;n++){if(WF.length
  combos++;const E=L.w.__E;{const wm=L.d.querySelector('[data-wmore]');if(wm)L.c(wm)}const keys=[...L.d.querySelectorAll('[data-wish]')].map(x=>x.dataset.wish).filter(Boolean);
  const mid=Math.max(1,n-2);const tag=`${city}/${who}/${n}天`;
  const check=(sel)=>{ // sel: 目前勾的 keys
-  const ids=E('plan.days.map(d=>d.p?d.p.id:null)');const names=E('plan.days.map(d=>d.p?d.p.name:null)');const fam=E('plan.fam');const W=E('WISH[S.city]||[]');
+  const idsA=E('plan.days.map(d=>d.p?(d.p.ids||[d.p.id]):[])');const ids={indexOf:id=>idsA.findIndex(a=>a.includes(id))};const names=E('plan.days.map(d=>d.p?d.p.name:null)');const fam=E('plan.fam');const W=E('WISH[S.city]||[]');
   const texts=dayTexts(L);
   for(const k of sel){const st=state(L,k);checks++;if(!st||!st.on){fails.push(`${tag} 勾了「${k}」但卡片沒有變成已勾`);continue}
    const wrow=W.find(x=>String(x[0])===String(k));if(!wrow){fails.push(`${tag} 找不到必去項目資料 ${k}`);continue}const id=fam?wrow[2]:wrow[3];const real=ids.indexOf(id);
@@ -40,20 +40,20 @@ for(const city of cities)for(const who of WHO)for(let n=3;n<=8;n++){if(WF.length
    if(real<0&&st.says===-2){const x=texts[st.sideDay-1];if(!x||!lk.some(k=>x.h.includes(k)))fails.push(`${tag}「${wrow[1]}」卡片寫「${st.small}」，但那天標題找不到它`)}
    if(real<0&&st.says===-1)fails.push(`${tag}「${wrow[1]}」卡片文字看不懂：「${st.small}」`);
    if(real>=0&&names[real]&&!texts[real].t.includes(names[real].slice(0,4)))fails.push(`${tag}「${wrow[1]}」說在 Day ${real+1}，但那天畫面找不到「${names[real]}」`);
-   if(real<0&&sel.indexOf(k)<mid)fails.push(`${tag} 只勾 ${sel.length} 個、有 ${mid} 天可排，「${wrow[1]}」卻沒排進去`);
+   if(real<0)fails.push(`${tag}「${wrow[1]}」已經勾上，行程表裡卻沒有它`);
   }
   if(L.errs.length)fails.push(`${tag} 執行錯誤 ${L.errs[0]}`);
  };
  for(const k of keys){L.c(`[data-wish="${k}"]`);check([k]);L.c(`[data-wish="${k}"]`)}          // 一次勾一個
  const multi=keys.slice(0,Math.min(mid,keys.length));if(multi.length>1){for(const k of multi)L.c(`[data-wish="${k}"]`);check(multi);for(const k of multi)L.c(`[data-wish="${k}"]`)}  // 勾到剛好排滿
  const multi2=keys.slice(-Math.min(mid,keys.length));if(multi2.length>1&&keys.length>mid){for(const k of multi2)L.c(`[data-wish="${k}"]`);check(multi2)}
- {const cur=[...L.d.querySelectorAll('[data-wish][aria-pressed="true"]')].map(x=>x.dataset.wish).filter(Boolean);for(const k of cur)L.c(`[data-wish="${k}"]`);const all=keys.slice(0,mid+3);for(const k of all)L.c(`[data-wish="${k}"]`);
+ {const cur=[...L.d.querySelectorAll('[data-wish][aria-pressed="true"]')].map(x=>x.dataset.wish).filter(Boolean);for(const k of cur)L.c(`[data-wish="${k}"]`);const all=keys.slice(0,mid+3);for(const k of all){L.c(`[data-wish="${k}"]`);const b=L.d.querySelector(`[data-wish="${k}"]`);if(b&&b.getAttribute('aria-pressed')!=='true'){const ov=L.d.querySelector('.stylebar .warn');if(!ov||!/排不下/.test(ov.textContent)||!/多玩 \d+ 天/.test(ov.textContent))fails.push(`${tag} 點了排不下的景點，卻沒有寫清楚哪一個排不下、多玩幾天就排得下`)}}
   const on=[...L.d.querySelectorAll('[data-wish][aria-pressed="true"]')].map(x=>x.dataset.wish).filter(Boolean);checks++;
-  if(on.length>mid)fails.push(`${tag} 只有 ${mid} 天可排，卻勾得進 ${on.length} 個（應該擋住）`);
-  if(all.length>mid){const exp=all.slice(0,mid);if(on.join('|')!==exp.join('|'))fails.push(`${tag} 勾滿後被擋的結果不對：畫面 ${on.join(',')}，應為 ${exp.join(',')}`);
-   const ov=L.d.querySelector('.stylebar .warn');if(!ov||!/不能再勾/.test(ov.textContent))fails.push(`${tag} 勾滿 ${mid} 個後再勾，沒有出現「不能再勾」的提示`);
-   if(E('(S.must||[]).length')>mid)fails.push(`${tag} 資料裡的必去超過 ${mid} 個`);
-   if(/天數不夠/.test(L.d.querySelector('.stylebar').textContent))fails.push(`${tag} 已擋住超選，卡片卻還出現「天數不夠」`)}
+  const st2=JSON.parse(E('JSON.stringify({must:(S.must||[]).length,days:plan.days.length,want:S.days,cap:paceCap(),merged:plan.days.filter(d=>d.p&&d.p.ids).map(d=>d.p.ids.map(id=>halfG(id)))})'));
+  if(st2.must!==on.length)fails.push(`${tag} 畫面勾了 ${on.length} 個，資料裡是 ${st2.must} 個`);
+  if(st2.days!==st2.want)fails.push(`${tag} 行程天數 ${st2.days} ≠ 選的 ${st2.want} 天`);
+  for(const g of st2.merged){if(g.length>st2.cap)fails.push(`${tag} 同一天排了 ${g.length} 個景點，超過上限 ${st2.cap}`);if(!g[0]||!g.every(x=>x===g[0]))fails.push(`${tag} 不同區的景點被排在同一天：${g.join('／')}`)}
+  if(/天數不夠/.test(L.d.querySelector('.stylebar').textContent))fails.push(`${tag} 卡片還出現「天數不夠」`);
   check(on)}
  L.w.close();
 }

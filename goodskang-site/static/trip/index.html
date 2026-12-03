@@ -2917,6 +2917,9 @@ function offlineImage(){
 function capMust(){try{const L=WISH[S.city]||[];if(!L.length||!S.must||!S.must.length)return;const mid=Math.max(1,S.days-2),m=S.must.filter(k=>L.some(w=>w[0]===k));if(m.length>mid){window.__wCut=m.slice(mid).map(k=>(L.find(w=>w[0]===k)||[])[1]).filter(Boolean);S.must=m.slice(0,mid)}}catch(e){}}
 const __build0=build;build=function(){capMust();return __build0.apply(this,arguments)};
 
+/* 獨旅的時段標籤：同一天連續兩個一樣的（上午、上午）第二個改成「接著」 */
+let __ftLast='';function flexT2(t,title){const r=flexT(t,title);if(r===t){__ftLast='';return r}if(r===__ftLast)return '接著';__ftLast=r;return r}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -3092,7 +3095,7 @@ function screen(){
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
   const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>{title=ageTxt(title);body=ageTxt(body);tip=ageTxt(tip);return slot0(t,title,body,tip,rest,dk)};
-const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT2(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;

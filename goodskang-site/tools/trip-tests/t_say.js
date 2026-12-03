@@ -23,13 +23,16 @@ for(const city of CITIES)for(const who of ['solo','friends','family'])for(const 
   const pg=T(d.body);if(/幫你調成|幫你把預算/.test(pg))fails.push(`${tag} 畫面還有「幫你調預算」的說法`);
   if(ov&&/住宿區從|住宿改成/.test(ot)&&!(st.b0&&st.b0.stay!==st.stay))fails.push(`${tag} 提示說住宿換區，實際住宿沒變（${st.stay}）`);
   if(ov&&/住宿/.test(ot)&&!(st.b0&&st.hotel>st.b0.hotel))fails.push(`${tag} 提示說住宿變貴，實際住宿金額沒增加`);
+  // ⑨ 系統推薦排到要買票的樂園：總價要嘛含門票，要嘛明細有提醒
+  {const ap=JSON.parse(E("JSON.stringify(plan.days.map((d,i)=>{if(!isAutoDay(d))return null;const p=d.p,P=PARKFEE[S.city],f=itemFee(p);const big=(P&&P.ids.includes(p.id))||p.park||(f&&f[1]>=500);return big?[i,p.id,p.name,!!(P&&P.ids.includes(p.id))]:null}).filter(Boolean))"));const txl=JSON.parse(E('JSON.stringify((plan.est.tix||{list:[]}).list.map(x=>x[2]))'));const dt=T([...d.querySelectorAll('details')].find(x=>/這個數字怎麼算/.test(x.textContent)));
+   for(const [i,id,nm,pf] of ap){if(txl.includes(id))continue;const ok=pf?/沒有算進上面的總價/.test(dt)&&/這趟有 \d+ 天排/.test(dt):!!d.querySelector(`[data-autofee="${i}"]`);if(!ok)fails.push(`${tag} Day ${i+1} 系統推薦「${nm}」要買門票，總價沒含、明細也沒提醒`)}}
   // ⑤ 票價只有一種說法
   const tx=JSON.parse(E('JSON.stringify(plan.est.tix||{list:[],miss:[]})'));c('[data-wmore]');
   for(const k of cur){const el=d.querySelector(`[data-wish="${k}"]`);const t=T(el);if(/門票未計入/.test(t)&&/[¥₩]\s?[\d,]{3,}|NT\$\s?[\d,]{3,}/.test(t))fails.push(`${tag}「${k}」卡片同時寫門票未計入和票價`)}
   const tabs=d.querySelectorAll('.tabs [data-day]').length;
   for(let i=0;i<tabs;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();const card=d.querySelector('.card.day');const iso=E(`addDays(S.date,${i})`);
    for(const m of (tx.miss||[]))for(const sl of card.querySelectorAll('.slot')){const h=T(sl.querySelector('h3'));if(m[1]&&h&&h.includes(String(m[1]).split(/[＋：]/)[0])&&/[¥₩]\s?[\d,]{3,}/.test(T(sl)))fails.push(`${tag} Day ${i+1}「${h}」明細寫門票未計入，時間軸卻寫了票價`)}
-   {const wtx=[...card.querySelectorAll('.warn')].map(T).join(' ');if(/休館日|休園日/.test(wtx))for(const sl of card.querySelectorAll('.slot')){if(/這天 \d\d:\d\d 開館/.test(T(sl)))fails.push(`${tag} Day ${i+1} 卡片上面說休館，下面「${T(sl.querySelector('h3'))}」卻寫這天開館`)}}
+   {const wtx=[...card.querySelectorAll('.warn')].map(T).join(' ');if(/休館日|休園日/.test(wtx))for(const sl of card.querySelectorAll('.slot')){if(/不要排在週|開門就進去/.test(T(sl)))fails.push(`${tag} Day ${i+1} 休館日的「${T(sl.querySelector('h3'))}」還照開館的情況寫`);if(/這天 \d\d:\d\d 開館/.test(T(sl)))fails.push(`${tag} Day ${i+1} 卡片上面說休館，下面「${T(sl.querySelector('h3'))}」卻寫這天開館`)}}
    // ③ 警告提到的按鈕要存在
    for(const wn of card.querySelectorAll('.warn')){const t=T(wn);
     if(/換一個/.test(t)&&!card.querySelector('[data-act="swap"]'))fails.push(`${tag} Day ${i+1} 警告叫人按「換一個」，這天沒有這顆按鈕`);

@@ -1,4 +1,4 @@
-// 樂園照日期算票價測試（2026/12/4 康寶指定；阿康 12/4 10:22 決定：東京系統推薦的迪士尼門票算進總價、迪士尼和環球影城 3–5 歲照當天兒童票算、卡片寫「3 歲免費、4–5 歲 ¥X」、過期 Klook 代碼不能出現；run14 補：還沒公布的日期標題不寫固定月份、要寫是哪一天，明細說明只在有照日期算樂園時才提樂園）：換不同出發日期，迪士尼／環球影城那天卡片上的門票、明細的門票列、總價、系統推薦時的提醒，都要對到官網那一天的價格。
+// 樂園照日期算票價測試（2026/12/4 康寶指定；阿康 11:46：東京一人／朋友行程排到迪士尼也算進總價、3–5 歲多問 3 歲還是 4–5 歲；阿康 12/4 10:22 決定：東京系統推薦的迪士尼門票算進總價、迪士尼和環球影城 3–5 歲照當天兒童票算、卡片寫「3 歲免費、4–5 歲 ¥X」、過期 Klook 代碼不能出現；run14 補：還沒公布的日期標題不寫固定月份、要寫是哪一天，明細說明只在有照日期算樂園時才提樂園）：換不同出發日期，迪士尼／環球影城那天卡片上的門票、明細的門票列、總價、系統推薦時的提醒，都要對到官網那一天的價格。
 // 官網價格表另外抄一份在這裡（2026/12/4 用瀏覽器開官網日曆核對），不跟程式共用，程式抄錯會被抓到。
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const src=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8').replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
@@ -98,6 +98,36 @@ for(const city of CITIES){const O=OFF[city];const tot=[];for(const d1 of PAIR[ci
  let cards=0;const tabs=d.querySelectorAll('.tabs [data-day]');for(let i=0;i<tabs.length;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();if(T(d.querySelector('.card.day')).includes('TESTJP99'))cards++}
  const vt=VT(d);if(want&&!cards)fails.push(`${city} 設了代碼 TESTJP99，每天卡片都沒顯示`);if(want&&!vt.includes('TESTJP99'))fails.push(`${city} 設了代碼 TESTJP99，頁面沒顯示`);if(!want&&/TESTJP99/.test(vt))fails.push(`${city} 是韓國城市，卻顯示日本代碼`);if(/OLDJP11/.test(vt))fails.push(`${city} 過期的代碼還在顯示`);
  }catch(e){fails.push(`代碼測試 ${city} 執行錯誤 ${e.message}`)}dom.window.close();await tick()}}
+// 9. 阿康 12/4 11:46：東京一人、朋友行程只要排到迪士尼（系統推薦也算），門票要算進總價
+if(CITIES.includes('東京'))for(const who of ['solo','friends']){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=q=>{const e=typeof q==='string'?d.querySelector(q):q;if(e)e.click()};const E=dom.window.__E;
+ try{c('[data-city="東京"]');c('[data-cal="2027-01-18"]');c('[data-cal="2027-01-22"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);c('#goBtn2');c(d.querySelectorAll('[data-budget]')[1]);await tick();n++;
+ let pi=-1;for(let r=0;r<80&&pi<0;r++){const sw=d.querySelectorAll('[data-swap]');if(!sw.length)break;sw[r%sw.length].click();await tick();pi=+E(`plan.days.findIndex(x=>x.p&&${JSON.stringify(OFF['東京'].ids)}.includes(x.p.id))`)}
+ if(pi<0){fails.push(`東京/${who} 換一個 80 次都換不出迪士尼，這組沒測到`)}else{const iso=E(`addDays(S.date,${pi})`),a=(OFF['東京'].cal[iso.slice(0,7)]||[])[+iso.slice(8)-1],R=+E('RATE0'),tw=v=>Math.round(v*R/10)*10;
+  const tx=JSON.parse(E(`JSON.stringify((()=>{const t=wishTickets();return{list:t.list.map(x=>[x[2],x[1],!!x.sys]),total:t.total,tixT:plan.est.tixT||0,est:plan.est.total}})())`));const row=tx.list.find(x=>OFF['東京'].ids.includes(x[0]));
+  if(!row)fails.push(`東京/${who} 系統推薦排了迪士尼（${iso}），門票沒算進總價`);else if(a&&row[1]!==tw(a))fails.push(`東京/${who} 迪士尼 ${iso} 大人應 NT$${tw(a)}，算了 NT$${row[1]}`);
+  if(tx.tixT!==tx.total)fails.push(`東京/${who} 總價裡的門票 ${tx.tixT} 跟明細合計 ${tx.total} 不一樣`);const shown=+T(d.querySelector('.total')).replace(/[^\d]/g,'');if(shown!==tx.est)fails.push(`東京/${who} 畫面總價 ${shown} 跟算出來的 ${tx.est} 不一樣`)}
+ }catch(e){fails.push(`東京/${who} 系統推薦迪士尼 執行錯誤 ${e.message}`)}dom.window.close();await tick()}
+// 10. 阿康 12/4 11:46：3–5 歲多問「3 歲還是 4–5 歲」，3 歲免費、4–5 歲照官網當天兒童價，沒選先照 4–5 歲
+for(const [city,d1,wish] of [['東京','2027-01-18',[]],['東京','2027-01-23',['tdl']],['大阪','2027-01-18',['usj']]]){if(!CITIES.includes(city))continue;const O=OFF[city],d2=addD(d1,4),res={};
+ for(const ans of [null,3,4]){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=q=>{const e=typeof q==='string'?d.querySelector(q):q;if(e)e.click()};const E=dom.window.__E;const tag=`${city}/${d1}/${wish.join('+')||'預設'}/3–5 歲答 ${ans==null?'沒選':ans===3?'3 歲':'4–5 歲'}`;
+  try{c(`[data-city="${city}"]`);c(`[data-cal="${d1}"]`);c(`[data-cal="${d2}"]`);c('[data-from="TPE"]');c('#goBtn');c('[data-who="family"]');c('[data-kid="0"][data-age="baby"]');c('[data-kid="1"][data-age="small"]');await tick();n++;
+   const btn=[...d.querySelectorAll('[data-kid45="1"]')];if(btn.length!==2)fails.push(`${tag} 選了 3–5 歲，沒出現「3 歲還是 4–5 歲」兩個選項`);if(d.querySelector('[data-kid45="0"]'))fails.push(`${tag} 0–2 歲的小孩不該問 3 歲還是 4–5 歲`);
+   if(ans){c(`[data-kid45="1"][data-v="${ans}"]`);await tick();const pr=d.querySelector(`[data-kid45="1"][data-v="${ans}"]`);if(!pr||pr.getAttribute('aria-pressed')!=='true')fails.push(`${tag} 點了之後按鈕沒有變成選取`)}
+   c('#goBtn2');c(d.querySelectorAll('[data-budget]')[1]);await tick();if(wish.length){c('[data-wmore]');wish.forEach(k=>c(`[data-wish="${k}"]`));await tick()}
+   const pi=+E(`plan.days.findIndex(x=>x.p&&${JSON.stringify(O.ids)}.includes(x.p.id))`);if(pi<0){fails.push(`${tag} 沒排到樂園`);dom.window.close();continue}
+   const iso=E(`addDays(S.date,${pi})`),a=(O.cal[iso.slice(0,7)]||[])[+iso.slice(8)-1],ch=a?O.kid[a]:(city==='東京'?5300:5500),R=+E('RATE0'),tw=v=>Math.round(v*R/10)*10;
+   const tx=JSON.parse(E(`JSON.stringify((()=>{const t=wishTickets();return{row:(t.list.find(x=>${JSON.stringify(O.ids)}.includes(x[2]))||[])[3],total:t.total,tixT:plan.est.tixT||0,est:plan.est.total}})())`));
+   const sm=(tx.row||[]).find(k=>k[0]==='small');const want=ans===3?0:tw(ch);if(!sm)fails.push(`${tag} 明細沒有 3–5 歲那個小孩的樂園票`);else if(sm[1]!==want)fails.push(`${tag} 樂園 ${iso} 這個小孩應算 NT$${want}，算了 NT$${sm[1]}`);
+   if(tx.tixT!==tx.total)fails.push(`${tag} 總價裡的門票 ${tx.tixT} 跟明細合計 ${tx.total} 不一樣`);const shown=+T(d.querySelector('.total')).replace(/[^\d]/g,'');if(shown!==tx.est)fails.push(`${tag} 畫面總價 ${shown} 跟算出來的 ${tx.est} 不一樣`);
+   const line=(VT(d).match(/行程裡的景點門票（[^]*?門票合計/)||[''])[0];const lab=ans===3?'3 歲 免費 0':ans===4?'4–5 歲 NT$ ':'3–5 歲 NT$ ';if(!line.includes(lab))fails.push(`${tag} 明細應寫「${lab}…」`);if(ans&&/這裡照 4–5 歲算/.test(line))fails.push(`${tag} 已經選了年齡，明細還寫「這裡照 4–5 歲算」`);
+   res[ans]=tx;
+  }catch(e){fails.push(`${tag} 執行錯誤 ${e.message}`)}dom.window.close();await tick()}
+ if(res[3]&&res[4]&&res[null]){const R=0.2101;n++;if(res[null].total!==res[4].total&&city!=='東京')fails.push(`${city}/${d1} 沒選年齡應該跟選 4–5 歲的門票合計一樣（${res[null].total}／${res[4].total}）`);if(res[4].total<=res[3].total)fails.push(`${city}/${d1} 選 4–5 歲的門票合計應該比選 3 歲多（${res[4].total}／${res[3].total}）`)}}
+// 11. 改年齡：3–5 歲答 4–5 歲後改成 6–12 歲，答案要清掉、問題要消失
+if(CITIES.includes('東京')){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=q=>{const e=typeof q==='string'?d.querySelector(q):q;if(e)e.click()};const E=dom.window.__E;
+ try{c('[data-city="東京"]');c('[data-cal="2027-01-18"]');c('[data-cal="2027-01-22"]');c('[data-from="TPE"]');c('#goBtn');c('[data-who="family"]');c('[data-kid="0"][data-age="small"]');c('[data-kid45="0"][data-v="4"]');c('[data-kid="0"][data-age="big"]');await tick();n++;
+  if(d.querySelector('[data-kid45="0"]'))fails.push('東京 小孩從 3–5 歲改成 6–12 歲，「3 歲還是 4–5 歲」還留著');if(E('(S.kidAge||[])[0]')!=null)fails.push('東京 小孩改成 6–12 歲，之前選的 4–5 歲沒清掉');
+ }catch(e){fails.push(`改年齡 執行錯誤 ${e.message}`)}dom.window.close();await tick()}
 // 7. 備用文字（排不出日期時）不能寫固定月份；東京一人預設沒有迪士尼，直接讀迪士尼那列的文字
 n++;if(/1 日券（\d{4} 年 \d+ 月）/.test(src))fails.push('原始碼裡還有寫固定月份的樂園門票文字（例如「1 日券（2027 年 1 月）」）');
 for(const city of CITIES){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=q=>{const e=typeof q==='string'?d.querySelector(q):q;if(e)e.click()};const E=dom.window.__E;

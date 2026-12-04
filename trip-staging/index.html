@@ -2628,12 +2628,12 @@ const FEE={
  [/京王線出發/,'三麗鷗彩虹樂園：18 歲以上 ¥3,900 起（假日 ¥5,600 以上）、3～17 歲和 60 歲以上 ¥2,800 起；下午 2 點後入場的午後票 ¥2,800 起。價格每天不同，先上官網看日曆','https://www.puroland.jp/passport/'],
  [/鐵道博物館/,'一般 ¥1,600、中小學和高中生 ¥600、3 歲以上幼兒 ¥300；前一天以前先買各便宜 ¥100','https://www.railway-museum.jp/information/'],
  [/SHIBUYA SKY/,'12 歲以上網路票：下午 3 點前入場 ¥2,700、3 點以後 ¥3,400（現場買各貴 ¥300）；6～11 歲 ¥1,200，只能當天在窗口買；未上小學免費。兩週前開賣','https://www.shibuya-scramble-square.com/sky/ticket/'],
- [/^開園前.*門口|^開園前排隊|^開園前到門口/,'迪士尼 1 日券（2027 年 1 月）：18 歲以上 ¥8,900 起、12～17 歲 ¥7,400 起、4～11 歲 ¥5,300 起，3 歲以下免費；價格依日期變動','https://www.tokyodisneyresort.jp/ticket/'],
+ [/^開園前.*門口|^開園前排隊|^開園前到門口/,'迪士尼 1 日券（還沒排到日期，先用官網最低價算）：18 歲以上 ¥8,900 起、12～17 歲 ¥7,400 起、4～11 歲 ¥5,300 起，3 歲以下免費；價格依日期變動','https://www.tokyodisneyresort.jp/ticket/'],
  [/teamLab Planets/,'18 歲以上 ¥3,800 起、國高中生 ¥2,800、4～12 歲 ¥1,500、3 歲以下免費；變動價格、要選入場時段','https://www.teamlab.art/jp/e/planets/'],
  [/昭和紀念公園/,'高中生以上 ¥450、65 歲以上 ¥210，中學生以下免費','https://www.showakinen-koen.jp/price/'],
  [/^吉卜力美術館/,'大人 ¥1,000、國高中生 ¥700、小學生 ¥400、4 歲以上 ¥100；只能事先在 Lawson Ticket 買指定日期時段的票','https://l-tike.com/ghibli/']],
 '大阪':[
- [/^開園前.*門口|^開園前到門口/,'環球影城 1 日券：12 歲以上 ¥8,400 起、4～11 歲 ¥5,500 起、65 歲以上 ¥7,600 起，3 歲以下免費；下午 3 點後入場的票 ¥5,900／¥3,900 起。價格依日期變動','https://www.usj.co.jp/web/ja/jp/tickets/lineup'],
+ [/^開園前.*門口|^開園前到門口/,'環球影城 1 日券（還沒排到日期，先用官網最低價算）：12 歲以上 ¥8,400 起、4～11 歲 ¥5,500 起、65 歲以上 ¥7,600 起，3 歲以下免費；下午 3 點後入場的票 ¥5,900／¥3,900 起。價格依日期變動','https://www.usj.co.jp/web/ja/jp/tickets/lineup'],
  [/^通天閣/,'展望台：15 歲以上 ¥1,500、5～14 歲 ¥800（特定日 ¥1,800／¥900）；溜滑梯 TOWER SLIDER 另外 ¥1,100','https://www.tsutenkaku.co.jp/annai/index.html'],
  [/^海遊館/,'16 歲以上 ¥2,700～2,800（2026 年 12 月，依日期變動）、7～15 歲 ¥1,400、3～6 歲 ¥700','https://www.kaiyukan.com/info/ticket/kaiyukan/'],
  [/大阪城天守閣/,'大人 ¥1,200、大學和高中生 ¥600，中學生以下免費','https://www.osakacastle.net/guide/'],
@@ -3420,6 +3420,7 @@ wishTickets=function(){const r=_wt();try{const D=(window.DATEFEE||{})[S.city];if
 const _tl=tixLine;tixLine=function(e){let h=_tl(e);try{const t=e&&e.tix;if(!t||!t.list)return h;
  const sys=t.list.filter(x=>x.sys);sys.forEach(x=>{const nm='・'+esc(x[0])+'：';h=h.replace(nm,'・'+esc(x[0])+'（系統推薦的這天，門票也算進總價）：')});
  if(sys.length)h=h.replace('行程裡的景點門票（你勾的景點，','行程裡的景點門票（你勾的景點、系統推薦排到的迪士尼，');
+ t.list.forEach(x=>{try{const D=(window.DATEFEE||{})[S.city];if(!D||!D.ids.includes(x[2])||x[6]!=null)return;if(parkPrice(S.city,isoOfId(x[2])))return;const pre=`大人 ${t.adults} 人 × ${money(x[1])}`;const i=h.indexOf('・'+esc(x[0]));if(i<0)return;const j=h.indexOf(pre,i);if(j<0)return;h=h.slice(0,j)+pre+' 起（官網還沒公布這天的價格）'+h.slice(j+pre.length)}catch(e){}});
  const k45=t.list.filter(x=>x[3].some(k=>k[2]==='r45'));if(k45.length){const nm=S.city==='東京'?'迪士尼':'環球影城';h=h.replace('；小孩照各景點的年齡分級算，',`；${nm} 4 歲起要買兒童票，3–5 歲的小孩先照 4–5 歲當天兒童票算，剛好 3 歲可以少算這筆；其他景點的小孩照年齡分級算，`)}
 }catch(x){}return h};
 const _pn2=parkNote;parkNote=function(){let h=_pn2();try{const D=(window.DATEFEE||{})[S.city];if(!D||!D.sysCount)return h;const L=wishTickets().list,sys=L.filter(x=>x.sys&&D.ids.includes(x[2])),wi=L.filter(x=>!x.sys&&D.ids.includes(x[2]));if(!sys.length)return h;h=h.replace('你有勾這個樂園，門票已經加進總價',wi.length?'你勾的和系統推薦的這幾天，門票都已經加進總價':'這天是系統推薦的，門票已經加進總價（不想去可以按那天的「換一個」）')}catch(e){}return h};

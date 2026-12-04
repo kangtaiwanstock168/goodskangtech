@@ -98,5 +98,18 @@ for(const city of CITIES){const O=OFF[city];const tot=[];for(const d1 of PAIR[ci
  let cards=0;const tabs=d.querySelectorAll('.tabs [data-day]');for(let i=0;i<tabs.length;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();if(T(d.querySelector('.card.day')).includes('TESTJP99'))cards++}
  const vt=VT(d);if(want&&!cards)fails.push(`${city} 設了代碼 TESTJP99，每天卡片都沒顯示`);if(want&&!vt.includes('TESTJP99'))fails.push(`${city} 設了代碼 TESTJP99，頁面沒顯示`);if(!want&&/TESTJP99/.test(vt))fails.push(`${city} 是韓國城市，卻顯示日本代碼`);if(/OLDJP11/.test(vt))fails.push(`${city} 過期的代碼還在顯示`);
  }catch(e){fails.push(`代碼測試 ${city} 執行錯誤 ${e.message}`)}dom.window.close();await tick()}}
+// 7. 備用文字（排不出日期時）不能寫固定月份；東京一人預設沒有迪士尼，直接讀迪士尼那列的文字
+n++;if(/1 日券（\d{4} 年 \d+ 月）/.test(src))fails.push('原始碼裡還有寫固定月份的樂園門票文字（例如「1 日券（2027 年 1 月）」）');
+for(const city of CITIES){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=q=>{const e=typeof q==='string'?d.querySelector(q):q;if(e)e.click()};const E=dom.window.__E;
+ try{c(`[data-city="${city}"]`);c('[data-cal="2027-01-18"]');c('[data-cal="2027-01-22"]');c('[data-from="TPE"]');c('#goBtn');c('[data-who="solo"]');c(d.querySelectorAll('[data-budget]')[1]);await tick();n++;
+ const t=E(`(()=>{const D=DATEFEE[S.city];const o=window.__feeIso;window.__feeIso=null;const pl=plan;plan={days:[]};try{return FEE[S.city].find(r=>D.re.test(r[1]))[1]}finally{plan=pl;window.__feeIso=o}})()`);
+ if(/（\d{4} 年 \d+ 月）/.test(t)||!/還沒/.test(t))fails.push(`${city} 排不出日期時的門票文字不對：「${String(t).slice(0,60)}」`);
+ }catch(e){fails.push(`備用文字 ${city} 執行錯誤 ${e.message}`)}dom.window.close();await tick()}
+// 8. 官網還沒公布的日期，明細門票列要標「起」
+for(const [city,d1,w] of [['東京','2027-04-12','tdl'],['大阪','2027-03-24','usj']]){const d2=addD(d1,4);const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=q=>{const e=typeof q==='string'?d.querySelector(q):q;if(e)e.click()};const E=dom.window.__E;
+ try{c(`[data-city="${city}"]`);for(let k=0;k<6&&!d.querySelector(`[data-cal="${d1}"]`);k++)c('[data-calnav="1"]');c(`[data-cal="${d1}"]`);c(`[data-cal="${d2}"]`);c('[data-from="TPE"]');c('#goBtn');c('[data-who="family"]');c('#goBtn2');c(d.querySelectorAll('[data-budget]')[1]);await tick();c('[data-wmore]');c(`[data-wish="${w}"]`);await tick();n++;
+ const line=(VT(d).match(/行程裡的景點門票（[^]*?門票合計/)||[''])[0];const nm=city==='東京'?'迪士尼':'環球影城';const seg=(line.match(new RegExp('・[^・]*'+nm+'[^・]*'))||[''])[0];
+ if(!seg)fails.push(`${city}/${d1} 明細找不到${nm}門票列`);else if(!/NT\$ [\d,]+ 起/.test(seg))fails.push(`${city}/${d1} 官網還沒公布價格，明細${nm}列沒標「起」：「${seg.slice(0,80)}」`);
+ }catch(e){fails.push(`明細起 ${city} 執行錯誤 ${e.message}`)}dom.window.close();await tick()}
 n++;if(/JPWIN1127|KRWIN1127/.test(src))fails.push('index.html 原始碼裡還找得到已過期的 Klook 代碼');
 console.log(JSON.stringify({n,fails:fails.length}));fails.forEach(f=>console.log('FAIL',f));process.exit(fails.length?1:0)})();

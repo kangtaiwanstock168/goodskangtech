@@ -3096,7 +3096,7 @@ window.__feeIso=null;pend.forEach(m=>{if(!got.has(m[1]))miss.push(m)});for(const
 function wishNoFee(w){try{const id=(S.who==='family')?w[2]:w[3];return wishTickets().miss.some(m=>m[1]===id)}catch(e){return false}}
 function tixLine(e){try{const t=e.tix;if(!t||(!t.list.length&&!(t.miss||[]).length))return'';let h='';
  if(t.list.length){const nmf=v=>S.who==='family'?v:String(v).replace(/兒童|親子/g,'');const rows=t.list.map(x=>{if(x[5])return `・${esc(x[5])}`;const kp=x[3].map(k=>`${KIDLB[k[0]]} ${k[1]?money(k[1]):'免費 0'}${k[2]==='a'?'（查不到兒童票，照大人票算）':''}`);const sub=x[1]*t.adults+x[3].reduce((c,k)=>c+k[1],0);const cd=closedDayOf(x[2]);return `・${esc(nmf(x[0]))}：大人 ${t.adults} 人 × ${money(x[1])}${kp.length?'；小孩 '+kp.join('、'):''}＝${money(sub)}${cd?`（排到 ${cd.slice(5).replace('-','/')} 休館日，換日期後才用得到）`:''}`});
-  h+=`<br>行程裡的景點門票（你勾的景點，加上同一天順路排進去、查得到票價的；沒有標價的小景點算在上面「吃喝交通」的零星小門票裡）：<br>${rows.join('<br>')}<br>門票合計 ${money(t.total)}。大人照查到的票價算：迪士尼、環球影城照你排到那天的官網價，其他寫「起」的是官網最低價，實際可能高一點${t.kids?'；小孩照各景點的年齡分級算，每一格用最小的年齡去對（0–2 歲用 0 歲、3–5 歲用 3 歲、6–12 歲用 6 歲），免費的寫 0；小孩年紀比較大時，實際票價可能高一級':''}。`}
+  h+=`<br>行程裡的景點門票（你勾的景點，加上同一天順路排進去、查得到票價的；沒有標價的小景點算在上面「吃喝交通」的零星小門票裡）：<br>${rows.join('<br>')}<br>門票合計 ${money(t.total)}。大人照查到的票價算：${(()=>{try{const D=(window.DATEFEE||{})[S.city];const r=D&&t.list.find(x=>D.ids.includes(x[2]));if(!r)return'';const p=parkPrice(S.city,isoOfId(r[2]));return p?`${S.city==='東京'?'迪士尼':'環球影城'}照你排到那天（${p.md}）的官網價，其他`:''}catch(e){return''}})()}寫「起」的是官網最低價，實際可能高一點${t.kids?'；小孩照各景點的年齡分級算，每一格用最小的年齡去對（0–2 歲用 0 歲、3–5 歲用 3 歲、6–12 歲用 6 歲），免費的寫 0；小孩年紀比較大時，實際票價可能高一級':''}。`}
  if((t.miss||[]).length)h+=`<br><b>門票未計入</b>：${[...new Set(t.miss.map(m=>esc(m[0])))].join('、')}（沒有可靠的票價資料，要自己另外抓）。`;return h}catch(x){return''}}
 function lowerWhy(){try{const e=plan.est,W=window,key=[S.city,S.who,S.days,S.adults,(S.kids||[]).join(''),S.from,S.date].join('|'),sig=(S.must||[]).slice().sort().join('+');if(W.__ec&&W.__ec.key!==key){W.__ep=null}else if(W.__ec&&W.__ec.sig!==sig){W.__ep=W.__ec}W.__ec={key,sig,total:e.total,stay:e.stayName,roomP:e.roomP,air:e.air,seatP:e.seatP,tier:e.tier,hotel:e.hotel,flight:e.flight,local:e.local};const p=W.__ep;if(!p||p.key!==key||e.total>=p.total)return'';const nNow=(S.must||[]).length,nPrev=p.sig?p.sig.split('+').length:0;if(!nNow||nNow<nPrev)return'';const r=[],nm=x=>String(x).replace(/（.*）/,'');if(e.tier!==p.tier)r.push(`價位從「${TIER[p.tier]}」變成「${TIER[e.tier]}」`);if(e.hotel<p.hotel)r.push(p.stay!==e.stayName?`住宿區從${nm(p.stay)}換成${nm(e.stayName)}，每晚房價 ${money(p.roomP)} → ${money(e.roomP)}`:`住宿每晚房價 ${money(p.roomP)} → ${money(e.roomP)}`);if(e.flight<p.flight)r.push(`機票改用${e.air==='lcc'?'廉航':'傳統航空'}，每人來回 ${money(p.seatP)} → ${money(e.seatP)}`);if(e.local<p.local)r.push('行程裡的景點門票變少了');if(!r.length)return'';return `<p class="note" style="margin:6px 0 0"><b>總價比你改勾選景點之前少 ${money(p.total-e.total)}</b>，原因：${r.join('；')}。</p>`}catch(x){return''}}
 /* 海遊館開館時間（官網月曆 2026/12/3 看的）：2027/1 平日 10:00、週末 9:30，1/13、1/14 休館 */
@@ -3380,18 +3380,20 @@ const DF={
    '2027-03':P('99 99 99 99 99 109 109 99 99 99 99 99 109 109 99 99 99 99 99 109 109 109 109 109 109 109 119 119 119 119 119'),
    '2027-04':P('119 119 119 119 109 109 109 89')},
   kid:{8900:[7400,5300],9900:[8200,5600],10900:[9000,5600],11900:[9800,5900],12400:[10200,5900]},
+  unpub:(md,hi)=>`迪士尼 1 日券（官網還沒公布 ${md} 的價格，先用最低價算）：18 歲以上 ¥8,900 起、12～17 歲 ¥7,400 起、4～11 歲 ¥5,300 起，3 歲以下免費；已公布的日子大人最貴到 ¥${hi.toLocaleString()}，出發前兩個月開賣時再看官網`,
   txt:(md,a,k)=>`迪士尼 1 日券（${md} 官網價，每天價格不同）：18 歲以上 ¥${a.toLocaleString()}、12～17 歲 ¥${k[0].toLocaleString()}、4～11 歲 ¥${k[1].toLocaleString()}，3 歲以下免費`},
  '大阪':{re:/^環球影城 1 日券/,ids:['usj'],src:'環球影城官網',
   cal:{'2026-12':P('- - - 119 119 99 94 94 94 94 119 119 99 94 94 94 94 109 109 99 99 99 99 109 119 119 119 119 119 119 109'),
    '2027-01':P('109 109 109 99 94 89 84 99 109 109 99 94 89 89 99 99 99 99 94 94 99 99 99 94 94 89 89 94 99 99 94'),
    '2027-02':P('94 94 94 99')},
   kid:{8400:5500,8900:5700,9400:5800,9900:6200,10900:6800,11900:7400},
+  unpub:(md,hi)=>`環球影城 1 日券（官網還沒公布 ${md} 的價格，先用最低價算）：12 歲以上 ¥8,400 起、4～11 歲 ¥5,500 起，3 歲以下免費；已公布的日子大人最貴到 ¥${hi.toLocaleString()}，出發前兩個月開賣時再看官網`,
   txt:(md,a,k)=>`環球影城 1 日券（${md} 官網價，每天價格不同）：12 歲以上 ¥${a.toLocaleString()}、4～11 歲 ¥${k.toLocaleString()}，3 歲以下免費；65 歲以上和下午 3 點後入場的票另外有價格，看官網`}};
 window.DATEFEE=DF;
 window.parkPrice=function(city,iso){const D=DF[city];if(!D||!iso)return null;const a=(D.cal[iso.slice(0,7)]||[])[+iso.slice(8)-1];if(!a||!(a in D.kid))return null;return{a,k:D.kid[a],md:(+iso.slice(5,7))+'/'+(+iso.slice(8))}};
 window.parkIso=function(city){try{const D=DF[city];if(!D||!plan||!plan.days)return null;const i=plan.days.findIndex(d=>d.p&&(D.ids.includes(d.p.id)||(d.p.ids||[]).some(x=>D.ids.includes(x))||(d.p.parts||[]).some(q=>q&&D.ids.includes(q.id))));return i<0?null:addDays(S.date,i)}catch(e){return null}};
 for(const city in DF){const D=DF[city],row=(FEE[city]||[]).find(r=>D.re.test(r[1]));if(!row)continue;const base=row[1];D.base=base;
- Object.defineProperty(row,1,{configurable:true,get(){try{if(S.city!==city)return base;const iso=window.__feeIso||parkIso(city),p=parkPrice(city,iso);if(p)return D.txt(p.md,p.a,p.k);if(iso)return base+`（官網還沒公布 ${(+iso.slice(5,7))}/${+iso.slice(8)} 的價格，先用最低價算）`;return base}catch(e){return base}}})}
+ Object.defineProperty(row,1,{configurable:true,get(){try{if(S.city!==city)return base;const iso=window.__feeIso||parkIso(city),p=parkPrice(city,iso);if(p)return D.txt(p.md,p.a,p.k);if(iso){const all=Object.values(D.cal).flat().filter(Boolean),hi=Math.max(...all);return D.unpub(`${+iso.slice(5,7)}/${+iso.slice(8)}`,hi)}return base}catch(e){return base}}})}
 /* 每個呼叫點帶入「那一天」的日期 */
 const isoOfId=id=>{try{const i=dayOfId(id);return i<0?null:addDays(S.date,i)}catch(e){return null}};window.isoOfId=isoOfId;
 const _fo=feeOf;feeOf=function(t,iso){const o=window.__feeIso;window.__feeIso=iso||o;try{return _fo(t)}finally{window.__feeIso=o}};

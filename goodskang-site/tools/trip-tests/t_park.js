@@ -1,8 +1,8 @@
-// 樂園照日期算票價測試（2026/12/4 康寶指定）：換不同出發日期，迪士尼／環球影城那天卡片上的門票、明細的門票列、總價、系統推薦時的提醒，都要對到官網那一天的價格。
+// 樂園照日期算票價測試（2026/12/4 康寶指定；run14 補：還沒公布的日期標題不寫固定月份、要寫是哪一天，明細說明只在有照日期算樂園時才提樂園）：換不同出發日期，迪士尼／環球影城那天卡片上的門票、明細的門票列、總價、系統推薦時的提醒，都要對到官網那一天的價格。
 // 官網價格表另外抄一份在這裡（2026/12/4 用瀏覽器開官網日曆核對），不跟程式共用，程式抄錯會被抓到。
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const src=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8').replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
-const CITIES=(process.env.CITIES||'東京,大阪').split(',').filter(c=>c==='東京'||c==='大阪');
+const ALL=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山').split(',');const CITIES=ALL.filter(c=>c==='東京'||c==='大阪');
 const H=s=>s.trim().split(/\s+/).map(x=>x==='-'?null:+x*100);
 const OFF={
  '東京':{wish:'tdl',ids:['disney','disneyland','disneysea'],
@@ -19,7 +19,7 @@ const OFF={
   kid:{8400:5500,8900:5700,9400:5800,9900:6200,10900:6800,11900:7400}}};
 const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const STARTS=['2026-12-24','2027-01-01','2027-01-04','2027-01-06','2027-01-13','2027-01-18','2027-01-21','2027-01-27','2027-03-24','2027-05-10'];
-let n=0;const fails=[];const tick=()=>new Promise(r=>setTimeout(r,0));const T=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+let n=0;const fails=[];const tick=()=>new Promise(r=>setTimeout(r,0));const T=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';const VT=d=>{const b=d.body.cloneNode(true);b.querySelectorAll('script,style,template').forEach(x=>x.remove());return T(b)};
 (async()=>{
 for(const city of CITIES)for(const d1 of STARTS)for(const mode of ['wish','sys']){
  const O=OFF[city],d2=addD(d1,4);
@@ -40,6 +40,9 @@ for(const city of CITIES)for(const d1 of STARTS)for(const mode of ['wish','sys']
  else if(a){if(!fee.includes('¥'+a.toLocaleString())||/¥[\d,]+ 起/.test(fee.match(/1 日券[^。]*/)[0]))fails.push(`${tag} 樂園那天（${iso}）官網大人 ¥${a.toLocaleString()}，卡片寫的是「${(fee.match(/1 日券[^；]*/)||[''])[0].slice(0,90)}」`);
   if(!fee.includes('¥'+kp.toLocaleString()))fails.push(`${tag} 樂園那天（${iso}）官網 4～11 歲 ¥${kp.toLocaleString()}，卡片沒寫到`)}
  else if(!/官網還沒公布/.test(fee))fails.push(`${tag} ${iso} 官網還沒公布價格，卡片卻沒說是用最低價算`);
+ if(/1 日券（\d{4} 年 \d+ 月）/.test(fee))fails.push(`${tag} ${iso} 卡片門票標題還寫著固定月份：「${(fee.match(/1 日券（[^）]*）/)||[''])[0]}」`);
+ if(!a&&fee&&!fee.includes(`官網還沒公布 ${+iso.slice(5,7)}/${+iso.slice(8)} `))fails.push(`${tag} ${iso} 官網還沒公布價格，卡片沒寫是哪一天`);
+ { const ex=(VT(d).match(/大人照查到的票價算：[^。；]*/)||[''])[0]; if(ex){ if(a&&mode==='wish'&&!ex.includes(`照你排到那天（${+iso.slice(5,7)}/${+iso.slice(8)}）`))fails.push(`${tag} 明細說明沒寫樂園照 ${iso} 的官網價：「${ex}」`); if(!a&&/照你排到那天/.test(ex))fails.push(`${tag} ${iso} 官網還沒公布，明細說明卻說照那天官網價：「${ex}」`); if(mode==='sys'&&/迪士尼|環球影城/.test(ex))fails.push(`${tag} 樂園沒算進門票，明細說明卻提到樂園：「${ex}」`); } }
  // 2. 明細的門票列＋總價
  const tx=JSON.parse(E(`JSON.stringify((()=>{const t=wishTickets();return{list:t.list.map(x=>[x[2],x[1],x[3].map(k=>k[1])]),total:t.total,tixT:plan.est.tixT||0,est:plan.est.total}})())`));
  const row=tx.list.find(x=>O.ids.includes(x[0]));
@@ -51,13 +54,18 @@ for(const city of CITIES)for(const d1 of STARTS)for(const mode of ['wish','sys']
   // 換到同一天另一個日期，總價差要剛好等於門票差
  }else{
   if(row)fails.push(`${tag} 系統推薦的樂園門票不該算進總價`);
-  const note=(T(d.body).match(/這趟有 \d+ 天排[^。]{0,200}/)||[''])[0];
+  const note=(VT(d).match(/這趟有 \d+ 天排[^。]{0,200}/)||[''])[0];
   if(!note)fails.push(`${tag} 系統推薦排了樂園，明細沒有門票提醒`);
   else if(a&&!note.includes('¥'+a.toLocaleString()))fails.push(`${tag} 系統推薦排在 ${iso}，提醒應寫官網 ¥${a.toLocaleString()}，寫的是「${note.slice(0,80)}」`);
  }
  }catch(e){fails.push(`${city}/${d1}/${mode} 執行錯誤 ${e.message}`)}
  dom.window.close();await tick();
 }
+// 4. 沒有這兩個樂園的城市，明細說明不能提到迪士尼、環球影城
+for(const city of ALL.filter(c=>!CITIES.includes(c)))for(const who of ['solo','family']){const d1='2027-01-18',d2=addD(d1,4);const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click()};
+ try{c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector(`[data-cal="${d1}"]`);k++)c('[data-calnav="1"]');c(`[data-cal="${d1}"]`);c(`[data-cal="${d2}"]`);c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);c('#goBtn2');c(d.querySelectorAll('[data-budget]')[1]);await tick();c('[data-wmore]');[...d.querySelectorAll('[data-wish]')].slice(0,4).forEach(e=>e.click());await tick();n++;
+ const ex=(VT(d).match(/大人照查到的票價算：[^。；]*/)||[''])[0];if(/迪士尼|環球影城/.test(ex))fails.push(`${city}/${who} 沒有排迪士尼或環球影城，明細說明卻提到：「${ex}」`)}catch(e){fails.push(`${city}/${who} 執行錯誤 ${e.message}`)}
+ dom.window.close();await tick()}
 // 3. 同一個行程只換日期：門票合計的差＝官網兩天價差 × 人數
 const PAIR={'東京':['2027-01-04','2027-01-05'],'大阪':['2027-01-05','2027-01-06']};
 for(const city of CITIES){const O=OFF[city];const tot=[];for(const d1 of PAIR[city]){const d2=addD(d1,4);const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click()};const E=dom.window.__E;

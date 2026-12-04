@@ -3087,16 +3087,16 @@ function kidFee(str,kind,adultP){const a=(kind in KIDAGE)?KIDAGE[kind]:9,R=feeRu
 function tixName(f,sp,x){const lm=String(f[1]).match(/^([^：，、¥$]{2,24})：/);const gen=lm&&/^(展望台|參拜費|拜觀費|入園票|付費區|只|白天|常設展|庭園|纜車|展示室|大人|\d+ 歲以上|網路票)/.test(lm[1]);return lm&&!gen?lm[1].replace(/（.*）/,''):gen?sp[0].replace(/（.*）/,''):/^開園|^搭|^先去|^按預約/.test(sp[0])?String(x.name).replace(/一整天|＋.*$/g,''):sp[0].replace(/（.*）/,'')}
 const PAIDRE2=/門票|入園券|入場券|1 日券|買票/,NOFEE_IDS=['everland','legoland','hirakata','hp','puroland'];
 function wishTickets(){try{const fam=S.who==='family',adults=S.who==='solo'?1:S.adults,kids=fam?(S.kids||[]):[],L=FEE[S.city]||[],out=[],miss=[],seen=new Set();
- const got=new Set(),pend=[],items=wishItemsOf(S.must||[]);for(const x of items){if(!wishesOf(x).length)continue;const sm=fam&&(S.kids||[]).some(k=>k!=='big'),tg=wishTagged(x);for(const sp of (sm?tg:[...new Set([...tg,...(wishKeep(x)||[])])])){if(!sp||seen.has(sp[0]))continue;seen.add(sp[0]);const f=L.find(r=>r[0].test(sp[0])&&!/^不想自己/.test(r[1]));const p=f?feeAdultTW(f[1]):0;
+ const got=new Set(),pend=[],items=wishItemsOf(S.must||[]);for(const x of items){if(!wishesOf(x).length)continue;window.__feeIso=isoOfId(x.id);const sm=fam&&(S.kids||[]).some(k=>k!=='big'),tg=wishTagged(x);for(const sp of (sm?tg:[...new Set([...tg,...(wishKeep(x)||[])])])){if(!sp||seen.has(sp[0]))continue;seen.add(sp[0]);const f=L.find(r=>r[0].test(sp[0])&&!/^不想自己/.test(r[1]));const p=f?feeAdultTW(f[1]):0;
    if(!p){if(f)pend.push([sp[0].replace(/（.*）/,''),x.id]);continue}got.add(x.id);
    const ks=kids.map(k=>{let r=kidFee(f[1],k,p);if(k==='baby'){if(r[1]==='a')r=[0,'f'];const r3=kidFee(f[1],'small',p);if(r[0]>r3[0])r=[r3[0],r3[1]]}return [k,r[0],r[1]]});out.push(carRow(f,sp,x,adults,kids)||[tixName(f,sp,x),p,x.id,ks,sp[0]])}}
- for(const x of items){if(got.has(x.id)||!wishesOf(x).length)continue;if(!plan.days.some(d=>d.p&&!d.p.parts&&d.p.id===x.id))continue;const sm=fam&&(S.kids||[]).some(k=>k!=='big');const sps=(sm&&!x.park)?shownSmall(x):(x.spots||[]);let best=null;for(const sp of sps){if(sp.syn||seen.has(sp[0]))continue;const f=L.find(r=>r[0].test(sp[0])&&!/^不想自己/.test(r[1]));if(!f)continue;const p=feeAdultTW(f[1]);if(p&&(!best||p>best[2]))best=[f,sp,p]}if(best){const [f,sp,p]=best;seen.add(sp[0]);got.add(x.id);const ks=kids.map(k=>{let r=kidFee(f[1],k,p);if(k==='baby'){if(r[1]==='a')r=[0,'f'];const r3=kidFee(f[1],'small',p);if(r[0]>r3[0])r=[r3[0],r3[1]]}return [k,r[0],r[1]]});out.push(carRow(f,sp,x,adults,kids)||[tixName(f,sp,x),p,x.id,ks,sp[0]])}}
-pend.forEach(m=>{if(!got.has(m[1]))miss.push(m)});for(const x of items){if(got.has(x.id)||miss.some(m=>m[1]===x.id)||!wishesOf(x).length)continue;const txt=x.spots.map(sp=>sp.join(' ')).join(' ')+x.name;if(NOFEE_IDS.includes(x.id)||(x.park&&PAIDRE2.test(txt)))miss.push([wishesOf(x)[0][1],x.id])}
- const total=out.reduce((a,b)=>a+(b[6]!=null?b[6]:b[1]*adults+b[3].reduce((c,k)=>c+k[1],0)),0);return{list:out,miss,adults,kids:kids.length,total}}catch(e){return{list:[],miss:[],adults:0,kids:0,total:0}}}
+ for(const x of items){if(got.has(x.id)||!wishesOf(x).length)continue;window.__feeIso=isoOfId(x.id);if(!plan.days.some(d=>d.p&&!d.p.parts&&d.p.id===x.id))continue;const sm=fam&&(S.kids||[]).some(k=>k!=='big');const sps=(sm&&!x.park)?shownSmall(x):(x.spots||[]);let best=null;for(const sp of sps){if(sp.syn||seen.has(sp[0]))continue;const f=L.find(r=>r[0].test(sp[0])&&!/^不想自己/.test(r[1]));if(!f)continue;const p=feeAdultTW(f[1]);if(p&&(!best||p>best[2]))best=[f,sp,p]}if(best){const [f,sp,p]=best;seen.add(sp[0]);got.add(x.id);const ks=kids.map(k=>{let r=kidFee(f[1],k,p);if(k==='baby'){if(r[1]==='a')r=[0,'f'];const r3=kidFee(f[1],'small',p);if(r[0]>r3[0])r=[r3[0],r3[1]]}return [k,r[0],r[1]]});out.push(carRow(f,sp,x,adults,kids)||[tixName(f,sp,x),p,x.id,ks,sp[0]])}}
+window.__feeIso=null;pend.forEach(m=>{if(!got.has(m[1]))miss.push(m)});for(const x of items){if(got.has(x.id)||miss.some(m=>m[1]===x.id)||!wishesOf(x).length)continue;const txt=x.spots.map(sp=>sp.join(' ')).join(' ')+x.name;if(NOFEE_IDS.includes(x.id)||(x.park&&PAIDRE2.test(txt)))miss.push([wishesOf(x)[0][1],x.id])}
+ const total=out.reduce((a,b)=>a+(b[6]!=null?b[6]:b[1]*adults+b[3].reduce((c,k)=>c+k[1],0)),0);return{list:out,miss,adults,kids:kids.length,total}}catch(e){window.__feeIso=null;return{list:[],miss:[],adults:0,kids:0,total:0}}}
 function wishNoFee(w){try{const id=(S.who==='family')?w[2]:w[3];return wishTickets().miss.some(m=>m[1]===id)}catch(e){return false}}
 function tixLine(e){try{const t=e.tix;if(!t||(!t.list.length&&!(t.miss||[]).length))return'';let h='';
  if(t.list.length){const nmf=v=>S.who==='family'?v:String(v).replace(/兒童|親子/g,'');const rows=t.list.map(x=>{if(x[5])return `・${esc(x[5])}`;const kp=x[3].map(k=>`${KIDLB[k[0]]} ${k[1]?money(k[1]):'免費 0'}${k[2]==='a'?'（查不到兒童票，照大人票算）':''}`);const sub=x[1]*t.adults+x[3].reduce((c,k)=>c+k[1],0);const cd=closedDayOf(x[2]);return `・${esc(nmf(x[0]))}：大人 ${t.adults} 人 × ${money(x[1])}${kp.length?'；小孩 '+kp.join('、'):''}＝${money(sub)}${cd?`（排到 ${cd.slice(5).replace('-','/')} 休館日，換日期後才用得到）`:''}`});
-  h+=`<br>行程裡的景點門票（你勾的景點，加上同一天順路排進去、查得到票價的；沒有標價的小景點算在上面「吃喝交通」的零星小門票裡）：<br>${rows.join('<br>')}<br>門票合計 ${money(t.total)}。大人用查到的最低票價${t.kids?'；小孩照各景點的年齡分級算，每一格用最小的年齡去對（0–2 歲用 0 歲、3–5 歲用 3 歲、6–12 歲用 6 歲），免費的寫 0；小孩年紀比較大時，實際票價可能高一級':''}。`}
+  h+=`<br>行程裡的景點門票（你勾的景點，加上同一天順路排進去、查得到票價的；沒有標價的小景點算在上面「吃喝交通」的零星小門票裡）：<br>${rows.join('<br>')}<br>門票合計 ${money(t.total)}。大人照查到的票價算：迪士尼、環球影城照你排到那天的官網價，其他寫「起」的是官網最低價，實際可能高一點${t.kids?'；小孩照各景點的年齡分級算，每一格用最小的年齡去對（0–2 歲用 0 歲、3–5 歲用 3 歲、6–12 歲用 6 歲），免費的寫 0；小孩年紀比較大時，實際票價可能高一級':''}。`}
  if((t.miss||[]).length)h+=`<br><b>門票未計入</b>：${[...new Set(t.miss.map(m=>esc(m[0])))].join('、')}（沒有可靠的票價資料，要自己另外抓）。`;return h}catch(x){return''}}
 function lowerWhy(){try{const e=plan.est,W=window,key=[S.city,S.who,S.days,S.adults,(S.kids||[]).join(''),S.from,S.date].join('|'),sig=(S.must||[]).slice().sort().join('+');if(W.__ec&&W.__ec.key!==key){W.__ep=null}else if(W.__ec&&W.__ec.sig!==sig){W.__ep=W.__ec}W.__ec={key,sig,total:e.total,stay:e.stayName,roomP:e.roomP,air:e.air,seatP:e.seatP,tier:e.tier,hotel:e.hotel,flight:e.flight,local:e.local};const p=W.__ep;if(!p||p.key!==key||e.total>=p.total)return'';const nNow=(S.must||[]).length,nPrev=p.sig?p.sig.split('+').length:0;if(!nNow||nNow<nPrev)return'';const r=[],nm=x=>String(x).replace(/（.*）/,'');if(e.tier!==p.tier)r.push(`價位從「${TIER[p.tier]}」變成「${TIER[e.tier]}」`);if(e.hotel<p.hotel)r.push(p.stay!==e.stayName?`住宿區從${nm(p.stay)}換成${nm(e.stayName)}，每晚房價 ${money(p.roomP)} → ${money(e.roomP)}`:`住宿每晚房價 ${money(p.roomP)} → ${money(e.roomP)}`);if(e.flight<p.flight)r.push(`機票改用${e.air==='lcc'?'廉航':'傳統航空'}，每人來回 ${money(p.seatP)} → ${money(e.seatP)}`);if(e.local<p.local)r.push('行程裡的景點門票變少了');if(!r.length)return'';return `<p class="note" style="margin:6px 0 0"><b>總價比你改勾選景點之前少 ${money(p.total-e.total)}</b>，原因：${r.join('；')}。</p>`}catch(x){return''}}
 /* 海遊館開館時間（官網月曆 2026/12/3 看的）：2027/1 平日 10:00、週末 9:30，1/13、1/14 休館 */
@@ -3369,6 +3369,35 @@ try{VOICE['大阪|dotonbori+']={q:'道頓堀 大阪',k:'道頓堀',h:'固力果�
  foot:'2026/12/4 看 Google 地圖「道頓堀」的評論（4.4 分、約 8.8 萬則）、YouTube「懶散日記」影片的留言、江崎固力果官網公告整理的；評論和留言是旅客個人經驗，價格、時間以官方為準。',
  links:[['YouTube 影片留言','https://www.youtube.com/watch?v=GUic2hJctTA'],['固力果官網公告','https://www.glico.com/jp/newscenter/pressrelease/47938/']]};
 const _vc0=voiceCard;voiceCard=function(pid,shown,V0,cut){let h=_vc0(pid,shown,V0,cut);try{if(!V0&&pid&&shown){const V2=VOICE[S.city+'|'+pid+'+'];if(V2&&shown.some(t=>String(t).includes(V2.k)))h+=_vc0(pid,shown,V2,null)}}catch(e){}return h}}catch(e){}
+/* 樂園門票照日期算（2026/12/4 用瀏覽器開官網日曆核對；單位：百日圓，null＝官網還沒公布） */
+try{(function(){
+const P=s=>s.trim().split(/\s+/).map(x=>x==='-'?null:+x*100);
+const DF={
+ '東京':{re:/^迪士尼 1 日券/,ids:['disney','disneyland','disneysea'],src:'東京迪士尼官網',
+  cal:{'2026-12':P('- - - 109 124 119 109 109 109 109 109 124 119 109 109 109 109 109 124 119 109 109 109 119 124 124 119 119 119 119 119'),
+   '2027-01':P('119 119 119 99 99 89 89 89 109 109 99 99 99 99 99 109 109 99 99 99 99 99 109 109 99 99 99 99 99 109 109'),
+   '2027-02':P('99 99 99 99 99 109 109 99 99 99 99 99 109 109 99 99 99 99 99 109 109 99 99 99 99 99 109 109'),
+   '2027-03':P('99 99 99 99 99 109 109 99 99 99 99 99 109 109 99 99 99 99 99 109 109 109 109 109 109 109 119 119 119 119 119'),
+   '2027-04':P('119 119 119 119 109 109 109 89')},
+  kid:{8900:[7400,5300],9900:[8200,5600],10900:[9000,5600],11900:[9800,5900],12400:[10200,5900]},
+  txt:(md,a,k)=>`迪士尼 1 日券（${md} 官網價，每天價格不同）：18 歲以上 ¥${a.toLocaleString()}、12～17 歲 ¥${k[0].toLocaleString()}、4～11 歲 ¥${k[1].toLocaleString()}，3 歲以下免費`},
+ '大阪':{re:/^環球影城 1 日券/,ids:['usj'],src:'環球影城官網',
+  cal:{'2026-12':P('- - - 119 119 99 94 94 94 94 119 119 99 94 94 94 94 109 109 99 99 99 99 109 119 119 119 119 119 119 109'),
+   '2027-01':P('109 109 109 99 94 89 84 99 109 109 99 94 89 89 99 99 99 99 94 94 99 99 99 94 94 89 89 94 99 99 94'),
+   '2027-02':P('94 94 94 99')},
+  kid:{8400:5500,8900:5700,9400:5800,9900:6200,10900:6800,11900:7400},
+  txt:(md,a,k)=>`環球影城 1 日券（${md} 官網價，每天價格不同）：12 歲以上 ¥${a.toLocaleString()}、4～11 歲 ¥${k.toLocaleString()}，3 歲以下免費；65 歲以上和下午 3 點後入場的票另外有價格，看官網`}};
+window.DATEFEE=DF;
+window.parkPrice=function(city,iso){const D=DF[city];if(!D||!iso)return null;const a=(D.cal[iso.slice(0,7)]||[])[+iso.slice(8)-1];if(!a||!(a in D.kid))return null;return{a,k:D.kid[a],md:(+iso.slice(5,7))+'/'+(+iso.slice(8))}};
+window.parkIso=function(city){try{const D=DF[city];if(!D||!plan||!plan.days)return null;const i=plan.days.findIndex(d=>d.p&&(D.ids.includes(d.p.id)||(d.p.ids||[]).some(x=>D.ids.includes(x))||(d.p.parts||[]).some(q=>q&&D.ids.includes(q.id))));return i<0?null:addDays(S.date,i)}catch(e){return null}};
+for(const city in DF){const D=DF[city],row=(FEE[city]||[]).find(r=>D.re.test(r[1]));if(!row)continue;const base=row[1];D.base=base;
+ Object.defineProperty(row,1,{configurable:true,get(){try{if(S.city!==city)return base;const iso=window.__feeIso||parkIso(city),p=parkPrice(city,iso);if(p)return D.txt(p.md,p.a,p.k);if(iso)return base+`（官網還沒公布 ${(+iso.slice(5,7))}/${+iso.slice(8)} 的價格，先用最低價算）`;return base}catch(e){return base}}})}
+/* 每個呼叫點帶入「那一天」的日期 */
+const isoOfId=id=>{try{const i=dayOfId(id);return i<0?null:addDays(S.date,i)}catch(e){return null}};window.isoOfId=isoOfId;
+const _fo=feeOf;feeOf=function(t,iso){const o=window.__feeIso;window.__feeIso=iso||o;try{return _fo(t)}finally{window.__feeIso=o}};
+const _if=itemFee;itemFee=function(x){const o=window.__feeIso;window.__feeIso=x?isoOfId(x.id):o;try{return _if(x)}finally{window.__feeIso=o}};
+})()}catch(e){}
+try{(function(){const _pn=parkNote;parkNote=function(){const P=PARKFEE[S.city],D=(window.DATEFEE||{})[S.city];if(!P||!D||!plan||!plan.days)return _pn();const ps=plan.days.map((d,i)=>(d.p&&P.ids.includes(d.p.id))?parkPrice(S.city,addDays(S.date,i)):undefined).filter(x=>x!==undefined);if(!ps.length)return _pn();if(ps.some(x=>!x))return _pn();const top=ps.reduce((a,b)=>b.a>a.a?b:a);const o=[P.a,P.c,P.fix];P.a=top.a;P.c=Array.isArray(top.k)?top.k[1]:top.k;P.fix=1;try{const mds=[...new Set(ps.map(x=>x.md))].join('、');return _pn().replace('光門票大人就要',`光門票（${mds} 官網價${ps.length>1&&ps.some(x=>x.a!==top.a)?'，取最貴的一天':''}）大人就要`)}finally{[P.a,P.c,P.fix]=o}}})()}catch(e){}
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
@@ -3549,7 +3578,7 @@ function screen(){
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
   const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>{const ch=chipOf(title,i);title=ageTxt(title);body=ageTxt(body);tip=ageTxt(tip);if(!plan.fam&&tip)tip=adultText(tip);const h=slot0(t,title,body,tip,rest,dk);return ch?h.replace('<h3>',`<span class="wtag">✓ 你勾的：${esc(ch)}</span><h3>`):h};
-const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT2(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title)}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT2(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3><p>${esc(body)}</p>${feeOf(title,addDays(S.date,i))}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;

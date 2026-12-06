@@ -157,6 +157,7 @@ for(const city of ALL){const dom=new JSDOM(src,{runScripts:'dangerously',pretend
   let txt=VT(d),hasK=!!d.querySelector('a[href*="klook.com"]');const tabs=d.querySelectorAll('.tabs [data-day]');for(let i=0;i<tabs.length;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();txt+=' '+T(d.querySelector('.card.day'));if(d.querySelector('.card.day a[href*="klook.com"]'))hasK=true}
   for(const k of live){const want=(k.area==='kr')===kr&&hasK;if(want&&k.text&&!txt.includes(k.text))fails.push(`${city} 有效代碼 ${k.code} 的文字沒有整句出現`);if(want&&!txt.includes(k.code))fails.push(`${city} 有效代碼 ${k.code} 沒出現`);if((k.area==='kr')!==kr&&txt.includes(k.code))fails.push(`${city} 不該出現 ${k.area==='kr'?'韓國':'日本'}代碼 ${k.code}`)}
   if(/JPWIN1127|KRWIN1127/.test(txt))fails.push(`${city} 頁面還有過期的舊碼`);
+  for(const k of live)if(k.text&&txt.includes(k.text)&&/^[^\s。！？，、）」]/.test(txt.split(k.text)[1]||' '))fails.push(`${city} 代碼那句後面直接黏著下一句，沒有標點隔開：「…${(txt.split(k.text)[1]||'').slice(0,12)}」`);
   if(live.some(k=>k.text)&&/Klook 這週的優惠碼/.test(txt))fails.push(`${city} 代碼有指定整句文字，卻還出現舊格式「Klook 這週的優惠碼」`);
   if(live.some(k=>k.text)&&/限台灣會員、每人一次/.test(txt))fails.push(`${city} 出現舊碼才有的附加說明「限台灣會員…」`);
  }catch(e){fails.push(`Klook 代碼 ${city} 執行錯誤 ${e.message}`)}dom.window.close();await tick()}

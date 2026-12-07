@@ -222,7 +222,7 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .fbr{display:flex;flex-wrap:wrap;gap:8px}.fbr button{flex:1 1 30%;min-height:46px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 #toTop{position:fixed;right:14px;bottom:92px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;cursor:pointer}#toTop.on{opacity:1;pointer-events:auto}
 @media(min-width:760px){.wrap:has(.rgrid){max-width:1120px}.rgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 18px;align-items:start}.rL,.rR{min-width:0}.rR .total{font-size:clamp(34px,4.6vw,52px);white-space:nowrap}body:has(.rgrid) .cdw,body:has(.rgrid) .band>*{max-width:1088px}}
-.whead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.whead .mini{font-size:15px;font-weight:700;flex:none}
 .stylebar.wclosed{padding:0}.wfh{margin:0!important;padding:0}.wfold{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 16px;border:0;background:none;color:inherit;font:inherit;font-size:15px;font-weight:400;text-align:left;cursor:pointer;border-radius:inherit}.wfold b{display:block;font-size:16px}.wfold small{display:block;color:var(--sub);font-size:14px;margin-top:2px}.wfgo{flex:none;color:var(--red);font-weight:700;font-size:14px}
 @media (max-width:699px){small,.pm,p.note,.wkc,.fl1,.feek,.feek b,.autod{font-size:14px!important}.wkcap,.passLbl span,i,.stays .st .tg2 i{font-size:13px}}
 .wmore{grid-column:1/-1;min-height:44px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--red);font:inherit;font-weight:700;cursor:pointer}
@@ -3441,6 +3441,95 @@ const _pn2=parkNote;parkNote=function(){let h=_pn2();try{const D=(window.DATEFEE
 /* 2026-12-07 沖繩缺照片的格子補維基照片（JUNGLIA 園內設施維基沒有自由授權照片，維持不放） */
 try{Object.assign(WKI,{'S|首里城正殿、守禮門（首里城公園）':'j:首里城','S|古宇利島看夕陽':'j:古宇利大橋','S|還車、去機場':'j:那覇空港'})}catch(e){}
 
+/* 2026-12-07 東京補「去過的人怎麼說」（Google 地圖評論，改寫成自己的話） */
+try{const F7='2026/12/7 看 Google 地圖評論整理的；評論是旅客個人經驗，價格、時間以官方為準。';
+Object.assign(VOICE,{
+'東京|zoo':{q:'上野動物園',foot:F7,v:[
+ ['g','熊貓已經在 2026 年 1 月歸還中國：「熊貓之森」展區還在但裡面沒有熊貓，售票口也有貼公告，衝著熊貓去的要先知道。'],
+ ['g','平日一開門就進去最舒服，人少、動物剛好出來活動，企鵝和鯨頭鸛都拍得很清楚；平日偶爾會遇到學生團體。'],
+ ['g','分東園、西園，中間有橋相連；大人票 600 日圓，多數人逛 2～3 小時，很適合排半天。'],
+ ['g','園內乾淨、異味少，野餐區和飲料機、垃圾桶都多，可以自己帶便當；夏天沒樹蔭的地方很曬，要防曬補水。']]},
+'東京|sanrio':{q:'サンリオピューロランド',k:'',foot:F7,v:[
+ ['g','整個樂園都在室內，下雨、太熱、太冷都不受影響，帶小小孩的家長最常提這點。'],
+ ['g','熱門設施排 40～60 分鐘很常見，「飄飄河船」排最久；不想排可以加買快速通關。'],
+ ['g','上午、下午各有一場表演，大約 25 分鐘，有人 9 點多就開始佔位子，想坐前面要早點去。'],
+ ['g','角色餐廳的餐點造型很可愛但價格偏高；樂園本身不大，紀念品店的商品重複度也偏高。']]},
+'東京|kawagoe':{q:'菓子屋横丁 川越',foot:F7,v:[
+ ['g','菓子屋橫丁是一條約 200 公尺的石板小巷，賣仙貝、麩菓子、老派糖果，大約 10～30 分鐘就逛完，適合邊走邊吃。'],
+ ['g','最近多了吉伊卡哇（ちいかわ）主題店，排隊拍照的人不少；有人推薦 350 日圓的洋芋片和超長黑糖麩菓子。'],
+ ['g','平日上午 10 點多去人很少，逛起來最舒服；從冰川神社走過來約 15 分鐘，但沿路人行道窄，推嬰兒車要注意來車。']]},
+'東京|karuizawa':{q:'軽井沢・プリンスショッピングプラザ',k:'',foot:F7,v:[
+ ['g','王子購物廣場就在輕井澤站南口旁，出站走幾分鐘就到；占地很大，很多人說一天逛不完，先列好想逛的品牌再去。'],
+ ['g','中間有大草皮和湖，很多人覺得像度假公園，帶小孩、帶狗都很友善，晚上點燈也漂亮。'],
+ ['g','餐廳除了美食街，後面還有一整排餐廳街；開車去的話，買滿 30,000 日圓可以免停車費，但要記得跟店家拿有 QR Code 的停車補助券。']]},
+'東京|akiba':{q:'秋葉原ラジオ会館',k:'秋葉原',foot:F7,v:[
+ ['g','車站旁的秋葉原無線電會館整棟都是動漫、模型、公仔、卡牌，每層樓賣的東西不一樣，光這棟就可以逛很久。'],
+ ['g','單顆挑選的扭蛋比自己轉貴很多，有人看到一顆 2,000 日圓就傻眼；想便宜還是自己轉。'],
+ ['g','部分店家可以免稅，結帳時給店員看護照就好。']]},
+'東京|kabuki':{q:'東京都庁 南展望室',k:'都廳',foot:F7,v:[
+ ['g','都廳 45 樓展望室免費、不用預約，進去前有簡單安檢；入口在比路面低一層的地方，找不到可以問警衛。'],
+ ['g','傍晚和假日要排電梯，評論說大約 20～30 分鐘；中間有一台草間彌生設計的鋼琴，常有人排隊上去彈。'],
+ ['g','有人覺得白天比較好認出是哪裡，晚上玻璃反光較多；想拍最漂亮的夜景，不少人還是推薦付費的 SHIBUYA SKY。']]}
+})}catch(e){}
+
+/* 2026-12-07 京都補「去過的人怎麼說」（Google 地圖評論，改寫成自己的話） */
+try{const F7='2026/12/7 看 Google 地圖評論整理的；評論是旅客個人經驗，價格、時間以官方為準。';
+Object.assign(VOICE,{
+'京都|uji':{q:'平等院',k:'平等院',foot:F7,v:[
+ ['g','鳳凰堂就是 10 日圓硬幣背面那棟，很多人說親眼看到倒映在池子上的樣子很有感。'],
+ ['g','門票分兩段：先買園區門票，想進鳳凰堂裡面要另外買指定時間的參觀券、有名額限制，評論建議一進園就先買；園區票出去就不能再進。'],
+ ['g','參拜完走回表參道就能吃抹茶甜點，宇治是抹茶產地，多數人把平等院和抹茶排在一起。']]},
+'京都|ginkaku':{q:'銀閣寺',k:'銀閣寺',foot:F7,v:[
+ ['g','銀閣寺不是銀色的，是樸素的木頭色；很多人說比金閣寺人少、安靜，雨天去也很有氣氛。'],
+ ['g','庭園不大，多數人停留 30 分鐘到 1 小時；有小山步道可以走一圈從上面往下看。'],
+ ['g','想拍網美照的人評價比較兩極，有人覺得太小可以跳過；喜歡庭園、枯山水的人比較喜歡。']]},
+'京都|nishiki':{q:'錦市場',k:'錦市場',foot:F7,v:[
+ ['g','錦市場約 400 公尺長、上面有棚子，下雨也能逛，免門票；海鮮串、玉子燒、漬物、抹茶甜點都有。'],
+ ['g','多則評論提醒不要邊走邊吃，在攤位旁或店家指定的地方吃完再走；可以內用的店不多。'],
+ ['g','市場入口附近的錦天滿宮有銅牛可以摸，御守款式多；整體偏觀光客取向，價格不算便宜。']]},
+'京都|railway':{q:'京都鉄道博物館',k:'京都鐵道博物館',foot:F7,v:[
+ ['g','不是鐵道迷也玩得開心：很多可以動手的互動、模擬駕駛，雨天備案首選。'],
+ ['g','室內三層樓、規模很大，有人走馬看花就 1.5 小時，喜歡的人可以待一整天；有真的蒸汽火車可以坐。'],
+ ['g','二樓餐廳可以邊吃邊看外面的列車開過，評價很好；也有人覺得新幹線模型表演可以跳過。']]},
+'京都|ama':{q:'伊根の舟屋',k:'伊根',foot:F7,v:[
+ ['g','伊根是有人住的漁村，不是觀光區：吃的、商店很少，周圍都是住家，要放低音量。'],
+ ['g','舟屋的正面朝海，從街上看到的多是背面；坐船繞一圈約 25 分鐘最能看清楚，有人推薦一人約 1,000 日圓、人比較少的小船。'],
+ ['g','船上可以餵海鷗，但常有老鷹俯衝搶食，評論建議把蝦味先丟進海裡，不要拿在手上餵。']]},
+'京都|kibune':{q:'貴船神社',k:'貴船',foot:F7,v:[
+ ['g','從鞍馬寺走山路到貴船約 1.5 小時，有人說不算難、路上還看到小朋友一起走；要爬坡，記得穿好走的鞋。'],
+ ['g','紅色燈籠參道是最多人拍照的地方；水占卜很有名，但買籤的窗口只有一個，要排一下。'],
+ ['g','貴船公車末班車很早（有人寫平日 17:38、假日 18:14），出發前查好時間，錯過就只能走一段路下山。']]}
+})}catch(e){}
+
+/* 2026-12-07 名古屋補「去過的人怎麼說」（Google 地圖評論，改寫成自己的話） */
+try{const F7='2026/12/7 看 Google 地圖評論整理的；評論是旅客個人經驗，價格、時間以官方為準。';
+Object.assign(VOICE,{
+'名古屋|railway':{q:'リニア・鉄道館',k:'磁浮',foot:F7,v:[
+ ['g','一進館先去買新幹線模擬駕駛的體驗券：有人 10:15 入館只剩 16:00 最後一場，週末更早賣完。'],
+ ['g','大部分車廂可以上車看、拍照，有黃色檢測車 Dr. Yellow 和磁浮列車；多數人逛 3 小時以上，帶小孩可以排一整天。'],
+ ['g','館內有賣限量鐵路便當，很多人帶去戶外停放的車廂裡吃；館方沒有自己的停車場，開車要停旁邊的金城碼頭停車場。']]},
+'名古屋|aquarium':{q:'名古屋港水族館',k:'',foot:F7,v:[
+ ['g','分北館、南館：北館看虎鯨、海豚、白鯨，南館看企鵝和沙丁魚群；多數人含看表演抓 2～3 小時。'],
+ ['g','門口每天公告表演時間，先看好再排動線；海豚表演評價好，虎鯨的是訓練不是表演，坐主看台離很遠，要往左邊那池靠。'],
+ ['g','用名古屋地鐵一日券買門票有折扣，記得問售票員；平日偶爾會遇到好幾間學校校外教學。']]},
+'名古屋|atsuta':{q:'熱田神宮',k:'熱田',foot:F7,v:[
+ ['g','境內大樹很多、很安靜，跟外面市區完全不同；一般參拜抓 1.5～2 小時，想看寶物館、草薙館就抓 3 小時。'],
+ ['g','從名鐵「神宮前站」走過去離本宮比較近。'],
+ ['g','11 月有人遇到七五三，很多小朋友穿傳統服裝來參拜；6 月 5 日是一年一度的熱田祭，人和攤販都多。']]},
+'名古屋|sakae':{q:'矢場とん 矢場町本店',k:'矢場とん',foot:F7,v:[
+ ['g','矢場とん本店是排隊名店：外面排完，進店還要沿樓梯再排一段才帶位；假日晚上有人排了約 30 分鐘才到門口點餐。'],
+ ['g','味噌醬偏鹹、口味重，怕鹹可以請店員醬另外放；怕油的點里肌，可以一半味噌、一半豬排醬。'],
+ ['g','也有人覺得店內擠、份量小、價格偏高；喜歡鐵板的可以點鐵板豬排，上桌還在滋滋響。']]},
+'名古屋|toyota':{q:'トヨタ産業技術記念館',k:'豐田',foot:F7,v:[
+ ['g','分紡織機館和汽車館，大型機器有定時示範，工作人員整天都在現場操作；本來想 2 小時看完，很多人最後待了 3 小時。'],
+ ['g','有日文、英文導覽，也可以下載多語言導覽 App；機器人演奏表演很受歡迎。'],
+ ['g','室內景點，下雨、太熱的天氣特別適合；搭名鐵到「榮生站」走過去，也有觀光巴士。']]},
+'名古屋|zoo':{q:'東山動植物園',k:'東山',foot:F7,v:[
+ ['g','園區非常大，有人說待一整天到閉園廣播才離開；園內有單軌電車（要另外付費），嬰兒車也能上，很多人推薦坐。'],
+ ['g','門票便宜，國中小以下免費；用名古屋地鐵一日券買票大人有折扣。'],
+ ['g','中午和天氣熱的時候很多動物在室內休息，想看動物活動要早點去；園內有幾間有冷氣的休息室。']]}
+})}catch(e){}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){
@@ -4097,7 +4186,7 @@ function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.
   const card=w=>{const id=fam?w[2]:w[3],on=must.includes(w[0]),day=dayOfId(id),full=!on&&!canAdd(w[0]);return `<button type="button" class="stc wsh${full?' wfull':''}" data-wish="${w[0]}" aria-pressed="${on}"${full?' aria-disabled="true"':''}><span class="wk" data-wk="${esc(WKI['W|'+S.city+'|'+w[0]]?'W|'+S.city+'|'+w[0]:wkKey(id))}" data-nocap="1"></span><span class="stt"><b>${on?'✓ ':''}${esc(w[1])}</b>${on?`<small>${wishWhere(w,day)}${on&&wishNoFee(w)?'・門票未計入':''}</small>`:''}</span></button>`};
   const warnOn=!!((window.__wFull&&window.__wFull.name)||(window.__wCut&&window.__wCut.length)||overNote()),open=!!(window.__wOpen||warnOn),onN=W.filter(w=>must.includes(w[0])).map(w=>w[1]);
   const foldTxt=n?`已勾 ${n} 個：${onN.slice(0,3).map(esc).join('、')}${onN.length>3?` 等 ${onN.length} 個`:''}`:'還沒勾，先照最多人去的順序排好了';
-  const head=open?`<div class="whead"><h2 class="sec" style="margin-top:0">這趟一定要去哪？</h2>${warnOn?'':`<button type="button" class="mini lnk" data-wfold="0" aria-expanded="true">收起 ▴</button>`}</div>`:`<h2 class="sec wfh"><button type="button" class="wfold" data-wfold="1" aria-expanded="false" aria-controls="wBody"><span><b>這趟一定要去哪？</b><small>${foldTxt}</small></span><span class="wfgo">${n?'改一下':'挑想去的'} ▾</span></button></h2>`;
+  const head=open?`<h2 class="sec whead" style="margin-top:0"><span>這趟一定要去哪？</span>${warnOn?'':`<button type="button" class="mini lnk" data-wfold="0" aria-expanded="true">收起 ▴</button>`}</h2>`:`<h2 class="sec wfh"><button type="button" class="wfold" data-wfold="1" aria-expanded="false" aria-controls="wBody"><span><b>這趟一定要去哪？</b><small>${foldTxt}</small></span><span class="wfgo">${n?'改一下':'挑想去的'} ▾</span></button></h2>`;
   return `<div class="card stylebar${open?'':' wclosed'}" id="wishTop">${head}<div class="wbody" id="wBody"${open?'':' hidden'}><p class="note" style="margin:0 0 10px">勾了就排進行程。樂園和郊外一日遊算一整天；市區景點大約半天，離得近的兩個會幫你排在同一天（上午一個、下午一個）。這趟有 <b style="color:var(--ink)">${mid} 個整天</b>${halfTxt()}${n?`；你勾了 ${n} 個`:''}。沒勾滿的天數會自動幫你排。</p><div class="chips" style="margin:0 0 10px"><button type="button" data-pace="easy" aria-pressed="${S.pace!=='tight'}">玩鬆一點（一天最多 2 個點）</button>${S.who==='family'?'':`<button type="button" data-pace="tight" aria-pressed="${S.pace==='tight'}">玩緊一點（一天最多 3 個點）</button>`}</div><p class="note" style="margin:-4px 0 10px;font-size:12px">${S.who==='family'?'親子行程一天最多排 2 個你勾的景點；沒勾景點時不受影響。':'只限制你勾的景點同一天最多幾個；沒勾景點時兩種一樣。'}</p><p style="display:none"></p>
   ${window.__wFull&&window.__wFull.name?`<div class="warn" style="margin:0 0 10px">「${esc(window.__wFull.name)}」這趟排不下：${fullTxt(mid)}，也沒辦法跟別的景點併在同一天。${window.__wFull.tight?`<button type="button" class="mini lnk" data-pace="tight" data-padd="${esc(window.__wFull.key)}">改成玩緊一點就排得下 ›</button> `:''}<button type="button" class="mini lnk" data-go="1">多玩 ${window.__wFull.more} 天就排得下 ›</button> 或先點掉一個已經勾的。</div>`:''}${overNote()}${window.__wCut&&window.__wCut.length?`<div class="warn" style="margin:0 0 10px">天數改短了，只有 ${mid} 天可以排，已經自動拿掉：${window.__wCut.map(esc).join('、')}。</div>`:''}
   <div class="stg">${(()=>{const open=window.__wAll||must.length>6,on=W.filter(w=>must.includes(w[0])),off=W.filter(w=>!must.includes(w[0])),show=open?W:[...on,...off].slice(0,Math.max(6,on.length+(on.length%2)));return show.map(card).join('')+(show.length<W.length?`<button type="button" class="wmore" data-wmore="1">再看 ${W.length-show.length} 個熱門行程 ▾</button>`:'')})()}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>

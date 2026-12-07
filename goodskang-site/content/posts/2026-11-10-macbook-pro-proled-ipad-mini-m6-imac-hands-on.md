@@ -7,6 +7,8 @@ tags: MacBook Pro, PROLED XDR, iPad mini, M6 iMac, M6 MacBook Pro, Apple 新品
 youtube: https://www.youtube.com/watch?v=8FCuuDAE8hM
 stats: NT$97,900｜觸控 MacBook Pro 14 吋起價; NT$64,900｜M6 MacBook Pro 14 吋起價; NT$22,900｜iPad mini A20 Pro 起價; NT$49,900｜M6 iMac 起價
 summary: 配備 PROLED XDR 觸控螢幕的 MacBook Pro 台灣 NT$97,900 起、iPad mini 換 OLED NT$22,900 起，11 月 6 日都已開賣；阿康在體驗會摸完 4 款新品，認為不是 Apple 背叛賈伯斯，而是工作方式變了，他自己最想把 NT$49,900 起的 M6 iMac 架在工作室當 AI 工作站。
+short: 觸控 MacBook 上手：最想架的是 M6 iMac
+thumb: /img/thumb-macbook-pro-proled-ipad-mini-m6-imac-hands-on.jpg
 ---
 
 Apple 這波新品裡，有兩樣是賈伯斯當年說不會做的：能摸螢幕的 MacBook，和小尺寸平板。配備 PROLED XDR 觸控螢幕的 14 吋 MacBook Pro 台灣售價 NT$97,900 起，換上 OLED 的 iPad mini 售價 NT$22,900 起，連同 M6 MacBook Pro、M6 iMac，四款都在 11 月 6 日開賣。

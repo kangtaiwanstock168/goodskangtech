@@ -7,6 +7,8 @@ tags: AirPods 5, AirPods Pro 3, AirPods 4, 藍牙耳機, Apple
 youtube: https://www.youtube.com/watch?v=xnkZg1V4uYw
 summary: AirPods 5 和 AirPods Pro 3 怎麼選？AirPods 5 無線充電盒版 NT$5,190、Pro 3 NT$7,490，差 2,300 元（一般版 NT$4,490）。阿康實測：音質、降噪 Pro 3 勝；AirPods 5 沒有耳塞，戴得比較久。耳朵受不了耳塞就選 AirPods 5。
 stats: NT$4,490｜AirPods 5 起 ; +700 元｜無線充電盒版 NT$5,190 ; NT$7,490｜AirPods Pro 3 ; 5 vs 8 小時｜單次續航（開降噪）
+short: AirPods 5 值得買？無線充電版多 700 要加
+thumb: /img/thumb-airpods-5-vs-airpods-pro-3.jpg
 ---
 「如果你連 700 塊都要省的話，或許你就不要買 AirPods。」阿康在影片裡引用了這句網友留言，因為 **AirPods 5** 的無線充電盒版只比一般版貴 700 元。
 

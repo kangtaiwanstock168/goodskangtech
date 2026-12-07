@@ -8,6 +8,8 @@ youtube: https://www.youtube.com/watch?v=Bq_0VfL-k9o
 cover: /img/jensen-nvidia-rebound-1123.jpg
 stats: −27.74%｜NVIDIA 7 個交易日跌幅; +3,310 點｜台股 11/24 單日漲點; −3.68%｜同期蘋果股價; 1.89%｜蘋果資本支出占營收
 summary: NVIDIA 董事會 11 月 23 日讓黃仁勳回任執行長，股價當天收漲 31.48%，台股 11/24 加權指數大漲 3,310 點；阿康提醒外資當天仍賣超 503 億元，同一波崩跌裡蘋果只跌 3.68%，部位不要押太重。
+short: 黃仁勳回任 NVIDIA，台股單日漲 3,310 點
+thumb: /img/thumb-jensen-huang-nvidia-return-taiwan-stocks.jpg
 ---
 
 NVIDIA 董事會在美國時間 11 月 23 日宣布，黃仁勳回任總裁、執行長與董事，距離他 11 月 12 日辭職只隔 11 天。消息出來當天 NVIDIA 收盤大漲 31.48%，隔天 11 月 24 日台股加權指數上漲 3,310.46 點、漲幅 8.99%，收在 40,122.35 點，重新站回 4 萬點。

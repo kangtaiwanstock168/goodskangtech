@@ -5,6 +5,8 @@ category: 科技新聞
 tags: Apple Watch Series 12, Apple Watch Ultra 4, Apple Watch SE 3, Apple Watch 選購, 高血壓通知, watchOS 27
 youtube: https://www.youtube.com/watch?v=JVpCxJ_JrFI
 summary: Apple Watch Series 12 台灣 NT$13,900 起，行動網路版多 3,000、鈦金屬 24,900 起、Ultra 4 27,900 起。阿康的建議：第一次買直接選鋁金屬 GPS 版；高血壓通知台灣有開放，但 Series 12、Ultra 4 還在等監管審核。
+short: Apple Watch 12 怎麼選？先買 GPS 版
+thumb: /img/thumb-apple-watch-series-12-buying-guide.jpg
 ---
 
 Apple Watch Series 12 台灣官網售價 NT$13,900 起（42 公釐鋁金屬 GPS 版），46 公釐 NT$15,400 起，GPS＋行動網路版 NT$16,900 起；鈦金屬 NT$24,900 起、精密陶瓷 NT$32,900 起，兩種都只有行動網路版。同時推出的 Apple Watch Ultra 4 是 NT$27,900 起，Apple Watch SE 3 是 NT$7,900 起，三款台灣都買得到。

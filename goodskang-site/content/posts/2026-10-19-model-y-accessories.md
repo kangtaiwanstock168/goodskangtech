@@ -7,6 +7,8 @@ tags: 特斯拉, ModelY, Tesla, 特斯拉配件, 阿康愛用清單
 youtube: https://www.youtube.com/watch?v=KdgL-nnyRZg
 summary: Model Y 開了三年，哪些配件真的有用、哪些買了後悔，影片一次講完；這頁整理章節、優惠碼和推薦連結。
 disclosure: 註：部分連結為優惠碼或推薦連結，使用後阿康可能拿到分潤或推薦獎勵；影片中的贊助品項，影片裡都有標明。
+short: Model Y 配件別亂買：開三年先看這幾樣
+thumb: /img/thumb-model-y-accessories.jpg
 ---
 剛交車最容易一次買一整車配件，結果有些根本用不到。我開 Model Y 三年，影片裡把每一樣是廠商贊助還是我自己花錢買的都講清楚了。
 

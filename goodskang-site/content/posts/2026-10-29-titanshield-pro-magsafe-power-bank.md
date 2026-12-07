@@ -9,6 +9,8 @@ next: /posts/2026-10-27-iphone-duo-review｜iPhone Duo 兩天實測; /posts/2026
 summary: 阿康整理挑 iPhone 18 Pro Max MagSafe 行動電源的 6 個重點：好帶、Qi2.2 25W、充電孔、支架、安全認證、外觀。用穩如鈦山 Pro 示範，磁吸充 iPhone 18 Pro Max 1 小時從 12% 到 81%、1 小時 51 分充滿；要充 Apple Watch 改看 Qi2 15W 的標準款。
 stats: 6 個｜阿康挑 MagSafe 行動電源看的重點; 81%｜iPhone 18 Pro Max 從 12% 用 Qi2.2 25W 充 1 小時（影片畫面）; 1 小時 51 分｜12% 充到 100%，最後 8% 涓流花約 20 分鐘; 27%｜充滿一支 Pro Max 後，10,000mAh 行動電源還剩的電量
 disclosure: 影片示範用的穩如鈦山是阿康以前合作過的品牌，這支影片不是業配；文中的團購賣場是阿康的粉絲團購，透過連結購買阿康會拿到分潤，你付的是團購價。喜歡其他品牌，照文中重點挑也可以。
+short: MagSafe 行動電源怎麼挑？1 小時充到 81%
+thumb: /img/thumb-titanshield-pro-magsafe-power-bank.jpg
 ---
 阿康在新影片整理了挑 iPhone 18 Pro Max MagSafe 行動電源的 6 個重點：好不好帶、有沒有 Qi2.2 25W、要不要自帶線、有沒有支架、安全認證，以及外觀。他拿穩如鈦山 TITANSHIELD Pro 示範，磁吸充 iPhone 18 Pro Max 1 小時從 12% 到 81%，1 小時 51 分充滿。
 

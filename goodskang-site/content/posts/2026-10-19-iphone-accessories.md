@@ -8,6 +8,8 @@ tags: iPhone18Pro, iPhone18ProMax, 充電器, 行動電源, 手機殼, 阿康愛
 youtube: https://www.youtube.com/watch?v=-gU6l6UyuCA
 summary: 舊殼先試、充電頭先看數字再買。這頁只放阿康家裡在用、或親手測過的 iPhone 配件，每次換機更新。
 disclosure: 註：部分連結為聯盟連結，透過連結購買，阿康可能拿到一點分潤，你付的價格不會因此改變。
+short: iPhone 18 Pro 配件清單：只放親手試過的
+thumb: /img/thumb-iphone-accessories.jpg
 ---
 換新機最容易多花的錢，是配件。舊殼明明還能用、充電頭不一定要買最貴那顆，這頁只放我家裡在用、或我親手測過的東西。
 

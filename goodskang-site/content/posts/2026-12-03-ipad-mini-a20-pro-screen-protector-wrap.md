@@ -8,6 +8,9 @@ youtube: https://www.youtube.com/watch?v=Tjax5FmB0r0
 cover: /img/ipm-film-cover.jpg
 stats: NT$22,900｜Wi-Fi 128GB 起價; 5.4 公釐｜比上一代薄 0.9 公釐; 255 公克｜比上一代輕 38 公克; NT$2,590｜原廠聰穎雙面夾
 summary: iPad mini 8（A20 Pro）保護貼要買 8.5 吋專用，mini 7、mini 6 的 8.3 吋貼不能沿用。阿康實測亮面保護貼看黑畫面只差一點、不影響使用；常裸機拿在手上的人，建議先做機身包膜。
+short: iPad mini 8 保護貼實測：常裸機先包膜
+thumb: /img/thumb-ipad-mini-a20-pro-screen-protector-wrap.jpg
+dek: 亮面保護貼看黑畫面只差一點；常裸機拿在手上的人，建議先做機身包膜。
 ---
 
 iPad mini 8 保護貼要先認尺寸：Apple 台灣官網 Wi-Fi 128GB 起價 NT$22,900 的 iPad mini 8（A20 Pro）換上 8.5 吋 OLED、機身薄到 5.4 公釐，阿康團隊剪輯的那台裸機用了一段時間，螢幕就出現明顯刮痕，小豪包膜台中文心秀泰店店長研判傷在螢幕表面的抗反射塗層。阿康的結論是：習慣不裝殼、直接拿在手上的人，機身包膜最該先做；亮面保護貼看白畫面幾乎沒差，黑畫面會看出一點分別，他覺得不影響使用。

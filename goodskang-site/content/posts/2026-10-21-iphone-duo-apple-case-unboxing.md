@@ -8,6 +8,8 @@ tags: iPhone Duo, Apple, 蘋果原廠配件, 手機殼, CASETiFY, MagSafe
 youtube: https://www.youtube.com/watch?v=nnM1eYtH86M
 summary: Apple 兩款 iPhone Duo 原廠殼開箱：NT$4,290 帶支架雙面夾全靠磁吸、鉸鏈有一層薄膜包住；NT$2,590 保護殼要用背膠黏，鉸鏈露在外面。阿康會裝貴的那款，剪輯師看完說寧願買 CASETiFY。
 stats: NT$4,290｜帶支架的 iPhone Duo 雙面夾; NT$2,590｜iPhone Duo 保護殼（背膠固定）; NT$3,100｜CASETiFY iPhone Duo 殼（影片畫面）; 254 g｜iPhone Duo 重量，比 18 Pro Max 多 5 g
+short: iPhone Duo 原廠殼：兩款差在哪
+thumb: /img/thumb-iphone-duo-apple-case-unboxing.jpg
 ---
 Apple 隨 iPhone Duo 推出兩款原廠殼：NT$4,290 的帶支架雙面夾全靠磁吸固定，鉸鏈用一層薄膜包住；NT$2,590 的保護殼要用背膠黏在手機上，鉸鏈露在外面。兩款差 NT$1,700，差的不只是支架，而是手機摔到時鉸鏈有沒有東西擋著。
 

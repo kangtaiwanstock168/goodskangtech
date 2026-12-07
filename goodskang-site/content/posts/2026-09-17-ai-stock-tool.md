@@ -5,6 +5,8 @@ category: 台股 AI 工具
 tags: 台股, AI 工具, 回測, 順勢交易
 cover: https://i.ytimg.com/vi/tZoKRXDWzS4/hqdefault.jpg
 summary: 免費、免註冊的台股工具:打一檔代號,五燈順勢檢查表、標註 K 線、防守位、部位計算與歷史統計交易計畫卡馬上出來;想存股就往下做六種策略回測。
+short: 台股 AI 作戰室：五燈檢查表、回測一次看懂
+thumb: /img/thumb-ai-stock-tool.jpg
 ---
 「阿康的台股 AI 作戰室」是我自己要用、也開放給大家免費用的工具:[goodskangtaiwanstock.netlify.app](https://goodskangtaiwanstock.netlify.app/)
 

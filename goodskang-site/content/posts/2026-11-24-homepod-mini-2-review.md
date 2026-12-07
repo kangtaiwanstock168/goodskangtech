@@ -10,6 +10,8 @@ stats: NT$4,790｜台灣五色同價; Apple S10｜Wi-Fi 6E＋藍牙 6; 335 公�
 summary: HomePod mini 2 台灣 NT$4,790，阿康自費入手粉、藍兩顆實測：AirPlay 延遲比第一代大幅改善，建議先買一顆，兩顆再於「家庭」App 組成立體聲；台灣現階段 Siri 還撐不起完整 AI 家庭中樞。
 next: /posts/2026-10-19-apple-homeview-hidden-costs｜Apple HomeView 的兩個隱藏成本; /posts/2026-10-19-airpods-5-vs-airpods-pro-3｜AirPods 5 對決 AirPods Pro 3; /posts/2026-11-10-macbook-pro-proled-ipad-mini-m6-imac-hands-on｜觸控 MacBook Pro 與 M6 iMac 上手
 next_title: 👀 也在看 Apple 新品？這幾篇接著看
+short: HomePod mini 2：AirPlay 延遲大改善
+thumb: /img/thumb-homepod-mini-2-review.jpg
 ---
 
 HomePod mini 2 台灣售價 NT$4,790，五色同價，搭載 Apple S10 晶片、Wi-Fi 6E 與藍牙 6，並加上會隨專輯封面變色的「聲波光暈」。阿康自費入手粉紅與藍色兩顆實測後，認為前代最讓人卻步的 AirPlay 延遲已經大幅改善，玩遊戲和聽歌幾乎不會卡，建議先買一顆放在常用空間，包圍感不夠再加第二顆；想靠它當中文 AI 家庭中樞的人，台灣現階段的 Siri 還撐不起多步驟任務。

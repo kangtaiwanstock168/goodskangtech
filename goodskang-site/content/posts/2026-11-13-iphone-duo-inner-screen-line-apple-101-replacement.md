@@ -10,6 +10,8 @@ stats: NT$0｜這次保固換新，阿康另外付的錢; NT$37,350｜Apple 官�
 summary: 阿康在遠傳門市買的 iPhone Duo，內螢幕一打開就出現一直一橫兩條白線；他沒預約直接到 Apple 台北 101 直營店，等了約一小時、檢測 5 到 10 分鐘，店員判定保固內整支換新、不用另外付錢，新機約一到兩週到貨。
 next: /posts/2026-10-27-iphone-duo-review｜iPhone Duo 兩天實測; /posts/2026-10-29-iphone-duo-fold-counter-hp-widget｜Duo 開合次數 HP 血條教學; /posts/2026-10-21-iphone-duo-apple-case-unboxing｜Duo 原廠殼開箱
 next_title: 👀 也在用 iPhone Duo？這幾篇接著看
+short: iPhone Duo 白線：101 直營店免費換新
+thumb: /img/thumb-iphone-duo-inner-screen-line-apple-101-replacement.jpg
 ---
 阿康的 iPhone Duo 內螢幕出現一直一橫兩條白線，拿到 Apple 台北 101 直營店檢測後，店員判定可以走保固、整支換一台新的 iPhone Duo，不用另外付錢。這支手機是在遠傳門市買的，不是 Apple 直營，照樣能直接找 Apple 處理。
 

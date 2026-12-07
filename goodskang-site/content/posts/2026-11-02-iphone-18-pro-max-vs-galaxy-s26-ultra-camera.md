@@ -7,6 +7,8 @@ tags: iPhone 18 Pro Max, Galaxy S26 Ultra, 可變光圈, 手機拍照, 演唱會
 youtube: https://www.youtube.com/watch?v=FwE-jurMjRA
 stats: f/1.48–f/4.0｜iPhone 18 Pro Max 主相機四段可變光圈; 100 倍｜S26 Ultra 數位變焦上限，iPhone 40 倍; NT$49,900｜兩支 256GB 台灣官網價; 8K 30fps｜S26 Ultra 錄影最高解析度
 summary: iPhone 18 Pro Max 與 Galaxy S26 Ultra 台灣官網 256GB 都是 NT$49,900；阿康實拍五個回合，iPhone 可變光圈拍散景較自然、操作最簡單，全自動隨手拍、100 倍長焦、AI 修圖與錄影水平鎖定則是 S26 Ultra 領先。
+short: iPhone 散景勝，S26 Ultra 長焦勝
+thumb: /img/thumb-iphone-18-pro-max-vs-galaxy-s26-ultra-camera.jpg
 ---
 
 iPhone 18 Pro Max 與 Galaxy S26 Ultra 在台灣官網 256GB 版本同樣是 NT$49,900，阿康拿兩支手機實拍五個回合：iPhone 主打的 f/1.48 到 f/4.0 可變光圈，在陽光充足時拍散景較自然；全自動隨手拍、長焦、AI 修圖與錄影防震，多數回合則是 S26 Ultra 領先。同樣的預算，選哪一支要看你是打開就拍、常調參數，還是常去演唱會。

@@ -5,6 +5,8 @@ category: AI 與科技
 tags: 阿康, GOODSKANG, 網站
 cover: https://i.ytimg.com/vi/RNcCc9-kJxM/hqdefault.jpg
 summary: 把每天的 YouTube 影片、IG/FB 科技快訊和免費的台股 AI 作戰室整合到同一個站,方便大家(和 AI 搜尋)一次找到阿康的所有內容。
+short: 阿康的科技生活站上線：影片、快訊、台股工具
+thumb: /img/thumb-site-launch.jpg
 ---
 這個站把我每天在做的三件事放在一起:
 

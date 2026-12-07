@@ -79,7 +79,7 @@ function loadPosts(){
     const yid = ytId(fm.youtube);
     if(!cover && yid) cover = `https://i.ytimg.com/vi/${yid}/maxresdefault.jpg`;
     if(!cover){ const im = body.match(/!\[[^\]]*\]\(([^)\s]+)\)/); if(im) cover = im[1]; }
-    posts.push({slug, url: `/posts/${slug}`, title: fm.title || slug, seoTitle: fm.seo_title || '', date, category: fm.category || '科技', tags, cover, summary, youtube: fm.youtube || '', ig: fm.ig || '', fb: fm.fb || '', disclosure: fm.disclosure || '', updated: fm.updated || '', featured: /^\d{4}-\d{2}-\d{2}$/.test(fm.featured || '') ? fm.featured : '', merge: (fm.merge || '').split(/[,，\s]+/).filter(Boolean), stats: (fm.stats || '').split(/\s*;\s*/).map(x => x.split(/\s*[｜|]\s*/)).filter(x => x[0] && x[1]).slice(0, 4), html: md(body), text, words: text.replace(/```(?!steps)[\s\S]*?```/g, '').length, readMins: +fm.read_mins || 0, next: String(fm.next || '').split(/\s*;\s*/).filter(Boolean), nextTitle: fm.next_title || ''});
+    posts.push({slug, url: `/posts/${slug}`, title: fm.title || slug, seoTitle: fm.seo_title || '', date, category: fm.category || '科技', tags, cover, thumb: fm.thumb || '', short: fm.short || '', dek: fm.dek || '', summary, youtube: fm.youtube || '', ig: fm.ig || '', fb: fm.fb || '', disclosure: fm.disclosure || '', updated: fm.updated || '', featured: /^\d{4}-\d{2}-\d{2}$/.test(fm.featured || '') ? fm.featured : '', merge: (fm.merge || '').split(/[,，\s]+/).filter(Boolean), stats: (fm.stats || '').split(/\s*;\s*/).map(x => x.split(/\s*[｜|]\s*/)).filter(x => x[0] && x[1]).slice(0, 4), html: md(body), text, words: text.replace(/```(?!steps)[\s\S]*?```/g, '').length, readMins: +fm.read_mins || 0, next: String(fm.next || '').split(/\s*;\s*/).filter(Boolean), nextTitle: fm.next_title || ''});
   }
   return posts.sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
 }
@@ -447,20 +447,20 @@ const CSS = `
          每個顏色三種深淺：-soft（底色）、-strong（滑過）、-line（框線）
    圓角：--r 卡片與圖片、--r-s 按鈕與小元件、--pill 標籤與膠囊
    原則：一個區塊只用一個強調色；數字用 --gold；不放大型 3D 動畫，速度優先 */
-:root{color-scheme:light dark;--bg:#F5F5F7;--card:#FFFFFF;--card2:#F5F5F7;--border:rgba(0,0,0,.08);--text:#1D1D1F;--muted:#6E6E73;--accent:#0066CC;--gold:#B45309;--amber:#B45309;--red:#DC2626;--green:#16A34A;
---accent-soft:rgba(0,102,204,.08);--accent-strong:rgba(0,102,204,.16);--accent-line:rgba(0,102,204,.3);
+:root{color-scheme:light dark;--bg:#F5F5F7;--card:#FFFFFF;--card2:#F5F5F7;--border:rgba(0,0,0,.08);--text:#1D1D1F;--muted:#6E6E73;--accent:#0071e3;--gold:#B45309;--amber:#B45309;--red:#DC2626;--green:#16A34A;
+--accent-soft:rgba(0,113,227,.08);--accent-strong:rgba(0,113,227,.16);--accent-line:rgba(0,113,227,.3);
 --gold-soft:rgba(180,83,9,.07);--gold-line:rgba(180,83,9,.35);--green-soft:rgba(22,163,74,.08);--red-soft:rgba(220,38,38,.07);--red-line:rgba(220,38,38,.3);
 --up:#DC2626;--up-bg:#FEE2E2;--dn:#16A34A;--dn-bg:#DCFCE7;--hdr:rgba(245,245,247,.86);--on-gold:#FFFFFF;--shadow:0 8px 24px rgba(0,0,0,.08);--ink:#1D1D1F;--ink-text:#F5F5F7;
 --r:16px;--r-s:10px;--pill:999px}
-@media(prefers-color-scheme:dark){:root{--bg:#10141D;--card:#161B27;--card2:#1B2130;--border:#2A3140;--text:#EDEFF4;--muted:#9BA3B4;--accent:#7EA0F7;--gold:#FFD43B;--amber:#E0A45C;--red:#F26B6B;--green:#4CC38A;
---accent-soft:rgba(91,133,245,.12);--accent-strong:rgba(91,133,245,.24);--accent-line:rgba(91,133,245,.35);
+@media(prefers-color-scheme:dark){:root{--bg:#10141D;--card:#161B27;--card2:#1B2130;--border:#2A3140;--text:#EDEFF4;--muted:#9BA3B4;--accent:#2997ff;--gold:#FFD43B;--amber:#E0A45C;--red:#F26B6B;--green:#4CC38A;
+--accent-soft:rgba(41,151,255,.12);--accent-strong:rgba(41,151,255,.24);--accent-line:rgba(41,151,255,.35);
 --gold-soft:rgba(255,212,59,.1);--gold-line:rgba(255,212,59,.4);--green-soft:rgba(76,195,138,.08);--red-soft:rgba(242,107,107,.08);--red-line:rgba(242,107,107,.35);
 --up:#F87171;--up-bg:rgba(248,113,113,.14);--dn:#4ADE80;--dn-bg:rgba(74,222,128,.12);--hdr:rgba(16,20,29,.92);--on-gold:#10141D;--shadow:0 8px 24px rgba(0,0,0,.35);--ink:#1B2130;--ink-text:#EDEFF4}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 img{max-width:100%;height:auto}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header.top{position:sticky;top:0;z-index:50;background:var(--hdr);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--border)}
 .nav{display:flex;align-items:center;gap:12px;height:56px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.08rem;color:var(--text);white-space:nowrap}
@@ -468,7 +468,7 @@ header.top{position:sticky;top:0;z-index:50;background:var(--hdr);-webkit-backdr
 .htools{margin-left:auto;display:flex;align-items:center;gap:6px}
 .ib{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:0;background:transparent;color:var(--text);cursor:pointer}
 .ib:hover{background:var(--accent-soft)}.hamb{display:none;margin-left:-8px}
-.htool{display:inline-flex;align-items:center;padding:7px 12px;border-radius:var(--pill);background:var(--text);color:var(--bg);font-size:.82rem;font-weight:700;white-space:nowrap}.htool:hover{text-decoration:none;opacity:.88}
+.htool{display:inline-flex;align-items:center;padding:7px 12px;border-radius:var(--pill);background:var(--accent);color:#fff;font-size:.82rem;font-weight:600;white-space:nowrap}.htool:hover{text-decoration:none;opacity:.88}
 .band{background:#1D4E89}
 .menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .menu a{padding:12px 14px;margin:0}.band .menu a:first-child{margin-left:-14px}
@@ -497,7 +497,7 @@ header.top{position:sticky;top:0;z-index:50;background:var(--hdr);-webkit-backdr
 .hero .side img{width:96px;height:64px;object-fit:cover;border-radius:var(--r-s);flex:none}
 .sec{display:flex;align-items:baseline;gap:10px;margin:30px 0 10px;flex-wrap:wrap}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.sec h1,.sec h2{margin:0;font-size:1.25rem;white-space:nowrap;padding-left:12px;border-left:3px solid var(--gold)}.sec a{margin-left:auto;font-size:.9rem}
+.sec h1,.sec h2{margin:0;font-size:1.25rem;font-weight:700;white-space:nowrap;padding-left:12px;border-left:3px solid var(--accent)}.sec a{margin-left:auto;font-size:.9rem}
 .sec>span{color:var(--muted);font-size:.85rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .v{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform .15s}
@@ -513,12 +513,12 @@ header.top{position:sticky;top:0;z-index:50;background:var(--hdr);-webkit-backdr
 .cat{color:var(--gold);font-weight:700;font-size:.8rem}
 @media(max-width:560px){.list .row{grid-template-columns:110px 1fr}.list .row img{width:110px;height:72px}.list .row.igrow{grid-template-columns:96px 1fr}.list .row.igrow img{width:96px;height:120px}}
 .yt{position:relative;aspect-ratio:16/9;background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cta{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:var(--r);padding:22px}
+.cta{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r);padding:22px}
 @media(max-width:820px){.cta{grid-template-columns:1fr}}
 .cta h2{margin:0 0 6px;font-size:1.4rem}.cta p{margin:0 0 12px;color:var(--muted)}
-.btn{display:inline-block;padding:11px 18px;border-radius:var(--r-s);background:var(--gold);color:var(--on-gold);font-weight:800;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border-radius:var(--pill);background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{text-decoration:none;filter:brightness(1.1)}
-.btn.o{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.o{background:transparent;color:var(--accent);border:1px solid var(--accent-line)}
 .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .feat div{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-s);padding:10px;font-size:.88rem}
 .hot{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:820px){.hot{grid-template-columns:1fr}}
@@ -528,11 +528,11 @@ header.top{position:sticky;top:0;z-index:50;background:var(--hdr);-webkit-backdr
 .stock .nm{font-weight:700}.stock .sub{color:var(--muted);font-size:.8rem}
 .chips a{display:inline-block;padding:4px 12px;border-radius:var(--pill);border:1px solid var(--border);background:transparent;margin:3px 6px 3px 0;font-weight:700;font-size:.88rem}
 /* 文章頁(2026-10 改版):像 MacRumors / 9to5Mac 一樣用「讀的版面」——內文不裝框、行距寬、小標是純文字;只有「阿康怎麼看」和「要注意」保留底色 */
-.artwrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;margin-top:8px}
+.artwrap{display:grid;grid-template-columns:minmax(0,800px) 340px;justify-content:space-between;gap:40px;align-items:start;margin-top:8px}
 @media(max-width:980px){.artwrap{grid-template-columns:1fr}.artwrap>.rail{display:none}}
 article{max-width:760px;margin:0 auto;min-width:0;width:100%}
 article h1{font-size:1.85rem;line-height:1.3;margin:10px 0 10px;letter-spacing:-.01em}
-.by{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.9rem;margin:0 0 14px}.by .av{width:30px;height:30px;border-radius:50%;background:var(--gold) url(/favicon.svg) center/70% no-repeat;flex:none}.by b{color:var(--text);font-weight:700}
+.by{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin:0 0 14px}.by .av{width:30px;height:30px;border-radius:50%;background:var(--gold) url(/favicon.svg) center/70% no-repeat;flex:none}.by b{color:var(--accent);font-weight:600}
 .crumb{color:var(--muted);font-size:.85rem;margin:14px 0 0;letter-spacing:.02em}.crumb .cat{margin-left:8px}
 article .meta{color:var(--muted);font-size:.85rem;margin-bottom:14px}
 article .body{font-size:1.08rem}article .body h2{font-size:1.32rem;margin:36px 0 10px;border-left:4px solid var(--gold);padding-left:12px;line-height:1.4;color:var(--gold)}article .body h3{font-size:1.08rem;margin:24px 0 6px;color:var(--amber)}
@@ -622,7 +622,7 @@ footer{margin:40px 0 20px;padding-top:18px;border-top:1px solid var(--border);co
 .rail .vi{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);color:var(--text);align-items:start}.rail .vi:last-of-type{border-bottom:0}.rail .vi:hover{text-decoration:none}.rail .vi:hover b{color:var(--accent)}
 .rail .vi img{width:96px;height:64px;object-fit:cover;border-radius:var(--r-s);flex:none}.rail .vi b{display:block;font-size:.88rem;line-height:1.45;font-weight:600}.rail .vi .m{color:var(--muted);font-size:.74rem;margin-top:2px}
 .rail .stock{font-size:.9rem}
-.ctaS{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:var(--r);padding:14px 16px}.ctaS h3::after{display:none}.ctaS p{margin:4px 0 10px;color:var(--muted);font-size:.9rem;line-height:1.6}
+.ctaS{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r);padding:14px 16px}.ctaS h3::after{display:none}.ctaS p{margin:4px 0 10px;color:var(--muted);font-size:.9rem;line-height:1.6}
 .kpi{padding:12px 14px;border-right:1px solid var(--border)}.kpi:last-child{border-right:0}
 .kpi i{font-style:normal;font-size:.95rem;display:block;margin-bottom:2px}.kpi b{display:block;color:var(--gold);font-size:1.3rem;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .kpi span{display:block;color:var(--muted);font-size:.8rem;line-height:1.45;margin-top:3px}
@@ -634,57 +634,62 @@ footer{margin:40px 0 20px;padding-top:18px;border-top:1px solid var(--border);co
 .nextbox{margin:26px 0;padding:16px;border:1px solid var(--border);border-radius:var(--r);background:var(--card)}.nextbox .nxh{margin:0 0 12px;font-weight:800;font-size:1.08rem;color:var(--text)}.nxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.nx{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--text);border-radius:var(--r-s);transition:transform .15s}.nx:hover{transform:translateY(-2px)}.nxi{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-s);overflow:hidden;background:var(--accent-soft)}.nxi img{width:100%;height:100%;object-fit:cover;display:block;margin:0!important;border-radius:0!important}.nxi b{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:.78rem;padding:2px 8px;border-radius:99px}.nxt{display:flex;flex-direction:column;gap:3px}.nxt em{font-style:normal;font-size:.78rem;font-weight:700;color:var(--gold,#f5b301)}.nxt strong{font-size:.98rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nxt small{color:var(--muted);font-size:.8rem}@media(max-width:560px){.nxgrid{grid-template-columns:1fr;gap:14px}.nx{flex-direction:row;align-items:center}.nxi{flex:0 0 132px;width:132px}.nxt strong{font-size:.95rem}}
 .rail .it{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);color:var(--text);align-items:start}.rail .it:last-of-type{border-bottom:0}.rail .it:hover{text-decoration:none}.rail .it:hover b{color:var(--accent)}.rail .it img{width:82px;height:56px;object-fit:cover;border-radius:var(--r-s);background:var(--bg)}.rail .it b{display:block;font-size:.9rem;line-height:1.45;font-weight:700}.rail .it .m{color:var(--muted);font-size:.74rem;margin-top:3px}
 /* ── 首頁(2026-11-30 改 9to5Mac 式):頭條＋精選 → 最新文章列表＋右欄(作戰室、最新影片、LINE)── */
-.h9{display:flex;align-items:center;gap:16px;margin:0 0 18px;font-size:2rem;font-weight:900;letter-spacing:-.02em;line-height:1.1;color:var(--text)}
-.h9::after{content:"";flex:1;height:2px;background:#3E8EDE;opacity:.7}
+.h9{display:flex;align-items:center;gap:16px;margin:0 0 20px;font-size:1.75rem;font-weight:700;letter-spacing:-.01em;line-height:1.15;color:var(--text)}
+.h9::after{content:"";flex:1;height:1px;background:var(--accent);opacity:.55}
 .h9 a{color:inherit}.h9 a:hover{text-decoration:none;color:var(--accent)}
-@media(max-width:600px){.h9{font-size:1.55rem;margin-bottom:14px}}
+@media(max-width:600px){.h9{font-size:1.5rem;margin-bottom:16px}}
 .tg9{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:var(--text);text-transform:uppercase}
 .tg9 span:first-child{color:var(--accent)}
-.by9{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem}.by9 b{color:#3E8EDE;font-weight:600}.by9 i{width:1px;height:12px;background:var(--border)}
-.top9{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start;margin:32px 0 52px}
+.by9{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.by9 b{color:var(--accent);font-weight:600}.by9 i{width:1px;height:12px;background:var(--border)}
+.top9{display:grid;grid-template-columns:minmax(0,800px) 352px;justify-content:space-between;gap:40px;align-items:start;margin:32px 0 52px}
 @media(max-width:900px){.top9{grid-template-columns:1fr;gap:28px;margin:20px 0 36px}}
 .lead9{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--text);text-align:center}
 .lead9:hover{text-decoration:none}.lead9:hover h2{color:var(--accent)}
 .lead9 .im{display:block;width:100%}
-.lead9 img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:12px}
-.lead9 h2{margin:0;font-size:2.1rem;line-height:1.25;letter-spacing:-.01em;transition:color .15s}
-@media(max-width:600px){.lead9{text-align:left;align-items:flex-start}.lead9 h2{font-size:1.45rem}}
+.lead9 img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px}
+.lead9 h2{margin:0;font-size:2.375rem;font-weight:700;line-height:1.2;letter-spacing:-.015em;transition:color .15s;max-width:24em}
+.lead9 .dek{margin:-4px 0 2px;font-size:1.25rem;line-height:1.5;color:var(--muted);max-width:34em}
+.pill9{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 22px;border-radius:var(--pill);background:var(--accent);color:#fff!important;font-size:.95rem;font-weight:600;line-height:1.2;border:0;text-decoration:none!important;transition:filter .15s}.pill9:hover{filter:brightness(1.08)}
+.lead9:hover .pill9{filter:brightness(1.08)}
+@media(max-width:600px){.lead9{text-align:left;align-items:flex-start}.lead9 h2{font-size:1.6rem}.lead9 .dek{font-size:1.06rem}}
 .feat9 .it{display:grid;grid-template-columns:136px minmax(0,1fr);gap:14px;align-items:start;padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--border);color:var(--text)}.feat9 .it:last-child{border-bottom:0;margin-bottom:0}
 .feat9 .it:hover{text-decoration:none}.feat9 .it:hover>span>b{color:var(--accent)}
-.feat9 .th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--card2)}.feat9 .th img{width:100%;height:100%;object-fit:cover;display:block}
+.feat9 .th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:var(--card2)}.feat9 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .feat9 .th em{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:.72rem;font-weight:700}
-.feat9 .it>span>b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.98rem;line-height:1.42;margin-bottom:6px;transition:color .15s}
+.feat9 .it>span>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.98rem;line-height:1.42;margin-bottom:6px;transition:color .15s}
 @media(max-width:900px){.feat9 .list{display:grid;grid-auto-flow:column;grid-auto-columns:40%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.feat9 .it{grid-template-columns:1fr;gap:10px;scroll-snap-align:start;padding:0;margin:0;border-bottom:0}}
-.main9{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.main9{display:grid;grid-template-columns:minmax(0,800px) 352px;justify-content:space-between;gap:40px;align-items:start}
 @media(max-width:900px){.main9{grid-template-columns:minmax(0,1fr);gap:40px}}
 .riv9 .it{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:start;gap:24px;padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--border);color:var(--text)}
 .riv9 .it:hover{text-decoration:none}.riv9 .it:hover h3{color:var(--accent)}
 .riv9 .im{display:block}
-.riv9 img,.riv9 .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;background:var(--card2)}
+.riv9 img,.riv9 .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:12px;background:var(--card2)}
 .riv9 .tx{display:flex;flex-direction:column;gap:10px}
-.riv9 h3{margin:0;font-size:1.4rem;line-height:1.35;transition:color .15s}
-.riv9 p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:600px){.feat9 .list{grid-auto-columns:78%}.riv9 .it{grid-template-columns:118px minmax(0,1fr);gap:14px;padding:0 0 18px;margin:0 0 18px}.riv9 img,.riv9 .ph{border-radius:8px}.riv9 h3{font-size:1rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.riv9 p,.riv9 .tg9{display:none}.riv9 .tx{gap:6px}}
-.more9{display:block;text-align:center;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700}.more9:hover{text-decoration:none;border-color:var(--accent-line)}
+.riv9 h3{margin:0;font-size:1.25rem;font-weight:700;line-height:1.4;transition:color .15s;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.riv9 p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:600px){.feat9 .list{grid-auto-columns:78%}.riv9 .it{grid-template-columns:118px minmax(0,1fr);gap:14px;padding:0 0 18px;margin:0 0 18px}.riv9 img,.riv9 .ph{border-radius:12px}.riv9 h3{font-size:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.riv9 p,.riv9 .tg9{display:none}.riv9 .tx{gap:6px}}
+.more9{display:flex;width:max-content;margin:8px auto 48px;padding:12px 28px}
 .side9>section{margin:0 0 40px}
-.stk9{background:#1D1D1F;color:#F5F5F7;border-radius:var(--r);padding:20px}
+.stk9{background:#13365F;color:#F5F5F7;border-radius:var(--r);padding:20px}
 @media(prefers-color-scheme:dark){.stk9{background:var(--card);border:1px solid var(--border)}}
 .stk9 p{margin:0 0 12px;color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.6}
 .stk9 form{display:flex;gap:8px;margin:0 0 16px}.stk9 input{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;outline:none}.stk9 input::placeholder{color:rgba(255,255,255,.5)}
-.stk9 form button{font:inherit;font-weight:700;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:#1D1D1F;cursor:pointer}
+.stk9 form button{font:inherit;font-weight:700;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:#13365F;cursor:pointer}
 .stk9 h3{margin:14px 0 2px;font-size:.95rem;color:#fff}.stk9 .d{color:rgba(255,255,255,.5);font-size:.74rem;margin-bottom:6px}
 .bx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;font-size:.9rem;font-variant-numeric:tabular-nums}
 .bx:last-of-type{border-bottom:0}.bx:hover{text-decoration:none}.bx:hover .n{text-decoration:underline}
 .bx .n{font-weight:700}.bx .id{color:rgba(255,255,255,.5);font-size:.76rem;margin-left:6px;font-weight:500}.bx .r{display:flex;align-items:center;gap:8px}.bx .px{color:rgba(255,255,255,.85)}
 .chg{display:inline-block;min-width:62px;text-align:center;padding:2px 8px;border-radius:var(--pill);font-size:.78rem;font-weight:700;background:#FEE2E2;color:#DC2626}.chg.dn{background:#DCFCE7;color:#16A34A}.chg.nt{background:rgba(255,255,255,.12);color:#fff}
-.stk9 .full{display:block;margin-top:12px;color:#fff;font-size:.86rem;font-weight:700}.stk9 .nb{margin:8px 0 0;color:rgba(255,255,255,.45);font-size:.72rem}
+.stk9 .full{display:flex;width:100%;margin-top:14px;background:#fff;color:#13365F!important}.stk9 .nb{margin:8px 0 0;color:rgba(255,255,255,.45);font-size:.72rem}
 .vd9 .it{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start;margin:0 0 16px;color:var(--text)}.vd9 .it:hover{text-decoration:none}.vd9 .it:hover b{color:var(--accent)}
-.vd9 .th{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:var(--card2)}.vd9 img{width:100%;height:100%;object-fit:cover;display:block}
+.vd9 .th{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:var(--card2)}.vd9 img{width:100%;height:100%;object-fit:cover;display:block}
 .vd9 .th em{position:absolute;right:5px;bottom:5px;padding:1px 6px;border-radius:5px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:.68rem;font-weight:700}
-.vd9 .it>span>b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.42}.vd9 small{display:block;color:var(--muted);font-size:.76rem;margin-top:4px}
+.vd9 .it>span>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.42}.vd9 small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .line9{display:block;padding:18px;border-radius:var(--r);background:#06C755;color:#fff}.line9:hover{text-decoration:none;opacity:.92}.line9 b{display:block;font-size:1.05rem}.line9 span{font-size:.86rem;opacity:.9}
 `;
 
+// 2026-12-07 改版:列表與首頁用短標題(≤25 字,結論在前)與無字 16:9 縮圖;文章頁 h1、SEO 標題仍用完整標題
+const tOf = p => p.short || p.title, imOf = p => p.thumb || p.cover;
 const NAV = [['/videos.html', '影音'], ['/posts.html', '實測文章'], ['/picks.html', '愛用清單'], ['/travel.html', '親子旅遊'], ['/hot.html', '台股 AI 工具'], ['/about.html', '關於阿康']];
 // 分區:愛用清單(導購指南)、親子旅遊、其餘都是 3C 科技新聞
 const isPick = p => p.category === '阿康愛用清單';
@@ -747,7 +752,7 @@ const nextBox = (p, all, vids) => { if(!p.next || !p.next.length) return '';
     const meta = [yid ? '▶ 有影片' : '📖 文章', v && v.views ? `${Number(v.views).toLocaleString('zh-TW')} 次觀看` : '', q ? `約 ${q.readMins || Math.max(1, Math.round((q.words || 0) / 500))} 分鐘讀完` : ''].filter(Boolean).join('・');
     return `<a class="nx" href="${attr(href)}"${q ? '' : ' target="_blank" rel="noopener"'} data-n="${k + 1}" onclick="typeof gtag==='function'&&gtag('event','next_click',{from:location.pathname,to:this.getAttribute('href'),slot:this.dataset.n})"><span class="nxi">${img ? `<img src="${attr(img)}" alt="${attr(title)}" loading="lazy">` : ''}${yid ? '<b>▶ 影片</b>' : ''}</span><span class="nxt">${lab ? `<em>${esc(lab)}</em>` : ''}<strong>${esc(title)}</strong><small>${esc(meta)}</small></span></a>`; }).filter(Boolean);
   return cards.length ? `<div class="nextbox"><p class="nxh">${esc(p.nextTitle || '👀 看完這篇，大家接著看')}</p><div class="nxgrid">${cards.join('')}</div></div>` : ''; };
-const pRow = p => `<div class="row${p.auto ? ' igrow' : ''}" data-c="${attr(p.category)}"><a href="${p.url}">${p.cover ? `<img src="${attr(p.cover)}" alt="${attr(p.title)}" loading="lazy">` : `<div style="width:150px;height:96px;border-radius:var(--r);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:2rem;"></div>`}</a><div><span class="cat">${esc(secOf(p).label)}</span> <span style="color:var(--muted);font-size:.8rem;">${p.date}</span>${p.auto ? `<span class="tag">${p.source === 'ig' ? 'IG' : 'FB'}</span>` : ''}<h3><a href="${p.url}" style="color:var(--text);">${esc(p.title)}</a></h3><p>${esc(p.summary)}</p></div></div>`;
+const pRow = p => `<div class="row${p.auto ? ' igrow' : ''}" data-c="${attr(p.category)}"><a href="${p.url}">${imOf(p) ? `<img src="${attr(imOf(p))}" alt="${attr(p.title)}" loading="lazy">` : `<div style="width:150px;height:96px;border-radius:var(--r);background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:2rem;"></div>`}</a><div><span class="cat">${esc(secOf(p).label)}</span> <span style="color:var(--muted);font-size:.8rem;">${p.date}</span>${p.auto ? `<span class="tag">${p.source === 'ig' ? 'IG' : 'FB'}</span>` : ''}<h3><a href="${p.url}" style="color:var(--text);" title="${attr(p.title)}">${esc(tOf(p))}</a></h3><p>${esc(p.summary)}</p></div></div>`;
 const nmOf = id => NAMES[id] || id;
 const stockNm = (id, nm) => String(nm || NAMES[id] || id).replace(/\*/g, '').trim();   // 2026-11-30:股名表改成全市場;真的查不到才只印代號一次
 function hotBlock(hot){
@@ -798,17 +803,18 @@ async function main(){
   const tags = p => { const k = keyTag(p); return `<span class="tg9"><span>${lbl(p)}</span>${k ? `<span>${esc(k)}</span>` : ''}</span>`; };
   const by = (when) => `<span class="by9"><b>阿康</b><i></i>${when}</span>`;
   // 頭條:置頂文優先,否則最新一篇(有封面的)
-  const lead = pin || river.find(p => p.cover) || river[0];
+  const lead = pin || river.find(p => imOf(p)) || river[0];
   const heroV = videos.find(v => !v.short && v.published && !String(v.published).startsWith('1970') && !v.approx) || latest;
   const rest = river.filter(p => p !== lead);
-  const featPosts = rest.filter(p => p.cover && !p.auto).slice(0, 2);
-  const leadHtml = lead ? `<a class="lead9" href="${lead.url}"><span class="im">${lead.cover ? `<img src="${attr(lead.cover)}" alt="${attr(lead.title)}" fetchpriority="high">` : ''}</span>${tags(lead)}<h2>${esc(lead.title)}</h2>${by(ago(lead.iso, lead.date))}</a>` : '';
+  const featPosts = rest.filter(p => imOf(p) && !p.auto).slice(0, 2);
+  const dekOf = p => p.dek || (String(p.summary || '').split(/(?<=[。；;!！?？])/)[0] || '').slice(0, 60);
+  const leadHtml = lead ? `<a class="lead9" href="${lead.url}"><span class="im">${imOf(lead) ? `<img src="${attr(imOf(lead))}" alt="${attr(lead.title)}" fetchpriority="high">` : ''}</span>${tags(lead)}<h2>${esc(tOf(lead))}</h2><p class="dek">${esc(dekOf(lead))}</p><span class="pill9">看實測</span>${by(ago(lead.iso, lead.date))}</a>` : '';
   const fItem = (u, img, title, when, badge, ext) => `<a class="it" href="${attr(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="th"><img src="${attr(img)}" alt="${attr(title)}" loading="lazy">${badge ? `<em>${badge}</em>` : ''}</span><span><b>${esc(title)}</b>${by(when)}</span></a>`;
-  const featHtml = `<div class="feat9"><h2 class="h9">精選</h2><div class="list">${heroV ? fItem(vUrl(heroV), `https://i.ytimg.com/vi/${heroV.id}/hqdefault.jpg`, heroV.title, ago(heroV.published, ymd(heroV.published)), '▶ 最新影片', true) : ''}${featPosts.map(p => fItem(p.url, p.cover, p.title, ago(p.iso, p.date), '', false)).join('')}</div></div>`;
+  const featHtml = `<div class="feat9"><h2 class="h9">精選</h2><div class="list">${heroV ? fItem(vUrl(heroV), `https://i.ytimg.com/vi/${heroV.id}/hqdefault.jpg`, heroV.title, ago(heroV.published, ymd(heroV.published)), '▶ 最新影片', true) : ''}${featPosts.map(p => fItem(p.url, imOf(p), tOf(p), ago(p.iso, p.date), '', false)).join('')}</div></div>`;
   // 最新文章列表:扣掉頭條、精選,同標題不重複
   const seen = new Set([lead && lead.url, ...featPosts.map(p => p.url)]);
   const riv = rest.filter(p => { const k = String(p.title).slice(0, 24); if(seen.has(p.url) || seen.has(k)) return false; seen.add(p.url); seen.add(k); return true; }).slice(0, 10);
-  const rivHtml = `<div class="riv9"><h2 class="h9"><a href="/posts.html">最新</a></h2>${riv.map(p => `<a class="it" href="${p.url}"><span class="im">${p.cover ? `<img src="${attr(p.cover)}" alt="${attr(p.title)}" loading="lazy">` : '<span class="ph"></span>'}</span><span class="tx">${tags(p)}<h3>${esc(p.title)}</h3>${by(ago(p.iso, p.date))}<p>${esc(p.summary || '')}</p></span></a>`).join('')}<a class="more9" href="/posts.html">看更多文章 →</a></div>`;
+  const rivHtml = `<div class="riv9"><h2 class="h9"><a href="/posts.html">最新</a></h2>${riv.map(p => `<a class="it" href="${p.url}"><span class="im">${imOf(p) ? `<img src="${attr(imOf(p))}" alt="${attr(p.title)}" loading="lazy">` : '<span class="ph"></span>'}</span><span class="tx">${tags(p)}<h3>${esc(tOf(p))}</h3>${by(ago(p.iso, p.date))}<p>${esc(p.summary || '')}</p></span></a>`).join('')}<a class="more9 pill9" href="/posts.html">看更多文章</a></div>`;
   // 右欄:台股 AI 作戰室
   const tl = (id) => `${site.tool}?s=${encodeURIComponent(id)}`;
   const sTop = ((hot.scan && hot.scan.list) || []).slice(0, 5), nTop = ((hot.news && hot.news.top) || []).slice(0, 5);
@@ -816,7 +822,7 @@ async function main(){
   const stkHtml = `<section><h2 class="h9"><a href="/hot.html">台股 AI</a></h2><div class="stk9"><p>打一檔代號,五燈檢查表、交易計畫卡、六種存股回測馬上出來。免費・免註冊・非投資建議。</p><form action="${site.tool}" method="get" target="_blank"><input name="s" placeholder="代號或名稱,例:2330" aria-label="股票代號" required><button type="submit">分析</button></form>
 <h3>強勢股 Top 5</h3><div class="d">${esc((hot.scan && hot.scan.d) || '')} 收盤・成交值最大的上漲股</div>${sTop.map(h => `<a class="bx" href="${tl(h.id)}" target="_blank" rel="noopener"><span><span class="n">${esc(stockNm(h.id, h.name))}</span><span class="id">${h.id}</span></span><span class="r"><span class="px">${h.c}</span>${chg(h.pct)}</span></a>`).join('') || '<p class="nb">今日資料更新中。</p>'}
 <h3>話題雷達 Top 5</h3><div class="d">${esc((hot.news && hot.news.day) || '')} 新聞被點名次數</div>${nTop.map(x => `<a class="bx" href="${tl(x.id)}" target="_blank" rel="noopener"><span><span class="n">${esc(stockNm(x.id))}</span>${NAMES[x.id] ? `<span class="id">${x.id}</span>` : ''}</span><span class="r"><span class="chg nt">${x.n} 則</span></span></a>`).join('') || '<p class="nb">今日資料更新中。</p>'}
-<a class="full" href="/hot.html">完整榜單 →</a><p class="nb">公開資料客觀排序,非選股建議,損益自負。</p></div></section>`;
+<a class="full pill9" href="/hot.html">看完整榜單</a><p class="nb">公開資料客觀排序,非選股建議,損益自負。</p></div></section>`;
   // 右欄:最新影片(扣掉精選那支,長片優先)
   const others = videos.filter(v => v !== heroV);
   const vids = others.filter(v => !v.short).concat(others.filter(v => v.short)).sort((a, b) => (a.short ? 1 : 0) - (b.short ? 1 : 0) || vt(b.published) - vt(a.published)).slice(0, 4);
@@ -842,9 +848,9 @@ async function main(){
   // 每篇文章（IG 有真實發文時間就用台灣時間；手寫文章只標日期，有 updated 才寫修改日）
   const tw = d => { const t = d ? new Date(d) : null; return t && !isNaN(t) ? new Date(t.getTime() + 8 * 3600e3).toISOString().slice(0, 19) + '+08:00' : ''; };
   // 文章頁右欄(桌機):最新 5 篇 + 作戰室入口——9to5Mac 的 Featured 欄
-  const railIt = q => `<a class="it" href="${q.url}">${q.cover ? `<img src="${attr(q.cover)}" alt="" loading="lazy">` : `<span style="width:82px;height:56px;border-radius:var(--r-s);background:var(--accent-soft);display:block;"></span>`}<span><b>${esc(q.title)}</b><span class="m"><span class="k2">${esc(secOf(q).label)}</span>${q.date}</span></span></a>`;
+  const railIt = q => `<a class="it" href="${q.url}">${imOf(q) ? `<img src="${attr(imOf(q))}" alt="" loading="lazy">` : `<span style="width:82px;height:56px;border-radius:var(--r-s);background:var(--accent-soft);display:block;"></span>`}<span><b>${esc(tOf(q))}</b><span class="m"><span class="k2">${esc(secOf(q).label)}</span>${q.date}</span></span></a>`;
   const featRail = self => { const f = pub.filter(q => isFeat(q) && q !== self && q !== (self && self.parent)); return f.length ? `<div class="card hotc"><h3>🔥 大家都在看</h3>${f.slice(0, 3).map(railIt).join('')}</div>` : ''; };
-  const artRail0 = `<aside class="rail">@@FEAT@@<div class="card"><h3>最新</h3>${posts.filter(q => listed(q) && !isFeat(q)).slice(0, 5).map(q => `<a class="it" href="${q.url}">${q.cover ? `<img src="${attr(q.cover)}" alt="" loading="lazy">` : `<span style="width:82px;height:56px;border-radius:var(--r-s);background:var(--accent-soft);display:block;"></span>`}<span><b>${esc(q.title)}</b><span class="m"><span class="k2">${esc(secOf(q).label)}</span>${q.date}</span></span></a>`).join('')}</div><div class="card ctaS"><h3>台股 AI 作戰室</h3><p>打一檔代號,五燈檢查表、交易計畫卡、六種存股回測馬上出來。免費、免註冊,不報明牌。</p><a class="btn" href="${site.tool}" target="_blank" rel="noopener">開啟工具 →</a></div></aside>`;
+  const artRail0 = `<aside class="rail">@@FEAT@@<div class="card"><h3>最新</h3>${posts.filter(q => listed(q) && !isFeat(q)).slice(0, 5).map(q => `<a class="it" href="${q.url}">${imOf(q) ? `<img src="${attr(imOf(q))}" alt="" loading="lazy">` : `<span style="width:82px;height:56px;border-radius:var(--r-s);background:var(--accent-soft);display:block;"></span>`}<span><b>${esc(tOf(q))}</b><span class="m"><span class="k2">${esc(secOf(q).label)}</span>${q.date}</span></span></a>`).join('')}</div><div class="card ctaS"><h3>台股 AI 作戰室</h3><p>打一檔代號,五燈檢查表、交易計畫卡、六種存股回測馬上出來。免費、免註冊,不報明牌。</p><a class="btn" href="${site.tool}" target="_blank" rel="noopener">開啟工具 →</a></div></aside>`;
   for(const [i, p] of posts.entries()){
     const artRail = artRail0.replace('@@FEAT@@', featRail(p));
     // 同主題文章:共用的具體標籤、標題裡同一個產品名、原創實測優先;太短的 IG 頁不列

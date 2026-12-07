@@ -7,6 +7,8 @@ tags: iFLYTEK, 科大訊飛, 翻譯耳機, AI 翻譯, 開放式耳機, 阿康愛
 youtube: https://www.youtube.com/watch?v=5lSdvzeSK60
 summary: iFLYTEK 全場景 AI 翻譯耳機 AIH-2541 建議售價 NT$13,990，支援 60 種語言、56 種口音；我最愛的是沉浸式翻譯，手機播國外 YouTube、日劇、韓劇，直接掛上中文字幕，翻譯不限時數、不用另外付訂閱費。
 disclosure: 註：這支影片是 iFLYTEK 科大訊飛的合作影片，影片標題與內容都有標明；文中購買連結由廠商提供。
+short: iFLYTEK 翻譯耳機實測：外國劇直接上中文
+thumb: /img/thumb-iflytek-ai-translation-earbuds-aih-2541.jpg
 ---
 手機和 AirPods 都會翻譯了，為什麼還要一副一萬多塊的翻譯耳機？我先講結論：只要你常常隨手需要翻譯，iFLYTEK 全場景 AI 翻譯耳機 AIH-2541 翻出來的結果，比 iPhone、AirPods 或隨手找的翻譯 app 好用很多。
 

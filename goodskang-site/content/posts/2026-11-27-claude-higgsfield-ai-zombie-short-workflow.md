@@ -9,6 +9,8 @@ cover: /img/tingan-zombie-cover.jpg
 read_mins: 14
 summary: 阿康 0 程式基礎，在 Claude 加上 Higgsfield 連接器，用打字下指令做出一支 30 秒的打殭屍短片。第一集改了 41 版、扣了 5,286 點才完成，第二集又被退了十幾版。這篇是 12/1 全面改寫的版本：連接器怎麼裝、一鍵複製的整套指令、兩集踩過的坑全部重新整理，整段貼進 Claude 就能開始，可以少走很多歪路。
 stats: 30 秒｜第一集成品長度; 41 版｜第一集改到完成的版本數; 5,286 點｜第一集 Seedance 2.5 扣掉退款後的點數; 約 NT$8,200｜用加購點數包單價換算
+short: Claude＋Higgsfield 做殭屍短片流程
+thumb: /img/thumb-claude-higgsfield-ai-zombie-short-workflow.jpg
 ---
 
 這支 30 秒的打殭屍短片，主角是 AI 角色，畫面全部是 AI 生成的。阿康 0 程式基礎，做法只有一個：在 Claude 加上 Higgsfield 連接器，然後打字跟 Claude 講要什麼。

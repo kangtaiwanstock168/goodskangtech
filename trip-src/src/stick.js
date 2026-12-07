@@ -126,23 +126,23 @@ ${KR()?`   <a href="tel:112"><b>112</b><span>警察（被偷、遺失、車禍�
    <a href="tel:1330"><b>1330</b><span>韓國旅遊諮詢熱線（24 小時，有中文，問路、翻譯、消費糾紛）</span></a>
    <a href="tel:+886800085095"><b>+886-800-085-095</b><span>外交部旅外國人急難救助專線（護照遺失、重大意外）</span></a>
    <p class="note" style="margin:8px 0 0">護照掉了：先到警察局報案拿遺失證明，再聯絡<a href="${S.city==='首爾'?'https://www.roc-taiwan.org/kr/':'https://www.roc-taiwan.org/krpus/'}" target="_blank" rel="noopener" style="display:inline;padding:0;border:0;font:inherit;color:inherit;text-decoration:underline">${S.city==='首爾'?'駐韓國台北代表部（首爾光化門）':'駐韓國台北代表部釜山辦事處'}</a>辦返台用的入國證明${S.city==='首爾'?'。':'；領務櫃檯上午 09:00～11:30 不用預約。'}</p></div>
-  <h2 class="sec2">退稅怎麼辦</h2><div class="card taxc"><ol>
+  <details class="fold"><summary><h2 class="sec2">退稅怎麼辦</h2><span class="fchev" aria-hidden="true"></span></summary><div class="card taxc"><ol>
    <li>店門口有 <b>Tax Free／Tax Refund</b> 標誌才能退；同一家店<b>單筆滿 ₩15,000</b>，結帳時出示<b>護照</b>。</li>
    <li><b>當場扣稅</b>（Olive Young、百貨、超市大多可以）：單筆不到 ₩1,000,000 直接付扣完稅的金額，之後不用再辦，整趟上限 ₩5,000,000。</li>
    <li>店家只給<b>退稅單</b>的：回程<b>托運行李前</b>，在機場退稅機掃護照和單子；被抽到要給海關看東西，所以先別托運、也別拆封。</li>
    <li><b>醫美 2026/1/1 起不能退稅</b>；餐廳、交通卡儲值、門票本來就不能退。</li></ol>
-   <p class="note" style="margin:6px 0 0">買了之後 3 個月內要帶出境；金海機場退稅常排很久，多留時間。</p></div>
+   <p class="note" style="margin:6px 0 0">買了之後 3 個月內要帶出境；金海機場退稅常排很久，多留時間。</p></div></details>
 `:`   <a href="tel:110"><b>110</b><span>警察（被偷、遺失、車禍）</span></a>
    <a href="tel:119"><b>119</b><span>救護車、火災</span></a>
    <a href="tel:+886800085095"><b>+886-800-085-095</b><span>外交部旅外國人急難救助專線（護照遺失、重大意外）</span></a>
    <a href="tel:0354490906"><b>03-5449-0906</b><span>訪日觀光客消費者熱線（平日 10:00～16:00，消費糾紛）</span></a>
    <p class="note" style="margin:8px 0 0">護照掉了：先到「警察署」（不是派出所）拿 A4 遺失證明，再帶照片到台北駐日經濟文化代表處辦返台用的入國證明。</p></div>
-  <h2 class="sec2">退稅新制（2026/11/1 起）</h2><div class="card taxc"><ol>
+  <details class="fold"><summary><h2 class="sec2">退稅新制（2026/11/1 起）</h2><span class="fchev" aria-hidden="true"></span></summary><div class="card taxc"><ol>
    <li>買東西先付<b>含稅價</b>：同一家店、同一天，未稅滿 ¥5,000 才能辦。</li>
    <li>結帳時出示<b>護照</b>，店家幫你登記。</li>
    <li>回程到機場，<b>托運行李前</b>先去海關機台（税関 KIOSK）掃護照，綠色就完成；紅色要給海關看東西。</li>
    <li>之後依照店家說的方式拿回稅金（退回信用卡、現金等），每家不一樣。</li></ol>
-   <p class="note" style="margin:6px 0 0">要退稅的東西別先托運，買了之後 90 天內要帶出境。</p></div>
+   <p class="note" style="margin:6px 0 0">要退稅的東西別先托運，買了之後 90 天內要帶出境。</p></div></details>
 `}
   <p class="foot">電話與規定以官方公告為準。</p>`;
 }

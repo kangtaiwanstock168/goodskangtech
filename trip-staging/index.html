@@ -3530,6 +3530,13 @@ Object.assign(VOICE,{
  ['g','中午和天氣熱的時候很多動物在室內休息，想看動物活動要早點去；園內有幾間有冷氣的休息室。']]}
 })}catch(e){}
 
+/* 2026-12-07 福岡補 Klook 連結（跟阿康 Klook 商店的福岡分頁一致；價格是 12/7 開 Klook 頁面看到的） */
+try{KL.push(
+ [/^福岡麵包超人兒童博物館/,'231531-fukuoka-anpanman-children-s-museum-in-mall-ticket-official','Klook 賣 NT$411 起（2026/12/7 看到的價格）'],
+ [/^太宰府天滿宮/,'152456-dazaifu-yanagawa-excursion-pass-fukuoka','太宰府、柳川周遊券：Klook 賣 NT$760（2026/12/7 看到的價格），內容以 Klook 頁面為準','福岡'],
+ [/^福岡塔$/,'118097-kyushu-funpass-7-in-1','九州 FunPass（福岡塔等景點任選）：Klook 賣 NT$250 起（2026/12/7 看到的價格，方案不同價格不同）','福岡']);
+KAIR['福岡']=['福岡市地下鐵一日券（機場到博多、天神都搭地鐵）','26871-fukuoka-subway-unlimited-pass','NT$134 起'];}catch(e){}
+
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
 function scene(id){

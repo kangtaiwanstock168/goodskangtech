@@ -20,7 +20,7 @@ ok(/\.secnav\{position:sticky;top:0/.test(css),'(2) 跳轉列黏在上方的規�
 ok(/\.wrap:has\(\.rgrid\)\{max-width:1152px\}/.test(css),'(2) 寬版 1152px 的規則不見了');
 ok(/\.tabbar\{position:fixed;[^}]*bottom:0/.test(css),'(2) 手機置底操作列不見了');
 ok(/\.tabs>\*\{flex:0 0 auto;min-width:0/.test(css)&&/\.card\.day,\.card\.day \*\{min-width:0;overflow-wrap:anywhere\}/.test(css),'(3) 每日分頁防禦性 CSS 不見了');
-ok(/#app a\.maplink,#app \.fee a,#app \.feek a,#app \.klist a,#app a\.mini,#app \.lk,#app \.cpy\{display:inline-flex;[^}]*min-height:44px/.test(css)&&/button\.ct\{min-height:44px/.test(css),'(6) 44px 按鈕規則不見了');
+ok(/#app a\.maplink,#app \.fee a,#app \.feek a,#app \.klist a,#app a\.mini,#app \.lk,#app \.cpy[^{]*\{display:inline-flex;[^}]*min-height:44px/.test(css)&&/button\.ct\{min-height:44px/.test(css),'(6) 44px 按鈕規則不見了');
 ok(!/阿康實測/.test(raw),'阿康決定：不可以出現「阿康實測」');
 // (11) 預設日期：沒排過的新訪客＝下個月 10～14 號
 {const x=mk();const S=x.window.__E('S');const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4);const y=t.getUTCMonth()===11?t.getUTCFullYear()+1:t.getUTCFullYear(),m=(t.getUTCMonth()+1)%12+1;const want=`${y}-${String(m).padStart(2,'0')}-10`;

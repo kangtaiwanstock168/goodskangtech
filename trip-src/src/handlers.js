@@ -23,6 +23,7 @@ document.addEventListener('click',ev=>{
   else if(d.a)S.adults=Math.min(10,Math.max(1,S.adults+ +d.a))
   else if(d.k){if(+d.k>0&&S.kids.length<6)S.kids.push('small');if(+d.k<0&&S.kids.length>1)S.kids.pop();if(S.kidAge)S.kidAge.length=Math.min(S.kidAge.length,S.kids.length)}
   else if(d.kid45!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid45]=+d.v}
+  else if(d.kid12!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid12]=+d.v}
   else if(d.age){S.kids[+d.kid]=d.age;S.kidAge=S.kidAge||[];if(d.age!=='small')S.kidAge[+d.kid]=null}
   else if(d.quick){const n=+d.quick;S.date=addDays(TODAY,n);if(n===1)S.days=5;S.ret=addDays(S.date,S.days-1);pickEnd=false;calMsg='';S.fo=null;S.fb=null}
   else if(d.cal){const x=d.cal;calMsg='';

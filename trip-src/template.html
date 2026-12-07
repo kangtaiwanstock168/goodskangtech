@@ -427,9 +427,11 @@ a.wkcap{padding-top:24px;background-clip:content-box;min-height:44px;box-sizing:
 .tabs>*{flex:0 0 auto;min-width:0;max-width:78vw;box-sizing:border-box}
 .card.day,.card.day *{min-width:0;overflow-wrap:anywhere}
 .card.day img{max-width:100%;height:auto}
+/* Day 2 灰框：灰底「怎麼去」框裡的地圖連結改成白底按鈕，不跟灰框混在一起 */
+#app .ride a{background:var(--card);margin-top:10px}
 .wk img[style*="hidden"],.wk:not(.has){background:none}
 /* (6) 動作連結至少 44px、看起來像按鈕 */
-#app a.maplink,#app .fee a,#app .feek a,#app .klist a,#app a.mini,#app .lk,#app .cpy{display:inline-flex;vertical-align:middle;align-items:center;min-height:44px;padding:0 12px;margin:4px 6px 0 0;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--redtx);font-weight:700;text-decoration:none;font-size:14px;line-height:1.2;box-sizing:border-box}
+#app a.maplink,#app .fee a,#app .feek a,#app .klist a,#app a.mini,#app .lk,#app .cpy,#app .ride a,#app .vfoot a,#app .card.day p>a[href*="google.com/maps"]{display:inline-flex;vertical-align:middle;align-items:center;min-height:44px;padding:0 12px;margin:4px 6px 0 0;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--redtx);font-weight:700;text-decoration:none;font-size:14px;line-height:1.2;box-sizing:border-box}
 /* (7) 折疊面板 */
 details.kfold,details.fold{margin-top:8px}
 details.kfold>summary,details.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-weight:700}
@@ -447,6 +449,20 @@ details.fold>summary h2{margin:0}
 button.ct{min-height:44px;display:inline-flex;align-items:center}
 .seg.cur button{min-height:44px}
 .cpy.ok{background:#1F8A4C;border-color:#1F8A4C}
+
+/* ===== 2026-12-08 2.0 第二批：機票快訊、範例、心得牆 ===== */
+.pk{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px}
+.promo{margin:14px 0}.plist{list-style:none;margin:10px 0 0;padding:0}.prow{padding:10px 0;border-top:1px solid var(--line)}
+.prow.ended{opacity:.55}.prow.mine{background:var(--soft);margin:0 -10px;padding:10px}.pmain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.pmain b{font-size:16px}
+.pty{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px}.pty.bogo{background:#E7F0F5;color:#2D5068}.pty.fix{background:#FDEEE9;color:#B23C1A}
+.pst{font-size:13px;color:var(--sub)}.pst.now{color:var(--redtx);font-weight:800}.pst.end{font-weight:800}
+.pbtn{display:flex;flex-wrap:wrap;gap:0 8px}.pcond{margin:4px 0 8px;padding-left:18px;line-height:1.7}.pgo{margin-top:6px}
+.exm,.wall{margin-top:16px}.exs{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.exw{flex:0 0 84px;height:64px;border-radius:12px;overflow:hidden;background:var(--pill)}.exw img{width:100%;height:100%;object-fit:cover}
+.aisug{margin:10px 0;padding:12px 14px;border-radius:14px;background:light-dark(#EEF4F8,#17242E);border:1px solid light-dark(#CFE0EA,#2A3D4B)}
+.aisug p{margin:6px 0 0;line-height:1.7}.ait{display:inline-block;font-size:13px;color:#fff;background:var(--ai);border-radius:6px;padding:2px 8px}.aisug .aid{font-size:13px;color:var(--sub)}
+.wform label{display:block;margin:8px 0;font-weight:700;font-size:14px}.wform input,.wform select,.wform textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.wform .w2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.werr{color:var(--redtx);font-weight:700}
 </style>
 <script>try{var __t=localStorage.getItem('akangTheme');if(__t==='light'||__t==='dark')document.documentElement.dataset.theme=__t}catch(e){}</script>
 </head>
@@ -549,6 +565,7 @@ const POSTCARD=`<svg viewBox="0 0 600 300" role="img" aria-label="東京：富�
 %%EXTRA12%%
 %%EXTRA13%%
 %%EXTRA14%%
+%%EXTRA15%%
 %%SCENES%%
 %%LOGIC%%
 
@@ -596,9 +613,11 @@ function screen(){
   if(step===0){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
     h=`<h1>這次想飛去哪？</h1><p class="hint">日本 8 個熱門城市＋韓國首爾、釜山都能排，點一張車票開始。</p>
+    ${promoCard()}
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
     <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk tkp" data-city="${n}" style="--tc:${CITY_COLOR[n]}" aria-label="選${n}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span><span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
     ${lmHome()}
+    ${exampleCard()}${wallCard()}
     <p class="hcred">照片：${CITY_ORDER.filter(n=>n!=='東京'&&WKI['H|'+n]).map(n=>{const v=WKI['H|'+n],h=v[0]==='e'?'en':'ja',ti=v.slice(2);return `<a href="https://${h}.wikipedia.org/wiki/${encodeURIComponent(ti)}" target="_blank" rel="noopener">${esc(HLAND[n]||ti)}</a>`}).join('、')}（維基百科）</p>
     <div class="soonT">即將開航</div>
     <div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`;
@@ -618,7 +637,7 @@ function screen(){
     <div class="list">${WHO.map(([v,l])=>`<button type="button" class="opt" data-who="${v}" aria-pressed="${v===S.who}"><span class="row"><span class="ico">${ic(W[v][0])}</span><span>${esc(l)}<small>${W[v][1]}</small></span></span><span class="chev">›</span></button>`).join('')}</div>
     <div id="cntBox"></div>${S.who!=='solo'?`<div class="cnt">大人<div class="stp"><button type="button" data-a="-1" aria-label="大人減一">−</button><b>${S.adults}</b><button type="button" data-a="1" aria-label="大人加一">＋</button></div></div>`:''}
     ${S.who==='family'?`<div class="cnt">小孩<div class="stp"><button type="button" data-k="-1" aria-label="小孩減一">−</button><b>${S.kids.length}</b><button type="button" data-k="1" aria-label="小孩加一">＋</button></div></div>
-      <div class="ages">${S.kids.map((a,i)=>`<div class="age"><span>第 ${i+1} 個</span><div class="seg">${AGES.map(([v,l])=>`<button type="button" data-kid="${i}" data-age="${v}" aria-pressed="${a===v}">${l}</button>`).join('')}</div>${a==='small'?(k45=>`<div class="age45"><span>3 歲還是 4–5 歲？</span><div class="seg">${[[3,'3 歲'],[4,'4–5 歲']].map(([v,l])=>`<button type="button" data-kid45="${i}" data-v="${v}" aria-pressed="${k45===v}">${l}</button>`).join('')}</div><small>迪士尼、環球影城 3 歲免費、4 歲起要買兒童票${k45==null?'；沒選先照 4–5 歲算':''}</small></div>`)((S.kidAge||[])[i]):''}</div>`).join('')}</div>`:''}
+      <div class="ages">${S.kids.map((a,i)=>`<div class="age"><span>第 ${i+1} 個</span><div class="seg">${AGES.map(([v,l])=>`<button type="button" data-kid="${i}" data-age="${v}" aria-pressed="${a===v}">${l}</button>`).join('')}</div>${a==='small'?(k45=>`<div class="age45"><span>3 歲還是 4–5 歲？</span><div class="seg">${[[3,'3 歲'],[4,'4–5 歲']].map(([v,l])=>`<button type="button" data-kid45="${i}" data-v="${v}" aria-pressed="${k45===v}">${l}</button>`).join('')}</div><small>迪士尼、環球影城 3 歲免費、4 歲起要買兒童票${k45==null?'；沒選先照 4–5 歲算':''}</small></div>`)((S.kidAge||[])[i]):a==='big'?(k12=>`<div class="age45"><span>6–11 歲還是 12 歲？</span><div class="seg">${[[6,'6–11 歲'],[12,'12 歲']].map(([v,l])=>`<button type="button" data-kid12="${i}" data-v="${v}" aria-pressed="${k12===v}">${l}</button>`).join('')}</div><small>12 歲：迪士尼要買學生票（12～17 歲）、環球影城要買成人票${k12==null?'；沒選先照 6–11 歲算':''}</small></div>`)((S.kidAge||[])[i]):''}</div>`).join('')}</div>`:''}
     <button type="button" class="goInline" id="goBtn2"><span>下一步：抓預算</span></button>`;
     go.hidden=true;gb.textContent='下一步';
   }else if(step===3){

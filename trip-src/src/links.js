@@ -5,7 +5,7 @@ function qlinks(){
   const area=STAYS.find(x=>x.id===baseOf()).name.replace(/（.*）/,'').split('・')[0];
   const fq=encodeURIComponent(`Flights to ${!isTYO()?C().air:S.port==='nrt'?'NRT':S.port==='hnd'?'HND':'TYO'} from ${S.from||'TPE'} on ${S.date} through ${back}`);
   const hp=new URLSearchParams({ss:`${area}, ${C().bk}`,checkin:S.date,checkout:back,group_adults:adults,group_children:kids.length,no_rooms:1,selected_currency:'TWD'});
-  return {flight:`https://www.google.com/travel/flights?q=${fq}&hl=zh-TW&curr=TWD`,hotel:`https://www.booking.com/searchresults.zh-tw.html?${hp}`+kids.map(k=>`&age=${AGE[k]}`).join(''),area};
+  return {flight:`https://www.google.com/travel/flights?q=${fq}&hl=zh-TW&curr=TWD`,hotel:`https://www.booking.com/searchresults.zh-tw.html?${hp}`+kids.map((k,i)=>`&age=${(S.kidAge||[])[i]!=null?(S.kidAge||[])[i]:AGE[k]}`).join(''),area};
 }
 function flightCard(){
   const L=qlinks(),seg=(attr,cur,arr)=>`<div class="pick">${arr.map(([v,l,sub])=>`<button type="button" class="opt sm" data-${attr}="${v}" aria-pressed="${v===cur}"><span>${l}${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}</div>`;

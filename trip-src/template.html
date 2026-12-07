@@ -463,6 +463,7 @@ button.ct{min-height:44px;display:inline-flex;align-items:center}
 .aisug p{margin:6px 0 0;line-height:1.7}.ait{display:inline-block;font-size:13px;color:#fff;background:var(--ai);border-radius:6px;padding:2px 8px}.aisug .aid{font-size:13px;color:var(--sub)}
 .wform label{display:block;margin:8px 0;font-weight:700;font-size:14px}.wform input,.wform select,.wform textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 .wform .w2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.werr{color:var(--redtx);font-weight:700}
+.tbk{display:block;margin-top:4px;font-size:13px;color:var(--sub);line-height:1.6}
 </style>
 <script>try{var __t=localStorage.getItem('akangTheme');if(__t==='light'||__t==='dark')document.documentElement.dataset.theme=__t}catch(e){}</script>
 </head>
@@ -566,6 +567,7 @@ const POSTCARD=`<svg viewBox="0 0 600 300" role="img" aria-label="東京：富�
 %%EXTRA13%%
 %%EXTRA14%%
 %%EXTRA15%%
+%%EXTRA16%%
 %%SCENES%%
 %%LOGIC%%
 
@@ -644,7 +646,7 @@ function screen(){
     const ppl=S.who==='solo'?'1 個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
     const R=v=>Math.ceil(v/5000)*5000,opts=['save','std','lux'].map(t=>{const e=estimate(t);return [t,tierFinal(t,R(e.total))]});
     h=`<h1>預算抓多少？</h1><p class="hint">${ppl}、${S.days} 天 ${S.days-1} 夜去${S.city}，機票、住宿、吃喝交通都算進去，大概要這樣：</p>
-    <div class="list">${opts.map(([t,v])=>`<button type="button" class="opt" data-budget="${v}" data-tier="${t}" aria-pressed="${v===S.budget}"><span>${TIER[t]}<b class="bv">約 ${fmtWan(v)} 萬</b><small>${esc(TIER_NOTE[t])}</small></span><span class="chev">›</span></button>`).join('')}</div>
+    <div class="list">${opts.map(([t,v])=>`<button type="button" class="opt" data-budget="${v}" data-tier="${t}" aria-pressed="${v===S.budget}"><span>${TIER[t]}<b class="bv">約 ${fmtWan(v)} 萬</b><small>${esc(TIER_NOTE[t])}</small>${tierBreak(t)}</span><span class="chev">›</span></button>`).join('')}</div><p class="note" style="margin:6px 0 0">分項是 App 照這個檔次實際排出來的；按鈕上的「約幾萬」是建議抓的預算，會比分項加總多一點，留給臨時花費。</p>
     <label class="field"><span>自己填</span><input id="budgetIn" type="number" inputmode="numeric" min="5000" step="1000" placeholder="例如 80000" aria-label="自己輸入預算"><span>元</span></label>
     <p class="note">點一個就直接排行程；預算抓緊一點也沒關係，會照預算挑省錢的玩法。</p>`;
     go.hidden=false;gb.innerHTML=`${ic('plane')}<span>用這個預算排行程</span>`;gb.querySelector('svg').style.cssText='width:22px;height:22px';

@@ -302,7 +302,7 @@ function wishWhere(w,day){if(day>=0){const id=(S.who==='family')?w[2]:w[3];retur
 function tierFinal(t,v){const s0=JSON.stringify(S),p0=plan,sv0=saved,st0=step,vw0=view,ls={};['akangPlan','akangView','akangTrip'].forEach(k=>{try{ls[k]=localStorage.getItem(k)}catch(e){}});let out=v;
  try{S.tier=t;S.budget0=null;S.budget=v;GEN();if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}
   if(t!=='save'){for(let k=0;k<3;k++){const e=plan.est;if(e.air==='fsc'||!e.F.fsc||!e.F.lcc)break;S.budget+=Math.ceil((e.F.fsc-e.F.lcc)*e.seats/5000)*5000;GEN()}if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}}
-  out=S.budget}catch(e){out=v}
+  out=S.budget;try{const e=plan.est;(window.__TE=window.__TE||{})[t]={f:e.flight,h:e.hotel,l:e.local,x:e.tixT||0,tot:e.total,p:e.people,b:out}}catch(e){}}catch(e){out=v}
  try{const o=JSON.parse(s0);Object.keys(S).forEach(k=>{delete S[k]});Object.assign(S,o)}catch(e){}
  plan=p0;saved=sv0;step=st0;view=vw0;Object.keys(ls).forEach(k=>{try{if(ls[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,ls[k])}catch(e){}});return out}
 

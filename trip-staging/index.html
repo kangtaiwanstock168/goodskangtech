@@ -463,6 +463,7 @@ button.ct{min-height:44px;display:inline-flex;align-items:center}
 .aisug p{margin:6px 0 0;line-height:1.7}.ait{display:inline-block;font-size:13px;color:#fff;background:var(--ai);border-radius:6px;padding:2px 8px}.aisug .aid{font-size:13px;color:var(--sub)}
 .wform label{display:block;margin:8px 0;font-weight:700;font-size:14px}.wform input,.wform select,.wform textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 .wform .w2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.werr{color:var(--redtx);font-weight:700}
+.tbk{display:block;margin-top:4px;font-size:13px;color:var(--sub);line-height:1.6}
 </style>
 <script>try{var __t=localStorage.getItem('akangTheme');if(__t==='light'||__t==='dark')document.documentElement.dataset.theme=__t}catch(e){}</script>
 </head>
@@ -2984,7 +2985,7 @@ function wishWhere(w,day){if(day>=0){const id=(S.who==='family')?w[2]:w[3];retur
 function tierFinal(t,v){const s0=JSON.stringify(S),p0=plan,sv0=saved,st0=step,vw0=view,ls={};['akangPlan','akangView','akangTrip'].forEach(k=>{try{ls[k]=localStorage.getItem(k)}catch(e){}});let out=v;
  try{S.tier=t;S.budget0=null;S.budget=v;GEN();if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}
   if(t!=='save'){for(let k=0;k<3;k++){const e=plan.est;if(e.air==='fsc'||!e.F.fsc||!e.F.lcc)break;S.budget+=Math.ceil((e.F.fsc-e.F.lcc)*e.seats/5000)*5000;GEN()}if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}}
-  out=S.budget}catch(e){out=v}
+  out=S.budget;try{const e=plan.est;(window.__TE=window.__TE||{})[t]={f:e.flight,h:e.hotel,l:e.local,x:e.tixT||0,tot:e.total,p:e.people,b:out}}catch(e){}}catch(e){out=v}
  try{const o=JSON.parse(s0);Object.keys(S).forEach(k=>{delete S[k]});Object.assign(S,o)}catch(e){}
  plan=p0;saved=sv0;step=st0;view=vw0;Object.keys(ls).forEach(k=>{try{if(ls[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,ls[k])}catch(e){}});return out}
 
@@ -3666,8 +3667,8 @@ function exampleCard(){try{if(localStorage.getItem('akangPlan'))return ''}catch(
  const v=(V,i)=>esc(V.v[i][1]);
  return `<div class="card exm" id="exampleCard"><span class="pk">10 秒看懂範例</span><h2 class="sec" style="margin:6px 0 2px">東京 5 天親子（2 大 2 小）的其中一天</h2><p class="note" style="margin:0 0 10px">上野動物園＋淺草寺。完整 5 天、總價、機票住宿都是 App 當場排的，按下面就看得到。</p>
  <div class="exs"><div><b>上午｜上野動物園</b><p class="note" style="margin:2px 0 0">門票：${esc(zoo[1])}</p><a class="maplink" href="${esc(zoo[2])}" target="_blank" rel="noopener">上野動物園官網 ›</a></div></div>
- <div class="exs"><div><b>下午｜淺草寺・雷門</b><p class="note" style="margin:2px 0 0">參拜免費；仲見世的店大多 10 點後才開。</p></div></div>
- <div class="aisug"><b class="ait">AI 建議</b><p>熊貓已經在 2026 年 1 月歸還中國，別為了熊貓去。建議平日一開門就進動物園：人少、動物剛好出來活動，逛 2～3 小時就夠；中午帶小孩回飯店午睡，下午再去淺草寺。雷門平日晚上也很擠，想拍沒什麼人的雷門要清晨去。</p><p class="aid">這是統計網路評價整理出來的建議，不是阿康親自去過的實測。依據：Google 地圖評論（上野動物園 2026/12/7、淺草寺 2026/12/1 整理），評論是旅客個人經驗，以官方為準。</p></div>
+ <div class="exs"><div><b>下午｜淺草寺・雷門</b><p class="note" style="margin:2px 0 0">參拜免費；早上 8 點多到，仲見世的店大多還沒開。</p></div></div>
+ <div class="aisug"><b class="ait">AI 建議</b><p>熊貓已經在 2026 年 1 月歸還中國，別為了熊貓去。建議平日一開門就進動物園：人少、動物剛好出來活動，逛 2～3 小時就夠；中午帶小孩回飯店午睡，下午再去淺草寺。週末、假日雷門很擠，想拍沒什麼人的雷門要一大早去，也有人說晚上 8 點後人比較少。</p><p class="aid">這是統計網路評價整理出來的建議，不是阿康親自去過的實測。依據：Google 地圖評論（上野動物園 2026/12/7 查看、淺草寺 2026/12/8 查看），評論是旅客個人經驗，以官方為準。</p></div>
  <button type="button" class="goInline" data-act="demo"><span>看完整 5 天範例行程</span></button><p class="note" style="margin:6px 0 0">範例用下個月 10～14 號、桃園出發、2 大人＋0–2 歲和 3–5 歲小孩排。</p></div>`}catch(e){return ''}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act="demo"]');if(!b)return;ev.stopImmediatePropagation();
  const d=nextM10();Object.assign(S,{city:'東京',who:'family',adults:2,kids:['baby','small'],kidAge:[],from:'TPE',date:d,ret:addDays(d,4),days:5,must:[],stay:null,fo:null,fb:null,style:null,port:'tbd',air:'auto'});
@@ -3691,6 +3692,34 @@ document.addEventListener('submit',ev=>{const f=ev.target.closest('[data-wall]')
  const txt=`【旅遊 App 心得投稿】\n帳號／名字：${g('who')}\n去的月份：${g('mon')}\n城市：${g('city')}\n行程連結：${g('link')}\n心得：${g('txt')}`;
  const done=()=>{const b=f.querySelector('button[type=submit] span');if(b)b.textContent='已複製，貼到 LINE 社群給阿康';const l=f.querySelector('.wline');if(l)l.hidden=false};
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done);return}}catch(e){}done()});
+
+/* ===== 2026-12-08 2.0 第三批 =====
+   ・淺草寺「去過的人怎麼說」改用 12/8 實際打開 Google 地圖評論核對過的內容（舊的那批沒寫查看日期，拿掉）。
+   ・(5) 東京的「可以先在 Klook 買的」只留 Klook 現在有優惠（有零售價劃線、比零售價便宜）的票；迪士尼依阿康決定保留。價格是 12/8 開 Klook 頁面看到的。
+   ・(10) 預算三檔：每檔列出機票＋住宿＋吃喝交通＋門票的分項（直接用 App 排出來的數字，不用 2.0 的數字）。 */
+try{VOICE['東京|asakusa']={q:'淺草寺 雷門',foot:'2026/12/8 看 Google 地圖評論整理的；評論是旅客個人經驗，價格、時間以官方為準。',v:[
+ ['g','週末、假日人潮很多，雷門前和仲見世都要用擠的；有人一早 7 點去還是很多人。'],
+ ['g','早上 8 點多到，仲見世的店大多還沒開、人比較少，可以先拍照、參拜再逛。'],
+ ['g','想拍完整的雷門要早點來；也有人說晚上 8 點後人比較少，但光線要調。'],
+ ['g','抽籤投 100 日圓，凶籤不少，抽到可以綁在旁邊的架子上。']]}}catch(e){}
+/* (5) 東京 Klook 有優惠的票（2026/12/8 實查） */
+const KDEAL_DAY='2026/12/8';
+const KDEAL={'東京':{
+ '1410':{now:427,orig:475,txt:'Klook 賣 NT$427 起，零售價 NT$475'},
+ '25300':{now:718,orig:781,txt:'Klook 賣 NT$718 起，零售價 NT$781'},
+ '84374':{now:1245,orig:1357,txt:'Klook 賣 NT$1,245 起，零售價 NT$1,357'},
+ '2276':{now:699,orig:1007,txt:'Klook 賣 NT$699 起，零售價 NT$1,007'},
+ '695':{now:1816,orig:0,keep:1,txt:'Klook 賣 NT$1,816 起，依日期變動'}}};
+try{const T12={'25300':'Klook 賣 NT$718 起（零售價 NT$781，2026/12/8 看到的價格）','20707':'Klook 賣 NT$699 起（2026/12/8 看到的價格）','84374':'Klook 賣 NT$1,245 起（零售價 NT$1,357，2026/12/8 看到的價格）','695':'東京迪士尼門票：Klook 賣 NT$1,816 起（2026/12/8 看到的價格，依日期變動）','70672':'Klook 賣 NT$551 起（2026/12/8 看到的價格）','2276':'三麗鷗彩虹樂園門票：Klook 賣 NT$699 起（零售價 NT$1,007，2026/12/8 看到的價格）','41352':'晴空塔展望台：Klook 賣 NT$370 起（2026/12/8 看到的價格）'};
+ KL.forEach(x=>{const id=String(x[1]).split('-')[0];if(T12[id])x[2]=T12[id]});KAIR['東京'][2]='NT$427 起'}catch(e){}
+const kidOfU=u=>(String(u).match(/activity\/(\d+)/)||[])[1];
+{const _kr=klookRows;klookRows=function(){const r=_kr.apply(this,arguments);try{const D=KDEAL[S.city];if(!D)return r;return r.filter(x=>{const d=D[kidOfU(x.u)];if(!d)return false;x.txt=d.txt+'（'+KDEAL_DAY+' 看到的價格）';return true})}catch(e){return r}}}
+{const _kl=klookList;klookList=function(){let h=_kl.apply(this,arguments);try{const D=KDEAL[S.city];if(!D||!h)return h;
+ h=h.replace('照你排好的行程列的；先買通常比現場便宜、不用排售票口，價格以 Klook 當天顯示的為準。','照你排好的行程列的，只列 Klook 現在有優惠的票（'+KDEAL_DAY+' 查，有零售價劃線、比零售價便宜）；迪士尼不打折但要先買指定日期票，所以也列。價格以 Klook 當天顯示的為準。');
+ const air=KAIR[S.city];if(air){const d=D[kidOfU(KACT(air[1]))];h=h.replace(`Klook 賣 ${air[2]}（2026/12/3 看到的價格）`,d?`${d.txt}（${KDEAL_DAY} 看到的價格）`:`Klook 賣 ${air[2]}`)}}catch(e){}return h}}
+/* (10) 預算三檔分項 */
+function tierBreak(t){try{const E=(window.__TE||{})[t];if(!E)return'';const m=v=>'NT$'+Math.round(v).toLocaleString();
+ return `<small class="tbk">機票 ${m(E.f)}＋住宿 ${m(E.h)}＋吃喝交通 ${m(E.l)}${E.x?`＋門票 ${m(E.x)}`:''}＝${m(E.tot)}${E.p>1?`；${E.p} 人平均每人約 ${m(E.tot/E.p)}`:''}</small>`}catch(e){return''}}
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
@@ -3861,7 +3890,7 @@ function screen(){
     const ppl=S.who==='solo'?'1 個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
     const R=v=>Math.ceil(v/5000)*5000,opts=['save','std','lux'].map(t=>{const e=estimate(t);return [t,tierFinal(t,R(e.total))]});
     h=`<h1>預算抓多少？</h1><p class="hint">${ppl}、${S.days} 天 ${S.days-1} 夜去${S.city}，機票、住宿、吃喝交通都算進去，大概要這樣：</p>
-    <div class="list">${opts.map(([t,v])=>`<button type="button" class="opt" data-budget="${v}" data-tier="${t}" aria-pressed="${v===S.budget}"><span>${TIER[t]}<b class="bv">約 ${fmtWan(v)} 萬</b><small>${esc(TIER_NOTE[t])}</small></span><span class="chev">›</span></button>`).join('')}</div>
+    <div class="list">${opts.map(([t,v])=>`<button type="button" class="opt" data-budget="${v}" data-tier="${t}" aria-pressed="${v===S.budget}"><span>${TIER[t]}<b class="bv">約 ${fmtWan(v)} 萬</b><small>${esc(TIER_NOTE[t])}</small>${tierBreak(t)}</span><span class="chev">›</span></button>`).join('')}</div><p class="note" style="margin:6px 0 0">分項是 App 照這個檔次實際排出來的；按鈕上的「約幾萬」是建議抓的預算，會比分項加總多一點，留給臨時花費。</p>
     <label class="field"><span>自己填</span><input id="budgetIn" type="number" inputmode="numeric" min="5000" step="1000" placeholder="例如 80000" aria-label="自己輸入預算"><span>元</span></label>
     <p class="note">點一個就直接排行程；預算抓緊一點也沒關係，會照預算挑省錢的玩法。</p>`;
     go.hidden=false;gb.innerHTML=`${ic('plane')}<span>用這個預算排行程</span>`;gb.querySelector('svg').style.cssText='width:22px;height:22px';

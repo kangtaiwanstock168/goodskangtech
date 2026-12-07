@@ -34,8 +34,8 @@ function exampleCard(){try{if(localStorage.getItem('akangPlan'))return ''}catch(
  const v=(V,i)=>esc(V.v[i][1]);
  return `<div class="card exm" id="exampleCard"><span class="pk">10 秒看懂範例</span><h2 class="sec" style="margin:6px 0 2px">東京 5 天親子（2 大 2 小）的其中一天</h2><p class="note" style="margin:0 0 10px">上野動物園＋淺草寺。完整 5 天、總價、機票住宿都是 App 當場排的，按下面就看得到。</p>
  <div class="exs"><div><b>上午｜上野動物園</b><p class="note" style="margin:2px 0 0">門票：${esc(zoo[1])}</p><a class="maplink" href="${esc(zoo[2])}" target="_blank" rel="noopener">上野動物園官網 ›</a></div></div>
- <div class="exs"><div><b>下午｜淺草寺・雷門</b><p class="note" style="margin:2px 0 0">參拜免費；仲見世的店大多 10 點後才開。</p></div></div>
- <div class="aisug"><b class="ait">AI 建議</b><p>熊貓已經在 2026 年 1 月歸還中國，別為了熊貓去。建議平日一開門就進動物園：人少、動物剛好出來活動，逛 2～3 小時就夠；中午帶小孩回飯店午睡，下午再去淺草寺。雷門平日晚上也很擠，想拍沒什麼人的雷門要清晨去。</p><p class="aid">這是統計網路評價整理出來的建議，不是阿康親自去過的實測。依據：Google 地圖評論（上野動物園 2026/12/7、淺草寺 2026/12/1 整理），評論是旅客個人經驗，以官方為準。</p></div>
+ <div class="exs"><div><b>下午｜淺草寺・雷門</b><p class="note" style="margin:2px 0 0">參拜免費；早上 8 點多到，仲見世的店大多還沒開。</p></div></div>
+ <div class="aisug"><b class="ait">AI 建議</b><p>熊貓已經在 2026 年 1 月歸還中國，別為了熊貓去。建議平日一開門就進動物園：人少、動物剛好出來活動，逛 2～3 小時就夠；中午帶小孩回飯店午睡，下午再去淺草寺。週末、假日雷門很擠，想拍沒什麼人的雷門要一大早去，也有人說晚上 8 點後人比較少。</p><p class="aid">這是統計網路評價整理出來的建議，不是阿康親自去過的實測。依據：Google 地圖評論（上野動物園 2026/12/7 查看、淺草寺 2026/12/8 查看），評論是旅客個人經驗，以官方為準。</p></div>
  <button type="button" class="goInline" data-act="demo"><span>看完整 5 天範例行程</span></button><p class="note" style="margin:6px 0 0">範例用下個月 10～14 號、桃園出發、2 大人＋0–2 歲和 3–5 歲小孩排。</p></div>`}catch(e){return ''}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act="demo"]');if(!b)return;ev.stopImmediatePropagation();
  const d=nextM10();Object.assign(S,{city:'東京',who:'family',adults:2,kids:['baby','small'],kidAge:[],from:'TPE',date:d,ret:addDays(d,4),days:5,must:[],stay:null,fo:null,fb:null,style:null,port:'tbd',air:'auto'});

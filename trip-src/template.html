@@ -453,7 +453,7 @@ button.ct{min-height:44px;display:inline-flex;align-items:center}
 
 /* ===== 2026-12-08 2.0 第二批：機票快訊、範例、心得牆 ===== */
 .pk{display:inline-block;font-size:13px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:3px 10px}
-.promo{margin:14px 0}.plist{list-style:none;margin:10px 0 0;padding:0}.prow{padding:10px 0;border-top:1px solid var(--line)}
+.promo{margin:14px 0}.pfold>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none}.pfold>summary::-webkit-details-marker{display:none}.pfold>summary>span:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.pfs{font-size:15px}#app .pbtn{display:flex;flex-wrap:wrap;gap:0 8px}#app .pbtn a.maplink{margin-right:0}.pfold[open]>summary{margin-bottom:6px}.plist{list-style:none;margin:10px 0 0;padding:0}.prow{padding:10px 0;border-top:1px solid var(--line)}
 .prow.ended{opacity:.55}.prow.mine{background:var(--soft);margin:0 -10px;padding:10px}.pmain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.pmain b{font-size:16px}
 .pty{font-size:13px;font-weight:800;border-radius:6px;padding:2px 8px}.pty.bogo{background:#E7F0F5;color:#2D5068}.pty.fix{background:#FDEEE9;color:#B23C1A}
 .pst{font-size:13px;color:var(--sub)}.pst.now{color:var(--redtx);font-weight:800}.pst.end{font-weight:800}
@@ -616,7 +616,6 @@ function screen(){
   if(step===0){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
     h=`<h1>這次想飛去哪？</h1><p class="hint">日本 8 個熱門城市＋韓國首爾、釜山都能排，點一張車票開始。</p>
-    ${promoCard()}
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
     <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk tkp" data-city="${n}" style="--tc:${CITY_COLOR[n]}" aria-label="選${n}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span><span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
     ${lmHome()}

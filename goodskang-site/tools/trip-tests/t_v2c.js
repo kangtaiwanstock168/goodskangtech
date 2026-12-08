@@ -29,6 +29,8 @@ for(const city of CITIES)for(const who of ['family','solo']){for(let ti=0;ti<3;t
   ok(f+h+l+x===tot,`(10) ${city}/${who} 第 ${ti+1} 檔分項加起來 ${f+h+l+x} 不等於 ${tot}`);c(b);await tick();const e=dom.window.__E('plan.est');
   ok(e.flight===f&&e.hotel===h&&e.local===l&&(e.tixT||0)===x&&e.total===tot,`(10) ${city}/${who} 第 ${ti+1} 檔分項跟按下去排出來的不一樣（${f}/${h}/${l}/${x}/${tot} vs ${e.flight}/${e.hotel}/${e.local}/${e.tixT}/${e.total}）`);
   ok(+b.dataset.budget>=tot,`(10) ${city}/${who} 第 ${ti+1} 檔按鈕的預算比分項加總還少`);dom.window.close()}}
+// 首頁第一屏：標題下面第一個就是東京大卡，促銷快訊、範例、心得牆都排在所有城市卡後面（阿康 12/8：不然不知道從哪開始用起）
+{const dom=mk();const d=dom.window.document;await tick();const app=d.querySelector('#app');const post=app.querySelector('button.post[data-city="東京"]');const tix=app.querySelector('.tix');const h1=app.querySelector('h1');ok(post&&tix&&h1,'首頁找不到東京大卡或城市卡');if(post&&tix&&h1){let e=h1.nextElementSibling;while(e&&e.classList.contains('hint'))e=e.nextElementSibling;ok(e===post,'首頁標題下面第一個不是東京大卡：'+(e&&(e.id||e.className)));for(const id of ['promoCard','exampleCard','wallCard']){const x=d.getElementById(id);if(x)ok(!!(tix.compareDocumentPosition(x)&dom.window.Node.DOCUMENT_POSITION_FOLLOWING),id+' 跑到城市卡前面了')}}dom.window.close()}
 // (14) 親子徽章與午睡沿用正式站那套
 {const dom=mk();const {d,c}=await to3(dom,'東京','family');c(d.querySelectorAll('[data-budget]')[1]);await tick();let t='',badge=0;const days=d.querySelectorAll('.tabs [data-day]').length;for(let i=0;i<days;i++){d.querySelectorAll('.tabs [data-day]')[i].click();await tick();t+=T(d.querySelector('#app'));badge+=d.querySelectorAll('.kidb i').length}ok(/到 15:00 不排行程/.test(t),'(14) 午睡「到 15:00 不排行程」不見了');ok(!/13:30–15:30/.test(t),'(14) 不要另起一套 2.0 的 13:30–15:30 午睡');dom.window.close()}
 // 正式站的親子徽章在大阪環球影城那天會出現（東京迪士尼那天正式站本來就沒顯示，沿用不另改）

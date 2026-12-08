@@ -31,7 +31,7 @@ for(const [city,wish,kind] of [['東京','', 'disney'],['大阪','usj','usj']]){
 const SES=[['12/7','東京','bogo'],['12/8','宮古島','2888'],['12/9','釜山','bogo'],['12/10','吉隆坡','2888'],['12/11','洛杉磯','bogo']];
 for(const [lab,now,want] of [['12/8 02:00',tpe(2026,12,8,2,0),['end','today','soon','soon','soon']],['12/8 11:00',tpe(2026,12,8,11,0),['end','live','soon','soon','soon']],['12/10 09:00',tpe(2026,12,10,9,0),['end','end','end','today','soon']],['12/11 23:00',tpe(2026,12,11,23,0),['end','end','end','end','live']]]){
  const dom=mk({now});const E=dom.window.__E;const st=JSON.parse(E('JSON.stringify(PROMO.sessions.map(promoState))'));ok(JSON.stringify(st)===JSON.stringify(want),`(8) ${lab} 每場狀態應該是 ${want}，現在 ${st}`);
- const d=dom.window.document,card=d.querySelector('#promoCard');ok(!!card,`(8) ${lab} 首頁應該有機票快訊`);
+ const d=dom.window.document;ok(!d.querySelector('#app #promoCard'),`(8) ${lab} 首頁不放機票快訊（第一屏要是選城市）`);const _w=d.createElement('div');_w.innerHTML=E('promoCard()');const card=_w.querySelector('#promoCard');ok(!!card,`(8) ${lab} 機票快訊內容應該產生得出來`);
  if(card){const rows=[...card.querySelectorAll('.prow')];ok(rows.length===5,`(8) ${lab} 應該 5 場（現在 ${rows.length}）`);
   rows.forEach((r,i)=>{const [md,city,t]=SES[i];const tx=T(r);ok(tx.includes(md)&&tx.includes(city),`(8) 第 ${i+1} 場應該是 ${md} ${city}`);ok(t==='bogo'?(/買一送一/.test(tx)&&!/2,888/.test(tx)):(/NT\$2,888 含稅一口價/.test(tx)&&!/買一送一/.test(tx)),`(8) ${md} ${city} 的優惠種類寫錯（${t}）：${tx}`);
    const ended=want[i]==='end';ok(ended===/已結束/.test(tx),`(8) ${lab} ${city} ${ended?'應該':'不該'}標已結束`);const g=r.querySelector('a[href^="https://calendar.google.com"]'),ics=r.querySelector('a[download$=".ics"]');ok(ended?(!g&&!ics):(!!g&&!!ics),`(8) ${lab} ${city} ${ended?'已結束不該再有':'應該有'} Google 日曆和 .ics 提醒`);
@@ -40,7 +40,7 @@ for(const [lab,now,want] of [['12/8 02:00',tpe(2026,12,8,2,0),['end','today','so
   const ct=T(card);for(const w of ['2 位成人同一筆訂單','不適用「1 大＋1 小孩」或「1 大＋1 嬰兒」','N 艙或 Q 艙','沒有 2 位成人同筆訂的規定','2026/12/8～2027/6/30（限淡季）','售完為止','不能用折扣碼','不能和其他優惠併用','只限雄獅官網和 App'])ok(ct.includes(w),`(8) 條件少了「${w}」`);
   const links=[...card.querySelectorAll('a[href^="http"]')].filter(a=>!/calendar\.google/.test(a.href));ok(links.length>0&&links.every(a=>a.href===LION),'(8) 機票快訊的連結一律要是雄獅活動頁');ok(![...card.querySelectorAll('a[href]')].some(a=>/klook|aid=146273/i.test(a.href)),'(8) 機票快訊不是 Klook，不該混 Klook 連結')}
  dom.window.close()}
-{const dom=mk({now:tpe(2026,12,12,0,30)});ok(!dom.window.document.querySelector('#promoCard'),'(8) 12/11 最後一場過了，機票快訊整張要收掉');dom.window.close()}
+{const dom=mk({now:tpe(2026,12,12,0,30)});ok(dom.window.__E('promoCard()+promoCard(null,true)')==='','(8) 12/11 最後一場過了，機票快訊整張要收掉');const {d}=await plan(dom,'東京','big',0,'');ok(!d.querySelector('#promoCard'),'(8) 12/11 過了結果頁也不能有機票快訊');dom.window.close()}
 {const dom=mk({now:tpe(2026,12,8,9,0)});const {d}=await plan(dom,'釜山','big',0,'');const pc=d.querySelector('#promoCard');ok(!!pc&&!!pc.querySelector('.prow.mine')&&/釜山/.test(T(pc.querySelector('.prow.mine'))),'(8) 釜山行程的機票區要提醒 12/9 釜山那場');dom.window.close()}
 // ===== ③ 範例＋心得牆 =====
 ok(!/阿康實測/.test(raw),'(9) 全站不准出現「阿康實測」');
@@ -56,5 +56,5 @@ ok(!/阿康實測/.test(raw),'(9) 全站不准出現「阿康實測」');
   ok(/@test/.test(got)&&/2026-11/.test(got)&&/#t=abc/.test(got)&&/推車很好走/.test(got),'(9) 投稿內容沒有完整複製');ok(/還沒有收錄的心得/.test(T(w))&&!/推車很好走/.test(T(w).replace(f.elements.txt.value,'')),'(9) 投稿不能直接公開在心得牆')}
  dom.window.close()}
 // 10 城市：首頁和結果頁都沒有阿康實測、機票快訊只在首頁或釜山
-for(const city of CITIES){const dom=mk({now:tpe(2026,12,8,9,0)});const {d}=await plan(dom,city,'small',0,'');const pc=d.querySelector('#app #promoCard');ok(city==='釜山'?!!pc:!pc,`(8) ${city} 結果頁${city==='釜山'?'應該':'不該'}出現機票快訊`);ok(!/阿康實測/.test(T(d.body)),`${city} 不准出現阿康實測`);dom.window.close()}
+for(const city of CITIES){const dom=mk({now:tpe(2026,12,8,9,0)});const {d}=await plan(dom,city,'small',0,'');const pc=d.querySelector('#app #promoCard');ok(!!pc,`(8) ${city} 結果頁機票區要有機票快訊`);if(pc){const fold=pc.tagName==='DETAILS';ok(city==='釜山'?!fold:(fold&&!pc.open),`(8) ${city} 機票快訊應該${city==='釜山'?'整張展開（有這個城市的場次）':'收成一行（沒有這個城市的場次）'}`)}ok(!/阿康實測/.test(T(d.body)),`${city} 不准出現阿康實測`);dom.window.close()}
 console.log(JSON.stringify({n,fails:fails.length}));fails.slice(0,40).forEach(f=>console.log('FAIL',f));process.exit(fails.length?1:0)})();

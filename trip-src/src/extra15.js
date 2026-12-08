@@ -12,21 +12,22 @@ function nowTPE(){const d=new Date(Date.now()+8*3600e3);return{iso:d.toISOString
 function promoState(s){const n=nowTPE();if(s.d<n.iso)return 'end';if(s.d===n.iso)return n.hm<600?'today':'live';return 'soon'}
 function promoICS(s){const ymd=s.d.replace(/-/g,''),nm=PROMO_T[s.t].name;const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//goodskang.tw//trip//ZH','BEGIN:VEVENT',`UID:starlux-${ymd}-${s.t}@goodskang.tw`,`DTSTAMP:${ymd}T000000Z`,`DTSTART;TZID=Asia/Taipei:${ymd}T095000`,`DTEND;TZID=Asia/Taipei:${ymd}T101000`,`SUMMARY:星宇${s.city}${nm} 10:00 開搶（雄獅）`,`DESCRIPTION:雄獅限定，上午 10:00 開搶，數量有限、售完為止。${LION_URL}`,`URL:${LION_URL}`,'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:星宇搶票快開始了','END:VALARM','END:VEVENT','END:VCALENDAR'];return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(L.join('\r\n'))}
 function promoGcal(s){const ymd=s.d.replace(/-/g,''),nm=PROMO_T[s.t].name;return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`星宇${s.city}${nm} 10:00 開搶（雄獅）`)+`&dates=${ymd}T095000/${ymd}T101000&ctz=Asia/Taipei&details=`+encodeURIComponent('雄獅限定，上午 10:00 開搶，數量有限、售完為止。\n'+LION_URL)}
-function promoCard(onlyCity){try{const S2=PROMO.sessions;const last=S2[S2.length-1];if(promoState(last)==='end')return '';if(onlyCity&&!S2.some(s=>s.city===onlyCity&&promoState(s)!=='end'))return '';
+function promoCard(onlyCity,folded){try{const S2=PROMO.sessions;const last=S2[S2.length-1];if(promoState(last)==='end')return '';if(onlyCity&&!S2.some(s=>s.city===onlyCity&&promoState(s)!=='end'))return '';
  const wd=d=>'日一二三四五六'[new Date(d+'T00:00:00Z').getUTCDay()],md=d=>`${+d.slice(5,7)}/${+d.slice(8)}（${wd(d)}）`;
  const row=s=>{const st=promoState(s),T=PROMO_T[s.t];const tag=st==='end'?'<span class="pst end">已結束</span>':st==='today'?'<span class="pst now">今天 10:00 開搶</span>':st==='live'?'<span class="pst now">今天開搶中・售完為止</span>':'<span class="pst">10:00 開搶</span>';
-  return `<li class="prow${st==='end'?' ended':''}${onlyCity&&s.city===onlyCity?' mine':''}"><div class="pmain"><b>${md(s.d)} ${esc(s.city)}</b><span class="pty ${s.t==='bogo'?'bogo':'fix'}">${T.name}</span>${tag}</div>${st==='end'?'':`<div class="pbtn"><a class="maplink" href="${promoGcal(s)}" target="_blank" rel="noopener">加到 Google 日曆</a><a class="maplink" href="${promoICS(s)}" download="starlux-${s.d}.ics">下載日曆提醒（.ics）</a></div>`}</li>`};
- return `<div class="card promo" id="promoCard"><div class="phd"><span class="pk">機票促銷快訊</span><h2 class="sec" style="margin:6px 0 2px">星宇航空 × 雄獅：上午 10:00 開搶</h2><p class="note" style="margin:0">兩種不同的優惠，別搞混：<b>買一送一</b>要 2 位成人同一筆訂；<b>NT$2,888</b> 是每人來回含稅一口價。</p></div>
- <ul class="plist">${S2.map(row).join('')}</ul>
+  return `<li class="prow${st==='end'?' ended':''}${onlyCity&&s.city===onlyCity?' mine':''}"><div class="pmain"><b>${md(s.d)} ${esc(s.city)}</b><span class="pty ${s.t==='bogo'?'bogo':'fix'}">${T.name}</span>${tag}</div>${st==='end'?'':`<div class="pbtn"><a class="maplink" href="${promoGcal(s)}" target="_blank" rel="noopener">Google 日曆</a><a class="maplink" href="${promoICS(s)}" download="starlux-${s.d}.ics">下載提醒 .ics</a></div>`}</li>`};
+ const left=S2.filter(x=>promoState(x)!=='end').length;const open=folded?`<details class="card promo pfold" id="promoCard"><summary><span><span class="pk">機票促銷快訊</span><b class="pfs">星宇 × 雄獅還有 ${left} 場，10:00 開搶</b></span><span class="fchev" aria-hidden="true"></span></summary>`:`<div class="card promo" id="promoCard">`;
+ return `${open}<div class="phd">${folded?'':'<span class="pk">機票促銷快訊</span>'}<h2 class="sec" style="margin:6px 0 2px">星宇航空 × 雄獅：上午 10:00 開搶</h2><p class="note" style="margin:0">兩種不同的優惠，別搞混：<b>買一送一</b>要 2 位成人同一筆訂；<b>NT$2,888</b> 是每人來回含稅一口價。</p></div>
+ <ul class="plist">${S2.filter(x=>onlyCity?x.city===onlyCity:folded?promoState(x)!=='end':true).map(row).join('')}</ul>
  <details class="fold"><summary><b>條件（一定要看）</b><span class="fchev" aria-hidden="true"></span></summary><ul class="pcond">
   <li><b>買一送一：</b>${PROMO_T.bogo.rule}；來回限星宇 N 艙或 Q 艙。</li>
   <li><b>NT$2,888 含稅一口價：</b>來回限星宇 N 艙或 Q 艙；沒有 2 位成人同筆訂的規定。</li>
   <li>兩種都只限雄獅官網和 App 搶；出發日 2026/12/8～2027/6/30（限淡季）；名額有限、付款完成先後算，售完為止。</li>
   <li>不能用折扣碼，也不能和其他優惠併用；改票、退票要另付手續費。</li></ul></details>
  <a class="opt sm2 pgo" href="${LION_URL}" target="_blank" rel="noopener">到雄獅活動頁 ›</a>
- <p class="note" style="margin:8px 0 0">${PROMO.checked} 對過雄獅官網活動頁；開搶當天以雄獅頁面為準。這不是 Klook 或阿康的聯盟連結。</p></div>`}catch(e){return ''}}
-/* 釜山行程的機票區也提醒 12/9 那場 */
-{const _fc=flightCard;flightCard=function(){const h=_fc.apply(this,arguments);try{return (S.city==='釜山'?promoCard('釜山'):'')+h}catch(e){return h}}}
+ <p class="note" style="margin:8px 0 0">${PROMO.checked} 對過雄獅官網活動頁；開搶當天以雄獅頁面為準。這不是 Klook 或阿康的聯盟連結。</p>${folded?'</details>':'</div>'}`}catch(e){return ''}}
+/* 促銷只在排好行程後的機票區出現（阿康 12/8：首頁第一屏要是選城市）：這趟城市有場次就整張展開放機票前面，其他城市收成一行放機票後面 */
+{const _fc=flightCard;flightCard=function(){const h=_fc.apply(this,arguments);try{const mine=promoCard(S.city);return mine?mine+h:h+promoCard(null,true)}catch(e){return h}}}
 /* (9) 首頁範例：只給沒排過行程的人看（按了會換成範例行程） */
 const AI_NOTE='AI 建議：統計網路評價整理出來的建議，不是阿康親自去過的實測。';
 function exampleCard(){try{if(localStorage.getItem('akangPlan'))return ''}catch(e){}

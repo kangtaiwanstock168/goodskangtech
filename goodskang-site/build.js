@@ -686,6 +686,22 @@ footer{margin:40px 0 20px;padding-top:18px;border-top:1px solid var(--border);co
 .vd9 .th em{position:absolute;right:5px;bottom:5px;padding:1px 6px;border-radius:5px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:.68rem;font-weight:700}
 .vd9 .it>span>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.42}.vd9 small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .line9{display:block;padding:18px;border-radius:var(--r);background:#06C755;color:#fff}.line9:hover{text-decoration:none;opacity:.92}.line9 b{display:block;font-size:1.05rem}.line9 span{font-size:.86rem;opacity:.9}
+/* 2026-12-08 UI UX Pro Max 健檢修正:白字按鈕對比 ≥4.5、可點區 ≥44px、正文不小於 12px、尊重「減少動態」 */
+:root{--btn:#0071e3;--line-btn:#05873B}
+@media(prefers-color-scheme:dark){:root{--btn:#0a6ad6}}
+.htool,.pill9{background:var(--btn)}
+.htool{min-height:44px;padding:0 14px}
+.pill9{min-height:44px}
+.ib{width:44px;height:44px}
+.logo{min-height:44px}
+.h9 a{display:inline-flex;align-items:center;min-height:44px}
+.bx{min-height:44px}
+.line9,.linecta .btn.lnj{background:var(--line-btn);border-color:var(--line-btn)}
+.line9 span{opacity:1}
+.chg{color:#B91C1C}.chg.dn{color:#15803D}
+.stk9 .d,.stk9 .nb{font-size:.78rem;color:rgba(255,255,255,.72)}
+.vd9 .th em,.feat9 .th em{font-size:.75rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 `;
 
 // 2026-12-07 改版:列表與首頁用短標題(≤25 字,結論在前)與無字 16:9 縮圖;文章頁 h1、SEO 標題仍用完整標題

@@ -12,7 +12,7 @@ function fbCard(){let v='';try{v=localStorage.getItem('akangFb')||''}catch(e){}r
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sec],[data-fb],[data-wmore],[data-wfold],#toTop');if(!b)return;
   if(b.id==='toTop'){window.scrollTo({top:0,behavior:'smooth'});return}
   if(b.dataset.sec){const map={dayTop:'.tabs',bookTop:'.bookc',stayTop:'.card.stay',trafTop:'.card.traffic',eatTop:'.eatbuy,.card.eb'};const x=document.getElementById(b.dataset.sec)||document.querySelector(map[b.dataset.sec]||'#none');if(x){const y=x.getBoundingClientRect().top+window.scrollY-56;window.scrollTo({top:y,behavior:'smooth'})}return}
-  if(b.dataset.fb){try{localStorage.setItem('akangFb',b.dataset.fb);if(window.gtag)gtag('event','trip_feedback',{answer:b.dataset.fb,city:S.city,who:S.who,days:S.days})}catch(e){}const c=b.closest('.fbc');if(c)c.outerHTML=fbCard();return}
+  if(b.dataset.fb){try{localStorage.setItem('akangFb',b.dataset.fb);if(window.gtag)gtag('event','trip_feedback',{env:window.__ENVX||'prod',answer:b.dataset.fb,city:S.city,who:S.who,days:S.days})}catch(e){}const c=b.closest('.fbc');if(c)c.outerHTML=fbCard();return}
   if(b.dataset.wfold!==undefined){window.__wOpen=b.dataset.wfold==='1'?1:0;screen();const w=document.getElementById('wishTop');if(w)w.scrollIntoView({block:'start'});return}
   if(b.dataset.wmore!==undefined){window.__wAll=1;const y=window.scrollY;screen();window.scrollTo({top:y})}});
 (()=>{const t=document.createElement('button');t.id='toTop';t.type='button';t.setAttribute('aria-label','回到最上面');t.textContent='↑';document.body.appendChild(t);const f=()=>{t.classList.toggle('on',window.scrollY>900&&typeof step!=='undefined'&&step===4)};window.addEventListener('scroll',f,{passive:true})})();

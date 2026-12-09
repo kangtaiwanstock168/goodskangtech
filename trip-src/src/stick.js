@@ -183,15 +183,17 @@ document.addEventListener('change',ev=>{if(ev.target.id==='rateIn'){const v=pars
 /* ---------- 分享：IG 限動圖、行程連結 ---------- */
 function tripCode(){const o={c:S.city,d:S.date,r:retDate(),w:S.who,a:S.adults,k:S.kids,f:S.from,b:S.budget,ar:S.arr,dp:S.dep,pt:S.port,st:S.stay||null,ai:S.air,i:plan.days.filter(d=>d.p).map(d=>d.p.id)};
   return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function tripLink(){return APP_URL+'#t='+tripCode()}
+/* R2-00：分享連結帶 UTM＋share_id，分得出 LINE／複製連結／IG 三路；測試連結另加 ?env=staging */
+function shareId(){const roma=String((typeof C==='function'&&C()&&C().roma)||S.city||'').toLowerCase().replace(/[^a-z]/g,'')||'trip';const ymd=(typeof TODAY==='string'?TODAY:new Date().toISOString().slice(0,10)).replace(/-/g,'');const rnd=(Math.random().toString(36).slice(2)+'000000').slice(0,6);return 'share_'+roma+'-'+ymd+'-'+rnd}
+function tripLink(src){const u={line:'line',copy:'copy',instagram:'instagram'}[src||'copy']||'copy';return APP_URL+'?utm_source='+u+'&utm_medium=share&utm_campaign=trip_share&share_id='+shareId()+'#t='+tripCode()}
 function readShared(){try{const m=(location.hash||'').match(/[#&]t=([\w-]+)/);if(!m)return null;let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||!CT[o.c]||!o.d||!o.r)return null;return o}catch(e){return null}}
 function shareCard(){
   const e=plan.est;
-  return `<div class="card share" id="shareCard"><h2 class="sec">分享這趟行程</h2><p class="note" style="margin:0 0 12px">做成限動圖丟 IG，或把連結傳給一起去的人，對方打開就是同一份行程。</p>
+  return `<div class="card share" id="shareCard"><h2 class="sec">分享這趟行程</h2><p class="note" style="margin:0 0 12px">做成限動圖丟 IG，或把連結傳給一起去的人，對方打開會看到同一份行程；清單和記帳不會跟著連結走。</p>
   <button type="button" class="storyBtn" data-act="story"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+money(S.budget-e.total):'超過 '+money(e.total-S.budget)}</small></span><span class="chev">›</span></button>
   <textarea id="hotelIn" class="note-in" rows="3" maxlength="200" placeholder="飯店名稱、日文地址、電話（每項一行，會印在離線小卡上，給海關和計程車司機看）" style="width:100%;margin-top:10px;resize:vertical">${esc(getHotel())}</textarea>
   <button type="button" class="storyBtn" data-act="offimg" style="margin-top:8px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>存一張離線小卡圖</b><small>每天去哪、住哪一區、緊急電話，沒網路也看得到</small></span><span class="chev">›</span></button>
-  <div class="grid3" style="margin-top:8px"><a class="opt sm2" href="https://line.me/R/share?text=${encodeURIComponent(shareText().replace(APP_URL,tripLink()))}" target="_blank" rel="noopener">傳到 LINE</a><button type="button" class="opt sm2" data-act="copylink"><span id="linkLbl">複製連結</span></button><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
+  <div class="grid3" style="margin-top:8px"><a class="opt sm2" href="https://line.me/R/share?text=${encodeURIComponent(shareText('line'))}" target="_blank" rel="noopener">傳到 LINE</a><button type="button" class="opt sm2" data-act="copylink"><span id="linkLbl">複製連結</span></button><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
   <p class="note" style="margin:10px 0 0">這台手機也會自動記住，下次打開直接回到這裡。</p></div>`;
 }
 function wrapText(ctx,t,max){const out=[];let line='';for(const ch of t){if(ctx.measureText(line+ch).width>max){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
@@ -231,7 +233,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');i
   if(b.dataset.act==='story'){shareStory()}
   if(b.dataset.act==='offimg'){shareStory(offlineImage(),`阿康旅遊_${S.city}_離線小卡.png`,'手機：長按圖片 → 儲存到相簿，沒有網路也能看；設成鎖定畫面更快')}
   if(b.dataset.act==='storyclose'||ev.target.classList.contains('storyov')){document.querySelectorAll('.storyov').forEach(x=>x.remove())}
-  if(b.dataset.act==='copylink'){const ok=()=>{const l=$('#linkLbl');if(l)l.textContent='已複製 ✓'};try{navigator.clipboard.writeText(tripLink()).then(ok,()=>{})}catch(e){}}
+  if(b.dataset.act==='copylink'){const ok=()=>{const l=$('#linkLbl');if(l)l.textContent='已複製 ✓'};try{navigator.clipboard.writeText(tripLink('copy')).then(ok,()=>{})}catch(e){}}
 });
 /* ---------- 直飛班機挑選 ---------- */
 const WK='日一二三四五六';
@@ -292,7 +294,7 @@ function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filte
   const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(ebHref(x,id))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(ebName(x,id))}</b>${ebSub(x,id)?`<small>${esc(ebSub(x,id))}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x,'買'):row(x,'買')).join('')}</details><p class="wkc">有好幾間分店的店，會挑離你住的地方或行程最近的那一間；分店和營業時間是 2026/12/2 查的，出發前點進地圖再看一次。清單沒有收任何店家的錢。</p><p class="wkc">小圖是那道料理或那個地方的示意照片，來自維基百科（自由授權），不一定是那一家店。</p></div>`}
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x,'買'):row(x,'買')).join('')}</details><p class="wkc">有好幾間分店的店，會挑離你住的地方或行程最近的那一間；分店和營業時間是 2026/12/2 查的，出發前點進地圖再看一次。清單沒有收任何店家的錢。</p><p class="wkc">照片還在確認中，點進地圖看實景。</p></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-12-02 Gemini 用 Google 航班查：桃園出發、12/9 去 12/13 回、直飛、1 位成人來回含稅。住宿是 11/30 在 Booking 查 12/1 入住、2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-09',LM_CHECKED='12/2';

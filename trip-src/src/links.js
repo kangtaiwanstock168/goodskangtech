@@ -18,8 +18,8 @@ function flightCard(){
   <p class="note" style="margin-top:8px">班表是在 Google 航班把冬季（2026/12/14～12/20）和夏季（2027/4/19～4/25）各一整週的所有直飛班次都抓下來：3/27 以前出發用冬季班表、3/28 以後用夏季班表，再依你出發那天是星期幾，只列當天有飛的班機。實際班次以航空公司為準。</p></div>`;
 }
 
-function shareText(){
+function shareText(src){
   const e=plan.est,who=S.who==='solo'?'一個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
   const lines=plan.days.map((d,i)=>`Day ${i+1}　${d.p?d.p.name:d.kind==='free'?'自由安排':i===0?`抵達${S.city}`:'回家'}`);
-  return `${S.city} ${S.days} 天 ${S.days-1} 夜｜${S.date.slice(5).replace('-','/')} 出發｜${who}\n${TIER[e.tier]}，預估 ${money(e.total)}\n\n${lines.join('\n')}\n\n用阿康的旅遊 App 排的：${APP_URL}`;
+  return `${S.city} ${S.days} 天 ${S.days-1} 夜｜${S.date.slice(5).replace('-','/')} 出發｜${who}\n${TIER[e.tier]}，預估 ${money(e.total)}\n\n${lines.join('\n')}\n\n用阿康的旅遊 App 排的：${tripLink(src||'copy')}`;
 }

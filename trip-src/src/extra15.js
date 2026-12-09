@@ -3,9 +3,11 @@
        兩種機制分開寫：買一送一（2 位成人同筆訂）≠ NT$2,888 含稅一口價。過了當天自動標「已結束」，最後一場過了整張卡不顯示。
    (9) 首頁範例行程（只用已查證的票價與 Google 地圖評論整理；文字框叫「AI 建議」並附免責）＋心得牆空狀態與投稿表單（只複製文字給阿康審，不公開顯示）。 */
 const LION_URL='https://event.liontravel.com/zh-tw/starlux-airlines/activity';
+/* R2-05：9 場全表（買一送一 5 場＋NT$2,888 一口價 4 場；來源 TVBS 食尚玩家 2026/12、neww.tw；2026/12/8 對過雄獅官網） */
 const PROMO={checked:'2026/12/8',sessions:[
- {d:'2026-12-07',city:'東京',t:'bogo'},{d:'2026-12-08',city:'宮古島',t:'2888'},{d:'2026-12-09',city:'釜山',t:'bogo'},
- {d:'2026-12-10',city:'吉隆坡',t:'2888'},{d:'2026-12-11',city:'洛杉磯',t:'bogo'}]};
+ {d:'2026-12-01',city:'熊本',t:'2888'},{d:'2026-12-02',city:'雪梨',t:'bogo'},{d:'2026-12-03',city:'香港',t:'2888'},
+ {d:'2026-12-04',city:'曼谷',t:'bogo'},{d:'2026-12-07',city:'東京',t:'bogo'},{d:'2026-12-08',city:'宮古島',t:'2888'},
+ {d:'2026-12-09',city:'釜山',t:'bogo'},{d:'2026-12-10',city:'吉隆坡',t:'2888'},{d:'2026-12-11',city:'洛杉磯',t:'bogo'}]};
 const PROMO_T={bogo:{name:'買一送一',rule:'2 位成人同一筆訂單、只付 1 人的含稅票價；不適用「1 大＋1 小孩」或「1 大＋1 嬰兒」'},
  '2888':{name:'NT$2,888 含稅一口價',rule:'每人來回含稅 NT$2,888，沒有限 2 人同訂'}};
 function nowTPE(){const d=new Date(Date.now()+8*3600e3);return{iso:d.toISOString().slice(0,10),hm:d.getUTCHours()*60+d.getUTCMinutes()}}
@@ -18,11 +20,12 @@ function promoCard(onlyCity,folded){try{const S2=PROMO.sessions;const last=S2[S2
   return `<li class="prow${st==='end'?' ended':''}${onlyCity&&s.city===onlyCity?' mine':''}"><div class="pmain"><b>${md(s.d)} ${esc(s.city)}</b><span class="pty ${s.t==='bogo'?'bogo':'fix'}">${T.name}</span>${tag}</div>${st==='end'?'':`<div class="pbtn"><a class="maplink" href="${promoGcal(s)}" target="_blank" rel="noopener">Google 日曆</a><a class="maplink" href="${promoICS(s)}" download="starlux-${s.d}.ics">下載提醒 .ics</a></div>`}</li>`};
  const left=S2.filter(x=>promoState(x)!=='end').length;const open=folded?`<details class="card promo pfold" id="promoCard"><summary><span><span class="pk">機票促銷快訊</span><b class="pfs">星宇 × 雄獅還有 ${left} 場，10:00 開搶</b></span><span class="fchev" aria-hidden="true"></span></summary>`:`<div class="card promo" id="promoCard">`;
  return `${open}<div class="phd">${folded?'':'<span class="pk">機票促銷快訊</span>'}<h2 class="sec" style="margin:6px 0 2px">星宇航空 × 雄獅：上午 10:00 開搶</h2><p class="note" style="margin:0">兩種不同的優惠，別搞混：<b>買一送一</b>要 2 位成人同一筆訂；<b>NT$2,888</b> 是每人來回含稅一口價。</p></div>
- <ul class="plist">${S2.filter(x=>onlyCity?x.city===onlyCity:folded?promoState(x)!=='end':true).map(row).join('')}</ul>
+ <ul class="plist">${S2.filter(x=>onlyCity?x.city===onlyCity:true).map(row).join('')}</ul>
  <details class="fold"><summary><b>條件（一定要看）</b><span class="fchev" aria-hidden="true"></span></summary><ul class="pcond">
   <li><b>買一送一：</b>${PROMO_T.bogo.rule}；來回限星宇 N 艙或 Q 艙。</li>
   <li><b>NT$2,888 含稅一口價：</b>來回限星宇 N 艙或 Q 艙；沒有 2 位成人同筆訂的規定。</li>
   <li>兩種都只限雄獅官網和 App 搶；出發日 2026/12/8～2027/6/30（限淡季）；名額有限、付款完成先後算，售完為止。</li>
+  <li>出發機場：桃園（多方來源皆標桃園出發；台中出發是否適用尚未查證）。</li>
   <li>不能用折扣碼，也不能和其他優惠併用；改票、退票要另付手續費。</li></ul></details>
  <a class="opt sm2 pgo" href="${LION_URL}" target="_blank" rel="noopener">到雄獅活動頁 ›</a>
  <p class="note" style="margin:8px 0 0">${PROMO.checked} 對過雄獅官網活動頁；開搶當天以雄獅頁面為準。這不是 Klook 或阿康的聯盟連結。</p>${folded?'</details>':'</div>'}`}catch(e){return ''}}

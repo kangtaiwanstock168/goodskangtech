@@ -380,9 +380,11 @@ function adultSweep(){try{if(S.who==='family')return;const app=document.getEleme
 try{new MutationObserver(()=>{if(window.__asw)return;window.__asw=1;Promise.resolve().then(()=>{try{adultSweep()}finally{window.__asw=0}})}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 
 /* ---------- GA 事件：每一格誰怎麼點、卡在哪（不記任何個人資料；我們自己測試用的網址不記） ---------- */
+/* R2-00：GA 事件帶 env=staging/prod（?env=staging 優先，其次看網址是不是 trip-staging），測試流量才分得出來 */
+window.__ENVX=(()=>{try{const m=(location.search||'').match(/[?&]env=(staging|prod)/);if(m)return m[1];return /trip-staging/.test(location.pathname)?'staging':'prod'}catch(e){return 'prod'}})();
 (function(){try{
  const off=()=>/[?&]v=q|[?&]notrack/.test(location.search)||window.__nt||navigator.webdriver||!window.gtag;
- const ev=(name,p)=>{try{if(off())return;gtag('event',name,Object.assign({city:S.city||'',who:S.who||'',days:S.days||0,tier:(typeof plan!=='undefined'&&plan&&plan.est&&plan.est.tier)||'',step:typeof step!=='undefined'?step:-1,view:typeof view!=='undefined'?view:''},p||{}))}catch(e){}};
+ const ev=(name,p)=>{try{if(off())return;gtag('event',name,Object.assign({env:window.__ENVX||'prod',city:S.city||'',who:S.who||'',days:S.days||0,tier:(typeof plan!=='undefined'&&plan&&plan.est&&plan.est.tier)||'',step:typeof step!=='undefined'?step:-1,view:typeof view!=='undefined'?view:''},p||{}))}catch(e){}};
  window.__ev=ev;let lastStep=-2,built='';
  const seen=()=>{try{if(typeof step==='undefined')return;if(step!==lastStep){lastStep=step;ev('trip_step',{to_step:step})}
    if(step===4&&typeof plan!=='undefined'&&plan&&plan.days){const k=[S.city,S.who,S.days,(S.must||[]).join('+'),baseOf()].join('|');if(k!==built){built=k;ev('trip_plan',{musts:(S.must||[]).join('+')||'none',must_n:(S.must||[]).length,base:baseOf(),order:plan.days.filter(d=>d.p).map(d=>d.p.id).join('>'),budget:S.budget||0,total:Math.round(plan.est.total||0)})}}}catch(e){}};

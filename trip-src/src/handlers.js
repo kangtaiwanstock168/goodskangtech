@@ -38,7 +38,7 @@ document.addEventListener('click',ev=>{
   else if(d.day!==undefined){plan.cur=+d.day;savePlan();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.act==='swap'){swapDay(plan.cur);return}
   else if(d.act==='real'){const f=+$('#realF').value||0,h=+$('#realH').value||0;S.real={key:tripKey(),f,h};const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;returned=false;save();screen();return}
-  else if(d.act==='copy'){const t=shareText();const ok=()=>{$('#copyLbl').textContent='已複製 ✓'};try{navigator.clipboard.writeText(t).then(ok,()=>{$('#copyLbl').textContent='無法複製'})}catch(e){$('#copyLbl').textContent='無法複製'}return}
+  else if(d.act==='copy'){const t=shareText('copy');const ok=()=>{$('#copyLbl').textContent='已複製 ✓'};try{navigator.clipboard.writeText(t).then(ok,()=>{$('#copyLbl').textContent='無法複製'})}catch(e){$('#copyLbl').textContent='無法複製'}return}
   else if(b.id==='goBtn'||b.id==='goBtn2'){
     if(step===1){if(!S.ret){calMsg='請點回程日期';screen();return}if(!S.from){const q=$('#fromQ');if(q){q.scrollIntoView({block:'center'});q.classList.add('need')}return}step=2}
     else if(step===2){step=3}

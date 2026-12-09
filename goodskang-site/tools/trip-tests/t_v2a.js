@@ -1,6 +1,6 @@
 // 2.0 第一批搬運測試（2026/12/8 康寶／阿康指定）：
 // (1) 淺色 #F8FAFC、莫蘭迪藍 #38637e、珊瑚橘 #e04f28，原生 CSS、不用 Tailwind CDN；(2) 寬版 1152px、跳轉列黏在上方、手機置底操作列；
-// (3) 每日分頁防禦性 CSS；(6) 動作連結至少 44px；(7) Klook 優惠碼＋分潤揭露收進折疊（揭露不可刪）、一鍵複製、退稅折疊、FAQ；
+// (3) 每日分頁防禦性 CSS；(6) 動作連結至少 44px；(7) Klook 優惠碼＋分潤揭露（R2-03 起改常駐顯示，不收合；揭露不可刪）、一鍵複製、退稅折疊、FAQ；
 // (11) 預設日期＝下個月 10～14 號；(16) 深色模式手動切換（跟系統→淺色→深色）；
 // 阿康決定：迪士尼 Klook NT$1,816 起要留、3 歲／4–5 歲選擇器要留、不准出現「阿康實測」；Klook 連結都要帶 aid=146273。
 const {JSDOM}=require('jsdom');const fs=require('fs');
@@ -34,10 +34,10 @@ for(const city of CITIES)for(const [who,small] of [['family',1],['solo',0]]){con
  // 看每一天
  const days=d.querySelectorAll('.tabs [data-day]').length||1;let kf=0,disc=0,cp=0,kl=0,badAid=[];
  for(let i=0;i<days;i++){const tb=d.querySelectorAll('.tabs [data-day]')[i];if(tb){tb.click();await tick()}
-  d.querySelectorAll('.fee').forEach(f=>{const hasK=!!f.querySelector('a[data-kaff]');const det=f.querySelector('details.kfold');
+  d.querySelectorAll('.fee').forEach(f=>{const hasK=!!f.querySelector('a[data-kaff]');const det=f.querySelector('details.kfold, .kfold-open');
    if(hasK){kl++;if(det){kf++;if(/阿康會拿到分潤/.test(T(det)))disc++;const b=det.querySelector('[data-copy]');if(b){cp++;if(!T(det).includes(b.dataset.copy))fails.push(`${tag} 複製鈕的代碼跟文字對不上`)}}}});
   d.querySelectorAll('#app a[href*="klook.com"]').forEach(a=>{if(!/s\.klook\.com\/c\//.test(a.href)&&!/aid=146273/.test(a.href))badAid.push(a.href.slice(0,80))})}
- ok(kf===kl,`${tag} (7) 有 Klook 連結的門票格子 ${kl} 個，只有 ${kf} 個有折疊面板`);ok(disc===kf,`${tag} (7) 折疊面板裡少了分潤揭露（${disc}/${kf}）`);
+ ok(kf===kl,`${tag} (7) 有 Klook 連結的門票格子 ${kl} 個，只有 ${kf} 個有揭露區（折疊面板／常駐區）`);ok(disc===kf,`${tag} (7) 揭露區裡少了分潤揭露（${disc}/${kf}）`);
  ok(!badAid.length,`${tag} Klook 連結少了 aid=146273：${badAid[0]||''}`);
  const code=dom.window.__E("(()=>{const x=KCODES.find(x=>!!x.kr===KR()&&TODAY<=x.u);return x?x.c:''})()");if(code&&kf)ok(cp===kf,`${tag} (7) 有優惠碼時每個折疊面板都要有一鍵複製（${cp}/${kf}）`);if(!code)ok(cp===0,`${tag} (7) 沒有優惠碼時不該出現複製鈕`);
  // FAQ

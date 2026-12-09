@@ -1,5 +1,5 @@
 // 2.0 第二批測試（2026/12/8）：①6–12 歲加「6–11 歲／12 歲」：12 歲迪士尼學生票（12～17 歲）、環球成人票，總價跟著變；3 歲／4–5 歲選擇器要留
-// ②(8) 星宇×雄獅機票快訊：5 場、兩種機制分開、已結束要標、條件、日曆提醒、連結固定雄獅活動頁 ③(9) 首頁範例（AI 建議＋免責、不准阿康實測、熊貓已歸還）與心得牆（空狀態、投稿只複製不公開）
+// ②(8) 星宇×雄獅機票快訊：9 場（R2-05，2026-12-09：買一送一 5 場＋NT$2,888 一口價 4 場）、兩種機制分開、已結束要標、條件、日曆提醒、連結固定雄獅活動頁 ③(9) 首頁範例（AI 建議＋免責、不准阿康實測、熊貓已歸還）與心得牆（空狀態、投稿只複製不公開）
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const raw=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8');const src=raw.replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
 const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山').split(',');
@@ -28,11 +28,11 @@ for(const [city,wish,kind] of [['東京','', 'disney'],['大阪','usj','usj']]){
  ok(c.total-a.total===c.kid[1]-a.kid[1],`${tag} 選 12 歲後總價應該剛好多 ${c.kid[1]-a.kid[1]}（現在多 ${c.total-a.total}）`);ok(c.total>a.total,`${tag} 選 12 歲總價應該變高`)}
 {const dom=mk();const {sel}=await plan(dom,'東京','small',0,'');ok(sel.k45&&!sel.k12,'東京 3–5 歲應該還是出現 3 歲／4–5 歲選擇器（阿康決定要留）');dom.window.close()}
 // ===== ② 機票快訊 =====
-const SES=[['12/7','東京','bogo'],['12/8','宮古島','2888'],['12/9','釜山','bogo'],['12/10','吉隆坡','2888'],['12/11','洛杉磯','bogo']];
-for(const [lab,now,want] of [['12/8 02:00',tpe(2026,12,8,2,0),['end','today','soon','soon','soon']],['12/8 11:00',tpe(2026,12,8,11,0),['end','live','soon','soon','soon']],['12/10 09:00',tpe(2026,12,10,9,0),['end','end','end','today','soon']],['12/11 23:00',tpe(2026,12,11,23,0),['end','end','end','end','live']]]){
+const SES=[['12/1','熊本','2888'],['12/2','雪梨','bogo'],['12/3','香港','2888'],['12/4','曼谷','bogo'],['12/7','東京','bogo'],['12/8','宮古島','2888'],['12/9','釜山','bogo'],['12/10','吉隆坡','2888'],['12/11','洛杉磯','bogo']];
+for(const [lab,now,want] of [['12/8 02:00',tpe(2026,12,8,2,0),['end','end','end','end','end','today','soon','soon','soon']],['12/8 11:00',tpe(2026,12,8,11,0),['end','end','end','end','end','live','soon','soon','soon']],['12/10 09:00',tpe(2026,12,10,9,0),['end','end','end','end','end','end','end','today','soon']],['12/11 23:00',tpe(2026,12,11,23,0),['end','end','end','end','end','end','end','end','live']]]){
  const dom=mk({now});const E=dom.window.__E;const st=JSON.parse(E('JSON.stringify(PROMO.sessions.map(promoState))'));ok(JSON.stringify(st)===JSON.stringify(want),`(8) ${lab} 每場狀態應該是 ${want}，現在 ${st}`);
  const d=dom.window.document;ok(!d.querySelector('#app #promoCard'),`(8) ${lab} 首頁不放機票快訊（第一屏要是選城市）`);const _w=d.createElement('div');_w.innerHTML=E('promoCard()');const card=_w.querySelector('#promoCard');ok(!!card,`(8) ${lab} 機票快訊內容應該產生得出來`);
- if(card){const rows=[...card.querySelectorAll('.prow')];ok(rows.length===5,`(8) ${lab} 應該 5 場（現在 ${rows.length}）`);
+ if(card){const rows=[...card.querySelectorAll('.prow')];ok(rows.length===9,`(8) ${lab} 應該 9 場（現在 ${rows.length}）`);
   rows.forEach((r,i)=>{const [md,city,t]=SES[i];const tx=T(r);ok(tx.includes(md)&&tx.includes(city),`(8) 第 ${i+1} 場應該是 ${md} ${city}`);ok(t==='bogo'?(/買一送一/.test(tx)&&!/2,888/.test(tx)):(/NT\$2,888 含稅一口價/.test(tx)&&!/買一送一/.test(tx)),`(8) ${md} ${city} 的優惠種類寫錯（${t}）：${tx}`);
    const ended=want[i]==='end';ok(ended===/已結束/.test(tx),`(8) ${lab} ${city} ${ended?'應該':'不該'}標已結束`);const g=r.querySelector('a[href^="https://calendar.google.com"]'),ics=r.querySelector('a[download$=".ics"]');ok(ended?(!g&&!ics):(!!g&&!!ics),`(8) ${lab} ${city} ${ended?'已結束不該再有':'應該有'} Google 日曆和 .ics 提醒`);
    if(ics){const body=decodeURIComponent(ics.getAttribute('href').split(',')[1]);ok(/DTSTART;TZID=Asia\/Taipei:2026\d{4}T095000/.test(body)&&body.includes(city)&&body.includes(LION),`(8) ${city} .ics 內容不對`)}

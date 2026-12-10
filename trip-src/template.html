@@ -463,8 +463,16 @@ button.ct{min-height:44px;display:inline-flex;align-items:center}
 .aisug{margin:10px 0;padding:12px 14px;border-radius:14px;background:light-dark(#EEF4F8,#17242E);border:1px solid light-dark(#CFE0EA,#2A3D4B)}
 .aisug p{margin:6px 0 0;line-height:1.7}.ait{display:inline-block;font-size:13px;color:#fff;background:var(--ai);border-radius:6px;padding:2px 8px}.aisug .aid{font-size:13px;color:var(--sub)}
 .ainote{margin:6px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}.ainote .ait{font-size:11px;padding:1px 6px}
-.wkblank{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:140px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--pill);color:var(--sub);font-size:13px;line-height:1.6;text-align:left}.wkblank b{color:var(--ink);font-size:14px}.wkblank a{color:var(--redtx);font-weight:700}
+.wkblank{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:140px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--pill);color:var(--sub);font-size:13px;line-height:1.6;text-align:left;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.wkblank b{color:var(--ink);font-size:14px}.wkblank a{color:var(--redtx);font-weight:700}
 .wk.sp .wkblank{max-width:520px}.wkblank.mini{min-height:0;padding:6px 10px}
+.wkblank.mini b{font-size:12.5px;line-height:1.45}.wkblank.mini a{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+/* 城市卡：留白文字避開左上機場代碼標籤與底部城市名，不遮字 */
+.tkimg .wkblank.mini{height:100%;padding:46px 12px 42px;justify-content:center;align-items:flex-start;border:0;border-radius:0}
+/* 住宿小卡／必去小卡：窄寬度完整換行，不截斷 */
+.st .sth.has .wkblank.mini{min-height:64px;height:100%;padding:8px 6px;justify-content:center;align-items:center;text-align:center;border:0;border-radius:0}
+.stc .wk .wkblank.mini{min-height:96px;height:100%;padding:8px 10px;justify-content:center;border:0;border-radius:0}
+.ebi .wkblank.mini{height:100%;padding:4px;justify-content:center;align-items:center;text-align:center;border:0;border-radius:0}.ebi .wkblank.mini b{font-size:11px}
+.klist .cpy{margin-top:8px}
 .wform label{display:block;margin:8px 0;font-weight:700;font-size:14px}.wform input,.wform select,.wform textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 .wform .w2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.werr{color:var(--redtx);font-weight:700}
 .tbk{display:block;margin-top:4px;font-size:13px;color:var(--sub);line-height:1.6}
@@ -603,6 +611,8 @@ function calendar(){
 function wkMapsQ(k){try{const v=(typeof WKI!=='undefined'&&WKI[k])||'';const t=v?String(v).replace(/^[a-z]:/,'').replace(/\*$/,''):String(k||'').split('|').slice(1).join(' ').replace(/\*$/,'');return t||S.city||''}catch(e){return ''}}
 function wkBlank(el){const q=wkMapsQ(el.dataset.wk||'');const mini=el.closest('.tkimg,.stc,.ebi')||el.classList.contains('ebp')||el.classList.contains('sth');
   const link=q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">開啟 Google 地圖看實景 ↗</a>`:'';
+  /* 城市卡本身是選城市的按鈕，裡面不放地圖連結（巢狀互動＋會被代碼標籤遮字），只留留白說明 */
+  if(el.closest('.tkimg'))return `<div class="wkblank mini"><b>📍 真實照片確認中</b></div>`;
   return mini?`<div class="wkblank mini"><b>📍 真實照片確認中</b>${link}</div>`:`<div class="wkblank"><b>📍 真實照片確認中</b><span>這裡還沒有確認過的實景照片，先看 Google 地圖實景。</span>${link}</div>`}
 function wkFill(){document.querySelectorAll('[data-wk]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;el.innerHTML=wkBlank(el);el.classList.add('has')})}
 function wkLoad(){wkFill()}
@@ -656,8 +666,8 @@ function screen(){
 
 function dayBody(i){
   const d=plan.days[i],hotelArea=plan.fam?'上野或日暮里（成田機場搭 Skyliner 直達）；羽田進出就住濱松町或品川':'新宿或銀座；成田進出住上野、日暮里更省事';
-  const DN=getDone().m;const slot=(t,title,body,tip,rest,dk)=>{const ch=chipOf(title,i);title=ageTxt(title);body=ageTxt(body);tip=ageTxt(tip);if(!plan.fam&&tip)tip=adultText(tip);const h=slot0(t,title,body,tip,rest,dk);return ch?h.replace('<h3>',`<span class="wtag">✓ 你勾的：${esc(ch)}</span><h3>`):h};
-const slot0=(t,title,body,tip,rest,dk)=>`<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT2(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3>${dk?`<p class="ainote"><span class="ait">AI 建議</span> 行程與票券建議由 AI 整理，阿康尚未逐字實測，價格與開放時間以官方／Klook 商品頁為準。</p>`:''}<p>${esc(body)}</p>${feeOf(title,addDays(S.date,i))}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`;
+  const DN=getDone().m;let aiShown=false;const slot=(t,title,body,tip,rest,dk)=>{const ch=chipOf(title,i);title=ageTxt(title);body=ageTxt(body);tip=ageTxt(tip);if(!plan.fam&&tip)tip=adultText(tip);const h=slot0(t,title,body,tip,rest,dk);return ch?h.replace('<h3>',`<span class="wtag">✓ 你勾的：${esc(ch)}</span><h3>`):h};
+const slot0=(t,title,body,tip,rest,dk)=>{const ai=aiShown?'':(aiShown=true,`<p class="ainote"><span class="ait">AI 建議</span> 行程與票券建議由 AI 整理，阿康尚未逐字實測，價格與開放時間以官方／Klook 商品頁為準。</p>`);return `<div class="slot ${rest?'rest':''} ${dk&&DN[dk]?'did':''}"><div class="time">${flexT2(t,title)}</div><div>${dk?`<button type="button" class="dchk" data-done="${dk}" aria-pressed="${!!DN[dk]}">${DN[dk]?'✓ 去過了':'去過了？'}</button>`:''}<h3>${esc(title)}</h3>${ai}<p>${esc(body)}</p>${feeOf(title,addDays(S.date,i))}${kidOf(title)}${(k=>k?`<div class="wk sp" data-wk="${esc(k)}"></div>`:'')(dk?'':wkAuto('S|',title,''))}${tip?`<div class="tip"><b>小提醒</b>${esc(tip)}</div>`:''}</div></div>`};
   const mo=+S.date.slice(5,7),scn=k=>d.p?(d.p.sc==='snow'&&mo>=5&&mo<=10?'kichijoji':(d.p.sc||d.p.id)):k;const head=(k,t,sub)=>scene(k==='land'||k==='take'?k:scn(k))+`<div class="dayhead"><span class="ico">${ic(k)}</span><div><h2>${esc(t)}</h2><p class="area">${esc(sub)}</p></div></div>`;
   const PORT={nrt:'成田機場搭 Skyliner 到日暮里、上野大約 40 分鐘',hnd:'羽田機場搭京急或單軌電車進市區，最快十幾分鐘',tbd:'成田搭 Skyliner 到上野大約 40 分鐘；羽田搭京急或單軌電車十幾分鐘就到市區'};
   const STAY=STAYS.find(x=>x.id===baseOf()).name;

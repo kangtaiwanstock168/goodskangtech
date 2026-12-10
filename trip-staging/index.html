@@ -3681,7 +3681,8 @@ function promoCard(onlyCity,folded){try{const S2=PROMO.sessions;const last=S2[S2
  <a class="opt sm2 pgo" href="${LION_URL}" target="_blank" rel="noopener">到雄獅活動頁 ›</a>
  <p class="note" style="margin:8px 0 0">${PROMO.checked} 對過雄獅官網活動頁；開搶當天以雄獅頁面為準。這不是 Klook 或阿康的聯盟連結。</p>${folded?'</details>':'</div>'}`}catch(e){return ''}}
 /* 促銷只在排好行程後的機票區出現（阿康 12/8：首頁第一屏要是選城市）：這趟城市有場次就整張展開放機票前面，其他城市收成一行放機票後面 */
-{const _fc=flightCard;flightCard=function(){const h=_fc.apply(this,arguments);try{const mine=promoCard(S.city);return mine?mine+h:h+promoCard(null,true)}catch(e){return h}}}
+function klook1212Card(){try{if(TODAY>'2026-12-13')return '';const u=KAFF('https://www.klook.com/zh-TW/tetris/promo/tw_doubleday/?aid=146273','l');return `<div class="card promo" id="klook1212Card"><span class="pk">Klook 雙12</span><h2 class="sec" style="margin:6px 0 2px">12/11–12/13 限時搶購</h2><p class="note" style="margin:0">每天 11:00、12:00、20:00、21:00、22:00 釋出限量折扣碼，先把想去的行程加進購物車，時間到馬上結帳。數量有限，以 Klook 活動頁為準。</p><a class="opt sm2 pgo" href="${u}" target="_blank" rel="noopener sponsored" data-kaff="l">到 Klook 雙12活動頁 ›</a><p class="note" style="margin:8px 0 0">Klook 是聯盟連結，從這裡買阿康會拿到分潤，價格一樣。</p></div>`}catch(e){return ''}}
+{const _fc=flightCard;flightCard=function(){const h=_fc.apply(this,arguments);try{const mine=promoCard(S.city);return klook1212Card()+(mine?mine+h:h+promoCard(null,true))}catch(e){return h}}}
 /* (9) 首頁範例：只給沒排過行程的人看（按了會換成範例行程） */
 const AI_NOTE='AI 建議：統計網路評價整理出來的建議，不是阿康親自去過的實測。';
 function exampleCard(){try{if(localStorage.getItem('akangPlan'))return ''}catch(e){}

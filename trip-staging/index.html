@@ -464,12 +464,15 @@ button.ct{min-height:44px;display:inline-flex;align-items:center}
 .aisug p{margin:6px 0 0;line-height:1.7}.ait{display:inline-block;font-size:13px;color:#fff;background:var(--ai);border-radius:6px;padding:2px 8px}.aisug .aid{font-size:13px;color:var(--sub)}
 .ainote{margin:6px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}.ainote .ait{font-size:11px;padding:1px 6px}
 .wkblank{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:140px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:14px;background:var(--pill);color:var(--sub);font-size:13px;line-height:1.6;text-align:left;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}.wkblank b{color:var(--ink);font-size:14px}.wkblank a{color:var(--redtx);font-weight:700}
-.wk.sp .wkblank{max-width:520px}.wkblank.mini{min-height:0;padding:6px 10px}
-.wkblank.mini b{font-size:12.5px;line-height:1.45}.wkblank.mini a{font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.wk.sp .wkblank{max-width:520px}
+/* 注意：.mini 是給小連結用的（white-space:nowrap;margin-left:6px），wkblank.mini 撞名會繼承 nowrap，
+   文字在窄卡裡不換行、置中溢出兩邊被 overflow:hidden 切掉。必須在這裡明確覆寫掉。 */
+.wkblank.mini{min-height:0;padding:6px 10px;margin-left:0;white-space:normal}
+.wkblank.mini b,.wkblank.mini a{font-size:12.5px;line-height:1.45;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
 /* 城市卡：留白文字避開左上機場代碼標籤與底部城市名，不遮字 */
 .tkimg .wkblank.mini{height:100%;padding:46px 12px 42px;justify-content:center;align-items:flex-start;border:0;border-radius:0}
 /* 住宿小卡／必去小卡：窄寬度完整換行，不截斷 */
-.st .sth.has .wkblank.mini{min-height:64px;height:100%;padding:8px 6px;justify-content:center;align-items:center;text-align:center;border:0;border-radius:0}
+.st .sth.has .wkblank.mini{min-height:64px;height:100%;padding:8px 4px;justify-content:center;align-items:center;text-align:center;border:0;border-radius:0}
 .stc .wk .wkblank.mini{min-height:96px;height:100%;padding:8px 10px;justify-content:center;border:0;border-radius:0}
 .ebi .wkblank.mini{height:100%;padding:4px;justify-content:center;align-items:center;text-align:center;border:0;border-radius:0}.ebi .wkblank.mini b{font-size:11px}
 .klist .cpy{margin-top:8px}
@@ -3864,6 +3867,8 @@ function wkBlank(el){const q=wkMapsQ(el.dataset.wk||'');const mini=el.closest('.
   const link=q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">開啟 Google 地圖看實景 ↗</a>`:'';
   /* 城市卡本身是選城市的按鈕，裡面不放地圖連結（巢狀互動＋會被代碼標籤遮字），只留留白說明 */
   if(el.closest('.tkimg'))return `<div class="wkblank mini"><b>📍 真實照片確認中</b></div>`;
+  /* 住宿小卡只有約 90px 寬，長句一定溢出：縮短文字，窄寬下換行也不截斷 */
+  if(el.classList.contains('sth'))return `<div class="wkblank mini"><b>📍 照片確認中</b>${q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">看實景 ↗</a>`:''}</div>`;
   return mini?`<div class="wkblank mini"><b>📍 真實照片確認中</b>${link}</div>`:`<div class="wkblank"><b>📍 真實照片確認中</b><span>這裡還沒有確認過的實景照片，先看 Google 地圖實景。</span>${link}</div>`}
 function wkFill(){document.querySelectorAll('[data-wk]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;el.innerHTML=wkBlank(el);el.classList.add('has')})}
 function wkLoad(){wkFill()}

@@ -20,7 +20,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-copy]');
  fallback();function fallback(){try{const t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()}catch(e){}}});
 /* R2-03：門票格子下的「優惠碼＋分潤揭露」常駐顯示，不收進折疊面板 */
 function kFold(h){try{const i=h.indexOf('<span class="feek">');if(i<0||!/<\/div>$/.test(h))return h;const tail=h.slice(i,-6);
- const x=KCODES.find(x=>!!x.kr===KR()&&TODAY<=x.u);const cp=x?`<button type="button" class="cpy" data-copy="${esc(x.c)}">複製優惠碼 ${esc(x.c)}</button>`:'';
+ const x=(CTRY0()==='日本'||CTRY0()==='韓國')?KCODES.find(x=>!!x.kr===KR()&&TODAY<=x.u):null;const cp=x?`<button type="button" class="cpy" data-copy="${esc(x.c)}">複製優惠碼 ${esc(x.c)}</button>`:'';
  return h.slice(0,i)+`<div class="kfold-open">${cp}${tail}</div></div>`}catch(e){return h}}
 {const _f14=feeOf;feeOf=function(){return kFold(_f14.apply(this,arguments))}}
 /* 常見問題（只寫這個 App 實際的做法） */

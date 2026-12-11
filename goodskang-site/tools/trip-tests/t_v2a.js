@@ -39,7 +39,7 @@ for(const city of CITIES)for(const [who,small] of [['family',1],['solo',0]]){con
   d.querySelectorAll('#app a[href*="klook.com"]').forEach(a=>{if(!/s\.klook\.com\/c\//.test(a.href)&&!/aid=146273/.test(a.href))badAid.push(a.href.slice(0,80))})}
  ok(kf===kl,`${tag} (7) 有 Klook 連結的門票格子 ${kl} 個，只有 ${kf} 個有揭露區（折疊面板／常駐區）`);ok(disc===kf,`${tag} (7) 揭露區裡少了分潤揭露（${disc}/${kf}）`);
  ok(!badAid.length,`${tag} Klook 連結少了 aid=146273：${badAid[0]||''}`);
- const code=dom.window.__E("(()=>{const x=KCODES.find(x=>!!x.kr===KR()&&TODAY<=x.u);return x?x.c:''})()");if(code&&kf)ok(cp===kf,`${tag} (7) 有優惠碼時每個折疊面板都要有一鍵複製（${cp}/${kf}）`);if(!code)ok(cp===0,`${tag} (7) 沒有優惠碼時不該出現複製鈕`);
+ const code=dom.window.__E("(()=>{const x=(CTRY0()==='日本'||CTRY0()==='韓國')?KCODES.find(x=>!!x.kr===KR()&&TODAY<=x.u):null;return x?x.c:''})()");if(code&&kf)ok(cp===kf,`${tag} (7) 有優惠碼時每個折疊面板都要有一鍵複製（${cp}/${kf}）`);if(!code)ok(cp===0,`${tag} (7) 沒有優惠碼時不該出現複製鈕`);
  // FAQ
  const fq=d.querySelector('#faqCard');ok(fq&&fq.querySelectorAll('details.fold').length===5,`${tag} (7) 常見問題應該是 5 題折疊`);
  // 迪士尼 Klook 價、3–5 歲選擇器（阿康決定）

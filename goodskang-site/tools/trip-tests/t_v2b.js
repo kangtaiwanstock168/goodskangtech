@@ -2,7 +2,7 @@
 // ②(8) 星宇×雄獅機票快訊：9 場（R2-05，2026-12-09：買一送一 5 場＋NT$2,888 一口價 4 場）、兩種機制分開、已結束要標、條件、日曆提醒、連結固定雄獅活動頁 ③(9) 首頁範例（AI 建議＋免責、不准阿康實測、熊貓已歸還）與心得牆（空狀態、投稿只複製不公開）
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const raw=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8');const src=raw.replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
-const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山').split(',');
+const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山,宮古島,吉隆坡').split(',');
 let n=0;const fails=[];const ok=(c,m)=>{n++;if(!c)fails.push(m)};const tick=()=>new Promise(r=>setTimeout(r,0));const T=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
 const LION='https://event.liontravel.com/zh-tw/starlux-airlines/activity';
 function mk(opt={}){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/?v=q',beforeParse(w){w.matchMedia=q=>({matches:false,media:q,addEventListener(){},removeEventListener(){}});if(opt.now){const t=opt.now;w.Date.now=()=>t}if(opt.store)for(const [k,v] of Object.entries(opt.store))w.localStorage.setItem(k,v)}});dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};return dom}
@@ -41,7 +41,7 @@ for(const [lab,now,want] of [['12/8 02:00',tpe(2026,12,8,2,0),['end','end','end'
   const links=[...card.querySelectorAll('a[href^="http"]')].filter(a=>!/calendar\.google/.test(a.href));ok(links.length>0&&links.every(a=>a.href===LION),'(8) 機票快訊的連結一律要是雄獅活動頁');ok(![...card.querySelectorAll('a[href]')].some(a=>/klook|aid=146273/i.test(a.href)),'(8) 機票快訊不是 Klook，不該混 Klook 連結')}
  dom.window.close()}
 {const dom=mk({now:tpe(2026,12,12,0,30)});ok(dom.window.__E('promoCard()+promoCard(null,true)')==='','(8) 12/11 最後一場過了，機票快訊整張要收掉');const {d}=await plan(dom,'東京','big',0,'');ok(!d.querySelector('#promoCard'),'(8) 12/11 過了結果頁也不能有機票快訊');dom.window.close()}
-{const dom=mk({now:tpe(2026,12,8,9,0)});const {d}=await plan(dom,'釜山','big',0,'');const pc=d.querySelector('#promoCard');ok(!!pc&&!!pc.querySelector('.prow.mine')&&/釜山/.test(T(pc.querySelector('.prow.mine'))),'(8) 釜山行程的機票區要提醒 12/9 釜山那場');dom.window.close()}
+for(const [city,md] of [['宮古島','12/8'],['釜山','12/9'],['吉隆坡','12/10']]){const dom=mk({now:tpe(2026,12,8,9,0)});const {d}=await plan(dom,city,'big',0,'');const pc=d.querySelector('#promoCard');ok(!!pc&&pc.tagName!=='DETAILS'&&!!pc.querySelector('.prow.mine')&&T(pc.querySelector('.prow.mine')).includes(city),`(8) ${city}行程的機票區要整張展開、提醒 ${md} ${city}那場`);dom.window.close()}
 // ===== ③ 範例＋心得牆 =====
 ok(!/阿康實測/.test(raw),'(9) 全站不准出現「阿康實測」');
 {const dom=mk();const d=dom.window.document;const ex=d.querySelector('#exampleCard');ok(!!ex,'(9) 首頁應該有範例');
@@ -56,5 +56,6 @@ ok(!/阿康實測/.test(raw),'(9) 全站不准出現「阿康實測」');
   ok(/@test/.test(got)&&/2026-11/.test(got)&&/#t=abc/.test(got)&&/推車很好走/.test(got),'(9) 投稿內容沒有完整複製');ok(/還沒有收錄的心得/.test(T(w))&&!/推車很好走/.test(T(w).replace(f.elements.txt.value,'')),'(9) 投稿不能直接公開在心得牆')}
  dom.window.close()}
 // 10 城市：首頁和結果頁都沒有阿康實測、機票快訊只在首頁或釜山
-for(const city of CITIES){const dom=mk({now:tpe(2026,12,8,9,0)});const {d}=await plan(dom,city,'small',0,'');const pc=d.querySelector('#app #promoCard');ok(!!pc,`(8) ${city} 結果頁機票區要有機票快訊`);if(pc){const fold=pc.tagName==='DETAILS';ok(city==='釜山'?!fold:(fold&&!pc.open),`(8) ${city} 機票快訊應該${city==='釜山'?'整張展開（有這個城市的場次）':'收成一行（沒有這個城市的場次）'}`)}ok(!/阿康實測/.test(T(d.body)),`${city} 不准出現阿康實測`);dom.window.close()}
+const EXPAND=SES.filter(([md])=>{const [m,dd]=md.split('/').map(Number);return m>12||(m===12&&dd>=8)}).map(x=>x[1]);/* 12/8 09:00 還沒結束的場次：宮古島、釜山、吉隆坡（洛杉磯未開航不在 CITIES 裡） */
+for(const city of CITIES){const dom=mk({now:tpe(2026,12,8,9,0)});const {d}=await plan(dom,city,'small',0,'');const pc=d.querySelector('#app #promoCard');ok(!!pc,`(8) ${city} 結果頁機票區要有機票快訊`);if(pc){const fold=pc.tagName==='DETAILS',exp=EXPAND.includes(city);ok(exp?!fold:(fold&&!pc.open),`(8) ${city} 機票快訊應該${exp?'整張展開（有這個城市還沒結束的場次）':'收成一行（沒有這個城市還沒結束的場次）'}`);if(exp)ok(!!pc.querySelector('.prow.mine'),`(8) ${city} 展開時要標出自己那場`)}ok(!/阿康實測/.test(T(d.body)),`${city} 不准出現阿康實測`);dom.window.close()}
 console.log(JSON.stringify({n,fails:fails.length}));fails.slice(0,40).forEach(f=>console.log('FAIL',f));process.exit(fails.length?1:0)})();

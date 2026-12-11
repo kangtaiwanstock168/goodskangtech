@@ -1,14 +1,15 @@
 /* ===== 黏著度：倒數、旅途中模式、行前清單、記帳、指指卡 ===== */
 const RATE0=0.2101,RATE_NOTE='台銀 2026/11/30 現金賣出價';
 const RATE_KR=0.027,RATE_KR_NOTE='台銀 2026/12/1 現金賣出價';
-const R0=()=>KR()?RATE_KR:RATE0,RNOTE=()=>KR()?RATE_KR_NOTE:RATE_NOTE,CSYM=()=>KR()?'₩':'¥',CNAME=()=>KR()?'韓元':'日圓',CTRY=()=>KR()?'韓國':'日本';
+/* 幣別／國家欄位（2026-12-11）：每城在 CT 帶 country/cur/csym/cname/rate/rateNote/lang；沒帶的舊城照 kr 旗標推日本／韓國 */
+const CUR=()=>C().cur||(KR()?'KRW':'JPY'),R0=()=>C().rate||(KR()?RATE_KR:RATE0),RNOTE=()=>C().rateNote||(KR()?RATE_KR_NOTE:RATE_NOTE),CSYM=()=>C().csym||(KR()?'₩':'¥'),CNAME=()=>C().cname||(KR()?'韓元':'日圓'),CTRY=()=>C().country||(KR()?'韓國':'日本'),CLANG=()=>C().lang||(KR()?'韓文':'日文'),ISJP=()=>CTRY()==='日本';
 let view='plan';try{view=localStorage.getItem('akangView')||'plan'}catch(e){}
 const ld=(k)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&v.key===tripKey()?v:null}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify({...v,key:tripKey()}))}catch(e){}};
 const getDone=()=>ld('akangDone')||{m:{}};
 const getPrep=()=>ld('akangPrep')||{m:{}};
-const getSpend=()=>{const v=ld('akangSpend')||{items:[]};if(!v.rate)v.rate=R0();return v};
-let spCur='JPY',spCat='food',spDay=null;
+const getSpend=()=>{const v=ld('akangSpend')||{items:[]};if(v.cur!==CUR()){v.cur=CUR();v.rate=R0()}if(!v.rate)v.rate=R0();return v};
+let spCur='LOCAL',spCat='food',spDay=null;
 const retDate=()=>addDays(S.date,S.days-1);
 function phase(){const r=retDate();if(TODAY<S.date)return{k:'before',n:dDiff(TODAY,S.date)};if(TODAY<=r)return{k:'on',i:dDiff(S.date,TODAY)};return{k:'after'}}
 const yen=n=>CSYM()+Math.round(n).toLocaleString('zh-TW');
@@ -31,7 +32,7 @@ function prepItems(){
   plan&&plan.days.forEach((d,i)=>{if(!d.p||!isTYO()||!['disney','disneysea','disneyland'].includes(d.p.id))return;const day=addDays(S.date,i),o=new Date(day+'T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-2);const od=iso(o);
     g1.push({tk:1,id:'tk_'+d.p.id,t:`買${/海洋/.test(d.p.name)?'迪士尼海洋':'迪士尼樂園'}門票（Day ${i+1}）`,sub:od>TODAY?`${od.replace(/-/g,'/')} 日本時間 14:00（台灣 13:00）開賣，熱門日子很快賣完；3 歲以下免費`:'已經開賣了，官網或官方 App 現在就能買；3 歲以下免費',link:'https://www.tokyodisneyresort.jp/tc/index.html'})});
   if(ids.includes('usj'))g1.push({tk:1,id:'usj',t:'買日本環球影城門票',sub:'門票要指定日期，熱門日子會賣完；3 歲以下免費。超級任天堂世界人多時要區域入場保證券，或當天用官方 App 抽號碼券',link:'https://www.usj.co.jp/tw/'});
-  if(C().car){g1.push(fam?{id:'car',t:'訂租車＋兒童安全座椅',sub:'6 歲以下在日本坐車一定要用安全座椅，訂車時一起加訂；旺季車子會租完，越早訂越好'}:{id:'car',t:'訂租車',sub:'旺季車子會租完，越早訂越好；取車要帶台灣駕照正本＋日文譯本＋護照'});g1.push({id:'lic',t:'申請駕照日文譯本',sub:'台灣駕照不能直接開，要帶「駕照正本＋日文譯本＋護照」；譯本可以在台灣監理站辦'});}
+  if(C().car){g1.push({id:'car',t:fam?'訂租車＋兒童安全座椅':'訂租車',sub:C().carPrep||(fam?'6 歲以下在日本坐車一定要用安全座椅，訂車時一起加訂；旺季車子會租完，越早訂越好':'旺季車子會租完，越早訂越好；取車要帶台灣駕照正本＋日文譯本＋護照')});g1.push(C().licPrep?{id:'lic',t:C().licPrep[0],sub:C().licPrep[1]}:{id:'lic',t:'申請駕照日文譯本',sub:'台灣駕照不能直接開，要帶「駕照正本＋日文譯本＋護照」；譯本可以在台灣監理站辦'});}
   if(S.city==='北海道'&&[11,12,1,2,3].includes(+S.date.slice(5,7))){g2.push({id:'snow',t:'雪地裝備：防滑雪靴、發熱衣、手套帽子',sub:'人行道結冰很滑，鞋底一定要防滑；當地藥妝店也買得到冰爪'});}
   if(ids.includes('hp'))g1.push({tk:1,id:'hp',t:'買哈利波特影城門票',sub:'門票要指定日期和入場時段，熱門週末和上午時段會先賣完；3 歲以下免費'});
   if(ids.includes('ghibli'))(()=>{const di=plan.days.findIndex(d=>d.p&&d.p.id==='ghibli'),day=addDays(S.date,di),o=new Date(day+'T00:00:00Z');o.setUTCMonth(o.getUTCMonth()-2);o.setUTCDate(10);const od=iso(o);g1.push({tk:1,id:'ghibli',t:'搶吉卜力公園門票',sub:od>TODAY?`預約制：${od.replace(/-/g,'/')} 日本時間 14:00（台灣 13:00）開賣，週末很快賣完；每週二休園`:'已經開賣了，官網 Boo-Woo 票務或便利商店 Loppi 購買；每週二休園',link:'https://ghibli-park.jp/'})})();
@@ -48,21 +49,22 @@ function prepItems(){
   if(ids.includes('puroland'))g1.push({tk:1,id:'puro',t:'預約三麗鷗彩虹樂園入場',sub:'要先在官網預約入場，假日容易滿',link:'https://www.puroland.jp/'});
   g1.push({id:'ins',t:'買旅遊平安險、不便險',sub:'刷卡買機票送的保險通常不包含海外突發疾病，要看清楚'});
   if(KR()){g2.push({id:'earr',t:'填韓國電子入境卡（e-Arrival Card）',sub:'2026 年起紙本入境卡取消，抵達前 3 天內上官網免費填，送出後 72 小時有效；每個人都要填'+(fam?'，小孩的由大人代填':'')+'。台灣護照免申請 K-ETA 已延長到 2027/12/31',link:'https://www.e-arrivalcard.go.kr/'});g2.push({id:'eve',t:'檢查隨身藥品',sub:'韓國海關禁止帶含管制成分的藥入境，日本買的 EVE 止痛藥就在名單上；常備藥帶原包裝'})}
-  else g2.push({id:'vjw',t:'填 Visit Japan Web',sub:'入境和海關資料先填好，落地掃 QR Code 比較快'+(fam?'；小孩可以登記在大人的帳號下':''),link:'https://www.vjw.digital.go.jp/'});
+  else if(ISJP())g2.push({id:'vjw',t:'填 Visit Japan Web',sub:'入境和海關資料先填好，落地掃 QR Code 比較快'+(fam?'；小孩可以登記在大人的帳號下':''),link:'https://www.vjw.digital.go.jp/'});
+  else if(C().entry)g2.push({id:'entry',t:C().entry.t,sub:C().entry.sub+(fam&&C().entry.fam?'；'+C().entry.fam:''),link:C().entry.link});
   if(S.city==='釜山'){if(ids.includes('haeundae'))g1.push({tk:1,id:'capsule',t:'訂海雲台天空膠囊列車',sub:'一定要先訂，現場幾乎買不到；官網約兩週前開賣，日落時段最快沒。票算車不算人：2 人 ₩40,000、3 人 ₩45,000、4 人 ₩50,000。官網訂不到就看 KKday、Klook',link:'https://www.bluelinepark.com/'});if(ids.includes('medbeauty'))g1.push({tk:1,id:'ppeum',t:'預約醫美診所（PPEUM 釜山國際店）',sub:'官網中文頁面可以選項目和時段；價格每月不同，以官網為準。2026/1/1 起醫美不能退稅',link:'https://global.ppeum20.com/front/reservation?branchMap=global_ch'});if(ids.includes('gyeongju'))g1.push({id:'ktx',t:'訂釜山↔慶州的 KTX',sub:'Korail 官網或 App 訂，週末會滿；不想轉車就參加釜山出發的一日團',link:'https://www.korail.com/'})}
   g2.push({id:'net',t:'網路：買 eSIM 或開漫遊',sub:'出發前裝好 eSIM，落地開機就能用 Google 地圖'});
-  g2.push(KR()?{id:'ic',t:'交通卡：T-money',sub:'地鐵、公車、計程車、便利商店都能刷。實體卡在機場便利商店買、用韓元現金儲值；iPhone 可以用 Tmoney App 加進 Apple 錢包（網友實測 Mastercard、美國運通、銀聯可以儲值，Visa 還不行）'}:{id:'ic',t:isTYO()?'交通卡：iPhone 錢包加 Suica 或 PASMO':C().car?'交通：租車為主':S.city==='熊本'?'交通：Suica 加一張能感應的信用卡':'交通卡：iPhone 錢包加 Suica（全日本通用）',sub:S.city==='熊本'?'熊本的 JR 和市電可以刷 Suica，但巴士（機場巴士、往阿蘇和黑川的巴士）不收 Suica，要用能感應的信用卡或現金':C().car?'那霸市區的單軌電車可以刷 Suica；其他地方都靠開車':fam?'大人用手機刷；小孩用的兒童卡要在車站窗口辦，記得帶護照':'Android 和實體卡也可以，便利商店都能儲值'});
-  g2.push(KR()?{id:'cash',t:'換一些韓元現金',sub:`1 韓元約 NT$ ${RATE_KR}（${RATE_KR_NOTE}）；韓國幾乎到處能刷卡，現金主要用在小吃攤、地下街和 T-money 儲值`}:{id:'cash',t:'換一些日圓現金',sub:`今天 1 日圓約 NT$ ${RATE0}（${RATE_NOTE}）；小店、神社、投幣置物櫃還是要現金`});
+  g2.push(C().icT?{id:'ic',t:C().icT,sub:C().icSub||''}:KR()?{id:'ic',t:'交通卡：T-money',sub:'地鐵、公車、計程車、便利商店都能刷。實體卡在機場便利商店買、用韓元現金儲值；iPhone 可以用 Tmoney App 加進 Apple 錢包（網友實測 Mastercard、美國運通、銀聯可以儲值，Visa 還不行）'}:{id:'ic',t:isTYO()?'交通卡：iPhone 錢包加 Suica 或 PASMO':C().car?'交通：租車為主':S.city==='熊本'?'交通：Suica 加一張能感應的信用卡':'交通卡：iPhone 錢包加 Suica（全日本通用）',sub:S.city==='熊本'?'熊本的 JR 和市電可以刷 Suica，但巴士（機場巴士、往阿蘇和黑川的巴士）不收 Suica，要用能感應的信用卡或現金':C().car?'那霸市區的單軌電車可以刷 Suica；其他地方都靠開車':fam?'大人用手機刷；小孩用的兒童卡要在車站窗口辦，記得帶護照':'Android 和實體卡也可以，便利商店都能儲值'});
+  g2.push(C().cashSub?{id:'cash',t:'換一些'+CNAME()+'現金',sub:C().cashSub}:KR()?{id:'cash',t:'換一些韓元現金',sub:`1 韓元約 NT$ ${RATE_KR}（${RATE_KR_NOTE}）；韓國幾乎到處能刷卡，現金主要用在小吃攤、地下街和 T-money 儲值`}:{id:'cash',t:'換一些日圓現金',sub:`今天 1 日圓約 NT$ ${RATE0}（${RATE_NOTE}）；小店、神社、投幣置物櫃還是要現金`});
   g2.push({id:'map',t:'Google 地圖把飯店存成「住家」',sub:'迷路時按一下就能導航回飯店'});
   if(fam){
     g3.push({id:'med',t:'小孩常備藥：退燒、腸胃、過敏、防蚊',sub:'就醫記得留收據和診斷書，回台可以申請健保核退'});
     if(kids.some(k=>k!=='big'))g3.push({id:'stroller',t:'推車',sub:'可以推到登機門再托運；大站都有電梯，但要找一下'});
-    if(kids.includes('baby'))g3.push({id:'milk',t:'奶粉、尿布帶前兩天的量',sub:KR()?'剩下到樂天超市、emart 買就好':'剩下到阿卡將、西松屋、藥妝店買就好'});
+    if(kids.includes('baby'))g3.push({id:'milk',t:'奶粉、尿布帶前兩天的量',sub:C().milkSub||(KR()?'剩下到樂天超市、emart 買就好':ISJP()?'剩下到阿卡將、西松屋、藥妝店買就好':'剩下到當地超市、藥妝店買就好')});
     g3.push({id:'snack',t:'飛機上的零食、平板和耳機',sub:'起降時讓小孩喝水或吃東西，耳朵比較不會痛'});
   }
-  g4.push(KR()?{id:'pb',t:'行動電源、轉接頭',sub:'行動電源不能托運、不能放頭上行李架，要隨身放在座位前；韓籍航空（大韓、釜山航空、真航空、濟州、易斯達等）機上不能用行動電源充電，充電孔要貼絕緣膠帶或單獨裝袋。韓國是 220V 圓頭兩腳插座，要帶轉接頭'}:{id:'pb',t:'行動電源放隨身行李',sub:'不能托運；日本插座跟台灣一樣 100V 雙平腳，充電器直接插'});
-  g4.push(KR()?{id:'tax',t:'回程：要退稅的東西先別托運',sub:'在店裡當場扣稅的不用再辦；拿到退稅單的，托運前先到機場退稅機掃護照和單子。金海機場退稅常大排長龍',go:'card'}:{id:'tax',t:'回程：要退稅的東西先別托運',sub:'2026/11/1 起日本改成先付含稅價、出境時在機場確認後再退款，要在托運前去海關機台掃護照',go:'card'});
-  g4.push({id:'early',t:`回程提早到機場`,sub:(!isTYO()?earlyOf(C()):S.port==='nrt'?'成田起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發')+(KR()?'':'；退稅新制剛上路，機場確認可能要排隊')});
+  g4.push(C().plug?{id:'pb',t:'行動電源、轉接頭',sub:'行動電源不能托運、要隨身。'+C().plug}:KR()?{id:'pb',t:'行動電源、轉接頭',sub:'行動電源不能托運、不能放頭上行李架，要隨身放在座位前；韓籍航空（大韓、釜山航空、真航空、濟州、易斯達等）機上不能用行動電源充電，充電孔要貼絕緣膠帶或單獨裝袋。韓國是 220V 圓頭兩腳插座，要帶轉接頭'}:{id:'pb',t:'行動電源放隨身行李',sub:'不能托運；日本插座跟台灣一樣 100V 雙平腳，充電器直接插'});
+  g4.push(C().taxSub?{id:'tax',t:'回程：退稅先別托運',sub:C().taxSub,go:'card'}:KR()?{id:'tax',t:'回程：要退稅的東西先別托運',sub:'在店裡當場扣稅的不用再辦；拿到退稅單的，托運前先到機場退稅機掃護照和單子。金海機場退稅常大排長龍',go:'card'}:{id:'tax',t:'回程：要退稅的東西先別托運',sub:'2026/11/1 起日本改成先付含稅價、出境時在機場確認後再退款，要在托運前去海關機台掃護照',go:'card'});
+  g4.push({id:'early',t:`回程提早到機場`,sub:(!isTYO()?earlyOf(C()):S.port==='nrt'?'成田起飛前 4 小時從市區出發':'起飛前 3 小時從市區出發')+(ISJP()?'；退稅新制剛上路，機場確認可能要排隊':'')});
   return [{t:'現在就做',items:g1},{t:'出發前一週',items:g2},...(g3.length?[{t:'帶小孩',items:g3}]:[]),{t:'出發前一天・回程',items:g4}];
 }
 function bookCard(){if(!plan)return'';const L=prepItems()[0].items.filter(x=>x.tk);const KLH=typeof klookList==='function'?klookList():'';if(!L.length&&!KLH)return'';const p=getPrep();
@@ -91,15 +93,15 @@ function spendView(){
    <p class="note" style="margin:8px 0 0">${tot>bud?`超過 ${money(-left)}，後面幾天可以收一點。`:dleft?`當地花費還剩 ${money(left)}，平均一天可以花 ${money(left/dleft)}。`:`當地花費還剩 ${money(left)}。`}這趟預估總花費 ${money(plan.est.total)}＝機票 ${money(plan.est.flight)}＋住宿 ${money(plan.est.hotel)}＋吃喝交通門票 ${money(plan.est.local)}（你抓的總預算是 ${money(S.budget)}）。這一頁記的是最後那一塊。</p>
    ${byCat.length?`<div class="stack" style="margin-top:12px">${byCat.map(([k,,v])=>`<i style="width:${v/tot*100}%;background:${CATC[k]}"></i>`).join('')}</div><div class="cats">${byCat.map(([k,l,v])=>`<span><i style="background:${CATC[k]}"></i>${l} ${money(v)}</span>`).join('')}</div>`:''}</div>
   <div class="card addsp"><h2 class="sec" style="margin-top:0">記一筆</h2>
-   <div class="amt"><div class="seg cur">${[['JPY',CSYM()+' '+CNAME()],['TWD','NT$ 台幣']].map(([v,l])=>`<button type="button" data-cur="${v}" aria-pressed="${spCur===v}">${l}</button>`).join('')}</div>
-   <input id="spAmt" inputmode="decimal" placeholder="${spCur==='JPY'?(KR()?'例如 12000':'例如 1200'):'例如 300'}" aria-label="金額"></div>
+   <div class="amt"><div class="seg cur">${[['LOCAL',CSYM()+' '+CNAME()],['TWD','NT$ 台幣']].map(([v,l])=>`<button type="button" data-cur="${v}" aria-pressed="${spCur===v}">${l}</button>`).join('')}</div>
+   <input id="spAmt" inputmode="decimal" placeholder="${spCur==='LOCAL'?'例如 '+(C().amtEg||(KR()?'12000':'1200')):'例如 300'}" aria-label="金額"></div>
    <p class="note" id="spConv" style="margin:6px 2px 0;min-height:1.4em"></p>
    <div class="chips">${CATS.map(([k,l])=>`<button type="button" data-cat="${k}" aria-pressed="${spCat===k}">${l}</button>`).join('')}</div>
    <div class="chips">${[...Array(S.days).keys()].map(i=>`<button type="button" data-spday="${i}" aria-pressed="${spDay===i}">Day ${i+1}</button>`).join('')}</div>
-   <input id="spNote" class="note-in" placeholder="備註（可不填），例如：${KR()?'豬肉湯飯':'一蘭拉麵'}" maxlength="30">
+   <input id="spNote" class="note-in" placeholder="備註（可不填），例如：${C().foodEg||(KR()?'豬肉湯飯':'一蘭拉麵')}" maxlength="30">
    <button type="button" class="addbtn" data-act="spAdd">＋ 記下來</button>
    <p class="note" style="margin:10px 0 0">匯率 1 ${CNAME()} = NT$ <input id="rateIn" class="rate" inputmode="decimal" value="${sp.rate}">（預設是${RNOTE()}，可以改成你實際換到的）</p></div>
-  ${days.length?days.map(([i,list])=>`<h2 class="sec2">Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）<span>${money(list.reduce((a,x)=>a+tw(x),0))}</span></h2><div class="card splist">${list.map(x=>`<div class="spi"><i style="background:${CATC[x.cat]}"></i><span>${esc(CATS.find(c=>c[0]===x.cat)[1])}${x.note?`・${esc(x.note)}`:''}</span><b>${x.cur==='JPY'?yen(x.amt):money(x.amt)}${x.cur==='JPY'?`<small>${money(x.amt*sp.rate)}</small>`:''}</b><button type="button" class="del" data-spdel="${x.j}" aria-label="刪除這筆">✕</button></div>`).join('')}</div>`).join(''):`<p class="note" style="text-align:center;margin:20px 0">還沒有記帳。出發後每花一筆就記一下，回來就知道錢花去哪。</p>`}`;
+  ${days.length?days.map(([i,list])=>`<h2 class="sec2">Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）<span>${money(list.reduce((a,x)=>a+tw(x),0))}</span></h2><div class="card splist">${list.map(x=>`<div class="spi"><i style="background:${CATC[x.cat]}"></i><span>${esc(CATS.find(c=>c[0]===x.cat)[1])}${x.note?`・${esc(x.note)}`:''}</span><b>${x.cur!=='TWD'?yen(x.amt):money(x.amt)}${x.cur!=='TWD'?`<small>${money(x.amt*sp.rate)}</small>`:''}</b><button type="button" class="del" data-spdel="${x.j}" aria-label="刪除這筆">✕</button></div>`).join('')}</div>`).join(''):`<p class="note" style="text-align:center;margin:20px 0">還沒有記帳。出發後每花一筆就記一下，回來就知道錢花去哪。</p>`}`;
 }
 
 /* ---------- 小卡：指指日文、緊急、退稅、換算 ---------- */
@@ -109,6 +111,10 @@ function phrases(){
     if(fam&&S.kids.includes('baby'))L.push(['有換尿布的地方嗎？','기저귀 갈 곳이 있어요?']);if(fam)L.push(['有兒童座椅嗎？','아기 의자 있어요?'],['有不辣的嗎？小孩要吃','안 매운 거 있어요? 아이가 먹을 거예요'],['小孩發燒了，附近有醫院嗎？','아이가 열이 나요. 근처에 병원 있어요?']);
     L.push(['廁所在哪裡？','화장실이 어디예요?'],['可以刷卡嗎？','카드 돼요?'],['麻煩結帳','계산해 주세요'],['可以退稅嗎？（要出示護照）','택스 리펀드 돼요?'],['請不要太辣','덜 맵게 해 주세요'],['這個請給我一份','이거 하나 주세요'],['請載我到這裡（指著地圖）','여기로 가 주세요'],['請幫我叫計程車','택시 좀 불러 주세요']);
     if(S.who==='solo')L.push(['一個人可以點嗎？','혼자인데 주문돼요?']);return L}
+  if(!ISJP()){const L=[[k?`${a} 大 ${k} 小，有位子嗎？`:`${a} 位，有位子嗎？`,`Table for ${a+k}, please.`]];
+    if(fam&&S.kids.includes('baby'))L.push(['有換尿布的地方嗎？','Is there a baby changing room?']);if(fam)L.push(['有兒童座椅嗎？','Do you have a high chair?'],['有不辣的嗎？小孩要吃','Not spicy, please. For my child.'],['小孩發燒了，附近有醫院嗎？','My child has a fever. Is there a hospital nearby?']);
+    L.push(['廁所在哪裡？','Where is the toilet?'],['可以刷卡嗎？','Can I pay by card?'],['麻煩結帳','Check, please.'],['可以退稅嗎？（要出示護照）','Can I get a tax refund?'],['請不要太辣','Not too spicy, please.'],['這個請給我一份','One of this, please.'],['請載我到這裡（指著地圖）','Please take me here.'],['請幫我叫計程車','Please call a taxi for me.']);
+    if(C().phrases)L.push(...C().phrases);return L}
   const L=[k?[`${a} 大 ${k} 小，有位子嗎？`,`大人${a}人、子ども${k}人です。席はありますか？`]:[`${a} 位，有位子嗎？`,`${a}人です。席はありますか？`]];
   if(fam&&S.kids.includes('baby'))L.push(['有換尿布的地方嗎？','おむつ交換台はありますか？']);if(fam&&S.kids.some(x=>x!=='big'))L.push(['可以推嬰兒車進去嗎？','ベビーカーのまま入れますか？']);if(fam)L.push(['有兒童座椅嗎？','子ども用の椅子はありますか？'],['有兒童餐具嗎？','子ども用の食器はありますか？'],['小孩發燒了，附近有醫院嗎？','子どもが熱を出しました。近くに病院はありますか？']);
   L.push(['廁所在哪裡？','トイレはどこですか？'],['可以刷卡嗎？','カードで払えますか？'],['麻煩結帳','お会計をお願いします'],['這間可以辦免稅嗎？（出示護照；稅金先付，出境時在機場退）','免税（タックスリファンド）の手続きはできますか？'],['請幫我叫計程車','タクシーを呼んでください'],['我要去這裡（指著地圖）','ここに行きたいです']);
@@ -118,10 +124,10 @@ function phrases(){
 function cardView(){
   const sp=getSpend();
   return `<h1 style="margin-bottom:4px">隨身小卡</h1><p class="hint">在${CTRY()}會用到的，點一下就放大。</p>
-  <h2 class="sec2">指指${KR()?'韓文':'日文'}<span>點了放大給店員看</span></h2><div class="card say">${phrases().map(([zh,ja],i)=>`<button type="button" class="sayb" data-say="${i}"><b>${esc(ja)}</b><small>${esc(zh)}</small></button>`).join('')}</div>
-  <h2 class="sec2">${CNAME()}換台幣</h2><div class="card"><div class="amt"><span class="yen">${CSYM()}</span><input id="convIn" inputmode="decimal" placeholder="輸入${CNAME()}，例如 ${KR()?'39800':'3980'}" aria-label="${CNAME()}金額"></div><p id="convOut" class="convout">＝ NT$ 0</p><p class="note" style="margin:0">匯率 ${sp.rate}（${sp.rate===R0()?RNOTE():'你在記帳頁設定的'}）。</p></div>
+  <h2 class="sec2">指指${CLANG()}<span>點了放大給店員看</span></h2><div class="card say">${phrases().map(([zh,ja],i)=>`<button type="button" class="sayb" data-say="${i}"><b>${esc(ja)}</b><small>${esc(zh)}</small></button>`).join('')}</div>
+  <h2 class="sec2">${CNAME()}換台幣</h2><div class="card"><div class="amt"><span class="yen">${CSYM()}</span><input id="convIn" inputmode="decimal" placeholder="輸入${CNAME()}，例如 ${C().convEg||(KR()?'39800':'3980')}" aria-label="${CNAME()}金額"></div><p id="convOut" class="convout">＝ NT$ 0</p><p class="note" style="margin:0">匯率 ${sp.rate}（${sp.rate===R0()?RNOTE():'你在記帳頁設定的'}）。</p></div>
   <h2 class="sec2">緊急電話</h2><div class="card emer">
-${KR()?`   <a href="tel:112"><b>112</b><span>警察（被偷、遺失、車禍）</span></a>
+${C().emg?C().emg.map(([n,l])=>`   <a href="tel:${n.replace(/[^+0-9]/g,'')}"><b>${n}</b><span>${l}</span></a>`).join('\n')+`\n   <a href="tel:+886800085095"><b>+886-800-085-095</b><span>外交部旅外國人急難救助專線（護照遺失、重大意外）</span></a>\n   <p class="note" style="margin:8px 0 0">${C().emgNote||'護照掉了先報案拿遺失證明，再聯絡外交部專線或當地台北代表處。'}</p></div>\n  <details class="fold"><summary><h2 class="sec2">退稅怎麼辦</h2><span class="fchev" aria-hidden="true"></span></summary><div class="card taxc"><p style="margin:0">${C().taxSub||'以店家與機場公告為準，要退稅的東西先別托運。'}</p></div></details>\n`:KR()?`   <a href="tel:112"><b>112</b><span>警察（被偷、遺失、車禍）</span></a>
    <a href="tel:119"><b>119</b><span>救護車、火災</span></a>
    <a href="tel:1330"><b>1330</b><span>韓國旅遊諮詢熱線（24 小時，有中文，問路、翻譯、消費糾紛）</span></a>
    <a href="tel:+886800085095"><b>+886-800-085-095</b><span>外交部旅外國人急難救助專線（護照遺失、重大意外）</span></a>
@@ -156,7 +162,7 @@ function tabbar(){
   nb.innerHTML=T.map(([v,l,ico])=>`<button type="button" data-view="${v}" aria-pressed="${view===v}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg><span>${l}</span>${v==='prep'&&left&&ph.k==='before'?`<em>${left}</em>`:''}</button>`).join('');
 }
 const reKeep=()=>{const a=$('#spAmt'),n=$('#spNote'),av=a&&a.value,nv=n&&n.value,y=window.scrollY;screen();window.scrollTo({top:y});if(a&&$('#spAmt')){$('#spAmt').value=av;$('#spNote').value=nv;convSp()}};
-function convSp(){const a=$('#spAmt'),o=$('#spConv');if(!a||!o)return;const v=parseFloat(a.value),r=getSpend().rate;o.textContent=v>0?(spCur==='JPY'?`≈ ${money(v*r)}`:`≈ ${yen(v/r)}`):''}
+function convSp(){const a=$('#spAmt'),o=$('#spConv');if(!a||!o)return;const v=parseFloat(a.value),r=getSpend().rate;o.textContent=v>0?(spCur==='LOCAL'?`≈ ${money(v*r)}`:`≈ ${yen(v/r)}`):''}
 function stickClick(b,d){
   if(d.view){view=d.view;try{localStorage.setItem('akangView',view)}catch(e){}screen();return true}
   if(d.today){view='plan';plan.cur=Math.min(phase().i,plan.days.length-1);savePlan();screen();const x=$('.tabs');if(x)x.scrollIntoView({block:'start'});return true}
@@ -179,7 +185,7 @@ document.addEventListener('input',ev=>{
   if(ev.target.id==='convIn'){const v=parseFloat(ev.target.value.replace(/,/g,'')),o=$('#convOut');o.textContent='＝ '+money(v>0?v*getSpend().rate:0)}
   if(ev.target.id==='spAmt'){ev.target.classList.remove('need');convSp()}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='rateIn'){const v=parseFloat(ev.target.value);if(KR()?(v>0.005&&v<0.1):(v>0.05&&v<1)){const sp=getSpend();sp.rate=v;sv('akangSpend',sp)}const y=window.scrollY;screen();window.scrollTo({top:y})}});
+document.addEventListener('change',ev=>{if(ev.target.id==='rateIn'){const v=parseFloat(ev.target.value);if(v>R0()/5&&v<R0()*5){const sp=getSpend();sp.rate=v;sv('akangSpend',sp)}const y=window.scrollY;screen();window.scrollTo({top:y})}});
 /* ---------- 分享：IG 限動圖、行程連結 ---------- */
 function tripCode(){const o={c:S.city,d:S.date,r:retDate(),w:S.who,a:S.adults,k:S.kids,f:S.from,b:S.budget,ar:S.arr,dp:S.dep,pt:S.port,st:S.stay||null,ai:S.air,i:plan.days.filter(d=>d.p).map(d=>d.p.id)};
   return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
@@ -294,7 +300,7 @@ function dayEatBuy(id){const E=EATBUY[S.city];if(!E)return'';const e=E.eat.filte
   const ch=(arr,ic)=>arr.map(x=>`<a class="ebc" href="${esc(ebHref(x,id))}" target="_blank" rel="noopener">${(k=>k?`<span class="wk ebp" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<b><i class="tg ${ic==='吃'?'te':'tb'}">${ic}</i>${esc(ebName(x,id))}</b>${ebSub(x,id)?`<small>${esc(ebSub(x,id))}</small>`:''}</a>`).join('');
   return `<div class="eb"><h3>這區吃什麼、買什麼</h3><div class="ebl">${ch(e,'吃')}${ch(b,'買')}</div></div>`}
 function cityEatBuy(){const E=EATBUY[S.city];if(!E)return'';const row=(x,ic)=>`<a class="ebr" href="${esc(gmq(x[0]))}" target="_blank" rel="noopener"><span class="ebi">${(k=>k?`<span class="wk" data-wk="${esc(k)}" data-nocap="1"></span>`:'')(wkAuto('E|',x[0],x[2]))}<span class="tg ${ic==='吃'?'te':'tb'}">${ic}</span></span><span><b>${esc(x[0])}</b><small>${esc(x[2]||'')}</small></span><span class="chev">›</span></a>`;
-  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${KR()?'整理自旅遊網站和 Google 地圖評論常被提到的店':'整理自近一年台灣旅遊 YouTuber 最常推薦的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x,'買'):row(x,'買')).join('')}</details><p class="wkc">有好幾間分店的店，會挑離你住的地方或行程最近的那一間；分店和營業時間是 2026/12/2 查的，出發前點進地圖再看一次。清單沒有收任何店家的錢。</p><p class="wkc">照片還在確認中，點進地圖看實景。</p></div>`}
+  return `<div class="card ebcard"><h2 class="sec" style="margin-top:0">${esc(S.city)}必吃・必買</h2><p class="note" style="margin:0 0 10px">${ISJP()?'整理自近一年台灣旅遊 YouTuber 最常推薦的店':'整理自旅遊網站和 Google 地圖評論常被提到的店'}，點了開 Google 地圖。</p>${E.eat.slice(0,8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}${E.eat.length>8?`<details><summary>再看 ${E.eat.length-8} 家必吃</summary>${E.eat.slice(8).map(x=>chainOf(x[0])?chainRows(x,'吃'):row(x,'吃')).join('')}</details>`:''}<details><summary>必買必逛 ${E.buy.length} 處</summary>${E.buy.map(x=>chainOf(x[0])?chainRows(x,'買'):row(x,'買')).join('')}</details><p class="wkc">有好幾間分店的店，會挑離你住的地方或行程最近的那一間；分店和營業時間是 2026/12/2 查的，出發前點進地圖再看一次。清單沒有收任何店家的錢。</p><p class="wkc">照片還在確認中，點進地圖看實景。</p></div>`}
 /* ---------- 臨時出發（14 天內） ---------- */
 /* 2026-12-02 Gemini 用 Google 航班查：桃園出發、12/9 去 12/13 回、直飛、1 位成人來回含稅。住宿是 11/30 在 Booking 查 12/1 入住、2 人 1 房前 15 間熱門住宿每晚中位數 */
 const LM_DATE='2026-12-09',LM_CHECKED='12/2';
@@ -311,7 +317,7 @@ const isShort=()=>S.date&&daysTo()>=0&&daysTo()<=14;
 /* 實查資料只在「桃園出發、日期在 12/9 前後 3 天內」時直接拿來算錢 */
 function lastMin(){const L=LMF()[C().air];if(!L||!(S.from==='TPE'||S.from==='KHH')||!S.date||S.date<TODAY)return null;return Math.abs(dDiff(LM_DATE,S.date))<=3?L:null}
 /* 旺季：日本年底年初、黃金週、盂蘭盆、春節前後 */
-function peakOf(a,b){const P=KR()?[['2027-02-05','2027-02-09','韓國春節連假'],['2027-09-14','2027-09-16','韓國中秋連假'],['07-25','08-10','韓國暑假旺季（飯店最擠、最貴）'],['2027-02-03','2027-02-12','農曆春節前後']]:[['12-27','01-04','日本過年'],['04-29','05-05','日本黃金週'],['08-11','08-16','日本盂蘭盆連假'],['2027-02-03','2027-02-12','農曆春節前後']];
+function peakOf(a,b){const P=C().peak||(KR()?[['2027-02-05','2027-02-09','韓國春節連假'],['2027-09-14','2027-09-16','韓國中秋連假'],['07-25','08-10','韓國暑假旺季（飯店最擠、最貴）'],['2027-02-03','2027-02-12','農曆春節前後']]:[['12-27','01-04','日本過年'],['04-29','05-05','日本黃金週'],['08-11','08-16','日本盂蘭盆連假'],['2027-02-03','2027-02-12','農曆春節前後']]);
   for(const [s,e,n] of P){const full=s.length>5;for(let x=a;x<=b;x=addDays(x,1)){const k=full?x:x.slice(5);if(s<=e?(k>=s&&k<=e):(k>=s||k<=e))return n}}return''}
 function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LMF()[C().air],ret=S.ret||addDays(S.date,S.days-1),pk=peakOf(S.date,ret),exact=lastMin();
   const when=n===0?'今天':n===1?'明天':`${n} 天後`;
@@ -327,5 +333,5 @@ function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LMF()[C().
    <div class="lmrow"><b>臨時出發要先處理</b>
     <p>1. 先訂機票、再訂飯店：便宜的時段最先賣完，飯店選擇比較多。</p>
     <p>2. 樂園門票：迪士尼、環球影城平日通常還買得到，但一定要先上官網確認有票${/東京|名古屋/.test(S.city)?'；吉卜力美術館、吉卜力公園大多提前一個月就賣完，行程已經幫你排到最後備用':''}。</p>
-    ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':KR()?'<p>3. 電子入境卡（e-Arrival Card）抵達前 3 天內填好；膠囊列車先看還有沒有票。</p>':'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>'}
+    ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':KR()?'<p>3. 電子入境卡（e-Arrival Card）抵達前 3 天內填好；膠囊列車先看還有沒有票。</p>':ISJP()?'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>':('<p>3. '+(C().entry?C().entry.t+'，出發前先辦好。':'入境規定出發前先確認。')+'</p>')}
    </div>${where==='step'?'':''}</div>`}

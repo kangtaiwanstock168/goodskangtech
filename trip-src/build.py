@@ -5,7 +5,7 @@
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-PARTS = [('DATA','data'),('EXTRA','extra'),('SCENES','scenes'),('LOGIC','logic'),('LINKS','links'),('CITIES','cities'),('EXTRA2','extra2'),('STICK','stick'),('HANDLERS','handlers'),('IMGDATA','imgdata'),('EXTRA3','extra3'),('EXTRA4','extra4'),('EXTRA5','extra5'),('EXTRA6','extra6'),('EXTRA7','extra7'),('EXTRA8','extra8'),('EXTRA9','extra9'),('EXTRA10','extra10'),('EXTRA11','extra11'),('EXTRA12','extra12'),('EXTRA13','extra13'),('EXTRA14','extra14'),('EXTRA15','extra15'),('EXTRA16','extra16')]
+PARTS = [('DATA','data'),('EXTRA','extra'),('SCENES','scenes'),('LOGIC','logic'),('LINKS','links'),('CITIES','cities'),('EXTRA2','extra2'),('STICK','stick'),('HANDLERS','handlers'),('IMGDATA','imgdata'),('EXTRA3','extra3'),('EXTRA4','extra4'),('EXTRA5','extra5'),('EXTRA6','extra6'),('EXTRA7','extra7'),('EXTRA8','extra8'),('EXTRA9','extra9'),('EXTRA10','extra10'),('EXTRA11','extra11'),('EXTRA12','extra12'),('EXTRA13','extra13'),('EXTRA14','extra14'),('EXTRA15','extra15'),('EXTRA16','extra16'),('EXTRA17','extra17'),('EXTRA18','extra18'),('EXTRA19','extra19'),('EXTRA20','extra20'),('EXTRA21','extra21'),('EXTRA22','extra22'),('EXTRA23','extra23'),('EXTRA24','extra24'),('EXTRA25','extra25'),('EXTRA26','extra26')]
 t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 for key, name in PARTS:
     mark = '%%' + key + '%%'

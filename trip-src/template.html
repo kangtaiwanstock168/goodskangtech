@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>阿康的旅遊 App｜一鍵排好日本、首爾、釜山親子・獨旅行程</title>
-<meta name="description" content="選城市、日期、預算、旅伴，一鍵排好東京、大阪、京都、福岡、沖繩、北海道、名古屋每天的行程：直飛班機、住哪區、怎麼搭車、必吃必買、行前清單和記帳。">
-<meta property="og:title" content="阿康的旅遊 App｜一鍵排好日本、首爾、釜山行程">
-<meta property="og:description" content="東京、大阪、京都、福岡、沖繩、北海道、名古屋。選預算和旅伴，直飛班機、住宿區域、每天怎麼玩一次排好。">
+<title>阿康的旅遊 App｜72 個亞洲城市一鍵排好親子・獨旅行程</title>
+<meta name="description" content="選城市、日期、預算、旅伴，一鍵排好東京、大阪、首爾、曼谷、新加坡、香港等 72 個亞洲城市每天的行程：班機、住哪區、怎麼搭車、必吃必買、行前清單和記帳。">
+<meta property="og:title" content="阿康的旅遊 App｜72 個亞洲城市一鍵排好行程">
+<meta property="og:description" content="東京、大阪、首爾、曼谷、新加坡、香港等 72 個亞洲城市。選預算和旅伴，班機、住宿區域、每天怎麼玩一次排好。">
 <meta property="og:type" content="website"><meta property="og:url" content="https://goodskang.tw/trip/">
 <meta name="theme-color" content="#1E2A4A">
 <link rel="canonical" href="https://goodskang.tw/trip/">
@@ -378,9 +378,10 @@ details p{font-size:14px;color:var(--sub);margin:6px 0 0;line-height:1.8}
 .tkimg .wkcap{display:none}
 .tksh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 48%,rgba(0,0,0,.72) 100%)}
 .tkimg .code{position:absolute;left:10px;top:8px;color:#fff;font-size:15px;letter-spacing:.06em;padding:2px 8px;border:1.5px dashed rgba(255,255,255,.8);border-radius:8px;background:rgba(0,0,0,.25)}
-.tkn{position:absolute;left:12px;right:10px;bottom:8px;color:#fff;display:flex;align-items:baseline;gap:8px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.tkn b{font-size:22px;line-height:1.1}
-.tkn small{font-size:10px;letter-spacing:.1em;opacity:.9}
+.tkn{position:absolute;left:12px;right:10px;bottom:8px;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 8px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tkn b{font-size:22px;line-height:1.1;white-space:nowrap}
+.tkn small{font-size:10px;letter-spacing:.04em;opacity:.9;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tkwarn{position:absolute;right:8px;top:8px;color:#fff;background:#B23C1A;font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 .tkp .tkr{flex:1;padding:9px 12px 11px}
 .hcred{margin:8px 2px 0;font-size:11px;color:var(--sub);line-height:1.6}
 .hcred a{color:inherit}
@@ -470,7 +471,9 @@ button.ct{min-height:44px;display:inline-flex;align-items:center}
 .wkblank.mini{min-height:0;padding:6px 10px;margin-left:0;white-space:normal}
 .wkblank.mini b,.wkblank.mini a{font-size:12.5px;line-height:1.45;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
 /* 城市卡：留白文字避開左上機場代碼標籤與底部城市名，不遮字 */
-.tkimg .wkblank.mini{height:100%;padding:46px 12px 42px;justify-content:center;align-items:flex-start;border:0;border-radius:0}
+.tkimg .wkblank.mini{height:100%;padding:26px 10px 34px;justify-content:center;align-items:center;text-align:center;border:0;border-radius:0;color:#fff;background:linear-gradient(140deg,var(--tc,#38637e) 0%,var(--tc,#38637e) 55%,rgba(0,0,0,.45) 135%)}
+.tkimg .wkblank.mini b{color:#fff;font-size:clamp(22px,7vw,30px);line-height:1.15;font-weight:900;letter-spacing:.06em;text-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap}
+.tkimg .wkblank.mini span{font-size:11px;opacity:.85;letter-spacing:.08em}
 /* 住宿小卡／必去小卡：窄寬度完整換行，不截斷 */
 .st .sth.has .wkblank.mini{min-height:64px;height:100%;padding:8px 4px;justify-content:center;align-items:center;text-align:center;border:0;border-radius:0}
 .stc .wk .wkblank.mini{min-height:96px;height:100%;padding:8px 10px;justify-content:center;border:0;border-radius:0}
@@ -506,7 +509,8 @@ if(!S.ret||S.ret<=S.date)S.ret=addDays(S.date,(S.days||5)-1);
 S.days=dDiff(S.date,S.ret)+1;
 const WD='日一二三四五六';const wd=x=>WD[new Date(x+'T00:00:00Z').getUTCDay()];
 function KR(){try{return !!C().kr}catch(e){return false}}
-const isPeak=x=>{const m=x.slice(5);if(KR())return (x>='2027-02-05'&&x<='2027-02-09')||(x>='2027-09-14'&&x<='2027-09-16')||(m>='07-25'&&m<='08-10');return m>='12-28'||m<='01-03'||(m>='04-29'&&m<='05-05')||(m>='08-11'&&m<='08-16')};
+const ISKR=KR;function CTRY0(){try{return C().country||(KR()?'韓國':'日本')}catch(e){return '日本'}}
+const isPeak=x=>{const m=x.slice(5);try{if(C().peak)return C().peak.some(([s,e])=>{const k=s.length>5?x:m;return s<=e?(k>=s&&k<=e):(k>=s||k<=e)})}catch(e){}if(KR())return (x>='2027-02-05'&&x<='2027-02-09')||(x>='2027-09-14'&&x<='2027-09-16')||(m>='07-25'&&m<='08-10');return m>='12-28'||m<='01-03'||(m>='04-29'&&m<='05-05')||(m>='08-11'&&m<='08-16')};
 let calM=TODAY.slice(0,7),pickEnd=false,calMsg='';
 const MAXD=10;
 let step=0,plan=null,wentOut=false,returned=false,fromShare=false;
@@ -583,6 +587,16 @@ const POSTCARD=`<svg viewBox="0 0 600 300" role="img" aria-label="東京：富�
 %%EXTRA14%%
 %%EXTRA15%%
 %%EXTRA16%%
+%%EXTRA17%%
+%%EXTRA18%%
+%%EXTRA19%%
+%%EXTRA20%%
+%%EXTRA21%%
+%%EXTRA22%%
+%%EXTRA23%%
+%%EXTRA24%%
+%%EXTRA25%%
+%%EXTRA26%%
 %%SCENES%%
 %%LOGIC%%
 
@@ -608,14 +622,15 @@ function calendar(){
       const cls=[x===S.date?'s':'',x===S.ret?'e':'',S.ret&&x>S.date&&x<S.ret?'in':'',isPeak(x)?'pk':'',[0,6].includes(new Date(x+'T00:00:00Z').getUTCDay())?'we':''].join(' ');
       cells+=past?`<span class="c past">${dd}</span>`:`<button type="button" class="c ${cls}" data-cal="${x}" aria-label="${x}">${dd}</button>`}
     return `<div class="mon"><h4>${yy} 年 ${mm+1} 月</h4><div class="wk">${[...WD].map(w=>`<i>${w}</i>`).join('')}</div><div class="grid">${cells}</div></div>`};
-  return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>${KR()?'韓國春節、中秋、暑假旺季':'日本連假'}（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
+  return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>${CTRY0()==='日本'?'日本連假':CTRY0()==='韓國'?'韓國春節、中秋、暑假旺季':CTRY0()+'旺季'}（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
 }
 /* ---------- 景點照片：留白佔位（R2-04：不再載入外部圖庫照片；真實照片確認後才補，只用 Google 地圖或 Klook 來源） ---------- */
-function wkMapsQ(k){try{const v=(typeof WKI!=='undefined'&&WKI[k])||'';const t=v?String(v).replace(/^[a-z]:/,'').replace(/\*$/,''):String(k||'').split('|').slice(1).join(' ').replace(/\*$/,'');return t||S.city||''}catch(e){return ''}}
+function wkMapsQ(k){try{const parts=String(k||'').split('|');/* 住宿 key 是「城市|stayId*」：地圖 query 用區域名＋城市名，不要用代號（如 ueno） */if(parts.length===2&&/\*$/.test(parts[1])){const st=((CT[parts[0]]||{}).stays||[]).find(x=>x.id===parts[1].replace(/\*$/,''));if(st)return st.name.replace(/（[^）]*）/g,'')+' '+parts[0]}const v=(typeof WKI!=='undefined'&&WKI[k])||'';const t=v?String(v).replace(/^[a-z]:/,'').replace(/\*$/,''):parts.slice(1).join(' ').replace(/\*$/,'');return t||S.city||''}catch(e){return ''}}
+function hasFlSchedule(){try{const f=(typeof FL!=='undefined')&&FL[C().air];if(!f)return false;const ks=S.from?[S.from]:Object.keys(f);return ks.some(k=>f[k]&&((f[k].o||[]).length||(f[k].b||[]).length))}catch(e){return false}}
 function wkBlank(el){const q=wkMapsQ(el.dataset.wk||'');const mini=el.closest('.tkimg,.stc,.ebi')||el.classList.contains('ebp')||el.classList.contains('sth');
   const link=q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">開啟 Google 地圖看實景 ↗</a>`:'';
   /* 城市卡本身是選城市的按鈕，裡面不放地圖連結（巢狀互動＋會被代碼標籤遮字），只留留白說明 */
-  if(el.closest('.tkimg'))return `<div class="wkblank mini"><b>📍 真實照片確認中</b></div>`;
+  if(el.closest('.tkimg')){const cn=String(el.dataset.wk||'').split('|')[1]||'';return `<div class="wkblank mini"><b>${esc(cn)}</b><span>真實照片確認中</span></div>`}
   /* 住宿小卡只有約 90px 寬，長句一定溢出：縮短文字，窄寬下換行也不截斷 */
   if(el.classList.contains('sth'))return `<div class="wkblank mini"><b>📍 照片確認中</b>${q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">看實景 ↗</a>`:''}</div>`;
   return mini?`<div class="wkblank mini"><b>📍 真實照片確認中</b>${link}</div>`:`<div class="wkblank"><b>📍 真實照片確認中</b><span>這裡還沒有確認過的實景照片，先看 Google 地圖實景。</span>${link}</div>`}
@@ -630,13 +645,12 @@ function screen(){
   let h='';
   if(step===0){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
-    h=`<h1>這次想飛去哪？</h1><p class="hint">日本 8 個熱門城市＋韓國首爾、釜山都能排，點一張車票開始。</p>
-    <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
-    <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>`<button type="button" class="tk tkp" data-city="${n}" style="--tc:${CITY_COLOR[n]}" aria-label="選${n}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span><span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>機票 NT$${(CT[n].from.TPE.lcc||CT[n].from.TPE.fsc).toLocaleString()} 起</em></span></button>`).join('')}</div>
+    h=`<h1>這次想飛去哪？</h1><p class="hint">日本、韓國、泰國、越南、新加坡、馬來西亞、菲律賓、印尼、柬埔寨、寮國、緬甸、尼泊爾、印度、馬爾地夫、斯里蘭卡、蒙古、哈薩克、阿聯、土耳其、關島、帛琉、香港、中國共 72 個城市都能排，點一張車票開始。</p>
+    <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small><small>桃園來回每人 NT$${(CT['東京'].from.TPE.lcc||CT['東京'].from.TPE.fsc).toLocaleString()} 起</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
+    <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>{const f=CT[n].from.TPE,nd=f.x||/^台灣無|沒有直飛/.test(f.note||''),wn=['暹粒','金邊','仰光'].includes(n);return `<button type="button" class="tk tkp" data-city="${n}" style="--tc:${CITY_COLOR[n]}" aria-label="選${n}${wn?'（外交部警示，出發前先查）':''}${nd?'（需轉機）':''}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span>${wn?'<span class="tkwarn">⚠ 警示</span>':''}<span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>桃園來回每人 NT$${(f.lcc||f.fsc).toLocaleString()} 起${nd?'・需轉機':''}${wn?'・⚠ 警示先看':''}</em></span></button>`}).join('')}</div>
     ${lmHome()}
     ${exampleCard()}${wallCard()}
-    <div class="soonT">即將開航</div>
-    <div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`;
+    ${soon.length?`<div class="soonT">即將開航</div><div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`:''}`;
   }else if(step===1){
     const seg=(attr,cur,arr)=>`<div class="pick">${arr.map(([v,l,sub])=>`<button type="button" class="opt sm" data-${attr}="${v}" aria-pressed="${v===cur}"><span>${l}${sub?`<small>${sub}</small>`:''}</span></button>`).join('')}</div>`;
     h=`<h1>從哪裡飛、玩幾天？</h1><p class="hint">出發機場決定能搭哪些直飛；日期點去程、再點回程。</p>
@@ -645,7 +659,7 @@ function screen(){
     <div class="dbox"><button type="button" class="dfield ${!pickEnd?'on':''}" data-pick="start"><small>去程</small><b>${md(S.date)}（${wd(S.date)}）</b></button><button type="button" class="dfield ${pickEnd?'on':''}" data-pick="end"><small>回程</small><b>${S.ret?`${md(S.ret)}（${wd(S.ret)}）`:'選回程'}</b></button></div>
     <p class="note" style="margin:8px 0 0">${pickEnd?'再點一下回程那天':'先點去程，再點回程'}${S.ret?`・<b style="color:var(--ink)">${S.days} 天 ${S.days-1} 夜</b>`:''}${calMsg?`・<span style="color:var(--redtx)">${calMsg}</span>`:''}</p>
     ${calendar()}
-    <p class="note" style="margin-top:12px">班機時間不用現在選：排好行程後，會先幫你帶入同一家航空的去回程直飛，想換再點。</p>`;
+    <p class="note" style="margin-top:12px">${hasFlSchedule()?'班機時間不用現在選：排好行程後，會先幫你帶入同一家航空的去回程直飛，想換再點。':'這個城市還沒有查好的直飛班表：排好行程後先選大概時段（早上／下午／晚上到），訂票時再對實際班機。'}</p>`;
     go.hidden=false;gb.textContent='下一步';
   }else if(step===2){
     const W={solo:['solo','一個人，想去哪就去哪'],friends:['pair','朋友、家人，沒有小孩'],family:['fam','自動排午睡和休息時間']};
@@ -705,7 +719,7 @@ const slot0=(t,title,body,tip,rest,dk)=>{const ai=aiShown?'':(aiShown=true,`<p c
     if(S.dep==='night')return head('take','回家・白天還能玩半天',depWord()+'的飛機，白天別浪費')+`<div class="slots">`+
       slot('上午','退房、行李寄放櫃台','大多飯店退房後可以免費寄放行李。','')+
       (plan.depW?wishKeep(plan.depW).map((m,k)=>slot(['10:00','11:30','13:00'][k]||'接著',m[0],m[1],k?'':'這是你勾的必去，排在今天白天。')).join(''):plan.fam?slot('10:00',S.port==='hnd'?'品川水族館（往羽田順路）':'晴空街道或錦糸町',S.port==='hnd'?'品川站附近有室內水族館，玩完搭京急到羽田很順。':'買伴手禮、玩具，室內好逛，小孩也有地方放電。',''):slot('10:00','東京車站一番街','限定伴手禮、拉麵街都在站內，買完直接搭車去機場。',''))+
-      slot('12:00','午餐＋最後採買',`吃最後一頓${KR()?'韓國':'日本'}料理，藥妝、零食在這時候補齊。`,'')+
+      slot('12:00','午餐＋最後採買',`吃最後一頓${CTRY0()}料理，伴手禮、零食在這時候補齊。`,'')+
       slot(leaveAt(),`回飯店拿行李去機場${S.fb?`（${S.fb[5]} ${S.fb[1]} 起飛）`:''}`,early+'。','')+`</div>`;
     return head('take','回家',depWord()+'的飛機，上午在飯店附近就好')+`<div class="slots">`+
       slot('上午','退房、行李寄放櫃台','藥妝和伴手禮集中在飯店附近買完。','')+
@@ -715,7 +729,7 @@ const slot0=(t,title,body,tip,rest,dk)=>{const ai=aiShown?'':(aiShown=true,`<p c
   const base=dayBase(i),R=ROUTE[p.id]||{};
   const dayISO=addDays(S.date,i),dow=new Date(dayISO+'T00:00:00Z').getUTCDay();
   const KRH=['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-09','2027-12-25'];
-  const JPH=KR()?KRH:['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23'];
+  const JPH=(C().hol||(KR()?KRH:['2027-01-01','2027-01-11','2027-02-11','2027-02-23','2027-03-21','2027-03-22','2027-04-29','2027-05-03','2027-05-04','2027-05-05','2027-07-19','2027-08-11','2027-09-20','2027-09-23','2027-10-11','2027-11-03','2027-11-23']));
   const hol=x=>JPH.includes(x),md2=dayISO.slice(5);
   const closed=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1)))||md2>='12-29'||md2==='01-01';
   const clMon=(dow===1&&!hol(dayISO))||(dow===2&&hol(addDays(dayISO,-1))),clWed=dow===3&&!hol(dayISO);const clTue=(dow===2&&!hol(dayISO))||(dow===3&&hol(addDays(dayISO,-1))),clDate=CLDATE(p,dayISO);
@@ -757,7 +771,7 @@ function recWhy(){const id=recStay(),r=STAYS.find(x=>x.id===id);if(!r)return'';
 function stayCard(){
   const cur=baseOf(),rec=recStay(),L=qlinks(),meds=STAYS.map(x=>stayP(x).med),lo=Math.min(...meds),PL=stayP(STAYS[0]).lab;
   const tags=x=>[x.id===rec?'推薦':'',stayP(x).med===lo?'最便宜':'',...x.fit.split('、').slice(0,2)].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
-  return `<div class="card stay"><h2 class="sec">住哪裡？</h2><p class="note" style="margin:0 0 6px">${recWhy()}</p>${splitNote()}<p class="note" style="margin:0 0 12px">建議是把你每天要去的景點、從各區出發要搭多久都算過，再加上房價和機場進出排出來的。每區寫了適合誰，選了之後每天的「怎麼去」會跟著換。上面的預估是照「${TIER[plan.est.tier]}」用每晚 <b>NT$ ${Math.round(plan.est.roomP).toLocaleString()}</b>${plan.est.rooms>1?`×${plan.est.rooms} 間`:''}算的。下面每一區標的也是「${TIER[plan.est.tier]}」的價位（省錢＝那一區便宜的一級、舒服＝中間價、享受＝高級飯店），<b>新台幣</b>、${PL}，Booking 實查 2027/1 平日；週末、櫻花季、連假會貴 3～5 成。<a class="mini" href="${esc(L.hotel)}" target="_blank" rel="noopener">看${esc(L.area)}這幾晚的房價 ›</a></p>
+  return `<div class="card stay" id="stayTop"><h2 class="sec">住哪裡？</h2><p class="note" style="margin:0 0 6px">${recWhy()}</p>${splitNote()}<p class="note" style="margin:0 0 12px">建議是把你每天要去的景點、從各區出發要搭多久都算過，再加上房價和機場進出排出來的。每區寫了適合誰，選了之後每天的「怎麼去」會跟著換。上面的預估是照「${TIER[plan.est.tier]}」用每晚 <b>NT$ ${Math.round(plan.est.roomP).toLocaleString()}</b>${plan.est.rooms>1?`×${plan.est.rooms} 間`:''}算的。下面每一區標的也是「${TIER[plan.est.tier]}」的價位（省錢＝那一區便宜的一級、舒服＝中間價、享受＝高級飯店），<b>新台幣</b>、${PL}，Booking 實查 2027/1 平日；週末、旺季、連假會貴 3～5 成。<a class="mini" href="${esc(L.hotel)}" target="_blank" rel="noopener">看${esc(L.area)}這幾晚的房價 ›</a></p>
   <div class="stays">${STAYS.map(x=>`<button type="button" class="opt st" data-stay="${x.id}" aria-pressed="${x.id===cur}"><span class="wk sth" data-wk="${esc(S.city+'|'+x.id+'*')}" data-nocap="1"></span><b>${x.name.replace('（迪士尼周邊）','').replace('東京車站・銀座','東京站')}</b><span class="pm">NT$${stayTierP(x).toLocaleString()}/晚</span>${(m=>m?`<span class="pm">每天單程約 ${m.avg} 分</span>`:'')(stayMins(x.id))}<span class="tg2">${tags(x).map(g=>`<i class="${g==='推薦'?'r':''}">${g}</i>`).join('')}</span></button>`).join('')}</div>
   ${(x=>`<div class="stayd"><div class="wk" data-wk="${esc(S.city+'|'+x.id+'*')}"></div><b>${x.name}</b><span class="pr">${x.price}</span>${(p=>`<p class="price">${p.lab}，一晚大約 <b>NT$ ${p.lo.toLocaleString()}～${p.hi.toLocaleString()}</b>・中間價 NT$ ${p.med.toLocaleString()}</p>`)(stayP(x))}<p>✔ ${x.good}</p><p class="bad">✕ ${x.bad}</p><p class="fit">適合：${x.fit}</p></div>`)(STAYS.find(x=>x.id===cur))}</div>`;
 }
@@ -771,7 +785,7 @@ function trafficCard(){
   return `<div class="card traffic"><h2 class="sec">交通怎麼走？</h2>
   <div class="tr"><b>落地進市區</b><p>${esc(inT)}${S.fo?`（你的去程降落${APN[ap]||ap}）`:''}。${isTYO()&&airIn()?'':`先到${esc(st.name.replace(/（.*）/,''))}放行李。`}${etaTxt()}</p></div>
   <div class="tr"><b>每天出門</b><p>從${esc(BASES[base]||st.name)}出發，${rows.map(r=>`<button type="button" class="lnk" data-day="${r.i}">Day ${r.i+1} ${esc(r.d.p.area.split('（')[0])}${r.m!=null?` ${C().mode==='driving'?'開車':'搭車'}約 ${r.m} 分`:''}</button>`).join('、')}。${splitOn()?'熊本那幾天是從熊本市區出發的時間。':''}每天的搭法寫在行程裡的「怎麼去」。</p></div>
-  ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用${plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''}。不開車的話，市區以外的景點改報當地一日巴士團比較實際（Klook、KKday 搜「${S.city} 一日遊」）。${/刷/.test(ic)?esc(ic)+'。':''}</p><a class="maplink" href="${KAFF('https://www.klook.com/zh-TW/car-rentals/','c')}" target="_blank" rel="noopener sponsored" data-kaff="c">到 Klook 比價租車（聯盟連結）›</a></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}${KR()?'實體卡在機場和市區的便利商店買（卡片本身要錢），用韓元現金儲值；iPhone 也可以用 Tmoney App 把卡加進 Apple 錢包，網友實測可以用 Mastercard、美國運通、銀聯卡儲值，Visa 還不行，一次最少 ₩10,000。地鐵 10 公里內刷卡一趟 ₩1,600。找路：Google 地圖在韓國查得到地鐵和公車，但走路和開車的導航不能用，建議另外裝 Naver Map（有中文介面）。':'Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。'+(plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':'')}</p></div>`}
+  ${c.mode==='driving'?`<div class="tr"><b>租車</b><p>這裡景點分散，行程照租車排，每天的時間都是開車時間。${c.carNote||('台灣人租車要帶「台灣駕照正本＋日文譯本」（監理站申請），國際駕照在日本不能用'+(plan.fam?'；日本規定 6 歲以下要坐兒童安全座椅，訂車時一起加訂':''))}。不開車的話，市區以外的景點改報當地一日巴士團比較實際（Klook、KKday 搜「${S.city} 一日遊」）。${/刷/.test(ic)?esc(ic)+'。':''}</p><a class="maplink" href="${KAFF('https://www.klook.com/zh-TW/car-rentals/','c')}" target="_blank" rel="noopener sponsored" data-kaff="c">到 Klook 比價租車（聯盟連結）›</a></div>`:`<div class="tr"><b>車票</b><p>${/刷/.test(ic)?esc(ic)+'。':`市區搭車用 ${esc(ic)} 刷卡進站就好。`}${c.transitNote||(KR()?'實體卡在機場和市區的便利商店買（卡片本身要錢），用韓元現金儲值；iPhone 也可以用 Tmoney App 把卡加進 Apple 錢包，網友實測可以用 Mastercard、美國運通、銀聯卡儲值，Visa 還不行，一次最少 ₩10,000。地鐵 10 公里內刷卡一趟 ₩1,600。找路：Google 地圖在韓國查得到地鐵和公車，但走路和開車的導航不能用，建議另外裝 Naver Map（有中文介面）。':'Suica、PASMO、ICOCA 可以直接加進 iPhone 的 Apple 錢包，不用排隊買實體卡。'+(plan.fam?'JR 和地鐵：1～5 歲小孩一個大人最多帶兩個免費，上小學起買兒童票（約半價）。':''))}</p></div>`}
   <div class="tr"><b>回程去機場</b><p>${esc(outT)}${S.fb?`（${esc(S.fb[5])} ${S.fb[1]} 起飛）`:''}。</p></div></div>`;
 }
 function tmap(){
@@ -823,7 +837,7 @@ function result(){
       <div class="airs" role="group" aria-label="機票選擇">${[['lcc','廉航','行李、餐點、選位另外加購'],['fsc','傳統航空','含託運行李和餐']].map(([v,l,sub])=>e.F[v]?`<button type="button" class="opt" data-air="${v}" aria-pressed="${!e.mix&&e.air===v}">${l}<b>${money(e.mix?(e.mix.rt[v]||e.F[v]):e.air===v?e.seatP:e.F[v])}</b><small>每人來回・${sub}</small></button>`:`<div class="opt" style="opacity:.5;cursor:default">${l}<b>沒有</b><small>${e.F.name}沒有${l}直飛${S.city}</small></div>`).join('')}</div>${e.mix?`<p class="note" data-mix="1" style="margin:8px 0 0"><b>你選的是兩家航空混搭，每人 ${money(e.seatP)}</b>：${esc(e.mix.txt)}</p>`:''}
       <div class="why"><b>機票為什麼是這個價？</b><ul>
         <li>這是<b>每人來回</b>的價格，2027/1 平日在 Google 航班實查：${esc(e.F.note)}</li>
-        <li>${S.city==='首爾'?'首爾 1 月是滑雪旺季，廉航來回約 9,000 起、傳統航空約 1 萬到 1 萬 5；廉航的託運行李要另外買。':KR()?'釜山比日本近，廉航平日來回常在 6,000～9,000 之間，但託運行李要另外買；傳統航空含行李約 1 萬 1～1 萬 3。':'大家常說的「日本來回 1 萬 5 上下」，就是傳統航空平日的行情；廉航便宜幾千塊，但託運行李要另外買。'}</li>
+        <li>${S.city==='首爾'?'首爾 1 月是滑雪旺季，廉航來回約 9,000 起、傳統航空約 1 萬到 1 萬 5；廉航的託運行李要另外買。':KR()?'釜山比日本近，廉航平日來回常在 6,000～9,000 之間，但託運行李要另外買；傳統航空含行李約 1 萬 1～1 萬 3。':CTRY0()==='日本'?'大家常說的「日本來回 1 萬 5 上下」，就是傳統航空平日的行情；廉航便宜幾千塊，但託運行李要另外買。':'廉航便宜幾千塊，但託運行李、餐點、選位要另外買；帶小孩和行李多的人，傳統航空含行李常常差不多。'}</li>
         <li>會比這裡貴的情況：寒暑假、過年、連假、週五去週日回${e.mix?'':'，或是去回程分開買兩張單程票'}。</li>
         ${(pk=>pk?`<li><b style="color:var(--redtx)">你的日期碰到「${pk}」</b>，實際票價通常比這裡的平日行情高，訂票前先按上面「看今天票價」確認。</li>`:'')(peakOf(S.date,addDays(S.date,S.days-1)))}
         ${e.mix?`<li>你選的去程和回程是不同航空，要分開買兩張單程票，所以沒有用上面的來回價，改照兩張單程票估：每人 ${money(e.seatP)}，共 ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。單程價是用來回行情推估的，訂票前先看實際票價。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></li>`:S.fo?`<li>你選的${esc(S.fo[5])}是${S.fo[6]?'廉航':'傳統航空'}，${e.seatBy?`用上面查到的${esc(e.seatBy)}來回價 ${money(e.seatP)} 算`:`所以用${e.air==='lcc'?'廉航':'傳統航空'}的來回價算`}，共 ${e.seats} 個座位${e.laps?'（0～2 歲抱在腿上另計）':''}。<button type="button" class="mini lnk" data-jump="flc">換班機 ›</button></li>`:''}

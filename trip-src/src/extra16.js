@@ -25,3 +25,7 @@ const kidOfU=u=>(String(u).match(/activity\/(\d+)/)||[])[1];
 /* (10) 預算三檔分項 */
 function tierBreak(t){try{const E=(window.__TE||{})[t];if(!E)return'';const m=v=>'NT$'+Math.round(v).toLocaleString();
  return `<small class="tbk">機票 ${m(E.f)}＋住宿 ${m(E.h)}＋吃喝交通 ${m(E.l)}${E.x?`＋門票 ${m(E.x)}`:''}＝${m(E.tot)}${E.p>1?`；${E.p} 人平均每人約 ${m(E.tot/E.p)}`:''}</small>`}catch(e){return''}}
+/* Klook 雙12卡（2026-12-11 搬入 src，修正未證實21:00時段；12/13後自動下架） */
+function klook1212Card(){try{if(TODAY>'2026-12-13')return '';const u=KAFF('https://www.klook.com/zh-TW/tetris/promo/tw_doubleday/?aid=146273','l');return `<div class="card promo" id="klook1212Card"><span class="pk">Klook 雙12</span><h2 class="sec" style="margin:6px 0 2px">12/11–12/13 限時搶購</h2><p class="note" style="margin:0">每天 11:00、12:00、20:00、22:00 在 Klook APP 釋出限量折扣，先把想去的行程加進購物車，時間到馬上結帳。數量有限，以 Klook 活動頁為準。</p><a class="opt sm2 pgo" href="${u}" target="_blank" rel="noopener sponsored" data-kaff="l">到 Klook 雙12活動頁 ›</a><p class="note" style="margin:8px 0 0">Klook 是聯盟連結，從這裡買阿康會拿到分潤，價格一樣。</p></div>`}catch(e){return ''}}
+/* promo 已由 extra15 的 flightCard wrap 加過，這裡只加 Klook 雙12卡，不再重複加 promo */
+{const _fc=flightCard;flightCard=function(){const h=_fc.apply(this,arguments);try{return klook1212Card()+h}catch(e){return h}}}

@@ -29,6 +29,7 @@ async function plan(dom,city,who){const d=dom.window.document;const c=s=>{const 
  ok(!d.querySelector('#wBody').hidden,'流程：一定要去那步景點清單沒有展開');
  const w=d.querySelector('#wishTop [data-wish]:not([data-wish=""]):not([aria-disabled="true"])');if(w){c(w);await tick();ok(/已選 1 個/.test(T(d.querySelector('#goBtn'))),'流程：勾了景點下一步按鈕沒顯示已選幾個')}
  c('#goBtn');await tick();ok(!!d.querySelectorAll('[data-budget]')[1],'流程：一定要去下一步沒有到預算步');
+ c(d.querySelectorAll('[data-budget]')[1]);await tick();ok(!!d.querySelector('[data-act="poster"]'),'Threads 海報：分享區沒有海報圖按鈕');ok(/Threads 海報/.test(T(d.querySelector('[data-act="poster"]'))),'Threads 海報：按鈕文字不對');
  dom.window.close()}
 for(const city of CITIES)for(const who of ['family','solo']){const tag=`${city}/${who}`;
  const dom=mk();try{const {d,c}=await plan(dom,city,who);

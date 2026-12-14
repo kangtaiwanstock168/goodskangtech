@@ -7532,6 +7532,7 @@ function shareCard(){
   <div class="shareBig"><a class="lineBtn" href="https://line.me/R/share?text=${encodeURIComponent(shareText('line'))}" target="_blank" rel="noopener">傳給家人（LINE）</a><button type="button" class="copyBtn" data-act="copylink"><span id="linkLbl">複製連結</span></button></div>
   <p class="shareNote">對方打開連結會看到同一份行程（城市、日期、人數、預算、每天景點），不用登入。<b>清單勾選、記帳、筆記和飯店欄位只存在這台手機，換手機會消失，不會跟著連結走。</b></p>
   <button type="button" class="storyBtn" data-act="story" style="margin-top:12px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+approxMoney(S.budget-e.total):'超過 '+approxMoney(e.total-S.budget)}</small></span><span class="chev">›</span></button>
+  <button type="button" class="storyBtn" data-act="poster" style="margin-top:8px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>做成 Threads 海報圖</b><small>${S.city} ${S.days} 天・日期、人數、預算約數、一定要去的景點都在一張圖</small></span><span class="chev">›</span></button>
   <textarea id="hotelIn" class="note-in" rows="3" maxlength="200" placeholder="飯店名稱、日文地址、電話（每項一行，會印在離線小卡上，給海關和計程車司機看）" style="width:100%;margin-top:10px;resize:vertical">${esc(getHotel())}</textarea>
   <button type="button" class="storyBtn" data-act="offimg" style="margin-top:8px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>存一張離線小卡圖</b><small>每天去哪、住哪一區、緊急電話，沒網路也看得到</small></span><span class="chev">›</span></button>
   <div class="grid3" style="margin-top:8px"><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
@@ -7560,6 +7561,49 @@ function storyImage(){
   x.globalAlpha=.85;x.font=F(700,38);x.fillText('你也排一個 → IG 搜尋 @goodskang',80,H-150);x.globalAlpha=.55;x.font=F(500,32);x.fillText('機票房價為 2027/1 實查行情估算，實際以訂購時為準',80,H-90);x.globalAlpha=1;
   return cv;
 }
+
+/* Threads 行程海報（2026-12-14 阿康雙軌）：1080×1350，城市/日期/人數/預算約數/一定要去/連結 QR。
+   QR 是固定連結 https://goodskang.tw/trip/ 的 25×25 矩陣（本地 segno 產生、error M），畫的時候留 4 格 quiet zone，不靠外部服務。 */
+const TRIP_QR=['1111111010100010101111111','1000001011001000101000001','1011101010010100001011101','1011101001101100101011101','1011101011111000101011101','1000001001101010101000001','1111111010101010101111111','0000000000111111100000000','1001111111100010110010111','0001110111010001000111110','0001101110100101100101001','1001010101000010100101111','0011001000111011101100001','1111110101101011100010010','1111011011000011010011111','1001110011110001110101101','1010101101001100111110110','0000000011101010100010110','1111111011111100101010001','1000001011001111100010000','1011101010100011111110000','1011101011010001011000011','1011101001110111010011111','1000001001111001001110111','1111111011101000111001001'];
+function posterImage(){
+  const W=1080,H=1350,M=72,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');const e=plan.est,col=CITY_COLOR[S.city]||'#1E2A4A';
+  const F=(w,s)=>`${w} ${s}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;
+  const fit=(t,maxW,w,size)=>{let s=size;x.font=F(w,s);while(s>24&&x.measureText(t).width>maxW){s-=4;x.font=F(w,s)}return s};
+  x.fillStyle=col;x.fillRect(0,0,W,H);
+  x.globalAlpha=.08;x.strokeStyle='#fff';x.lineWidth=3;for(let yy=0;yy<H+60;yy+=60)for(let xx=-60;xx<W+120;xx+=120){const ox=(yy/60)%2?60:0;for(const r of [56,38,20]){x.beginPath();x.arc(xx+ox,yy,r,Math.PI,2*Math.PI);x.stroke()}}x.globalAlpha=1;
+  x.fillStyle=/^#[AB]/.test(col)?'#F7D26A':'#D7263D';x.beginPath();x.arc(W-150,170,96,0,Math.PI*2);x.fill();
+  x.fillStyle='#fff';x.font=F(700,36);x.fillText('阿康的旅遊 App・行程海報',M,92);
+  fit(S.city,W-M*2-180,900,132);x.fillText(S.city,M,228);
+  x.font=F(800,44);x.globalAlpha=.78;x.fillText(`${C().roma}・${S.days} 天 ${S.days-1} 夜`,M+4,292);x.globalAlpha=1;
+  const who=S.who==='solo'?'1 個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
+  const ret=retDate(),fmt=d=>`${d.slice(0,4)}/${+d.slice(5,7)}/${+d.slice(8,10)}`;
+  x.fillStyle='#fff';x.beginPath();x.roundRect(M,332,W-M*2,292,36);x.fill();
+  const rows=[['日期',`${fmt(S.date)} – ${fmt(ret)}（${S.days} 天 ${S.days-1} 夜）`],['人數',`${who}・${COST.from[S.from||'TPE'].name}出發`],['預算',`${approxWan(e.total)}（行情估算）`]];
+  rows.forEach(([k,v],i)=>{const y=412+i*88;x.fillStyle='#646B80';x.font=F(700,36);x.fillText(k,M+44,y);x.fillStyle='#141A2B';fit(v,W-M*2-190,800,46);x.fillText(v,M+170,y)});
+  x.fillStyle='#fff';x.font=F(900,48);x.fillText('這趟一定要去',M,690);
+  const mustNames=(S.must||[]).map(k=>{const w=(WISH[S.city]||[]).find(v=>v[0]===k);return w?w[1]:k});
+  const items=mustNames.length?mustNames.slice(0,5):plan.days.filter(d=>d.p).slice(0,4).map(d=>d.p.name);
+  if(!mustNames.length){x.font=F(700,34);x.globalAlpha=.8;x.fillText('還沒勾一定要去，先照系統推薦排：',M,756);x.globalAlpha=1}
+  let y=mustNames.length?752:788,lines=0;
+  for(const name of items){
+    if(lines>=6)break;
+    x.font=F(700,42);const ls=wrapText(x,'✓ '+name,W-M*2-24).slice(0,2);
+    for(const l of ls){if(lines>=6)break;x.fillText(l,M+8,y);y+=52;lines++}
+  }
+  if(mustNames.length>5){x.font=F(700,36);x.globalAlpha=.85;x.fillText(`等 ${mustNames.length} 個景點`,M+8,Math.min(y,1046));x.globalAlpha=1;y+=52}
+  if(y<940){x.font=F(900,40);x.fillText('每天去哪',M,y+28);x.font=F(700,34);x.globalAlpha=.92;
+    const dayTxt=plan.days.map((d,i)=>d.p?String(d.p.area).split('（')[0]:d.kind==='free'?'自由安排':i===0?'抵達':'回家').join(' → ');
+    wrapText(x,dayTxt,W-M*2-16).slice(0,2).forEach((l,i)=>{if(y+80+i*48<1076)x.fillText(l,M+8,y+80+i*48)});x.globalAlpha=1}
+  const qy=1084,qs=196,mod=qs/(25+8);
+  x.fillStyle='#fff';x.beginPath();x.roundRect(M,qy,qs,qs,20);x.fill();
+  x.fillStyle='#141A2B';TRIP_QR.forEach((row,r)=>{[...row].forEach((c,ci)=>{if(c==='1')x.fillRect(M+(ci+4)*mod,qy+(r+4)*mod,Math.ceil(mod),Math.ceil(mod))})});
+  x.fillStyle='#fff';x.font=F(900,46);x.fillText('掃我，排你的行程',M+qs+40,qy+66);
+  fit('goodskang.tw/trip',W-M*2-qs-40,800,52);x.fillText('goodskang.tw/trip',M+qs+40,qy+136);
+  x.font=F(700,34);x.globalAlpha=.85;x.fillText('@goodskang・阿康的旅遊 App',M+qs+40,qy+188);x.globalAlpha=1;
+  x.font=F(500,28);x.globalAlpha=.7;x.fillText('預算為行情估算，機票房價以訂購時為準',M,H-34);x.globalAlpha=1;
+  return cv;
+}
+
 async function shareStory(cv0,name0,hint0){
   const cv=cv0||storyImage(),name=name0||`阿康旅遊_${S.city}_${S.days}天.png`;
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
@@ -7572,6 +7616,7 @@ async function shareStory(cv0,name0,hint0){
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b)return;
   if(b.dataset.act==='story'){shareStory()}
+  if(b.dataset.act==='poster'){shareStory(posterImage(),`阿康旅遊_${S.city}_${S.days}天_Threads海報.png`,'手機：長按圖片 → 儲存，再到 Threads 發文選這張；也可以直接分享給朋友')}
   if(b.dataset.act==='offimg'){shareStory(offlineImage(),`阿康旅遊_${S.city}_離線小卡.png`,'手機：長按圖片 → 儲存到相簿，沒有網路也能看；設成鎖定畫面更快')}
   if(b.dataset.act==='storyclose'||ev.target.classList.contains('storyov')){document.querySelectorAll('.storyov').forEach(x=>x.remove())}
   if(b.dataset.act==='copylink'){const ok=()=>{const l=$('#linkLbl');if(l)l.textContent='已複製 ✓'};try{navigator.clipboard.writeText(tripLink('copy')).then(ok,()=>{})}catch(e){}}

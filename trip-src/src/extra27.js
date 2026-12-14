@@ -32,7 +32,7 @@ function css(){
   if(document.getElementById('modeCss'))return;
   var st=document.createElement('style');st.id='modeCss';
   st.textContent=[
-  '#modeBar{position:sticky;top:0;z-index:45;max-width:560px;margin:10px auto 0;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,26,43,.12);width:calc(100% - 32px)}',
+  '#modeBar{position:relative;z-index:45;max-width:560px;margin:10px auto 0;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,26,43,.12);width:calc(100% - 32px)}',
   '#modeBar .modeBtns{display:flex;gap:6px}',
   '#modeBar button{flex:1;min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--sub);font:inherit;font-size:16px;font-weight:700;cursor:pointer}',
   '#modeBar button[aria-pressed=true]{background:var(--ai);color:#fff}',

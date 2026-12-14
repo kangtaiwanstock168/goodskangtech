@@ -1,4 +1,4 @@
-// 2.0 第二批測試（2026/12/8）：①6–12 歲加「6–11 歲／12 歲」：12 歲迪士尼學生票（12～17 歲）、環球成人票，總價跟著變；3 歲／4–5 歲選擇器要留
+// 2.0 第二批測試（2026/12/8）：①6–12 歲加「6–11 歲／12 歲」：12 歲迪士尼學生票（12～17 歲）、環球成人票，總價跟著變；年齡細分移到結果頁（2026-12-14）
 // ②(8) 星宇×雄獅機票快訊：9 場（R2-05，2026-12-09：買一送一 5 場＋NT$2,888 一口價 4 場）、兩種機制分開、已結束要標、條件、日曆提醒、連結固定雄獅活動頁 ③(9) 首頁範例（AI 建議＋免責、不准阿康實測、熊貓已歸還）與心得牆（空狀態、投稿只複製不公開）
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const raw=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8');const src=raw.replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
@@ -8,7 +8,7 @@ const LION='https://event.liontravel.com/zh-tw/starlux-airlines/activity';
 function mk(opt={}){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/?v=q',beforeParse(w){w.matchMedia=q=>({matches:false,media:q,addEventListener(){},removeEventListener(){}});if(opt.now){const t=opt.now;w.Date.now=()=>t}if(opt.store)for(const [k,v] of Object.entries(opt.store))w.localStorage.setItem(k,v)}});dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};return dom}
 async function plan(dom,city,kid1,k12,wish){const d=dom.window.document;const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click();return !!e};
  c(`[data-city="${city}"]`);await tick();for(let k=0;k<4&&!d.querySelector('[data-cal="2027-01-18"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-18"]');c('[data-cal="2027-01-22"]');c('[data-from="TPE"]');c('#goBtn');await tick();
- c('[data-who="family"]');c('[data-kid="0"][data-age="baby"]');c(`[data-kid="1"][data-age="${kid1}"]`);const sel={k12:!!d.querySelector('[data-kid12="1"]'),k45:!!d.querySelector('[data-kid45="1"]')};if(k12)c(`[data-kid12="1"][data-v="${k12}"]`);c('#goBtn2');await tick();c(d.querySelectorAll('[data-budget]')[1]);await tick();
+ c('[data-who="family"]');c('[data-kid="0"][data-age="baby"]');c(`[data-kid="1"][data-age="${kid1}"]`);const wizSel={k12:!!d.querySelector('[data-kid12="1"]'),k45:!!d.querySelector('[data-kid45="1"]')};c('#goBtn2');await tick();c(d.querySelectorAll('[data-budget]')[1]);await tick();const sel={k12:!!d.querySelector('[data-kid12="1"]'),k45:!!d.querySelector('[data-kid45="1"]'),wiz:wizSel};if(k12){c(`[data-kid12="1"][data-v="${k12}"]`);await tick()}
  if(wish){c('[data-wfold="1"]');c('[data-wmore]');c(`[data-wish="${wish}"]`);await tick()}return {d,c,sel}}
 const tpe=(y,m,dd,h,mi)=>Date.UTC(y,m-1,dd,h-8,mi);
 (async()=>{
@@ -19,14 +19,14 @@ for(const [city,wish,kind] of [['東京','', 'disney'],['大阪','usj','usj']]){
   res[k]={total:E('plan.est.total'),kid:row?row[2][1]:null,adult:row?row[1]:null,txt:T(d.querySelector('#passCard')),rt,sel,y12:(rt.match(/12～17 歲 ¥([\d,]+)/)||[])[1],yA:(rt.match(/12 歲以上 ¥([\d,]+)/)||[])[1],yK:(rt.match(/4～11 歲 ¥([\d,]+)/)||[])[1],tw:v=>v};
   res[k].tw12=res[k].y12?E(`feeAdultTW('¥${res[k].y12}')`):null;res[k].twA=res[k].yA?E(`feeAdultTW('¥${res[k].yA}')`):null;res[k].twK=E(`feeAdultTW('¥${res[k].yK}')`);dom.window.close()}
  const a=res[0],b=res[6],c=res[12];const tag=city;
- ok(a.sel.k12&&!a.sel.k45,`${tag} 選 6–12 歲時應該出現「6–11 歲／12 歲」，不出現 3／4–5 歲`);
+ ok(a.sel.k12&&!a.sel.k45&&!a.sel.wiz.k12&&!a.sel.wiz.k45,`${tag} 6–11 歲／12 歲細分應該在結果頁門票區，精靈只問一層`);
  ok(a.kid&&a.kid[0]==='big'&&a.kid[1]===a.twK,`${tag} 沒選時 6–12 歲應該照 4～11 歲兒童票 NT$${a.twK}（現在 ${a.kid&&a.kid[1]}）`);
  ok(b.kid[1]===b.twK&&b.total===a.total,`${tag} 選 6–11 歲應該跟沒選一樣是兒童票`);
  if(kind==='disney'){ok(!!c.y12,'東京 迪士尼票價文字找不到 12～17 歲');ok(c.kid[1]===c.tw12,`東京 12 歲應該照迪士尼學生票（12～17 歲）NT$${c.tw12}，現在 ${c.kid[1]}`);ok(c.kid[1]!==c.adult,'東京 12 歲不該照 18 歲以上全票');
   ok(/12 歲學生票（12～17 歲）¥/.test(c.txt),'東京 12 歲說明應該寫「12 歲學生票（12～17 歲）」')}
  else{ok(!!c.yA,'大阪 環球票價文字找不到 12 歲以上');ok(c.kid[1]===c.twA&&c.kid[1]===c.adult,`大阪 12 歲應該照環球成人票 NT$${c.twA}，現在 ${c.kid[1]}`);ok(/12 歲要買成人票 ¥/.test(c.txt),'大阪 12 歲說明應該寫「12 歲要買成人票」')}
  ok(c.total-a.total===c.kid[1]-a.kid[1],`${tag} 選 12 歲後總價應該剛好多 ${c.kid[1]-a.kid[1]}（現在多 ${c.total-a.total}）`);ok(c.total>a.total,`${tag} 選 12 歲總價應該變高`)}
-{const dom=mk();const {sel}=await plan(dom,'東京','small',0,'');ok(sel.k45&&!sel.k12,'東京 3–5 歲應該還是出現 3 歲／4–5 歲選擇器（阿康決定要留）');dom.window.close()}
+{const dom=mk();const {sel}=await plan(dom,'東京','small',0,'');ok(sel.k45&&!sel.k12&&!sel.wiz.k45,'東京 3 歲／4–5 歲細分應該在結果頁門票區，精靈只問一層');dom.window.close()}
 // ===== ② 機票快訊 =====
 const SES=[['12/1','熊本','2888'],['12/2','雪梨','bogo'],['12/3','香港','2888'],['12/4','曼谷','bogo'],['12/7','東京','bogo'],['12/8','宮古島','2888'],['12/9','釜山','bogo'],['12/10','吉隆坡','2888'],['12/11','洛杉磯','bogo']];
 for(const [lab,now,want] of [['12/8 02:00',tpe(2026,12,8,2,0),['end','end','end','end','end','today','soon','soon','soon']],['12/8 11:00',tpe(2026,12,8,11,0),['end','end','end','end','end','live','soon','soon','soon']],['12/10 09:00',tpe(2026,12,10,9,0),['end','end','end','end','end','end','end','today','soon']],['12/11 23:00',tpe(2026,12,11,23,0),['end','end','end','end','end','end','end','end','live']]]){

@@ -482,6 +482,17 @@ button.ct{min-height:44px;display:inline-flex;align-items:center}
 .wform label{display:block;margin:8px 0;font-weight:700;font-size:14px}.wform input,.wform select,.wform textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:16px}
 .wform .w2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.werr{color:var(--redtx);font-weight:700}
 .tbk{display:block;margin-top:4px;font-size:13px;color:var(--sub);line-height:1.6}
+/* 2026-12-14 易用性：選城搜尋/分類、分享傳家人優先、預算約數 */
+.cityTools{margin:18px 0 4px}.cityTools input{width:100%;box-sizing:border-box;min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:17px;padding:0 16px}
+.cityChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cityChips button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
+.cityChips button[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:#fff}
+.hotT{margin:20px 0 0;font-size:20px}.cityNone{padding:22px;text-align:center;color:var(--sub)}
+.missLine{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);color:var(--redtx);font-weight:700;line-height:1.6}
+.shareBig{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shareBig a,.shareBig button{min-height:64px;border:0;border-radius:16px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.shareBig .lineBtn{background:#06C755;color:#fff}.shareBig .copyBtn{background:var(--ai);color:#fff}
+.shareNote{margin:10px 0 0;line-height:1.7;color:var(--sub)}
+.goInline{display:none}
+.screen{padding-bottom:96px}
 </style>
 <script>try{var __t=localStorage.getItem('akangTheme');if(__t==='light'||__t==='dark')document.documentElement.dataset.theme=__t}catch(e){}</script>
 </head>
@@ -625,6 +636,8 @@ let POOL={
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'NT$ '+Math.round(n).toLocaleString('zh-TW');
+const approxWan=v=>'約 NT$'+((Math.round(v/1000)/10).toFixed(1).replace('.0',''))+' 萬';
+const approxMoney=v=>'約 NT$ '+(Math.round(v/1000)*1000).toLocaleString('zh-TW');
 const iso=d=>d.toISOString().slice(0,10);
 const TODAY0=()=>iso(new Date(Date.now()-new Date().getTimezoneOffset()*6e4));
 const nextM10=()=>{const d=new Date(TODAY0()+'T00:00:00Z');d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+1);d.setUTCDate(10);return iso(d)};
@@ -6821,7 +6834,7 @@ function css(){
   if(document.getElementById('modeCss'))return;
   var st=document.createElement('style');st.id='modeCss';
   st.textContent=[
-  '#modeBar{position:sticky;top:0;z-index:45;max-width:560px;margin:10px auto 0;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,26,43,.12);width:calc(100% - 32px)}',
+  '#modeBar{position:relative;z-index:45;max-width:560px;margin:10px auto 0;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px rgba(20,26,43,.12);width:calc(100% - 32px)}',
   '#modeBar .modeBtns{display:flex;gap:6px}',
   '#modeBar button{flex:1;min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--sub);font:inherit;font-size:16px;font-weight:700;cursor:pointer}',
   '#modeBar button[aria-pressed=true]{background:var(--ai);color:#fff}',
@@ -7001,7 +7014,7 @@ function hasFlSchedule(){try{const f=(typeof FL!=='undefined')&&FL[C().air];if(!
 function wkBlank(el){const q=wkMapsQ(el.dataset.wk||'');const mini=el.closest('.tkimg,.stc,.ebi')||el.classList.contains('ebp')||el.classList.contains('sth');
   const link=q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">開啟 Google 地圖看實景 ↗</a>`:'';
   /* 城市卡本身是選城市的按鈕，裡面不放地圖連結（巢狀互動＋會被代碼標籤遮字），只留留白說明 */
-  if(el.closest('.tkimg')){const cn=String(el.dataset.wk||'').split('|')[1]||'';return `<div class="wkblank mini"><b>${esc(cn)}</b><span>真實照片確認中</span></div>`}
+  if(el.closest('.tkimg')){const cn=String(el.dataset.wk||'').split('|')[1]||'';return `<div class="wkblank mini"><b>${esc(cn)}</b></div>`}
   /* 住宿小卡只有約 90px 寬，長句一定溢出：縮短文字，窄寬下換行也不截斷 */
   if(el.classList.contains('sth'))return `<div class="wkblank mini"><b>📍 照片確認中</b>${q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">看實景 ↗</a>`:''}</div>`;
   return mini?`<div class="wkblank mini"><b>📍 真實照片確認中</b>${link}</div>`:`<div class="wkblank"><b>📍 真實照片確認中</b><span>這裡還沒有確認過的實景照片，先看 Google 地圖實景。</span>${link}</div>`}
@@ -7055,6 +7068,11 @@ function wkFill(){
 }
 function wkLoad(){wkFill()}
 try{new MutationObserver(()=>{clearTimeout(window.__wkT);window.__wkT=setTimeout(()=>{try{wkLoad()}catch(e){}},30)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
+/* 2026-12-14 易用性：熱門 6 城置頂，其餘搜尋＋國家分類，不用硬滑 72 城 */
+const HOT_CITIES=['東京','大阪','京都','福岡','沖繩','首爾'];
+function cityGroup(n){const c=(CT[n]&&CT[n].country)||(CT[n]&&CT[n].kr?'韓國':'日本');return ['日本','韓國','泰國','越南'].includes(c)?c:(c==='中國'||c==='香港')?'中國':'其他'}
+function cityCard(n){const f=CT[n].from.TPE,nd=f.x||/^台灣無|沒有直飛/.test(f.note||''),wn=['暹粒','金邊','仰光'].includes(n);return `<button type="button" class="tk tkp" data-city="${n}" data-group="${cityGroup(n)}" data-q="${esc((n+' '+(CT[n].roma||'')+' '+cityGroup(n)+' '+(CT[n].tag||'')).toLowerCase())}" style="--tc:${CITY_COLOR[n]||'#38637e'}" aria-label="選${n}${wn?'（外交部警示，出發前先查）':''}${nd?'（需轉機）':''}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span>${wn?'<span class="tkwarn">⚠ 警示</span>':''}<span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>桃園來回每人 NT$${(f.lcc||f.fsc).toLocaleString()} 起${nd?'・需轉機':''}${wn?'・⚠ 警示先看':''}</em></span></button>`}
+globalThis.cityFilter=function(q,btn){try{const inp=document.getElementById('cityQ');const query=(q!=null?q:(inp?inp.value:'')).trim().toLowerCase();let g='全部';document.querySelectorAll('.cityChips button').forEach(b=>{if(btn&&b===btn)b.setAttribute('aria-pressed','true');else if(btn)b.setAttribute('aria-pressed','false');if(b.getAttribute('aria-pressed')==='true')g=b.dataset.g});let shown=0;document.querySelectorAll('#cityGrid .tk').forEach(el=>{const ok=(g==='全部'||el.dataset.group===g)&&(!query||el.dataset.q.includes(query));el.style.display=ok?'':'none';if(ok)shown++});const none=document.getElementById('cityNone');if(none)none.hidden=shown>0;const cnt=document.getElementById('cityCount');if(cnt)cnt.textContent=shown+' 個城市'}catch(e){}};
 function screen(){
   useCity();
   const app=$('#app');app.classList.toggle('wide',step===4);
@@ -7065,7 +7083,13 @@ function screen(){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
     h=`<h1>這次想飛去哪？</h1><p class="hint">日本、韓國、泰國、越南、新加坡、馬來西亞、菲律賓、印尼、柬埔寨、寮國、緬甸、尼泊爾、印度、馬爾地夫、斯里蘭卡、蒙古、哈薩克、阿聯、土耳其、關島、帛琉、香港、中國共 72 個城市都能排，點一張車票開始。</p>
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small><small>桃園來回每人 NT$${(CT['東京'].from.TPE.lcc||CT['東京'].from.TPE.fsc).toLocaleString()} 起</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
-    <div class="tix">${CITY_ORDER.filter(n=>n!=='東京').map(n=>{const f=CT[n].from.TPE,nd=f.x||/^台灣無|沒有直飛/.test(f.note||''),wn=['暹粒','金邊','仰光'].includes(n);return `<button type="button" class="tk tkp" data-city="${n}" style="--tc:${CITY_COLOR[n]}" aria-label="選${n}${wn?'（外交部警示，出發前先查）':''}${nd?'（需轉機）':''}"><span class="tkimg"><span class="wk" data-wk="H|${n}"></span><span class="tksh"></span><span class="code">${CT[n].code}</span>${wn?'<span class="tkwarn">⚠ 警示</span>':''}<span class="tkn"><b>${n}</b><small>${CT[n].roma}</small></span></span><span class="tkr"><small>${CT[n].tag}</small><em>桃園來回每人 NT$${(f.lcc||f.fsc).toLocaleString()} 起${nd?'・需轉機':''}${wn?'・⚠ 警示先看':''}</em></span></button>`}).join('')}</div>
+    <h2 class="hotT">🔥 熱門先看這 6 個</h2>
+    <div class="tix">${HOT_CITIES.filter(n=>n!=='東京'&&CT[n]).map(cityCard).join('')}</div>
+    <div class="cityTools"><h2 class="hotT" style="margin-top:0">找其他城市</h2><p class="hint" style="margin:4px 0 10px">共 ${CITY_ORDER.length} 個城市，搜尋或選地區，不用一直滑。</p>
+    <input id="cityQ" type="search" placeholder="搜尋城市，例如：釜山、曼谷、北海道" aria-label="搜尋城市" oninput="cityFilter(this.value,null)">
+    <div class="cityChips" role="group" aria-label="依地區篩選">${['全部','日本','韓國','泰國','越南','中國','其他'].map((g,i)=>`<button type="button" data-g="${g}" aria-pressed="${i===0}" onclick="cityFilter(null,this)">${g}</button>`).join('')}<span class="note" id="cityCount" style="align-self:center">${CITY_ORDER.filter(n=>!HOT_CITIES.includes(n)).length} 個城市</span></div></div>
+    <div class="tix" id="cityGrid">${CITY_ORDER.filter(n=>!HOT_CITIES.includes(n)).map(cityCard).join('')}</div>
+    <div class="cityNone" id="cityNone" hidden>找不到這個城市，換個關鍵字或選「全部」看看。</div>
     ${lmHome()}
     ${exampleCard()}${wallCard()}
     ${soon.length?`<div class="soonT">即將開航</div><div class="stamps">${soon.map(n=>`<div class="stamp"><span class="code">${ROMA[n]||''}</span><b>${esc(n)}</b></div>`).join('')}</div>`:''}`;
@@ -7085,9 +7109,9 @@ function screen(){
     <div class="list">${WHO.map(([v,l])=>`<button type="button" class="opt" data-who="${v}" aria-pressed="${v===S.who}"><span class="row"><span class="ico">${ic(W[v][0])}</span><span>${esc(l)}<small>${W[v][1]}</small></span></span><span class="chev">›</span></button>`).join('')}</div>
     <div id="cntBox"></div>${S.who!=='solo'?`<div class="cnt">大人<div class="stp"><button type="button" data-a="-1" aria-label="大人減一">−</button><b>${S.adults}</b><button type="button" data-a="1" aria-label="大人加一">＋</button></div></div>`:''}
     ${S.who==='family'?`<div class="cnt">小孩<div class="stp"><button type="button" data-k="-1" aria-label="小孩減一">−</button><b>${S.kids.length}</b><button type="button" data-k="1" aria-label="小孩加一">＋</button></div></div>
-      <div class="ages">${S.kids.map((a,i)=>`<div class="age"><span>第 ${i+1} 個</span><div class="seg">${AGES.map(([v,l])=>`<button type="button" data-kid="${i}" data-age="${v}" aria-pressed="${a===v}">${l}</button>`).join('')}</div>${a==='small'?(k45=>`<div class="age45"><span>3 歲還是 4–5 歲？</span><div class="seg">${[[3,'3 歲'],[4,'4–5 歲']].map(([v,l])=>`<button type="button" data-kid45="${i}" data-v="${v}" aria-pressed="${k45===v}">${l}</button>`).join('')}</div><small>迪士尼、環球影城 3 歲免費、4 歲起要買兒童票${k45==null?'；沒選先照 4–5 歲算':''}</small></div>`)((S.kidAge||[])[i]):a==='big'?(k12=>`<div class="age45"><span>6–11 歲還是 12 歲？</span><div class="seg">${[[6,'6–11 歲'],[12,'12 歲']].map(([v,l])=>`<button type="button" data-kid12="${i}" data-v="${v}" aria-pressed="${k12===v}">${l}</button>`).join('')}</div><small>12 歲：迪士尼要買學生票（12～17 歲）、環球影城要買成人票${k12==null?'；沒選先照 6–11 歲算':''}</small></div>`)((S.kidAge||[])[i]):''}</div>`).join('')}</div>`:''}
+      <div class="ages">${S.kids.map((a,i)=>`<div class="age"><span>第 ${i+1} 個</span><div class="seg">${AGES.map(([v,l])=>`<button type="button" data-kid="${i}" data-age="${v}" aria-pressed="${a===v}">${l}</button>`).join('')}</div>}</div>`).join('')}</div><p class="note" style="margin:10px 0 0">門票先照年齡段保守估：3–5 歲照 4–5 歲兒童票算（剛好 3 歲實際可能免費）、6–12 歲照 6–11 歲算（滿 12 歲實際可能高一級），結果頁門票明細會標明。</p>`:''}
     <button type="button" class="goInline" id="goBtn2"><span>下一步：抓預算</span></button>`;
-    go.hidden=true;gb.textContent='下一步';
+    go.hidden=false;gb.textContent='下一步：抓預算';
   }else if(step===3){
     const ppl=S.who==='solo'?'1 個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
     const R=v=>Math.ceil(v/5000)*5000,opts=['save','std','lux'].map(t=>{const e=estimate(t);return [t,tierFinal(t,R(e.total))]});
@@ -7257,7 +7281,7 @@ function result(){
   const ret=addDays(S.date,S.days-1);
   const _hd=`${fromShare?`<div class="sharedbar">這是朋友分享給你的 <b>${esc(S.city)} ${S.days} 天</b>行程。想用自己的日期、人數重排？<br><button type="button" data-go="1">改成我的條件</button></div>`:back?'<p class="note" style="margin:0 0 12px">這是你上次排好的行程，日期和人數都還在。</p>':''}
   <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[who,2],[`預算 ${fmtWan(S.budget)} 萬`,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}<button type="button" class="redo" data-go="0">↻ 重新排</button></div>
-  <button type="button" class="card quick" data-jump="passCard"><span>預估總花費 <b>${money(e.total)}</b>${plan.short?`<em class="up">超過預算 ${money(plan.short)}</em>`:`<em>預算內</em>`}</span><span class="chev">看明細 ›</span></button>
+  <button type="button" class="card quick" data-jump="passCard"><span>預估總花費 <b>${approxWan(e.total)}</b>${plan.short?`<em class="up">超過預算 ${approxMoney(plan.short)}</em>`:`<em>預算內・行情估算</em>`}</span><span class="chev">看明細 ›</span></button>
   ${secNav()}`;
   const _sb=styleBar(),_td=`<div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(dayAreaOf(i)):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
   <div class="card day">${dayBody(plan.cur)}${voiceExtra(plan.cur)}</div>`;
@@ -7268,8 +7292,8 @@ function result(){
     <div class="facts"><div>去程<b>${md(S.date)}（${wd(S.date)}）</b>${S.fo?`<small class="fl1">${esc(flLine(S.fo))}</small>`:''}</div><div>回程<b>${md(ret)}（${wd(ret)}）</b>${S.fb?`<small class="fl1">${esc(flLine(S.fb))}</small>`:''}</div><div>天數<b>${S.days} 天 ${S.days-1} 夜</b></div><div>旅客<b>${who}</b></div></div>
     <div class="money0 notch">
       <span class="tier">${esc(TIER[e.tier])}</span>
-      <div class="total">${money(e.total)}</div>
-      <div class="under">${plan.short?`超過預算 ${money(plan.short)}`:`預算內，還剩 ${money(S.budget-e.total)}`}</div>${lowerWhy()}
+      <div class="total">${approxWan(e.total)}</div>
+      <div class="under">行情估算，不是即時報價・${plan.short?`超過預算 ${approxMoney(plan.short)}`:`預算內，還剩 ${approxMoney(S.budget-e.total)}`}</div>${(e.tix&&e.tix.miss&&e.tix.miss.length)?`<p class="missLine">⚠ 門票未計入：${[...new Set(e.tix.miss.map(m=>esc(m[0])))].join('、')}，要自己另外抓。</p>`:''}${S.who==='family'&&S.kids.some(a=>a==='small'||a==='big')?`<div class="ageFine" style="margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:12px"><b>小孩門票年齡細分</b><p class="note" style="margin:4px 0 8px">精靈只問年齡段；剛好 3 歲或滿 12 歲在這裡選，總價會重算。</p>${S.kids.map((a,i)=>a==='small'?`<div class="age45"><span>第 ${i+1} 個（3–5 歲）</span><div class="seg">${[[3,'3 歲'],[4,'4–5 歲']].map(([v,l])=>`<button type="button" data-kid45="${i}" data-v="${v}" aria-pressed="${(S.kidAge||[])[i]===v}">${l}</button>`).join('')}</div></div>`:a==='big'?`<div class="age45"><span>第 ${i+1} 個（6–12 歲）</span><div class="seg">${[[6,'6–11 歲'],[12,'12 歲']].map(([v,l])=>`<button type="button" data-kid12="${i}" data-v="${v}" aria-pressed="${(S.kidAge||[])[i]===v}">${l}</button>`).join('')}</div></div>`:'').join('')}</div>`:''}${lowerWhy()}
       <div class="stack" role="img" aria-label="預算分配">${[e.flight,e.hotel,e.local,e.tixT||0].map((v,i)=>v?`<i style="width:${pc(v)};background:${CL[i]||'#C9A227'}"></i>`:'').join('')}<span class="mark" style="left:calc(${pc(S.budget)} - 1px)"></span></div>
       <div class="legend">
         <div><span><span class="dot" style="background:${CL[0]}"></span>機票${e.realF?'（你查到的）':''}</span><span>${money(e.flight)}</span></div>
@@ -7494,11 +7518,13 @@ function tripLink(src){const u={line:'line',copy:'copy',instagram:'instagram'}[s
 function readShared(){try{const m=(location.hash||'').match(/[#&]t=([\w-]+)/);if(!m)return null;let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||!CT[o.c]||!o.d||!o.r)return null;return o}catch(e){return null}}
 function shareCard(){
   const e=plan.est;
-  return `<div class="card share" id="shareCard"><h2 class="sec">分享這趟行程</h2><p class="note" style="margin:0 0 12px">做成限動圖丟 IG，或把連結傳給一起去的人，對方打開會看到同一份行程；清單和記帳不會跟著連結走。</p>
-  <button type="button" class="storyBtn" data-act="story"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+money(S.budget-e.total):'超過 '+money(e.total-S.budget)}</small></span><span class="chev">›</span></button>
+  return `<div class="card share" id="shareCard"><h2 class="sec">分享這趟行程</h2>
+  <div class="shareBig"><a class="lineBtn" href="https://line.me/R/share?text=${encodeURIComponent(shareText('line'))}" target="_blank" rel="noopener">傳給家人（LINE）</a><button type="button" class="copyBtn" data-act="copylink"><span id="linkLbl">複製連結</span></button></div>
+  <p class="shareNote">對方打開連結會看到同一份行程（城市、日期、人數、預算、每天景點），不用登入。<b>清單勾選、記帳、筆記和飯店欄位只存在這台手機，換手機會消失，不會跟著連結走。</b></p>
+  <button type="button" class="storyBtn" data-act="story" style="margin-top:12px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+approxMoney(S.budget-e.total):'超過 '+approxMoney(e.total-S.budget)}</small></span><span class="chev">›</span></button>
   <textarea id="hotelIn" class="note-in" rows="3" maxlength="200" placeholder="飯店名稱、日文地址、電話（每項一行，會印在離線小卡上，給海關和計程車司機看）" style="width:100%;margin-top:10px;resize:vertical">${esc(getHotel())}</textarea>
   <button type="button" class="storyBtn" data-act="offimg" style="margin-top:8px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>存一張離線小卡圖</b><small>每天去哪、住哪一區、緊急電話，沒網路也看得到</small></span><span class="chev">›</span></button>
-  <div class="grid3" style="margin-top:8px"><a class="opt sm2" href="https://line.me/R/share?text=${encodeURIComponent(shareText('line'))}" target="_blank" rel="noopener">傳到 LINE</a><button type="button" class="opt sm2" data-act="copylink"><span id="linkLbl">複製連結</span></button><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
+  <div class="grid3" style="margin-top:8px"><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
   <p class="note" style="margin:10px 0 0">這台手機也會自動記住，下次打開直接回到這裡。</p></div>`;
 }
 function wrapText(ctx,t,max){const out=[];let line='';for(const ch of t){if(ctx.measureText(line+ch).width>max){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
@@ -7659,8 +7685,8 @@ document.addEventListener('click',ev=>{
     save();screen();const t=$('#cntBox');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
   else if(d.a)S.adults=Math.min(10,Math.max(1,S.adults+ +d.a))
   else if(d.k){if(+d.k>0&&S.kids.length<6)S.kids.push('small');if(+d.k<0&&S.kids.length>1)S.kids.pop();if(S.kidAge)S.kidAge.length=Math.min(S.kidAge.length,S.kids.length)}
-  else if(d.kid45!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid45]=+d.v}
-  else if(d.kid12!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid12]=+d.v}
+  else if(d.kid45!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid45]=+d.v;if(step===4){save();REKEEP();STAY();return}}
+  else if(d.kid12!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid12]=+d.v;if(step===4){save();REKEEP();STAY();return}}
   else if(d.age){S.kids[+d.kid]=d.age;S.kidAge=S.kidAge||[];if(d.age!=='small')S.kidAge[+d.kid]=null}
   else if(d.quick){const n=+d.quick;S.date=addDays(TODAY,n);if(n===1)S.days=5;S.ret=addDays(S.date,S.days-1);pickEnd=false;calMsg='';S.fo=null;S.fb=null}
   else if(d.cal){const x=d.cal;calMsg='';

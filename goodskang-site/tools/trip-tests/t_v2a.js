@@ -2,7 +2,7 @@
 // (1) 淺色 #F8FAFC、莫蘭迪藍 #38637e、珊瑚橘 #e04f28，原生 CSS、不用 Tailwind CDN；(2) 寬版 1152px、跳轉列黏在上方、手機置底操作列；
 // (3) 每日分頁防禦性 CSS；(6) 動作連結至少 44px；(7) Klook 優惠碼＋分潤揭露（R2-03 起改常駐顯示，不收合；揭露不可刪）、一鍵複製、退稅折疊、FAQ；
 // (11) 預設日期＝下個月 10～14 號；(16) 深色模式手動切換（跟系統→淺色→深色）；
-// 阿康決定：迪士尼 Klook NT$1,816 起要留、3 歲／4–5 歲選擇器要留、不准出現「阿康實測」；Klook 連結都要帶 aid=146273。
+// 阿康決定：迪士尼 Klook NT$1,816 起要留、3 歲／4–5 歲選擇器移到結果頁門票區（2026-12-14 易用性：精靈只問一層）、不准出現「阿康實測」；Klook 連結都要帶 aid=146273。
 const {JSDOM}=require('jsdom');const fs=require('fs');
 const raw=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8');const src=raw.replace('function wkFill()','window.__E=c=>eval(c);function wkFill()');
 const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山').split(',');
@@ -43,7 +43,7 @@ for(const city of CITIES)for(const [who,small] of [['family',1],['solo',0]]){con
  // FAQ
  const fq=d.querySelector('#faqCard');ok(fq&&fq.querySelectorAll('details.fold').length===5,`${tag} (7) 常見問題應該是 5 題折疊`);
  // 迪士尼 Klook 價、3–5 歲選擇器（阿康決定）
- if(city==='東京'&&who==='family'){ok(dom.__k45,'東京/family 3 歲／4–5 歲選擇器不見了（阿康決定要留）');
+ if(city==='東京'&&who==='family'){ok(!dom.__k45&&!!d.querySelector('[data-kid45]'),'東京/family 3 歲／4–5 歲選擇器應該在結果頁門票區、精靈不問第二層');
   let dis='';for(let i=0;i<days;i++){const tb=d.querySelectorAll('.tabs [data-day]')[i];if(tb){tb.click();await tick()}const t=T(d.querySelector('.card.day'));if(/Klook 賣 NT\$1,816 起/.test(t))dis=t}
   ok(!!dis,'東京/family 迪士尼 Klook NT$1,816 起不見了（阿康決定要留）')}
  // 一鍵複製（模擬剪貼簿）

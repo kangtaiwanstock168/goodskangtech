@@ -195,11 +195,13 @@ function tripLink(src){const u={line:'line',copy:'copy',instagram:'instagram'}[s
 function readShared(){try{const m=(location.hash||'').match(/[#&]t=([\w-]+)/);if(!m)return null;let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||!CT[o.c]||!o.d||!o.r)return null;return o}catch(e){return null}}
 function shareCard(){
   const e=plan.est;
-  return `<div class="card share" id="shareCard"><h2 class="sec">分享這趟行程</h2><p class="note" style="margin:0 0 12px">做成限動圖丟 IG，或把連結傳給一起去的人，對方打開會看到同一份行程；清單和記帳不會跟著連結走。</p>
-  <button type="button" class="storyBtn" data-act="story"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+money(S.budget-e.total):'超過 '+money(e.total-S.budget)}</small></span><span class="chev">›</span></button>
+  return `<div class="card share" id="shareCard"><h2 class="sec">分享這趟行程</h2>
+  <div class="shareBig"><a class="lineBtn" href="https://line.me/R/share?text=${encodeURIComponent(shareText('line'))}" target="_blank" rel="noopener">傳給家人（LINE）</a><button type="button" class="copyBtn" data-act="copylink"><span id="linkLbl">複製連結</span></button></div>
+  <p class="shareNote">對方打開連結會看到同一份行程（城市、日期、人數、預算、每天景點），不用登入。<b>清單勾選、記帳、筆記和飯店欄位只存在這台手機，換手機會消失，不會跟著連結走。</b></p>
+  <button type="button" class="storyBtn" data-act="story" style="margin-top:12px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="10" r="3.2"/><path d="M8 17h8"/></svg></span><span><b>做成 IG 限動圖</b><small>${S.city} ${S.days} 天・預算 ${S.budget/10000} 萬・${e.total<=S.budget?'還剩 '+approxMoney(S.budget-e.total):'超過 '+approxMoney(e.total-S.budget)}</small></span><span class="chev">›</span></button>
   <textarea id="hotelIn" class="note-in" rows="3" maxlength="200" placeholder="飯店名稱、日文地址、電話（每項一行，會印在離線小卡上，給海關和計程車司機看）" style="width:100%;margin-top:10px;resize:vertical">${esc(getHotel())}</textarea>
   <button type="button" class="storyBtn" data-act="offimg" style="margin-top:8px"><span class="sbx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>存一張離線小卡圖</b><small>每天去哪、住哪一區、緊急電話，沒網路也看得到</small></span><span class="chev">›</span></button>
-  <div class="grid3" style="margin-top:8px"><a class="opt sm2" href="https://line.me/R/share?text=${encodeURIComponent(shareText('line'))}" target="_blank" rel="noopener">傳到 LINE</a><button type="button" class="opt sm2" data-act="copylink"><span id="linkLbl">複製連結</span></button><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
+  <div class="grid3" style="margin-top:8px"><button type="button" class="opt sm2" data-act="copy"><span id="copyLbl">複製文字</span></button></div>
   <p class="note" style="margin:10px 0 0">這台手機也會自動記住，下次打開直接回到這裡。</p></div>`;
 }
 function wrapText(ctx,t,max){const out=[];let line='';for(const ch of t){if(ctx.measureText(line+ch).width>max){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}

@@ -6,7 +6,7 @@ let n=0;const fails=[];const tick=()=>new Promise(r=>setTimeout(r,0));const norm
 (async()=>{
 for(const city of CITIES)for(const who of ['solo','family'])for(const pace of ['easy','tight']){
  const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click()};
- c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector('[data-cal="2027-01-13"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-13"]');c('[data-cal="2027-01-17"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');
+ c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector('[data-cal="2027-01-13"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-13"]');c('[data-cal="2027-01-17"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');c('#goBtn');
  c(d.querySelectorAll('[data-budget]')[1]);const E=dom.window.__E;E(`S.pace='${pace}';GEN()`);await tick();
  c('[data-wmore]');const W=JSON.parse(E('JSON.stringify(WISH[S.city])'));const keys=W.map(w=>w[0]);
  const sets=pace==='easy'?[...keys.map(k=>[k]),keys.slice(0,3),keys.slice(-3),keys.slice(0,5)]:[keys.slice(0,4),keys.slice(-4),keys.slice(2,7),keys.slice(0,6)];

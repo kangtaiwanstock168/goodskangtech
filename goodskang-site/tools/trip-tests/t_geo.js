@@ -4,7 +4,7 @@ const src=fs.readFileSync(process.env.TRIP_HTML||'index.html','utf8').replace('f
 const CITIES=(process.env.CITIES||'東京,大阪,京都,福岡,熊本,沖繩,北海道,名古屋,首爾,釜山').split(',');let n=0,fails=[];
 for(const city of CITIES)for(const who of ['solo','family']){
  const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;const c=s=>{const e=d.querySelector(s);if(e)e.click()};
- c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector('[data-cal="2027-01-13"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-13"]');c('[data-cal="2027-01-18"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');d.querySelectorAll('[data-budget]')[1].click();
+ c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector('[data-cal="2027-01-13"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-13"]');c('[data-cal="2027-01-18"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');c('#goBtn');d.querySelectorAll('[data-budget]')[1].click();
  const E=dom.window.__E;c('[data-wmore]');const keys=[...d.querySelectorAll('[data-wish]')].map(x=>x.dataset.wish).filter(Boolean);
  const combos=[[]];for(let i=0;i<keys.length;i++)for(let j=i+1;j<keys.length;j++)for(let k=j+1;k<keys.length;k++)if((i*7+j*3+k)%(+process.env.STEP||4)===0)combos.push([keys[i],keys[j],keys[k]]);
  let cur=[];

@@ -62,7 +62,7 @@ function css(){
 function bar(){
   if(document.getElementById('modeBar'))return;
   var b=document.createElement('div');b.id='modeBar';
-  b.innerHTML='<p class="modeHint">⚔️ 關卡模式：選城市、日期、同行者，一鍵排好行程。功能跟一般旅遊 App 一樣，只是換成遊戲風格。</p>';
+  b.innerHTML='<p class="modeHint">⚔️ 關卡模式：1 選城市 → 2 日期 → 3 旅伴 → 4 一定要去 → 5 預算，一步步排好行程。</p>';
   var band=document.getElementById('band');
   if(band&&band.parentNode)band.parentNode.insertBefore(b,band.nextSibling);else document.body.insertBefore(b,document.body.firstChild);
 }
@@ -86,4 +86,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.__akangMode=function(){return mode};
 })();
 
-/* 2026-12-14 gate 修復：t_park 同步易用性新規格（預算約數、年齡細分在結果頁），行為不變，僅觸發 gate 重跑 */
+/* 2026-12-14 流程改版：進站第 1 步、一定要去獨立一步（第 4 步）、預算第 5 步、結果 step=5 */

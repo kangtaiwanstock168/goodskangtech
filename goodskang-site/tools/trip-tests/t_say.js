@@ -6,7 +6,7 @@ let n=0;const fails=[];const tick=()=>new Promise(r=>setTimeout(r,0));const T=e=
 (async()=>{
 for(const city of CITIES)for(const who of ['solo','friends','family'])for(const [d1,d2] of [['2027-01-13','2027-01-17'],['2027-01-10','2027-01-14'],['2027-01-17','2027-01-21']])for(const bi of [0,1]){
  const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click()};
- c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector(`[data-cal="${d1}"]`);k++)c('[data-calnav="1"]');c(`[data-cal="${d1}"]`);c(`[data-cal="${d2}"]`);c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');
+ c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector(`[data-cal="${d1}"]`);k++)c('[data-calnav="1"]');c(`[data-cal="${d1}"]`);c(`[data-cal="${d2}"]`);c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');c('#goBtn');
  const bb=d.querySelectorAll('[data-budget]')[bi];if(!bb){dom.window.close();continue}const label=+bb.dataset.budget;c(bb);const E=dom.window.__E;await tick();
  c('[data-wmore]');const W=JSON.parse(E('JSON.stringify(WISH[S.city])'));const keys=W.map(w=>w[0]);
  const sets=[...keys.map(k=>[k]),keys.slice(0,4),keys.slice(-4)];

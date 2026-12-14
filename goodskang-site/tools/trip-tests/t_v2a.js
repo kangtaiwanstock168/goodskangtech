@@ -10,7 +10,7 @@ let n=0;const fails=[];const ok=(c,m)=>{n++;if(!c)fails.push(m)};const tick=()=>
 function mk(store){const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/?v=q',beforeParse(w){w.matchMedia=q=>({matches:false,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});if(store)for(const [k,v] of Object.entries(store))w.localStorage.setItem(k,v)}});dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};return dom}
 async function plan(dom,city,who,small){const d=dom.window.document;const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click();return !!e};
  c(`[data-city="${city}"]`);await tick();for(let k=0;k<4&&!d.querySelector('[data-cal="2027-01-18"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-18"]');c('[data-cal="2027-01-22"]');c('[data-from="TPE"]');c('#goBtn');await tick();
- c(`[data-who="${who}"]`);if(who==='family'){c('[data-kid="0"][data-age="baby"]');c(`[data-kid="1"][data-age="${small?'small':'big'}"]`);dom.__k45=!!d.querySelector('[data-kid45]')}c('#goBtn2');await tick();c(d.querySelectorAll('[data-budget]')[1]);await tick();return {d,c}}
+ c(`[data-who="${who}"]`);if(who==='family'){c('[data-kid="0"][data-age="baby"]');c(`[data-kid="1"][data-age="${small?'small':'big'}"]`);dom.__k45=!!d.querySelector('[data-kid45]')}c('#goBtn2');await tick();c('#goBtn');await tick();c(d.querySelectorAll('[data-budget]')[1]);await tick();return {d,c}}
 (async()=>{
 const css=(raw.match(/<style>[\s\S]*?<\/style>/g)||[]).join('');
 ok(/--bg:light-dark\(#F8FAFC/i.test(css)&&/--ai:#38637e/i.test(css)&&/--red:light-dark\(#e04f28/i.test(css),'(1) 新配色變數不見了（#F8FAFC／#38637e／#e04f28）');

@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(255,255,255,.35)}
 .track .done{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:#fff;transition:width .6s cubic-bezier(.3,.8,.3,1)}
 .track svg{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;transition:left .6s cubic-bezier(.3,.8,.3,1)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;font-size:12px;opacity:.6}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px;font-size:11.5px;opacity:.6}.resumeBtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:56px;margin:0 0 14px;padding:12px 16px;border:2px dashed var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:800;cursor:pointer;text-align:left}.resumeBtn small{font-size:13px;font-weight:400;color:var(--sub)}
 .steps span{text-align:center}.steps span.on{opacity:1;font-weight:700}
 .steps{opacity:1}.steps span{opacity:.55}.steps span.on{opacity:1}
 /* 內容 */
@@ -1968,7 +1968,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.fb){try{localStorage.setItem('akangFb',b.dataset.fb);if(window.gtag)gtag('event','trip_feedback',{env:window.__ENVX||'prod',answer:b.dataset.fb,city:S.city,who:S.who,days:S.days})}catch(e){}const c=b.closest('.fbc');if(c)c.outerHTML=fbCard();return}
   if(b.dataset.wfold!==undefined){window.__wOpen=b.dataset.wfold==='1'?1:0;screen();const w=document.getElementById('wishTop');if(w)w.scrollIntoView({block:'start'});return}
   if(b.dataset.wmore!==undefined){window.__wAll=1;const y=window.scrollY;screen();window.scrollTo({top:y})}});
-(()=>{const t=document.createElement('button');t.id='toTop';t.type='button';t.setAttribute('aria-label','回到最上面');t.textContent='↑';document.body.appendChild(t);const f=()=>{t.classList.toggle('on',window.scrollY>900&&typeof step!=='undefined'&&step===4)};window.addEventListener('scroll',f,{passive:true})})();
+(()=>{const t=document.createElement('button');t.id='toTop';t.type='button';t.setAttribute('aria-label','回到最上面');t.textContent='↑';document.body.appendChild(t);const f=()=>{t.classList.toggle('on',window.scrollY>900&&typeof step!=='undefined'&&step===5)};window.addEventListener('scroll',f,{passive:true})})();
 
 /* ===== 去過的人怎麼說（2026-12-01 整理）：g＝Google 地圖評論、y＝YouTube 旅遊影片下面的留言；全部用自己的話改寫，是旅客個人經驗 ===== */
 const VOICE={
@@ -3106,7 +3106,7 @@ window.__ENVX=(()=>{try{const m=(location.search||'').match(/[?&]env=(staging|pr
  const ev=(name,p)=>{try{if(off())return;gtag('event',name,Object.assign({env:window.__ENVX||'prod',city:S.city||'',who:S.who||'',days:S.days||0,tier:(typeof plan!=='undefined'&&plan&&plan.est&&plan.est.tier)||'',step:typeof step!=='undefined'?step:-1,view:typeof view!=='undefined'?view:''},p||{}))}catch(e){}};
  window.__ev=ev;let lastStep=-2,built='';
  const seen=()=>{try{if(typeof step==='undefined')return;if(step!==lastStep){lastStep=step;ev('trip_step',{to_step:step})}
-   if(step===4&&typeof plan!=='undefined'&&plan&&plan.days){const k=[S.city,S.who,S.days,(S.must||[]).join('+'),baseOf()].join('|');if(k!==built){built=k;ev('trip_plan',{musts:(S.must||[]).join('+')||'none',must_n:(S.must||[]).length,base:baseOf(),order:plan.days.filter(d=>d.p).map(d=>d.p.id).join('>'),budget:S.budget||0,total:Math.round(plan.est.total||0)})}}}catch(e){}};
+   if(step===5&&typeof plan!=='undefined'&&plan&&plan.days){const k=[S.city,S.who,S.days,(S.must||[]).join('+'),baseOf()].join('|');if(k!==built){built=k;ev('trip_plan',{musts:(S.must||[]).join('+')||'none',must_n:(S.must||[]).length,base:baseOf(),order:plan.days.filter(d=>d.p).map(d=>d.p.id).join('>'),budget:S.budget||0,total:Math.round(plan.est.total||0)})}}}catch(e){}};
  document.addEventListener('click',e=>{try{const t=e.target&&e.target.closest?e.target:null;if(!t)return;
    const a=t.closest('a[href]');if(a&&/^https?:/.test(a.href)&&a.host!==location.host){ev('trip_outbound',{host:a.host,label:(a.textContent||'').trim().slice(0,40)});return}
    const b=t.closest('[data-city],[data-who],[data-budget],[data-wish],[data-wmore],[data-wfold],[data-day],[data-view],[data-stay],[data-go],[data-fb],[data-done],[data-from],[data-cal],[data-lmgo],[data-jump],[data-style],[data-swap],[data-act],[data-kid45],[data-kid12],[data-age],[data-k],#goBtn,#goBtn2,button');if(!b)return;const d=b.dataset||{};
@@ -3715,7 +3715,7 @@ function exampleCard(){try{if(localStorage.getItem('akangPlan'))return ''}catch(
  <button type="button" class="goInline" data-act="demo"><span>看完整 5 天範例行程</span></button><p class="note" style="margin:6px 0 0">範例用下個月 10～14 號、桃園出發、2 大人＋0–2 歲和 3–5 歲小孩排。</p></div>`}catch(e){return ''}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act="demo"]');if(!b)return;ev.stopImmediatePropagation();
  const d=nextM10();Object.assign(S,{city:'東京',who:'family',adults:2,kids:['baby','small'],kidAge:[],from:'TPE',date:d,ret:addDays(d,4),days:5,must:[],stay:null,fo:null,fb:null,style:null,port:'tbd',air:'auto'});
- try{useCity()}catch(e){}step=3;screen();const bb=document.querySelectorAll('[data-budget]')[1];if(bb)bb.click()},true);
+ try{useCity()}catch(e){}step=4;screen();const bb=document.querySelectorAll('[data-budget]')[1];if(bb)bb.click()},true);
 /* (9) 心得牆：還沒有收錄 → 空狀態；投稿只把文字複製給阿康審，不公開 */
 function wallCard(){const C2=(typeof CITY_ORDER!=='undefined'&&CITY_ORDER.length)?CITY_ORDER.slice():['東京','大阪','京都','福岡','熊本','沖繩','北海道','名古屋','首爾','釜山'];
  return `<div class="card wall" id="wallCard"><span class="pk">真實旅客心得牆</span><h2 class="sec" style="margin:6px 0 2px">還沒有收錄的心得</h2><p class="note" style="margin:0 0 10px">只收真的去過的人：要附 IG／Threads 帳號或真名、去的月份和城市、你的行程連結。阿康核對過才會放上來，不收匿名、不改寫成好評。</p>
@@ -6864,7 +6864,7 @@ function css(){
 function bar(){
   if(document.getElementById('modeBar'))return;
   var b=document.createElement('div');b.id='modeBar';
-  b.innerHTML='<p class="modeHint">⚔️ 關卡模式：選城市、日期、同行者，一鍵排好行程。功能跟一般旅遊 App 一樣，只是換成遊戲風格。</p>';
+  b.innerHTML='<p class="modeHint">⚔️ 關卡模式：1 選城市 → 2 日期 → 3 旅伴 → 4 一定要去 → 5 預算，一步步排好行程。</p>';
   var band=document.getElementById('band');
   if(band&&band.parentNode)band.parentNode.insertBefore(b,band.nextSibling);else document.body.insertBefore(b,document.body.firstChild);
 }
@@ -6888,7 +6888,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.__akangMode=function(){return mode};
 })();
 
-/* 2026-12-14 gate 修復：t_park 同步易用性新規格（預算約數、年齡細分在結果頁），行為不變，僅觸發 gate 重跑 */
+/* 2026-12-14 流程改版：進站第 1 步、一定要去獨立一步（第 4 步）、預算第 5 步、結果 step=5 */
 
 /* 每一區的小插圖（自繪通用造型） */
 const SKY={day:['#BFD9F2','#EAF3FB'],dusk:['#2C3C66','#F3B3A6'],night:['#141C33','#2C3C66']};
@@ -6984,11 +6984,12 @@ function savePlan(){try{localStorage.setItem('akangPlan',JSON.stringify({key:tri
 
 
 
-const LABELS=['目的地','日期','旅伴','預算'];
+/* 2026-12-14 流程改版（阿康）：進站強制第 1 步首頁，慢慢選下去；一定要去是獨立一步，不藏結果頁 */
+const LABELS=['1 選城市','2 日期','3 旅伴','4 一定要去','5 預算'];
 function band(){
   const el=$('#band');
-  if(step===4){el.innerHTML=`<div class="bar"><span class="brand"><i></i>阿康的旅遊 App</span><button type="button" class="thm" data-theme-set="1" aria-label="切換深色淺色" title="切換深色淺色">${themeIcon()}</button></div><div class="cdw">${countdown()}</div>`;return}
-  const pct=(step/3*100);
+  if(step===5){el.innerHTML=`<div class="bar"><span class="brand"><i></i>阿康的旅遊 App</span><button type="button" class="thm" data-theme-set="1" aria-label="切換深色淺色" title="切換深色淺色">${themeIcon()}</button></div><div class="cdw">${countdown()}</div>`;return}
+  const pct=(step/4*100);
   el.innerHTML=`<div class="bar"><button type="button" class="back" data-act="back" ${step===0?'hidden':''}>‹ 上一步</button><span class="brand"><i></i>阿康的旅遊 App</span><button type="button" class="thm" data-theme-set="1" aria-label="切換深色淺色" title="切換深色淺色">${themeIcon()}</button></div>
   <div class="route"><span class="code">${S.from||'—'}<small>${S.from?COST.from[S.from].name:'出發地'}</small></span><div class="track"><span class="done" style="width:${pct}%"></span><svg viewBox="0 0 24 24" style="left:${pct}%" aria-hidden="true">${P.plane}</svg></div><span class="code" style="text-align:right">${step===0?'—':C().code}<small>${step===0?'選目的地':S.city}</small></span></div>
   <div class="steps">${LABELS.map((l,i)=>`<span class="${i===step?'on':''}">${l}</span>`).join('')}</div>`;
@@ -7077,13 +7078,15 @@ function cityCard(n){const f=CT[n].from.TPE,nd=f.x||/^台灣無|沒有直飛/.te
 globalThis.cityFilter=function(q,btn){try{const inp=document.getElementById('cityQ');const query=(q!=null?q:(inp?inp.value:'')).trim().toLowerCase();let g='全部';document.querySelectorAll('.cityChips button').forEach(b=>{if(btn&&b===btn)b.setAttribute('aria-pressed','true');else if(btn)b.setAttribute('aria-pressed','false');if(b.getAttribute('aria-pressed')==='true')g=b.dataset.g});let shown=0;document.querySelectorAll('#cityGrid .tk').forEach(el=>{const ok=(g==='全部'||el.dataset.group===g)&&(!query||el.dataset.q.includes(query));el.style.display=ok?'':'none';if(ok)shown++});const none=document.getElementById('cityNone');if(none)none.hidden=shown>0;const cnt=document.getElementById('cityCount');if(cnt)cnt.textContent=shown+' 個城市'}catch(e){}};
 function screen(){
   useCity();
-  const app=$('#app');app.classList.toggle('wide',step===4);
+  const app=$('#app');app.classList.toggle('wide',step===5);
   const go=$('#go'),gb=$('#goBtn');go.hidden=true;
   band();
   let h='';
   if(step===0){
     const soon=[];CITIES.forEach(g=>g.list.forEach(([n,ok])=>{if(!ok)soon.push(n)}));
-    h=`<h1>這次想飛去哪？</h1><p class="hint">日本、韓國、泰國、越南、新加坡、馬來西亞、菲律賓、印尼、柬埔寨、寮國、緬甸、尼泊爾、印度、馬爾地夫、斯里蘭卡、蒙古、哈薩克、阿聯、土耳其、關島、帛琉、香港、中國共 72 個城市都能排，點一張車票開始。</p>
+    const _resume=(()=>{try{return !!(S.from&&saved&&saved.key&&saved.key===tripKey()&&addDays(JSON.parse(saved.key)[1],JSON.parse(saved.key)[2]+2)>TODAY)}catch(e){return false}})();
+    h=`<h1>這次想飛去哪？</h1><p class="hint">第 1 步，先選城市。接著慢慢選：<b>2 日期 → 3 旅伴 → 4 一定要去哪 → 5 預算</b>，選完就出行程。共 72 個亞洲城市都能排。</p>
+    ${_resume?`<button type="button" class="resumeBtn" data-act="resume"><span>繼續上次行程：${esc(S.city)} ${S.days} 天 ›</span><small>想重新排一個，直接在下面選城市就好</small></button>`:''}
     <button type="button" class="post" data-city="東京" aria-label="選東京">${POSTCARD}<div class="postfoot"><span><b>東京</b><small>${CT['東京'].tag}</small><small>桃園來回每人 NT$${(CT['東京'].from.TPE.lcc||CT['東京'].from.TPE.fsc).toLocaleString()} 起</small></span><span class="go1"><svg viewBox="0 0 24 24" aria-hidden="true">${P.plane}</svg>出發去東京</span></div></button>
     <h2 class="hotT">🔥 熱門先看這 6 個</h2>
     <div class="tix">${HOT_CITIES.filter(n=>n!=='東京'&&CT[n]).map(cityCard).join('')}</div>
@@ -7112,9 +7115,14 @@ function screen(){
     <div id="cntBox"></div>${S.who!=='solo'?`<div class="cnt">大人<div class="stp"><button type="button" data-a="-1" aria-label="大人減一">−</button><b>${S.adults}</b><button type="button" data-a="1" aria-label="大人加一">＋</button></div></div>`:''}
     ${S.who==='family'?`<div class="cnt">小孩<div class="stp"><button type="button" data-k="-1" aria-label="小孩減一">−</button><b>${S.kids.length}</b><button type="button" data-k="1" aria-label="小孩加一">＋</button></div></div>
       <div class="ages">${S.kids.map((a,i)=>`<div class="age"><span>第 ${i+1} 個</span><div class="seg">${AGES.map(([v,l])=>`<button type="button" data-kid="${i}" data-age="${v}" aria-pressed="${a===v}">${l}</button>`).join('')}</div>}</div>`).join('')}</div><p class="note" style="margin:10px 0 0">門票先照年齡段保守估：3–5 歲照 4–5 歲兒童票算（剛好 3 歲實際可能免費）、6–12 歲照 6–11 歲算（滿 12 歲實際可能高一級），結果頁門票明細會標明。</p>`:''}
-    <button type="button" class="goInline" id="goBtn2"><span>下一步：抓預算</span></button>`;
-    go.hidden=false;gb.textContent='下一步：抓預算';
+    <button type="button" class="goInline" id="goBtn2"><span>下一步：一定要去哪？</span></button>`;
+    go.hidden=false;gb.textContent='下一步：一定要去哪？';
   }else if(step===3){
+    try{build()}catch(e){}
+    const _n=(S.must||[]).length;
+    h=`<h1>這趟一定要去哪？</h1><p class="hint">第 4 步：挑這趟非去不可的景點，勾了就排進行程。<b>不選也可以</b>，系統會照最多人去的順序幫你排。${_n?`目前已選 <b>${_n} 個</b>。`:'目前還沒選。'}</p>${styleBar()}`;
+    go.hidden=false;gb.textContent=_n?`下一步：抓預算（已選 ${_n} 個）`:'不選也可以，下一步：抓預算';
+  }else if(step===4){
     const ppl=S.who==='solo'?'1 個人':S.who==='friends'?`${S.adults} 個大人`:`${S.adults} 大 ${S.kids.length} 小`;
     const R=v=>Math.ceil(v/5000)*5000,opts=['save','std','lux'].map(t=>{const e=estimate(t);return [t,tierFinal(t,R(e.total))]});
     h=`<h1>預算抓多少？</h1><p class="hint">${ppl}、${S.days} 天 ${S.days-1} 夜去${S.city}，機票、住宿、吃喝交通都算進去，大概要這樣：</p>
@@ -7282,7 +7290,7 @@ function result(){
   const roomLabel=`${e.rooms} 間${e.fam&&e.beds>=3?'家庭房':'房'}`;
   const ret=addDays(S.date,S.days-1);
   const _hd=`${fromShare?`<div class="sharedbar">這是朋友分享給你的 <b>${esc(S.city)} ${S.days} 天</b>行程。想用自己的日期、人數重排？<br><button type="button" data-go="1">改成我的條件</button></div>`:back?'<p class="note" style="margin:0 0 12px">這是你上次排好的行程，日期和人數都還在。</p>':''}
-  <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[who,2],[`預算 ${fmtWan(S.budget)} 萬`,3]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}<button type="button" class="redo" data-go="0">↻ 重新排</button></div>
+  <div class="sum">${[[S.city,0],[`${S.from?COST.from[S.from].name+' ':''}${md(S.date)} 出發・${S.days} 天`,1],[who,2],[`一定要去：${(S.must||[]).length?`已選 ${(S.must||[]).length} 個`:'未選'}`,3],[`預算 ${fmtWan(S.budget)} 萬`,4]].map(([t,i])=>`<button type="button" data-go="${i}">${esc(t)} ✎</button>`).join('')}<button type="button" class="redo" data-go="0">↻ 重新排</button></div>
   <button type="button" class="card quick" data-jump="passCard"><span>預估總花費 <b>${approxWan(e.total)}</b>${plan.short?`<em class="up">超過預算 ${approxMoney(plan.short)}</em>`:`<em>預算內・行情估算</em>`}</span><span class="chev">看明細 ›</span></button>
   ${secNav()}`;
   const _sb=styleBar(),_td=`<div class="tabs" role="tablist">${plan.days.map((d,i)=>`<button type="button" role="tab" data-day="${i}" aria-pressed="${i===plan.cur}"><span class="ti">${ic(d.p?AREA_IC[d.p.id]:d.kind==='free'?'city':i===0?'land':'take')}</span><span><b>Day ${i+1}・${md(addDays(S.date,i))}（${wd(addDays(S.date,i))}）</b><small>${addDays(S.date,i)===TODAY?'<em class="today">今天</em>':''}${d.p?esc(dayAreaOf(i)):d.kind==='free'?'自由安排':i===0?'抵達':'回家'}${d.p?(n=>n?`・✓${n}/${d.p.spots.length}`:'')(d.p.spots.filter((_,j)=>getDone().m[d.p.id+':'+j]).length):''}</small></span></button>`).join('')}</div>
@@ -7481,7 +7489,7 @@ function bigSay(i){const [zh,ja]=phrases()[i];const o=document.createElement('di
 
 function tabbar(){
   const nb=$('#tabbar');if(!nb)return;
-  if(step!==4){nb.hidden=true;return}nb.hidden=false;
+  if(step!==5){nb.hidden=true;return}nb.hidden=false;
   const p=getPrep(),left=prepItems().flatMap(g=>g.items).filter(x=>!p.m[x.id]).length,ph=phase();
   const T=[['plan','行程','<path d="M4 5h16v15H4z"/><path d="M4 10h16M9 3v4M15 3v4"/>'],['prep','準備','<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>'],['spend','記帳','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'],['card','小卡','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>']];
   nb.innerHTML=T.map(([v,l,ico])=>`<button type="button" data-view="${v}" aria-pressed="${view===v}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico}</svg><span>${l}</span>${v==='prep'&&left&&ph.k==='before'?`<em>${left}</em>`:''}</button>`).join('');
@@ -7594,7 +7602,7 @@ function autoFlight(){
   if(!S.from)return;
   pickFlight.auto=1;try{autoFlight0()}finally{pickFlight.auto=0}}
 function autoFlight0(){
-  const tierAir=plan&&plan.est&&step===4?(plan.est.tier==='save'?1:0):-1;const want=S.air==='fsc'?0:S.air==='lcc'?1:tierAir,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
+  const tierAir=plan&&plan.est&&step===5?(plan.est.tier==='save'?1:0):-1;const want=S.air==='fsc'?0:S.air==='lcc'?1:tierAir,ap=isTYO()&&S.port!=='tbd'&&S.from!=='TSA'?(S.port==='hnd'?'HND':'NRT'):null,hh=t=>+t.slice(0,2)+(+t.slice(3,5))/60+(t.includes('+1')?24:0);
   const lst=d=>{let L=flList(d);if(ap){const f=L.filter(x=>(d==='o'?x[4]:x[2])===ap);if(f.length)L=f}return L};
   const sO=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=6&&hh(x[3])>=8&&hh(x[3])<14?0:80)+hh(x[3])/10+(want>=0&&x[6]!==want?200:0);
   const sB=x=>(hh(x[1])<6?300:0)+(hh(x[1])>=14&&hh(x[1])<20?0:80)+Math.abs(hh(x[1])-16)/10+(want>=0&&x[6]!==want?200:0);
@@ -7615,9 +7623,9 @@ function flLine(x,d){return x?`${x[5]} ${x[1]}→${x[3]}`:''}
 function styleBar(){const fam=plan.fam,all=fam?POOL.family:POOL.adult,W=(WISH[S.city]||[]).filter(w=>all.some(p=>p.id===(fam?w[2]:w[3]))),P=(PRESETS[S.city]||[]).filter(x=>x[2].some(id=>all.some(p=>p.id===id)));
   const must=S.must||[],mid=Math.max(1,S.days-2),n=wishIds().length,over=n-mid,canAdd=k=>{try{return packWith([...must,k]).ok}catch(e){return true}},AD=autoDays();
   const card=w=>{const id=fam?w[2]:w[3],on=must.includes(w[0]),day=dayOfId(id),full=!on&&!canAdd(w[0]);return `<button type="button" class="stc wsh${full?' wfull':''}" data-wish="${w[0]}" aria-pressed="${on}"${full?' aria-disabled="true"':''}><span class="wk" data-wk="${esc(WKI['W|'+S.city+'|'+w[0]]?'W|'+S.city+'|'+w[0]:wkKey(id))}" data-nocap="1"></span><span class="stt"><b>${on?'✓ ':''}${esc(w[1])}</b>${on?`<small>${wishWhere(w,day)}${on&&wishNoFee(w)?'・門票未計入':''}</small>`:''}</span></button>`};
-  const warnOn=!!((window.__wFull&&window.__wFull.name)||(window.__wCut&&window.__wCut.length)||overNote()),open=!!(window.__wOpen||warnOn),onN=W.filter(w=>must.includes(w[0])).map(w=>w[1]);
+  const warnOn=!!((window.__wFull&&window.__wFull.name)||(window.__wCut&&window.__wCut.length)||overNote()),open=!!(step===3||window.__wOpen||warnOn),onN=W.filter(w=>must.includes(w[0])).map(w=>w[1]);
   const foldTxt=n?`已勾 ${n} 個：${onN.slice(0,3).map(esc).join('、')}${onN.length>3?` 等 ${onN.length} 個`:''}`:'還沒勾，先照最多人去的順序排好了';
-  const head=open?`<h2 class="sec whead" style="margin-top:0"><span>這趟一定要去哪？</span>${warnOn?'':`<button type="button" class="mini lnk" data-wfold="0" aria-expanded="true">收起 ▴</button>`}</h2>`:`<h2 class="sec wfh"><button type="button" class="wfold" data-wfold="1" aria-expanded="false" aria-controls="wBody"><span><b>這趟一定要去哪？</b><small>${foldTxt}</small></span><span class="wfgo">${n?'改一下':'挑想去的'} ▾</span></button></h2>`;
+  const head=step===3?'':open?`<h2 class="sec whead" style="margin-top:0"><span>這趟一定要去哪？</span>${warnOn?'':`<button type="button" class="mini lnk" data-wfold="0" aria-expanded="true">收起 ▴</button>`}</h2>`:`<h2 class="sec wfh"><button type="button" class="wfold" data-wfold="1" aria-expanded="false" aria-controls="wBody"><span><b>這趟一定要去哪？</b><small>${foldTxt}</small></span><span class="wfgo">${n?'改一下':'挑想去的'} ▾</span></button></h2>`;
   return `<div class="card stylebar${open?'':' wclosed'}" id="wishTop">${head}<div class="wbody" id="wBody"${open?'':' hidden'}><p class="note" style="margin:0 0 10px">勾了就排進行程。樂園和郊外一日遊算一整天；市區景點大約半天，離得近的兩個會幫你排在同一天（上午一個、下午一個）。這趟有 <b style="color:var(--ink)">${mid} 個整天</b>${halfTxt()}${n?`；你勾了 ${n} 個`:''}。沒勾滿的天數會自動幫你排。</p><div class="chips" style="margin:0 0 10px"><button type="button" data-pace="easy" aria-pressed="${S.pace!=='tight'}">玩鬆一點（一天最多 2 個點）</button>${S.who==='family'?'':`<button type="button" data-pace="tight" aria-pressed="${S.pace==='tight'}">玩緊一點（一天最多 3 個點）</button>`}</div><p class="note" style="margin:-4px 0 10px;font-size:12px">${S.who==='family'?'親子行程一天最多排 2 個你勾的景點；沒勾景點時不受影響。':'只限制你勾的景點同一天最多幾個；沒勾景點時兩種一樣。'}</p><p style="display:none"></p>
   ${window.__wFull&&window.__wFull.name?`<div class="warn" style="margin:0 0 10px">「${esc(window.__wFull.name)}」這趟排不下：${fullTxt(mid)}，也沒辦法跟別的景點併在同一天。${window.__wFull.tight?`<button type="button" class="mini lnk" data-pace="tight" data-padd="${esc(window.__wFull.key)}">改成玩緊一點就排得下 ›</button> `:''}<button type="button" class="mini lnk" data-go="1">多玩 ${window.__wFull.more} 天就排得下 ›</button> 或先點掉一個已經勾的。</div>`:''}${overNote()}${window.__wCut&&window.__wCut.length?`<div class="warn" style="margin:0 0 10px">天數改短了，只有 ${mid} 天可以排，已經自動拿掉：${window.__wCut.map(esc).join('、')}。</div>`:''}
   <div class="stg">${(()=>{const open=window.__wAll||must.length>6,on=W.filter(w=>must.includes(w[0])),off=W.filter(w=>!must.includes(w[0])),show=open?W:[...on,...off].slice(0,Math.max(6,on.length+(on.length%2)));return show.map(card).join('')+(show.length<W.length?`<button type="button" class="wmore" data-wmore="1">再看 ${W.length-show.length} 個熱門行程 ▾</button>`:'')})()}<button type="button" class="stc wsh all" data-wish="" aria-pressed="${!must.length&&!S.style}"><span class="stt"><b>${!must.length&&!S.style?'✓ ':''}綜合推薦</b><small>沒有特別想去的，照最多人去的順序幫我排</small></span></button></div>
@@ -7663,8 +7671,8 @@ function lastMinCard(where){if(!isShort())return'';const n=daysTo(),L=LMF()[C().
     ${S.city==='沖繩'?'<p>3. 租車先確認還有車，再訂機票；駕照日文譯本要去監理站臨櫃辦。</p>':S.city==='北海道'?'<p>3. 雪靴、防滑鞋套、手套先備好，到了再買比較貴。</p>':KR()?'<p>3. 電子入境卡（e-Arrival Card）抵達前 3 天內填好；膠囊列車先看還有沒有票。</p>':ISJP()?'<p>3. Visit Japan Web 出發前填好，入境比較快。</p>':('<p>3. '+(C().entry?C().entry.t+'，出發前先辦好。':'入境規定出發前先確認。')+'</p>')}
    </div>${where==='step'?'':''}</div>`}
 
-const GEN=()=>{saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};step=4;if(!S.airU)S.air=null;if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}build();if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}try{autoFlight()}catch(e){};const k=plan;build();plan.days=k.days;plan.spare=k.spare;plan.cur=0;plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}};
-const REKEEP=()=>{if(step!==4||!plan){save();return}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;savePlan();save()};
+const GEN=()=>{saved=null;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){};step=5;if(!S.airU)S.air=null;if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}build();if(S.autoO){S.fo=null;S.autoO=0}if(S.autoB){S.fb=null;S.autoB=0}try{autoFlight()}catch(e){};const k=plan;build();plan.days=k.days;plan.spare=k.spare;plan.cur=0;plan.fresh=true;savePlan();try{saved=JSON.parse(localStorage.getItem('akangPlan')||'null')}catch(e){saved=null}};
+const REKEEP=()=>{if(step!==5||!plan){save();return}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;savePlan();save()};
 const STAY=()=>{const y=window.scrollY;screen();window.scrollTo({top:y})};
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,.pin');if(!b)return;const d=b.dataset;let x2;
@@ -7683,12 +7691,12 @@ document.addEventListener('click',ev=>{
   else if(d.air){S.air=d.air;S.airU=1;if(S.fo&&(S.fo[6]?'lcc':'fsc')!==d.air){S.fo=null;S.fb=null;S.autoO=S.autoB=0;S.roughO=S.roughB=0}try{autoFlight()}catch(e){}const keep=plan;build();plan.days=keep.days;plan.spare=keep.spare;plan.cur=keep.cur;plan.fresh=true;save();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.budget){S.tier=d.tier||null;S.budget0=null;S.budget=+d.budget;GEN();if(plan.short&&d.tier){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}if(d.tier&&d.tier!=='save'){for(let k=0;k<3;k++){const e=plan.est;if(e.air==='fsc'||!e.F.fsc||!e.F.lcc)break;S.budget+=Math.ceil((e.F.fsc-e.F.lcc)*e.seats/5000)*5000;GEN()}if(plan.short){S.budget=Math.ceil(plan.est.total/5000)*5000;GEN()}}S.budget0=S.tier?S.budget:null;save()}
   else if(d.who){S.who=d.who;if(S.who==='family'&&!S.kids.length)S.kids=['small'];if(S.who!=='solo'&&S.adults<1)S.adults=2;
-    if(S.who==='solo'){step=3;save();screen();return}
+    if(S.who==='solo'){step=3;save();screen();return}/* 獨旅也走一定要去那步 */
     save();screen();const t=$('#cntBox');if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth',block:'start'}),60);return}
   else if(d.a)S.adults=Math.min(10,Math.max(1,S.adults+ +d.a))
   else if(d.k){if(+d.k>0&&S.kids.length<6)S.kids.push('small');if(+d.k<0&&S.kids.length>1)S.kids.pop();if(S.kidAge)S.kidAge.length=Math.min(S.kidAge.length,S.kids.length)}
-  else if(d.kid45!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid45]=+d.v;if(step===4){save();REKEEP();STAY();return}}
-  else if(d.kid12!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid12]=+d.v;if(step===4){save();REKEEP();STAY();return}}
+  else if(d.kid45!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid45]=+d.v;if(step===5){save();REKEEP();STAY();return}}
+  else if(d.kid12!=null&&d.v){S.kidAge=S.kidAge||[];S.kidAge[+d.kid12]=+d.v;if(step===5){save();REKEEP();STAY();return}}
   else if(d.age){S.kids[+d.kid]=d.age;S.kidAge=S.kidAge||[];if(d.age!=='small')S.kidAge[+d.kid]=null}
   else if(d.quick){const n=+d.quick;S.date=addDays(TODAY,n);if(n===1)S.days=5;S.ret=addDays(S.date,S.days-1);pickEnd=false;calMsg='';S.fo=null;S.fb=null}
   else if(d.cal){const x=d.cal;calMsg='';
@@ -7699,6 +7707,7 @@ document.addEventListener('click',ev=>{
   else if(d.pick){pickEnd=d.pick==='end'&&!!S.date;const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.stay){S.stay=d.stay;REKEEP();STAY();return}
   else if(d.go!==undefined){step=+d.go;fromShare=false}
+  else if(d.act==='resume'){build();step=5;view='plan';try{localStorage.setItem('akangView','plan')}catch(e){}if(phase().k==='on')plan.cur=Math.min(phase().i,plan.days.length-1)}
   else if(d.act==='back'){step=Math.max(0,step-1)}
   else if(d.day!==undefined){plan.cur=+d.day;savePlan();const y=window.scrollY;screen();window.scrollTo({top:y});return}
   else if(d.act==='swap'){swapDay(plan.cur);return}
@@ -7707,17 +7716,18 @@ document.addEventListener('click',ev=>{
   else if(b.id==='goBtn'||b.id==='goBtn2'){
     if(step===1){if(!S.ret){calMsg='請點回程日期';screen();return}if(!S.from){const q=$('#fromQ');if(q){q.scrollIntoView({block:'center'});q.classList.add('need')}return}step=2}
     else if(step===2){step=3}
-    else if(step===3){const v=+$('#budgetIn').value;if(v>=5000){S.budget=v;S.tier=null;S.budget0=null}GEN()}
+    else if(step===3){step=4}
+    else if(step===4){const v=+$('#budgetIn').value;if(v>=5000){S.budget=v;S.tier=null;S.budget0=null}GEN()}
   }else return;
   save();screen();
 });
 document.addEventListener('click',ev=>{if(ev.target.closest('.book a.opt'))wentOut=true});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wentOut&&step===4){wentOut=false;returned=true;screen();const r=$('#realBox');if(r)r.scrollIntoView({block:'center'})}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wentOut&&step===5){wentOut=false;returned=true;screen();const r=$('#realBox');if(r)r.scrollIntoView({block:'center'})}});
 document.addEventListener('change',ev=>{if(ev.target.id==='dateIn'&&ev.target.value>TODAY){S.date=ev.target.value;save()}});
 const SH=readShared();
 if(SH){S={...S,city:SH.c,date:SH.d,ret:SH.r,days:dDiff(SH.d,SH.r)+1,who:SH.w,adults:SH.a,kids:SH.k||[],from:SH.f||'TPE',budget:SH.b||S.budget,arr:SH.ar||'pm',dep:SH.dp||'pm',port:SH.pt||'tbd',stay:SH.st||null,air:SH.ai||'auto'};useCity();
-  saved={key:tripKey(),days:SH.i||[],cur:0};build();step=4;fromShare=true;view='plan';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}save();savePlan()}
-else if(S.from&&saved&&saved.key&&addDays(JSON.parse(saved.key)[1],JSON.parse(saved.key)[2]+2)>TODAY&&saved.key===tripKey()){build();step=4;if(phase().k==='on'){view='plan';plan.cur=Math.min(phase().i,plan.days.length-1)}}
+  saved={key:tripKey(),days:SH.i||[],cur:0};build();step=5;fromShare=true;view='plan';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}save();savePlan()}
+/* 2026-12-14 阿康：進站強制行程首頁（第 1 步選城市）慢慢選下去，不直接跳上次結果頁；上次行程保留在首頁「繼續上次行程」入口（分享連結進來仍直接看分享的行程） */
 screen();
 }
 

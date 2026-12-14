@@ -44,7 +44,7 @@ function exampleCard(){try{if(localStorage.getItem('akangPlan'))return ''}catch(
  <button type="button" class="goInline" data-act="demo"><span>看完整 5 天範例行程</span></button><p class="note" style="margin:6px 0 0">範例用下個月 10～14 號、桃園出發、2 大人＋0–2 歲和 3–5 歲小孩排。</p></div>`}catch(e){return ''}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act="demo"]');if(!b)return;ev.stopImmediatePropagation();
  const d=nextM10();Object.assign(S,{city:'東京',who:'family',adults:2,kids:['baby','small'],kidAge:[],from:'TPE',date:d,ret:addDays(d,4),days:5,must:[],stay:null,fo:null,fb:null,style:null,port:'tbd',air:'auto'});
- try{useCity()}catch(e){}step=3;screen();const bb=document.querySelectorAll('[data-budget]')[1];if(bb)bb.click()},true);
+ try{useCity()}catch(e){}step=4;screen();const bb=document.querySelectorAll('[data-budget]')[1];if(bb)bb.click()},true);
 /* (9) 心得牆：還沒有收錄 → 空狀態；投稿只把文字複製給阿康審，不公開 */
 function wallCard(){const C2=(typeof CITY_ORDER!=='undefined'&&CITY_ORDER.length)?CITY_ORDER.slice():['東京','大阪','京都','福岡','熊本','沖繩','北海道','名古屋','首爾','釜山'];
  return `<div class="card wall" id="wallCard"><span class="pk">真實旅客心得牆</span><h2 class="sec" style="margin:6px 0 2px">還沒有收錄的心得</h2><p class="note" style="margin:0 0 10px">只收真的去過的人：要附 IG／Threads 帳號或真名、去的月份和城市、你的行程連結。阿康核對過才會放上來，不收匿名、不改寫成好評。</p>

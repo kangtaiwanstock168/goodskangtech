@@ -6,7 +6,7 @@ let n=0;const fails=[];const tick=()=>new Promise(r=>setTimeout(r,0));const T=e=
 (async()=>{
 for(const city of CITIES)for(const who of ['solo','friends','family'])for(const tier of [0,1]){
  const dom=new JSDOM(src,{runScripts:'dangerously',pretendToBeVisual:true,url:'https://goodskang.tw/trip/'});const d=dom.window.document;dom.window.Element.prototype.scrollIntoView=()=>{};dom.window.scrollTo=()=>{};const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click()};
- c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector('[data-cal="2027-01-13"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-13"]');c('[data-cal="2027-01-17"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');
+ c(`[data-city="${city}"]`);for(let k=0;k<3&&!d.querySelector('[data-cal="2027-01-13"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-13"]');c('[data-cal="2027-01-17"]');c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');c('#goBtn');
  const bl=T(d.querySelectorAll('[data-budget]')[tier]).match(/約 ([\d.]+) 萬/);c(d.querySelectorAll('[data-budget]')[tier]);const E=dom.window.__E;await tick();
  const W=JSON.parse(E('JSON.stringify(WISH[S.city])'));const keys=W.map(w=>w[0]).filter(k=>!/lego/.test(k));
  const sets=[[],keys.slice(0,3),keys.slice(3,7)];let cur=[];

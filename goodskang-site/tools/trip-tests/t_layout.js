@@ -16,8 +16,20 @@ function mk(url,wide,store){const dom=new JSDOM(src,{runScripts:'dangerously',pr
 async function plan(dom,city,who){const d=dom.window.document;const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click();return !!e};
   c(`[data-city="${city}"]`);await tick();const cal=[...d.querySelectorAll('[data-cal]')].map(x=>x.dataset.cal).filter(x=>x>='2027-01-18');
   for(let k=0;k<4&&!d.querySelector('[data-cal="2027-01-18"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-18"]');c('[data-cal="2027-01-22"]');c('[data-from="TPE"]');c('#goBtn');await tick();
-  c(`[data-who="${who}"]`);if(who==='family'){c('[data-kid="0"][data-age="baby"]');c('[data-kid="1"][data-age="small"]')}c('#goBtn2');await tick();c(d.querySelectorAll('[data-budget]')[1]);await tick();return {d,c}}
+  c(`[data-who="${who}"]`);if(who==='family'){c('[data-kid="0"][data-age="baby"]');c('[data-kid="1"][data-age="small"]')}c('#goBtn2');await tick();c('#goBtn');await tick();c(d.querySelectorAll('[data-budget]')[1]);await tick();return {d,c}}
 (async()=>{
+// 2026-12-14 流程改版：進站強制第 1 步首頁、一定要去是第 4 步獨立一步
+{const dom=mk();const d=dom.window.document;const c=s=>{const e=typeof s==='string'?d.querySelector(s):s;if(e)e.click();return !!e};await tick();
+ ok(/這次想飛去哪/.test(T(d.querySelector('h1'))),'流程：進站第一眼不是第 1 步選城市首頁');
+ ok(/1 選城市/.test(T(d.querySelector('.steps')))&&/4 一定要去/.test(T(d.querySelector('.steps')))&&/5 預算/.test(T(d.querySelector('.steps'))),'流程：步驟指示沒有 1 選城市→4 一定要去→5 預算');
+ c('[data-city="東京"]');await tick();for(let k=0;k<4&&!d.querySelector('[data-cal="2027-01-18"]');k++)c('[data-calnav="1"]');c('[data-cal="2027-01-18"]');c('[data-cal="2027-01-22"]');c('[data-from="TPE"]');c('#goBtn');await tick();
+ c('[data-who="family"]');c('#goBtn2');await tick();
+ ok(/這趟一定要去哪/.test(T(d.querySelector('h1'))),'流程：旅伴下一步不是「這趟一定要去哪？」');
+ ok(/不選也可以/.test(T(d.querySelector('#app'))),'流程：一定要去那步沒明講不選也可以');
+ ok(!d.querySelector('#wBody').hidden,'流程：一定要去那步景點清單沒有展開');
+ const w=d.querySelector('#wishTop [data-wish]:not([data-wish=""]):not([aria-disabled="true"])');if(w){c(w);await tick();ok(/已選 1 個/.test(T(d.querySelector('#goBtn'))),'流程：勾了景點下一步按鈕沒顯示已選幾個')}
+ c('#goBtn');await tick();ok(!!d.querySelectorAll('[data-budget]')[1],'流程：一定要去下一步沒有到預算步');
+ dom.window.close()}
 for(const city of CITIES)for(const who of ['family','solo']){const tag=`${city}/${who}`;
  const dom=mk();try{const {d,c}=await plan(dom,city,who);
   const phoneIds=[...d.querySelectorAll('#app [id]')].map(e=>e.id).sort().join(','),phoneTotal=T(d.querySelector('#passCard .total'));

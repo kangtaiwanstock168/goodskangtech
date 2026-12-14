@@ -11,7 +11,7 @@ function load(city,who,n){
  const c=s=>{const el=typeof s==='string'?d.querySelector(s):s;if(!el)throw new Error('missing '+s);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))};
  const d2=add(D1,n-1);
  c(`[data-city="${city}"]`);for(let i=0;i<14&&!d.querySelector(`[data-cal="${D1}"]`);i++)c('[data-calnav="1"]');c(`[data-cal="${D1}"]`);for(let i=0;i<3&&!d.querySelector(`[data-cal="${d2}"]`);i++)c('[data-calnav="1"]');c(`[data-cal="${d2}"]`);
- c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');c(d.querySelectorAll('[data-budget]')[1]);
+ c('[data-from="TPE"]');c('#goBtn');c(`[data-who="${who}"]`);if(who!=='solo')c('#goBtn2');c('#goBtn');c(d.querySelectorAll('[data-budget]')[1]);
  return {w,d,c,errs};
 }
 const T=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';

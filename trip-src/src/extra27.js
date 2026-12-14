@@ -85,3 +85,5 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.__akangMode=function(){return mode};
 })();
+
+/* 2026-12-14 gate 修復：t_park 同步易用性新規格（預算約數、年齡細分在結果頁），行為不變，僅觸發 gate 重跑 */

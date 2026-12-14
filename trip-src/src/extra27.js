@@ -1,25 +1,21 @@
-/* ===== 全站模式開關：正常旅遊模式／遊戲關卡模式（2026-12-14 阿康改版）=====
-   兩種模式功能完全一樣、同一份資料與流程；關卡模式只是版面、按鈕、風格不同。
+/* ===== 只上關卡模式（2026-12-14 阿康決定：配色較高級順眼，一般模式先取消）=====
+   功能、資料、流程與原本完全一樣；關卡模式只是版面、按鈕、風格不同。
    仙境傳說式原創奇幻 RPG 皮膚（羊皮紙／木牌／稀有度卡框），不用遊戲素材。
-   GA：mode_view／mode_switch／mode_feature，帶 mode 參數比較偏好；測試流量由既有守門擋下。
-   首次使用者 UX：開關下方一句人話說明、記住偏好、回訪一鍵繼續上次行程提示。 */
+   一般模式/雙模式備份：GitHub branch backup/normal-mode-2026-12-14（05469ff），
+   還原說明見 trip-src/RESTORE-NORMAL-MODE.md。
+   GA：mode_view／mode_feature 帶 mode=quest；無開關，不送 mode_switch。 */
 (function(){
 var MKEY='akangModeV1';
 function gaOK(){return typeof window.gtag==='function'&&!navigator.webdriver&&!window.__nt&&!/[?&](v=q|notrack)/.test(location.search)}
 function ev(name,p){if(!gaOK())return;try{gtag('event',name,Object.assign({env:window.__ENVX||'prod'},p||{}))}catch(e){}}
 var saved=null;try{saved=localStorage.getItem(MKEY)}catch(e){}
-var mode=(saved==='quest'||saved==='normal')?saved:'normal';
-var isDefault=saved!=='quest'&&saved!=='normal';
+var mode='quest';
+var isDefault='yes';
 function apply(m,fire){
-  var from=mode;mode=m;
-  document.documentElement.dataset.mode=m;
-  try{localStorage.setItem(MKEY,m)}catch(e){}
-  var bar=document.getElementById('modeBar');
-  if(bar){bar.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===m))});
-    var hint=bar.querySelector('.modeHint');
-    if(hint)hint.textContent=m==='quest'?'關卡模式：同一套功能，換成遊戲風格。隨時可切回正常模式，行程不會不見。':'選城市、日期、同行者，一鍵排好行程。想換遊戲風格就按關卡模式，功能一樣。';}
-  if(gaOK()){try{gtag('set','user_properties',{travel_mode:m})}catch(e){}}
-  if(fire&&from!==m)ev('mode_switch',{mode:m,from_mode:from});
+  mode='quest';
+  document.documentElement.dataset.mode='quest';
+  try{localStorage.setItem(MKEY,'quest')}catch(e){}
+  if(gaOK()){try{gtag('set','user_properties',{travel_mode:'quest'})}catch(e){}}
 }
 function css(){
   if(document.getElementById('modeCss'))return;
@@ -54,11 +50,10 @@ function css(){
 }
 function bar(){
   if(document.getElementById('modeBar'))return;
-  var b=document.createElement('div');b.id='modeBar';b.setAttribute('role','group');b.setAttribute('aria-label','模式切換');
-  b.innerHTML='<div class="modeBtns"><button type="button" data-mode="normal" aria-pressed="false">🧳 正常模式</button><button type="button" data-mode="quest" aria-pressed="false">⚔️ 關卡模式</button></div><p class="modeHint"></p>';
+  var b=document.createElement('div');b.id='modeBar';
+  b.innerHTML='<p class="modeHint">⚔️ 關卡模式：選城市、日期、同行者，一鍵排好行程。功能跟一般旅遊 App 一樣，只是換成遊戲風格。</p>';
   var band=document.getElementById('band');
   if(band&&band.parentNode)band.parentNode.insertBefore(b,band.nextSibling);else document.body.insertBefore(b,document.body.firstChild);
-  b.addEventListener('click',function(e){var btn=e.target.closest('button[data-mode]');if(btn)apply(btn.dataset.mode,true)});
 }
 function feature(){
   document.addEventListener('click',function(e){
@@ -74,7 +69,7 @@ function feature(){
 }
 function init(){
   css();bar();apply(mode,false);feature();
-  ev('mode_view',{mode:mode,is_default:isDefault?'yes':'no'});
+  ev('mode_view',{mode:'quest',is_default:'yes'});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.__akangMode=function(){return mode};

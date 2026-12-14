@@ -4,6 +4,17 @@
    一般模式/雙模式備份：GitHub branch backup/normal-mode-2026-12-14（05469ff），
    還原說明見 trip-src/RESTORE-NORMAL-MODE.md。
    GA：mode_view／mode_feature 帶 mode=quest；無開關，不送 mode_switch。 */
+/* 照片對應補齊（2026-12-14 照片恢復）：曼谷是後加城市原本沒 WKI；少數條目圖只有 logo／地圖的改指真實照片條目 */
+try{Object.assign(WKI,{
+ 'H|曼谷':'e:Bangkok','曼谷|palace':'e:Grand Palace','曼谷|sealife':'e:Siam Paragon','曼谷|safari':'e:Safari World',
+ '曼谷|ancient':'e:Mueang Boran','曼谷|icon':'e:ICONSIAM','曼谷|chatuchak':'e:Chatuchak Weekend Market',
+ '曼谷|yaowarat':'e:Yaowarat Road','曼谷|mahanakhon':'c:File:Bangkok (King Power Mahanakhon) skyscraper.jpg',
+ '曼谷|float':'e:Damnoen Saduak Floating Market',
+ '曼谷|siam*':'e:Siam Paragon','曼谷|suk*':'e:Erawan Shrine','曼谷|silom*':'e:Si Lom Road','曼谷|river*':'e:Chao Phraya River',
+ '東京|shinjuku*':'j:歌舞伎町','福岡|canal':'j:中洲','首爾|coex':'e:COEX','首爾|hangang':'e:Yeouido',
+ 'S|COEX 星空圖書館':'e:COEX','S|汝矣島漢江公園':'e:Yeouido','E|漢江泡麵、炸雞外送':'e:Yeouido',
+ 'S|傍晚：弘大街頭表演':'e:Hongdae, Seoul','S|The Hyundai Seoul（現代百貨首爾店）':'e:Yeouido','E|The Hyundai Seoul':'e:Yeouido'
+})}catch(e){}
 (function(){
 var MKEY='akangModeV1';
 function gaOK(){return typeof window.gtag==='function'&&!navigator.webdriver&&!window.__nt&&!/[?&](v=q|notrack)/.test(location.search)}

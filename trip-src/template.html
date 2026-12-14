@@ -573,6 +573,7 @@ const POSTCARD=`<svg viewBox="0 0 600 300" role="img" aria-label="東京：富�
 %%CITIES%%
 %%EXTRA2%%
 %%IMGDATA%%
+%%WKURLS%%
 %%EXTRA3%%
 %%EXTRA4%%
 %%EXTRA5%%
@@ -625,7 +626,9 @@ function calendar(){
     return `<div class="mon"><h4>${yy} 年 ${mm+1} 月</h4><div class="wk">${[...WD].map(w=>`<i>${w}</i>`).join('')}</div><div class="grid">${cells}</div></div>`};
   return `<div class="cal"><div class="calnav"><button type="button" data-calnav="-1" ${calM<=minM?'disabled':''} aria-label="上個月">‹</button><button type="button" data-calnav="1" aria-label="下個月">›</button></div><div class="mons">${months.map(one).join('')}</div><p class="legendc"><i class="pkdot"></i>${CTRY0()==='日本'?'日本連假':CTRY0()==='韓國'?'韓國春節、中秋、暑假旺季':CTRY0()+'旺季'}（機票、住宿最貴）　<i class="wedot"></i>週末</p></div>`;
 }
-/* ---------- 景點照片：留白佔位（R2-04：不再載入外部圖庫照片；真實照片確認後才補，只用 Google 地圖或 Klook 來源） ---------- */
+/* ---------- 景點照片：WKI 對應維基百科條目／Wikimedia Commons 檔案，載入真實照片；
+   2026-12-14 阿康反映照片全變「確認中」：根因是舊版 R2-04 把載入器拿掉、wkFill 一律填佔位，
+   WKI 照片對應資料其實都還在。現恢復載入：抓不到真實照片（無條目圖／只有 logo・地圖）才留佔位，不放假圖。 ---------- */
 function wkMapsQ(k){try{const parts=String(k||'').split('|');/* 住宿 key 是「城市|stayId*」：地圖 query 用區域名＋城市名，不要用代號（如 ueno） */if(parts.length===2&&/\*$/.test(parts[1])){const st=((CT[parts[0]]||{}).stays||[]).find(x=>x.id===parts[1].replace(/\*$/,''));if(st)return st.name.replace(/（[^）]*）/g,'')+' '+parts[0]}const v=(typeof WKI!=='undefined'&&WKI[k])||'';const t=v?String(v).replace(/^[a-z]:/,'').replace(/\*$/,''):parts.slice(1).join(' ').replace(/\*$/,'');return t||S.city||''}catch(e){return ''}}
 function hasFlSchedule(){try{const f=(typeof FL!=='undefined')&&FL[C().air];if(!f)return false;const ks=S.from?[S.from]:Object.keys(f);return ks.some(k=>f[k]&&((f[k].o||[]).length||(f[k].b||[]).length))}catch(e){return false}}
 function wkBlank(el){const q=wkMapsQ(el.dataset.wk||'');const mini=el.closest('.tkimg,.stc,.ebi')||el.classList.contains('ebp')||el.classList.contains('sth');
@@ -635,7 +638,54 @@ function wkBlank(el){const q=wkMapsQ(el.dataset.wk||'');const mini=el.closest('.
   /* 住宿小卡只有約 90px 寬，長句一定溢出：縮短文字，窄寬下換行也不截斷 */
   if(el.classList.contains('sth'))return `<div class="wkblank mini"><b>📍 照片確認中</b>${q?`<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">看實景 ↗</a>`:''}</div>`;
   return mini?`<div class="wkblank mini"><b>📍 真實照片確認中</b>${link}</div>`:`<div class="wkblank"><b>📍 真實照片確認中</b><span>這裡還沒有確認過的實景照片，先看 Google 地圖實景。</span>${link}</div>`}
-function wkFill(){document.querySelectorAll('[data-wk]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;el.innerHTML=wkBlank(el);el.classList.add('has')})}
+const WK_CACHE={},WK_WAIT={};
+function wkSpec(k){try{const v=(typeof WKI!=='undefined'&&WKI[k])||'';const m=String(v).match(/^([jzec]):(.+)$/);if(!m)return null;return{pre:m[1],title:m[2].replace(/\*$/,''),lang:{j:'ja',z:'zh',e:'en'}[m[1]]||''}}catch(e){return null}}
+function wkBad(u){return !u||/\.svg([?#]|$)|logo|location[_ ]map|locator/i.test(u)}
+function wkPageUrl(sp){return sp.pre==='c'?'https://commons.wikimedia.org/wiki/'+encodeURIComponent(sp.title.replace(/ /g,'_')):'https://'+sp.lang+'.wikipedia.org/wiki/'+encodeURIComponent(sp.title.replace(/ /g,'_'))}
+function wkApply(el,sp,url){
+  if(!el.isConnected)return;
+  if(wkBad(url)){el.innerHTML=wkBlank(el);return}
+  const cap=(!el.dataset.nocap&&!el.closest('button,a'))?`<a class="wkcap" href="${wkPageUrl(sp)}" target="_blank" rel="noopener">照片：維基百科</a>`:'';
+  el.innerHTML=`<img src="${esc(url)}" alt="${esc(sp.title.replace(/^File:/,''))}" loading="lazy" referrerpolicy="no-referrer">${cap}`;
+  const img=el.querySelector('img');if(img)img.onerror=()=>{el.innerHTML=wkBlank(el)};
+}
+function wkResolve(pre,titles){
+  const chunks=[];for(let i=0;i<titles.length;i+=40)chunks.push(titles.slice(i,i+40));
+  chunks.forEach(chunk=>{
+    const lang={j:'ja',z:'zh',e:'en'}[pre];
+    const url=pre==='c'
+      ?'https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*&titles='+encodeURIComponent(chunk.join('|'))
+      :'https://'+lang+'.wikipedia.org/w/api.php?action=query&prop=pageimages&format=json&pithumbsize=800&redirects=1&origin=*&titles='+encodeURIComponent(chunk.join('|'));
+    const done=map=>{chunk.forEach(t=>{const u=map[t]||'';WK_CACHE[pre+':'+t]=u;(WK_WAIT[pre+':'+t]||[]).forEach(([el,sp])=>wkApply(el,sp,u));delete WK_WAIT[pre+':'+t]})};
+    if(typeof fetch!=='function'){done({});return}
+    fetch(url).then(r=>r.json()).then(d=>{
+      const q=(d&&d.query)||{},map={},alias={};
+      (q.normalized||[]).forEach(n=>alias[n.to]=n.from);
+      (q.redirects||[]).forEach(r=>alias[r.to]=r.from);
+      Object.values(q.pages||{}).forEach(pg=>{
+        const u=pre==='c'?(((pg.imageinfo||[])[0]||{}).thumburl||''):((pg.thumbnail||{}).source||'');
+        map[pg.title]=u;if(alias[pg.title])map[alias[pg.title]]=u;
+      });
+      done(map);
+    }).catch(()=>done({}));
+  });
+}
+function wkFill(){
+  const need={};
+  document.querySelectorAll('[data-wk]').forEach(el=>{
+    if(el.dataset.done)return;el.dataset.done=1;el.classList.add('has');
+    const sp=wkSpec(el.dataset.wk||'');
+    if(!sp){el.innerHTML=wkBlank(el);return}
+    /* 優先用烘焙好的縮圖 URL（src/wkurls.js），不用等維基 API；動態產生的鍵才走 API */
+    if(typeof WKURL!=='undefined'&&WKURL[el.dataset.wk]){wkApply(el,sp,WKURL[el.dataset.wk]);return}
+    const key=sp.pre+':'+sp.title;
+    if(key in WK_CACHE){wkApply(el,sp,WK_CACHE[key]);return}
+    el.innerHTML=wkBlank(el).replace(/真實照片確認中|照片確認中/g,'照片載入中…');
+    (WK_WAIT[key]=WK_WAIT[key]||[]).push([el,sp]);
+    (need[sp.pre]=need[sp.pre]||new Set()).add(sp.title);
+  });
+  Object.keys(need).forEach(pre=>wkResolve(pre,[...need[pre]]));
+}
 function wkLoad(){wkFill()}
 try{new MutationObserver(()=>{clearTimeout(window.__wkT);window.__wkT=setTimeout(()=>{try{wkLoad()}catch(e){}},30)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
 function screen(){
